@@ -1,0 +1,26 @@
+export const EVENT_CONFIG = {
+  name: 'GENESIS',
+  edition: '3.0',
+  fullName: 'GENESIS 3.0',
+  subtitle: 'National-Level Hackathon',
+  themeTitle: 'Cyber-Lantern Edition',
+  prizePool: 'Prize Pool Worth ₹1,00,000',
+  organizers: 'μLearn PRC & ________',
+  venueName: 'Providence College of Engineering',
+  venueCity: 'Chengannur, Kerala',
+  kickoffIso: '2027-02-06T09:00:00+05:30',
+  eventDatesLabel: 'Feb 6–7, 2027 · 24-Hour Offline',
+  makemypassUrl: 'https://makemypass.com/event/genesis-3-0',
+  instagramUrl: 'https://www.instagram.com/mulearn.prc',
+  instagramHandle: '@mulearn_prc',
+  email: 'prc.mulearn@providence.edu.in',
+  coordinators: [
+    { name: 'George Benoy', phone: '90745 63391', tel: 'tel:90745 63391' },
+    { name: 'Jesty Jose', phone: '85904 93677', tel: 'tel:85904 93677' },
+  ],
+  importantDates: {
+    opens: '20 DEC 2026',
+    closes: '28 JAN 2027',
+    hackathon: '06–07 FEB 2027',
+  },
+} as const;

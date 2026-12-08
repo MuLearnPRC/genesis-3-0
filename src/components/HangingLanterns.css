@@ -1,0 +1,136 @@
+.lantern-canopy {
+  position: relative;
+  width: 100%;
+  padding-top: 2px;
+  pointer-events: none;
+}
+
+.lantern-cable {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(217, 167, 74, 0.5) 12%,
+    rgba(255, 46, 76, 0.45) 50%,
+    rgba(217, 167, 74, 0.5) 88%,
+    transparent 100%
+  );
+}
+
+/* Split into left & right clusters so center sky above title stays 100% open */
+.lantern-wings {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: var(--space-10);
+}
+
+.lantern-wing {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.lantern-unit {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  transform-origin: top center;
+  animation: lantern-sway 5.6s var(--ease-in-out) infinite alternate;
+  animation-delay: var(--sway-delay, 0s);
+  transition: transform var(--duration-press) var(--ease-out);
+}
+
+.lantern-unit:active {
+  transform: scale(0.96);
+}
+
+.lantern-cord {
+  width: 1.5px;
+  height: var(--cord-h, 30px);
+  background: linear-gradient(180deg, var(--metallic-gold), rgba(217, 167, 74, 0.35));
+}
+
+.lantern-sm .lantern-svg {
+  width: 40px;
+  height: 64px;
+}
+
+.lantern-lg .lantern-svg {
+  width: 52px;
+  height: 82px;
+}
+
+.lantern-mode-amber .lantern-body {
+  fill: #c4251c;
+}
+
+.lantern-mode-amber .lantern-core {
+  fill: #ffbe5c;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 10px rgba(255, 158, 44, 0.9));
+}
+
+.lantern-mode-amber .lantern-svg {
+  filter: drop-shadow(0 8px 18px var(--amber-glow));
+}
+
+.lantern-mode-crimson .lantern-body {
+  fill: #981512;
+}
+
+.lantern-mode-crimson .lantern-core {
+  fill: #ff3b57;
+  opacity: 0.88;
+  filter: drop-shadow(0 0 10px rgba(255, 46, 76, 0.95));
+}
+
+.lantern-mode-crimson .lantern-svg {
+  filter: drop-shadow(0 8px 18px var(--crimson-glow));
+}
+
+@keyframes lantern-sway {
+  0% {
+    transform: rotate(-1.8deg);
+  }
+  100% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@media (max-width: 960px) {
+  .lantern-wings {
+    padding-inline: var(--space-4);
+  }
+
+  .lantern-wing {
+    gap: var(--space-3);
+  }
+
+  .lantern-sm {
+    display: none;
+  }
+
+  .lantern-lg .lantern-svg {
+    width: 42px;
+    height: 66px;
+  }
+}
+
+/* First-load settle down from upper canopy */
+:root[data-intro='hold'] .lantern-canopy {
+  opacity: 0;
+  translate: 0 -20px;
+}
+
+:root[data-intro='transforming'] .lantern-canopy,
+:root[data-intro='settling'] .lantern-canopy {
+  transition:
+    opacity 500ms cubic-bezier(0.23, 1, 0.32, 1) 50ms,
+    translate 560ms cubic-bezier(0.22, 1, 0.36, 1) 50ms;
+}

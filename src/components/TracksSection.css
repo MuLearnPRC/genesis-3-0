@@ -1,0 +1,7 @@
+.tracks-section {
+  background-color: transparent;
+}
+
+[data-lighting='night-shift'] .tracks-section {
+  background-color: transparent;
+}

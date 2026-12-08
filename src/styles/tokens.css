@@ -1,0 +1,127 @@
+/* ==========================================================================
+   GENESIS 3.0 — Blush-Ivory, Vermilion & Gold Ornamental Tokens
+   Courtyard Mode: Warm Blush-Ivory + Peach Wave + Deep Vermilion + Gold
+   Night Shift Mode: Matte Obsidian + Neon Crimson + Amber LED
+   ========================================================================== */
+
+:root {
+  /* Courtyard Canvas & Surfaces (Reference Image 2 + Image 1) */
+  --bg-canvas: #faf2e8;
+  --peach-wave: #fce2d2;
+  --surface-card: #f5e6d3;
+  --surface-elevated: #fff9f0;
+  --surface-tint: #f2d8c2;
+  --surface-paper: #fffaf0;
+
+  /* Core Brand: Deep Vermilion, Brushed Gold, Jade & Blossom */
+  --vermilion: #c42018;
+  --vermilion-deep: #981610;
+  --vermilion-hover: #a61a13;
+  --vermilion-soft: rgba(196, 32, 24, 0.1);
+  --neon-crimson: #e3263d;
+  --crimson-glow: rgba(196, 32, 24, 0.2);
+
+  --metallic-gold: #df9f2b;
+  --gold-bright: #f5c95e;
+  --gold-deep: #9c6a12;
+  --amber-led: #d97904;
+  --amber-glow: rgba(245, 201, 94, 0.28);
+
+  --jade-signal: #237870;
+  --jade-soft: rgba(35, 120, 112, 0.13);
+  --blossom-coral: #e56d61;
+
+  /* Ink & Contrast (≥4.5:1 on blush-ivory & cream surfaces) */
+  --ink-primary: #2a120f;
+  --ink-secondary: #5f3831;
+  --ink-dim: #79544c;
+  --ink-on-vermilion: #fff8ee;
+  --ink-on-dark: #f6ede0;
+  --ink-on-dark-muted: #cbbab3;
+
+  --ink-obsidian: #24100e;
+  --ink-obsidian-muted: #5d3a33;
+
+  /* Borders & Filigree Rules */
+  --border-hairline: rgba(196, 32, 24, 0.2);
+  --border-strong: rgba(196, 32, 24, 0.44);
+  --border-gold: rgba(223, 159, 43, 0.62);
+  --border-subtle: rgba(42, 18, 15, 0.1);
+
+  /* Typography Families */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Alex Brush', cursive;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Modular Type Scale (Base 16px, Ratio 1.25; strict 14px minimum) */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.25rem;    /* 20px */
+  --text-xl: 1.563rem;   /* 25px */
+  --text-2xl: 1.938rem;  /* 31px */
+  --text-h2: clamp(2.125rem, 1.65rem + 2vw, 2.85rem);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Radii — Unified Tailored Rounded Scale */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-xs: var(--radius-control);
+  --radius-sm: var(--radius-control);
+  --radius-md: var(--radius-card);
+  --radius-pill: var(--radius-control);
+
+  /* Easing & Durations */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-press: 140ms;
+  --duration-ui: 200ms;
+
+  /* Layout */
+  --container-max: 1200px;
+  --header-height: 72px;
+}
+
+/* Night Shift Mode: Cyber-Lantern Obsidian Night Coding */
+[data-lighting='night-shift'] {
+  --bg-canvas: #0e090a;
+  --peach-wave: rgba(196, 32, 24, 0.16);
+  --surface-card: #161011;
+  --surface-elevated: #211517;
+  --surface-tint: #2d1314;
+  --surface-paper: #f3e8d6;
+
+  --vermilion: #c4251c;
+  --vermilion-deep: #88140e;
+  --vermilion-hover: #a61c14;
+  --neon-crimson: #ff2e4c;
+  --crimson-glow: rgba(255, 46, 76, 0.36);
+
+  --metallic-gold: #d9a74a;
+  --gold-bright: #f5c95e;
+  --gold-deep: #9c7228;
+  --amber-led: #ff9e2c;
+  --amber-glow: rgba(255, 158, 44, 0.4);
+
+  --jade-signal: #34c78a;
+
+  --ink-primary: #f5ece0;
+  --ink-secondary: #cbbab3;
+  --ink-dim: #a4918a;
+
+  --border-hairline: rgba(217, 167, 74, 0.24);
+  --border-strong: rgba(217, 167, 74, 0.52);
+  --border-gold: rgba(217, 167, 74, 0.6);
+  --border-subtle: rgba(245, 236, 224, 0.12);
+}

@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Site-Wide Persistent 3D Scroll Diorama & Progress Rail
+   Scoped cleanly to outer viewport gutters so motifs never collide with
+   hero pagodas/blossoms or central content cards.
+   ========================================================================== */
+
+.scroll-progress-rail {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 45;
+  background-color: rgba(223, 159, 43, 0.14);
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(223, 159, 43, 0.16) 0%,
+    rgba(223, 159, 43, 0.52) 100%
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.scroll-dragon-runner {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 76px;
+  height: 36px;
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: center center;
+  --dragon-gold: #ecd19d;
+  --dragon-limb: #dfc084;
+  --dragon-spine: #a9ae88;
+  --dragon-scale: #b29968;
+}
+
+[data-lighting='night-shift'] .scroll-dragon-runner {
+  --dragon-gold: #f0cc7b;
+  --dragon-limb: #d9a74a;
+  --dragon-spine: #7da890;
+  --dragon-scale: #9f7935;
+}
+
+.scroll-dragon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 2px 6px rgba(42, 18, 15, 0.14));
+}
+
+[data-lighting='night-shift'] .scroll-dragon-svg {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dragon-tail-joint {
+    transform-box: view-box;
+    transform-origin: 19% 46%;
+    animation: dragon-tail-sway 1.6s ease-in-out infinite;
+  }
+
+  .dragon-whisker-flow {
+    animation: dragon-whisker-bob 2.2s ease-in-out infinite;
+  }
+
+  @keyframes dragon-tail-sway {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(-7deg);
+    }
+  }
+
+  @keyframes dragon-whisker-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-1px);
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .scroll-dragon-runner {
+    top: -12px;
+    width: 60px;
+    height: 28px;
+  }
+}
+
+.stage-peach-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.global-scroll-stage-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow-x: clip;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.stage-peach-wave {
+  position: absolute;
+  inset: -15% -10%;
+  background: radial-gradient(
+    ellipse 72% 58% at 76% 52%,
+    var(--peach-wave) 0%,
+    rgba(252, 227, 213, 0.35) 55%,
+    transparent 80%
+  );
+  opacity: 0.9;
+  transition: opacity 320ms var(--ease-out);
+}
+
+[data-lighting='night-shift'] .stage-peach-wave {
+  background: radial-gradient(
+    ellipse 65% 52% at 75% 48%,
+    rgba(196, 37, 28, 0.2) 0%,
+    rgba(255, 158, 44, 0.06) 55%,
+    transparent 80%
+  );
+}
+
+.stage-plane {
+  position: absolute;
+  color: var(--metallic-gold);
+  opacity: 0.24;
+  will-change: transform;
+}
+
+[data-lighting='night-shift'] .stage-plane {
+  color: var(--metallic-gold);
+  opacity: 0.16;
+}
+
+/* Evenly distributed across the full document height (alternating left/right flanks,
+   ~14%–17% vertical separation per side so motifs never crowd corners or collide on scroll) */
+.stage-cloud-top-left {
+  top: 7%;
+  left: 22px;
+  color: var(--blossom-coral);
+  opacity: 0.22;
+}
+
+.stage-knot-right {
+  top: 8%;
+  right: 26px;
+  color: var(--metallic-gold);
+  opacity: 0.22;
+}
+
+.stage-octagon-left {
+  top: 22%;
+  left: 24px;
+  color: var(--vermilion);
+  opacity: 0.15;
+}
+
+.stage-cloud-mid-right {
+  top: 24%;
+  right: 20px;
+  color: var(--metallic-gold);
+  opacity: 0.24;
+}
+
+.stage-coins-left {
+  top: 37%;
+  left: 20px;
+  color: var(--metallic-gold);
+  opacity: 0.2;
+}
+
+.stage-bamboo-right {
+  top: 39%;
+  right: 16px;
+  color: var(--jade-signal);
+  opacity: 0.18;
+}
+
+.stage-bamboo-left {
+  top: 52%;
+  left: 16px;
+  color: var(--jade-signal);
+  opacity: 0.18;
+}
+
+.stage-octagon-right {
+  top: 56%;
+  right: 22px;
+  color: var(--vermilion);
+  opacity: 0.15;
+}
+
+.stage-knot-left {
+  top: 68%;
+  left: 26px;
+  color: var(--vermilion);
+  opacity: 0.16;
+}
+
+.stage-starburst-right {
+  top: 72%;
+  right: 24px;
+  color: var(--vermilion);
+  opacity: 0.16;
+}
+
+.stage-cloud-low-left {
+  top: 83%;
+  left: 20px;
+  color: var(--metallic-gold);
+  opacity: 0.22;
+}
+
+.stage-rosette-low-right {
+  top: 86%;
+  right: 26px;
+  color: var(--blossom-coral);
+  opacity: 0.2;
+}
+
+[data-lighting='night-shift'] .stage-octagon-left,
+[data-lighting='night-shift'] .stage-octagon-right {
+  color: var(--gold-bright);
+  opacity: 0.16;
+}
+
+/* Hide side gutter ornaments below 1180px so compact viewports stay clean */
+@media (max-width: 1180px) {
+  .stage-plane {
+    display: none;
+  }
+}
