@@ -15,8 +15,8 @@ export const EVENT_CONFIG = {
   instagramHandle: '@mulearn_prc',
   email: 'prc.mulearn@providence.edu.in',
   coordinators: [
-    { name: 'George Benoy', phone: '90745 63391', tel: 'tel:90745 63391' },
-    { name: 'Jesty Jose', phone: '85904 93677', tel: 'tel:85904 93677' },
+    { name: 'George Benoy', phone: '90745 63391', tel: 'tel:+919074563391' },
+    { name: 'Jesty Jose', phone: '85904 93677', tel: 'tel:+918590493677' },
   ],
   importantDates: {
     opens: '20 DEC 2026',

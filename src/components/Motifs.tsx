@@ -295,3 +295,83 @@ export const BambooStalkMotif: React.FC<MotifProps> = ({ className = '', size = 
     <path d="M34 148 Q11 136, 7 147 Q20 157, 34 152 Z" fill="currentColor" fillOpacity="0.8" />
   </svg>
 );
+
+/** Hand-brushed Japanese Sumi-e Enso (円相) Zen Ink Circle */
+export const EnsoMotif: React.FC<MotifProps> = ({ className = '', size = 180 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 200 200"
+    fill="none"
+    className={className}
+    aria-hidden="true"
+  >
+    {/* Primary broad sumi ink sweep */}
+    <path
+      d="M 134 32
+         C 162 50, 176 82, 168 118
+         C 160 152, 128 176, 90 174
+         C 52 172, 24 142, 26 102
+         C 28 64, 58 34, 98 30
+         C 114 28, 128 32, 138 38
+         C 122 36, 108 35, 96 38
+         C 62 44, 38 72, 38 104
+         C 38 136, 62 162, 94 162
+         C 126 162, 152 140, 156 108
+         C 160 80, 148 52, 126 38 Z"
+      fill="currentColor"
+      fillOpacity="0.85"
+    />
+    {/* Dry-brush bristle trails at start & end of stroke */}
+    <path
+      d="M 134 30 C 146 36, 156 46, 162 58"
+      stroke="currentColor"
+      strokeOpacity="0.48"
+      strokeWidth="3.2"
+      strokeLinecap="round"
+    />
+    <path
+      d="M 118 32 C 128 30, 138 32, 146 37"
+      stroke="currentColor"
+      strokeOpacity="0.36"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+    />
+    <path
+      d="M 140 42 C 154 56, 164 76, 164 98"
+      stroke="currentColor"
+      strokeOpacity="0.32"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+/** Tapered Sumi-e Horizontal Ink Brush Sweep */
+export const SumiBrushStrokeMotif: React.FC<MotifProps> = ({ className = '', size = 220 }) => (
+  <svg
+    width={size}
+    height={Math.round(size * 0.12)}
+    viewBox="0 0 240 28"
+    fill="none"
+    className={className}
+    aria-hidden="true"
+  >
+    <path
+      d="M 8 15
+         C 48 9, 104 7, 168 10
+         C 198 11.5, 220 13, 234 15
+         C 214 17.5, 186 19, 144 19.5
+         C 92 20, 44 19, 8 15 Z"
+      fill="currentColor"
+      fillOpacity="0.72"
+    />
+    <path
+      d="M 22 18 C 76 22, 148 22, 218 17"
+      stroke="currentColor"
+      strokeOpacity="0.38"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+    />
+  </svg>
+);

@@ -109,8 +109,8 @@ export const TracksSection: React.FC = () => {
           </div>
           <h2>Idea Tracks</h2>
           <p className="section-lead">
-            Choose any envelope to inspect the five GENESIS 3.0 categories—competing
-            for the ₹1,00,000 prize pool.
+            Explore all five GENESIS 3.0 categories competing for the ₹1,00,000
+            prize pool.
           </p>
         </div>
 

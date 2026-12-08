@@ -5,6 +5,7 @@ import {
   AuspiciousCloudMotif,
   EndlessKnotMotif,
   PlumRosetteMotif,
+  SumiBrushStrokeMotif,
 } from './Motifs';
 import './FooterSection.css';
 
@@ -38,27 +39,19 @@ export const FooterSection: React.FC = () => {
           {/* Column 1: GENESIS 3.0 Brand */}
           <div className="footer-col">
             <div className="footer-brand-row">
-              <h3 className="footer-brand-name">{EVENT_CONFIG.name}</h3>
+              <h2 className="footer-brand-name">{EVENT_CONFIG.name}</h2>
               <span className="footer-edition-badge">{EVENT_CONFIG.edition}</span>
             </div>
             <p className="footer-summary">
               A National Level Hackathon bringing innovation, cyber-lantern craft, and
               student technology builders together.
             </p>
-            <a
-              href={EVENT_CONFIG.makemypassUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary btn-sm footer-reg-btn"
-            >
-              <span>Register on MakeMyPass</span>
-              <ExternalLink size={15} aria-hidden="true" />
-            </a>
+            <span className="footer-script-motto">Crafted in Code &amp; Ink</span>
           </div>
 
           {/* Column 2: Location */}
           <div className="footer-col">
-            <h4 className="footer-col-heading">Location</h4>
+            <h3 className="footer-col-heading">Location</h3>
             <div className="footer-location-row">
               <MapPin size={18} className="footer-icon" aria-hidden="true" />
               <div>
@@ -70,7 +63,7 @@ export const FooterSection: React.FC = () => {
 
           {/* Column 3: Connect With Us */}
           <div className="footer-col">
-            <h4 className="footer-col-heading">Connect With Us</h4>
+            <h3 className="footer-col-heading">Connect With Us</h3>
             <div className="footer-links-list">
               <a
                 href={EVENT_CONFIG.instagramUrl}
@@ -103,6 +96,10 @@ export const FooterSection: React.FC = () => {
               ))}
             </div>
           </div>
+        </div>
+
+        <div className="footer-brush-rule" aria-hidden="true">
+          <SumiBrushStrokeMotif size={240} />
         </div>
 
         <div className="footer-bottom">

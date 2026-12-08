@@ -196,27 +196,6 @@ const PagodaTower: React.FC<PagodaTowerProps> = ({ side }) => {
         );
       })}
 
-      {/* Calligraphic Ink-Brush Cartouche Plaque */}
-      <path
-        d="M 103 95 Q 130 92, 157 95 Q 159 104, 157 113 Q 130 115.5, 103 113 Q 101 104, 103 95 Z"
-        fill="#24100D"
-        stroke="#F8D26A"
-        strokeWidth="1.4"
-      />
-      <text
-        x="130"
-        y="107"
-        textAnchor="middle"
-        fill="#F8D26A"
-        fontSize="8.5"
-        fontWeight="700"
-        fontStyle="italic"
-        letterSpacing="0.06em"
-        fontFamily="'Cormorant Garamond', Georgia, serif"
-      >
-        GENESIS
-      </text>
-
       {/* Hand-Brushed Stone Terrace & Sweeping Sumi-e Ground Stroke */}
       <path
         d="M 24 392 Q 130 388, 236 392 L 241 407 Q 130 404, 19 407 Z"
@@ -351,7 +330,7 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
     timersRef.current.push(timer);
   };
 
-  const handleFlowerClick = (idx: number, b: BlossomSpec, event: React.MouseEvent | React.KeyboardEvent) => {
+  const handleFlowerClick = (idx: number, b: BlossomSpec, event: React.MouseEvent) => {
     event.stopPropagation();
     if (shedIds.includes(idx)) {
       const existing = regrowTimersRef.current.get(idx);
@@ -367,7 +346,7 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
     scheduleRegrow([idx], 1500);
   };
 
-  const handleLeafOrBranchClick = (event: React.MouseEvent | React.KeyboardEvent) => {
+  const handleLeafOrBranchClick = (event: React.MouseEvent) => {
     event.stopPropagation();
     setRustleCount((c) => c + 1);
 
@@ -390,21 +369,12 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={`blossom-svg blossom-${side}`}
-      aria-label={`${side === 'left' ? 'East' : 'West'} interactive plum blossom branch`}
+      aria-hidden="true"
     >
       <g key={rustleCount} className={rustleCount > 0 ? 'blossom-branch-rustle' : undefined}>
         <g
           className="blossom-wood-hit"
           onClick={handleLeafOrBranchClick}
-          role="button"
-          tabIndex={0}
-          aria-label="Shake blossom branch to drop petals or replenish flowers"
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              handleLeafOrBranchClick(e);
-            }
-          }}
         >
           <title>Click branch or leaf to shed petals or replenish blossoms</title>
           {/* Tapered sumi-e calligraphic main bough */}
@@ -441,19 +411,6 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
             transform={`translate(${leaf.x}, ${leaf.y}) rotate(${leaf.rot}) scale(${leaf.s})`}
             className="blossom-leaf-hit"
             onClick={handleLeafOrBranchClick}
-            role="button"
-            tabIndex={0}
-            aria-label={
-              shedIds.length > 0
-                ? 'Click leaf to replenish plum blossoms'
-                : 'Click leaf to drop falling petals'
-            }
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                handleLeafOrBranchClick(e);
-              }
-            }}
           >
             <title>
               {shedIds.length > 0
@@ -481,15 +438,6 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
               transform={`translate(${b.x}, ${b.y}) scale(${b.s})`}
               className={`blossom-flower-hit ${isShed ? 'is-shed' : 'is-blooming'}`}
               onClick={(e) => handleFlowerClick(i, b, e)}
-              role="button"
-              tabIndex={0}
-              aria-label={isShed ? 'Click bud to bloom blossom' : 'Click blossom to drop petals'}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  handleFlowerClick(i, b, e);
-                }
-              }}
             >
               <title>{isShed ? 'Click bud to replenish blossom' : 'Click blossom to shed petals'}</title>
               <circle cx="0" cy="0" r="16" fill="transparent" />
@@ -665,9 +613,55 @@ const MoonBridgeAndClouds: React.FC = () => (
   </svg>
 );
 
+/** Distant Japanese Sumi-e Sansui Ink-Wash Mountain Silhouette */
+const SumiMountains: React.FC = () => (
+  <svg
+    viewBox="0 0 1440 240"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="sumi-mountains-svg"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="sumiPeakFar" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="currentColor" stopOpacity="0.16" />
+        <stop offset="75%" stopColor="currentColor" stopOpacity="0.04" />
+        <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+      </linearGradient>
+      <linearGradient id="sumiPeakNear" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="currentColor" stopOpacity="0.22" />
+        <stop offset="80%" stopColor="currentColor" stopOpacity="0.06" />
+        <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+      </linearGradient>
+    </defs>
+    {/* Distant misty mountain ridge */}
+    <path
+      d="M 0 240 L 0 165 Q 140 85, 290 135 Q 430 45, 595 128 Q 730 70, 880 120 Q 1050 38, 1215 118 Q 1340 80, 1440 138 L 1440 240 Z"
+      fill="url(#sumiPeakFar)"
+    />
+    {/* Closer sumi-e ink ridge & brush edge */}
+    <path
+      d="M 0 240 L 0 192 Q 185 118, 355 174 Q 515 112, 690 176 Q 890 108, 1085 172 Q 1275 114, 1440 178 L 1440 240 Z"
+      fill="url(#sumiPeakNear)"
+    />
+    <path
+      d="M 42 184 Q 185 118, 355 174 M 485 138 Q 575 122, 685 174 M 845 142 Q 975 108, 1110 170 M 1205 145 Q 1320 120, 1425 172"
+      stroke="currentColor"
+      strokeOpacity="0.18"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 export const PagodaScenery: React.FC = () => {
   return (
     <div className="pagoda-stage-3d">
+      <div className="scenery-plane plane-ink-mountains" aria-hidden="true">
+        <SumiMountains />
+      </div>
+
       <div className="scenery-plane plane-blossom-left">
         <BlossomBranch side="left" />
       </div>

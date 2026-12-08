@@ -7,7 +7,6 @@ import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { TracksSection } from './components/TracksSection';
 import { ScheduleSection } from './components/ScheduleSection';
-import { HongbaoSwag } from './components/HongbaoSwag';
 import { RegistrationSection } from './components/RegistrationSection';
 import { FooterSection } from './components/FooterSection';
 
@@ -23,15 +22,7 @@ function getInitialIntroPhase(): IntroPhase {
 }
 
 export function App() {
-  const [nightShift, setNightShift] = useState(false);
   const [introPhase, setIntroPhase] = useState<IntroPhase>(getInitialIntroPhase);
-
-  useEffect(() => {
-    document.documentElement.setAttribute(
-      'data-lighting',
-      nightShift ? 'night-shift' : 'courtyard'
-    );
-  }, [nightShift]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-intro', introPhase);
@@ -87,18 +78,13 @@ export function App() {
 
       <GlobalScrollStage3D />
 
-      <Navbar
-        nightShift={nightShift}
-        onToggleNightShift={() => setNightShift((prev) => !prev)}
-        onReplayIntro={handleReplayIntro}
-      />
+      <Navbar onReplayIntro={handleReplayIntro} />
 
       <main>
-        <HeroSection nightShift={nightShift} />
+        <HeroSection />
         <AboutSection />
         <TracksSection />
         <ScheduleSection />
-        <HongbaoSwag />
         <RegistrationSection />
       </main>
 

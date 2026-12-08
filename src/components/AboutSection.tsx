@@ -3,9 +3,11 @@ import { Lightbulb, Rocket, Trophy, Users } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import {
   AuspiciousCloudMotif,
+  EnsoMotif,
   FoldingFanMotif,
   OctagonFrameMotif,
   PlumRosetteMotif,
+  SumiBrushStrokeMotif,
 } from './Motifs';
 import './AboutSection.css';
 
@@ -61,10 +63,17 @@ export const AboutSection: React.FC = () => {
       <div className="container scroll-3d-reveal">
         <div className="about-split">
           <div className="about-narrative ornate-frame">
+            <div className="about-enso-bg" aria-hidden="true">
+              <EnsoMotif size={220} />
+            </div>
             <div className="about-fan-header" aria-hidden="true">
               <FoldingFanMotif size={82} />
             </div>
+            <span className="about-script-kicker">Chapter III · Fire Goat</span>
             <h2>About {EVENT_CONFIG.fullName}</h2>
+            <div className="about-brush-divider" aria-hidden="true">
+              <SumiBrushStrokeMotif size={160} />
+            </div>
             <p className="about-lead">
               <strong>{EVENT_CONFIG.fullName}</strong> is the third edition of our
               national-level hackathon, organized by <strong>μLearn PRC</strong> in

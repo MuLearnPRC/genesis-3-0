@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ExternalLink, Menu, Moon, Sun, X } from 'lucide-react';
+import { ExternalLink, Menu, X } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import './Navbar.css';
 
 interface NavbarProps {
-  nightShift: boolean;
-  onToggleNightShift: () => void;
   onReplayIntro: () => void;
 }
 
@@ -18,11 +16,7 @@ const NAV_LINKS = [
   { href: '#contact', id: 'contact', label: 'Contact' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({
-  nightShift,
-  onToggleNightShift,
-  onReplayIntro,
-}) => {
+export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
@@ -58,30 +52,22 @@ export const Navbar: React.FC<NavbarProps> = ({
     setMenuOpen(false);
   };
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
   return (
     <header className="navbar">
       <div className="container navbar-inner">
         <div className="brand-group">
           <a href="#home" className="brand-lockup" aria-label="GENESIS 3.0 Home">
-            <svg
-              width="30"
-              height="30"
-              viewBox="0 0 36 36"
-              fill="none"
-              aria-hidden="true"
-              className="brand-crest"
-            >
-              <polygon
-                points="18,2 32,10 32,26 18,34 4,26 4,10"
-                fill="#1E1415"
-                stroke="#D9A74A"
-                strokeWidth="1.6"
-              />
-              <path d="M11 13 L8 8 L14 11" stroke="#D9A74A" strokeWidth="1.8" strokeLinecap="round" />
-              <path d="M25 13 L28 8 L22 11" stroke="#D9A74A" strokeWidth="1.8" strokeLinecap="round" />
-              <polygon points="18,10 25,18 18,27 11,18" fill="#C4251C" stroke="#F2CB79" strokeWidth="1.2" />
-              <circle cx="18" cy="18" r="2.2" fill="#FF9E2C" />
-            </svg>
             <span className="brand-title">{EVENT_CONFIG.name}</span>
           </a>
           <button
@@ -112,23 +98,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="nav-actions">
           <button
             type="button"
-            className="lighting-toggle"
-            onClick={onToggleNightShift}
-            aria-pressed={nightShift}
-            title="Switch between Pagoda Courtyard and Night Shift LED lighting"
-          >
-            {nightShift ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
-            <span>{nightShift ? 'Night Shift' : 'Courtyard'}</span>
-          </button>
-
-          <button
-            type="button"
             className="mobile-menu-btn"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </div>
       </div>

@@ -1,19 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, ExternalLink, MapPin, Trophy } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
-import { FireGoatMascot } from './FireGoatMascot';
 import { HangingLanterns } from './HangingLanterns';
 import {
+  EnsoMotif,
   LuckyCoinsMotif,
-  OctagonFrameMotif,
   StarburstMotif,
+  SumiBrushStrokeMotif,
 } from './Motifs';
 import { PagodaScenery } from './PagodaScenery';
 import './HeroSection.css';
-
-interface HeroSectionProps {
-  nightShift: boolean;
-}
 
 const EVENT_TARGET = new Date(EVENT_CONFIG.kickoffIso).getTime();
 
@@ -27,7 +23,7 @@ function getCountdownParts() {
   return { days, hours, minutes, seconds };
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ nightShift }) => {
+export const HeroSection: React.FC = () => {
   const [countdown, setCountdown] = useState(getCountdownParts);
 
   useEffect(() => {
@@ -57,18 +53,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ nightShift }) => {
           <span>LEARN</span>
         </div>
 
-        <div className="hero-venue-strip">
-          <span className="venue-chip">
-            <MapPin size={15} aria-hidden="true" />
-            {EVENT_CONFIG.venueName}
-          </span>
-          <span className="venue-chip venue-chip-gold">
-            <Calendar size={15} aria-hidden="true" />
-            {EVENT_CONFIG.eventDatesLabel}
-          </span>
-        </div>
-
         <div className="hero-editorial-lockup">
+          <div className="hero-enso-halo" aria-hidden="true">
+            <EnsoMotif size={210} />
+          </div>
           <div className="hero-starburst-left" aria-hidden="true">
             <StarburstMotif size={74} />
           </div>
@@ -86,6 +74,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ nightShift }) => {
           <p className="hero-hackathon-subtitle">
             {EVENT_CONFIG.subtitle}
           </p>
+          <div className="hero-brush-sweep" aria-hidden="true">
+            <SumiBrushStrokeMotif size={210} />
+          </div>
           <div className="hero-starburst-right" aria-hidden="true">
             <StarburstMotif size={64} />
           </div>
@@ -102,56 +93,42 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ nightShift }) => {
           <LuckyCoinsMotif size={96} />
         </div>
 
-        {/* REMINDER! Lacquer Terminal Window with Octagonal Mascot & Countdown */}
+        {/* Lacquer Status Card with Countdown */}
         <div className="hero-terminal-window ornate-frame">
-          <div className="terminal-titlebar">
-            <div className="terminal-dots" aria-hidden="true">
-              <span className="dot dot-red" />
-              <span className="dot dot-gold" />
-              <span className="dot dot-jade" />
-            </div>
-            <span className="terminal-heading mono-data">REMINDER!</span>
-            <span aria-hidden="true" />
-          </div>
-
           <div className="terminal-body">
-            <div className="hero-mascot-frame">
-              <div className="mascot-octagon-halo" aria-hidden="true">
-                <OctagonFrameMotif size={150} />
-              </div>
-              <FireGoatMascot className="mascot-svg" nightShift={nightShift} />
-            </div>
-
             <div className="terminal-status-col">
               <div className="status-headline-block">
                 <h2 className="status-live-title">REGISTRATION LIVE</h2>
+                <p className="countdown-target mono-data">
+                  Kickoff · 06 Feb 2027
+                </p>
               </div>
 
               <div className="countdown-stack">
                 <div className="countdown-digits mono-data">
                   <div className="countdown-cell">
-                    <span key={`d-${countdown.days}`} className="countdown-num">
+                    <span className="countdown-num">
                       {pad(countdown.days)}
                     </span>
                     <span className="countdown-unit">Days</span>
                   </div>
                   <span className="countdown-sep" aria-hidden="true">:</span>
                   <div className="countdown-cell">
-                    <span key={`h-${countdown.hours}`} className="countdown-num">
+                    <span className="countdown-num">
                       {pad(countdown.hours)}
                     </span>
                     <span className="countdown-unit">Hrs</span>
                   </div>
                   <span className="countdown-sep" aria-hidden="true">:</span>
                   <div className="countdown-cell">
-                    <span key={`m-${countdown.minutes}`} className="countdown-num">
+                    <span className="countdown-num">
                       {pad(countdown.minutes)}
                     </span>
                     <span className="countdown-unit">Min</span>
                   </div>
                   <span className="countdown-sep" aria-hidden="true">:</span>
                   <div className="countdown-cell">
-                    <span key={`s-${countdown.seconds}`} className="countdown-num">
+                    <span className="countdown-num">
                       {pad(countdown.seconds)}
                     </span>
                     <span className="countdown-unit">Sec</span>
@@ -163,14 +140,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ nightShift }) => {
         </div>
 
         <div className="hero-actions">
-          <a
-            href={EVENT_CONFIG.makemypassUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-          >
+          <a href="#registration" className="btn btn-primary">
             <span>Register Now</span>
-            <ExternalLink size={17} aria-hidden="true" />
           </a>
         </div>
 

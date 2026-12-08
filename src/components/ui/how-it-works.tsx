@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { CheckCircle2, Clock, MapPin } from 'lucide-react';
 import './how-it-works.css';
 
@@ -40,6 +40,33 @@ const THEME_CLASS_MAP: Record<PinCardTheme, 'vermilion' | 'gold' | 'jade'> = {
   jade: 'jade',
   blue: 'jade',
 };
+
+const JOURNEY_KANJI_BASE = [
+  '創',
+  '新',
+  '火',
+  '燈',
+  '夢',
+  '想',
+  '道',
+  '途',
+  '勇',
+  '氣',
+  '光',
+  '明',
+  '智',
+  '慧',
+  '起',
+  '點',
+] as const;
+
+const STREAM_COUNT = 72;
+const JOURNEY_STREAM = Array.from(
+  { length: STREAM_COUNT },
+  (_, i) => JOURNEY_KANJI_BASE[i % JOURNEY_KANJI_BASE.length]
+);
+
+const PATH_DURATION_SEC = 20;
 
 const Pin = ({ className }: { className?: string }) => (
   <svg
@@ -102,12 +129,12 @@ const PinCard = ({
                 >
                   {step.status === 'live' ? (
                     <>
-                      <CheckCircle2 size={13} aria-hidden="true" />
+                      <CheckCircle2 size={14} aria-hidden="true" />
                       <span>Live</span>
                     </>
                   ) : (
                     <>
-                      <Clock size={13} aria-hidden="true" />
+                      <Clock size={14} aria-hidden="true" />
                       <span>Upcoming</span>
                     </>
                   )}
@@ -120,7 +147,7 @@ const PinCard = ({
 
           {step.location && (
             <div className="hiw-card-location">
-              <MapPin size={13} aria-hidden="true" />
+              <MapPin size={14} aria-hidden="true" />
               <span>{step.location}</span>
             </div>
           )}
@@ -142,9 +169,9 @@ interface ComputedNodeGeometry {
   style: CSSProperties;
 }
 
-const COL_X = [170, 500, 830] as const;
+const COL_X = [182, 550, 918] as const;
 const ROW0_TOP = [0, 16, 4] as const;
-const ROW1_TOP = [268, 282, 266] as const;
+const ROW1_TOP = [286, 300, 284] as const;
 const ROW0_ROT = [2.2, -1.6, 2.0] as const;
 const ROW1_ROT = [-1.8, 1.6, -2.0] as const;
 
@@ -159,7 +186,7 @@ function buildGeometry(count: number): {
       nodes: [
         {
           top: 0,
-          cx: 500,
+          cx: 550,
           cy: 130,
           col: 1,
           row: 0,
@@ -178,9 +205,9 @@ function buildGeometry(count: number): {
     const row = Math.floor(i / 3);
     const col = i % 3;
     const topBase = row === 0 ? ROW0_TOP[col] : ROW1_TOP[col];
-    const top = row > 1 ? row * 268 + ROW0_TOP[col] : topBase;
+    const top = row > 1 ? row * 286 + ROW0_TOP[col] : topBase;
     const cx = COL_X[col];
-    const cy = top + 124;
+    const cy = top + 132;
     const rotateDeg = row % 2 === 0 ? ROW0_ROT[col] : ROW1_ROT[col];
 
     return {
@@ -197,8 +224,7 @@ function buildGeometry(count: number): {
     };
   });
 
-  const maxBottom = Math.max(...nodes.map((n) => n.top + 252));
-  const height = maxBottom;
+  const height = Math.max(...nodes.map((n) => n.top + 270));
 
   const pathD = nodes.reduce((acc, node, index) => {
     if (index >= nodes.length - 1) return acc;
@@ -206,10 +232,10 @@ function buildGeometry(count: number): {
     const startMove = index === 0 ? `M ${node.cx} ${node.cy}` : acc;
 
     if (node.row === next.row) {
-      return `${startMove} C ${node.cx + 115} ${node.cy - 20}, ${next.cx - 115} ${next.cy + 20}, ${next.cx} ${next.cy}`;
+      return `${startMove} C ${node.cx + 125} ${node.cy - 22}, ${next.cx - 125} ${next.cy + 22}, ${next.cx} ${next.cy}`;
     }
 
-    return `${startMove} C 940 ${node.cy + 90}, 60 ${next.cy - 90}, ${next.cx} ${next.cy}`;
+    return `${startMove} C 1030 ${node.cy + 95}, 70 ${next.cy - 95}, ${next.cx} ${next.cy}`;
   }, '');
 
   return { height, nodes, pathD };
@@ -221,6 +247,18 @@ export default function HowItWorks({
 }: HowItWorksProps) {
   const data = features;
   const { height, nodes, pathD } = buildGeometry(data.length);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   return (
     <div className={`hiw-root ${className}`.trim()}>
@@ -234,19 +272,45 @@ export default function HowItWorks({
           {data.length > 1 && pathD && (
             <svg
               className="hiw-connector-svg"
-              viewBox={`0 0 1000 ${height}`}
+              viewBox={`0 0 1100 ${height}`}
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              <path
-                d={pathD}
-                className="hiw-connector-path"
-                strokeWidth="2.2"
-                strokeDasharray="8 6"
-                fill="none"
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-              />
+              {JOURNEY_STREAM.map((glyph, idx) => {
+                const offsetFraction = (idx / JOURNEY_STREAM.length).toFixed(4);
+                const delay = -((idx * PATH_DURATION_SEC) / JOURNEY_STREAM.length);
+                return (
+                  <g key={`${idx}-${glyph}`} className="hiw-kanji-walker">
+                    <text
+                      x="0"
+                      y="0"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      className="hiw-kanji-glyph"
+                    >
+                      {glyph}
+                    </text>
+                    {reducedMotion ? (
+                      <animateMotion
+                        path={pathD}
+                        dur="0.001s"
+                        fill="freeze"
+                        keyPoints={`${offsetFraction};${offsetFraction}`}
+                        keyTimes="0;1"
+                        rotate="0"
+                      />
+                    ) : (
+                      <animateMotion
+                        path={pathD}
+                        dur={`${PATH_DURATION_SEC}s`}
+                        begin={`${delay.toFixed(2)}s`}
+                        repeatCount="indefinite"
+                        rotate="0"
+                      />
+                    )}
+                  </g>
+                );
+              })}
             </svg>
           )}
 

@@ -5,7 +5,7 @@
    the tail fin, pectoral fins, and ripples flex naturally across browsers.
    ========================================================================== */
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html.has-koi-cursor,
   html.has-koi-cursor *,
   html.has-koi-cursor a,
@@ -36,19 +36,7 @@
   --koi-tail-angle: 0deg;
   --koi-pec-angle: 0deg;
 
-  /* Richer Traditional Kohaku Koi Palette (Courtyard) */
-  --koi-gold-deep: #d4962c;
-  --koi-gold-body: #f3ca72;
-  --koi-vermilion: #d63624;
-  --koi-vermilion-soft: rgba(214, 54, 36, 0.42);
-  --koi-jade: #6fa18b;
-  --koi-jade-body: #94baa7;
-  --koi-jade-deep: #4e806b;
-  --koi-cream: #fff9ef;
-  --koi-bracket: #5f8776;
-}
-
-[data-lighting='night-shift'] .koi-cursor {
+  /* Obsidian Night Shift Kohaku Koi Palette */
   --koi-gold-deep: #f0b649;
   --koi-gold-body: #fae0a2;
   --koi-vermilion: #ee3c2f;
@@ -113,12 +101,8 @@
   display: block;
   overflow: visible;
   transform-origin: 18% 18%;
-  filter: drop-shadow(0 2px 5px rgba(42, 18, 15, 0.22));
-  transition: transform 130ms var(--ease-out);
-}
-
-[data-lighting='night-shift'] .koi-svg {
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+  transition: transform 130ms var(--ease-out);
 }
 
 .koi-state-select .koi-svg {

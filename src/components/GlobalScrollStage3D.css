@@ -20,24 +20,13 @@
   width: 100%;
   background: linear-gradient(
     90deg,
-    rgba(196, 32, 24, 0.48) 0%,
-    var(--vermilion) 72%,
-    var(--neon-crimson) 100%
-  );
-  box-shadow: 0 0 8px rgba(196, 32, 24, 0.35);
-  transform-origin: left center;
-  transform: scaleX(0);
-  will-change: transform;
-}
-
-[data-lighting='night-shift'] .scroll-progress-fill {
-  background: linear-gradient(
-    90deg,
     rgba(255, 46, 76, 0.45) 0%,
     var(--vermilion) 65%,
     var(--neon-crimson) 100%
   );
-  box-shadow: 0 0 10px rgba(255, 46, 76, 0.5);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 .scroll-dragon-runner {
@@ -49,20 +38,13 @@
   pointer-events: none;
   will-change: transform;
   transform-origin: center center;
-  --dragon-gold: #ecd19d;
-  --dragon-limb: #dfc084;
-  --dragon-spine: #a9ae88;
-  --dragon-scale: #b29968;
-  --dw-head-rot: 0deg;
-  --dw-mid-y: 0px;
-  --dw-tail-rot: 0deg;
-}
-
-[data-lighting='night-shift'] .scroll-dragon-runner {
   --dragon-gold: #f0cc7b;
   --dragon-limb: #d9a74a;
   --dragon-spine: #7da890;
   --dragon-scale: #9f7935;
+  --dw-head-rot: 0deg;
+  --dw-mid-y: 0px;
+  --dw-tail-rot: 0deg;
 }
 
 .scroll-dragon-flip {
@@ -78,10 +60,6 @@
   height: 100%;
   display: block;
   overflow: visible;
-  filter: drop-shadow(0 2px 6px rgba(42, 18, 15, 0.14));
-}
-
-[data-lighting='night-shift'] .scroll-dragon-svg {
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55));
 }
 
@@ -121,6 +99,16 @@
   overflow: hidden;
 }
 
+/* Subtle Japanese Washi rice-paper fiber & sumi ink wash overlay */
+.stage-peach-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='washi'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23washi)'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+}
+
 .global-scroll-stage-3d {
   position: absolute;
   inset: 0;
@@ -135,34 +123,20 @@
   position: absolute;
   inset: -15% -10%;
   background: radial-gradient(
-    ellipse 72% 58% at 76% 52%,
-    var(--peach-wave) 0%,
-    rgba(252, 227, 213, 0.35) 55%,
+    ellipse 65% 52% at 75% 48%,
+    rgba(196, 37, 28, 0.2) 0%,
+    rgba(255, 158, 44, 0.06) 55%,
     transparent 80%
   );
   opacity: 0.9;
   transition: opacity 320ms var(--ease-out);
 }
 
-[data-lighting='night-shift'] .stage-peach-wave {
-  background: radial-gradient(
-    ellipse 65% 52% at 75% 48%,
-    rgba(196, 37, 28, 0.2) 0%,
-    rgba(255, 158, 44, 0.06) 55%,
-    transparent 80%
-  );
-}
-
 .stage-plane {
   position: absolute;
   color: var(--metallic-gold);
-  opacity: 0.24;
-  will-change: transform;
-}
-
-[data-lighting='night-shift'] .stage-plane {
-  color: var(--metallic-gold);
   opacity: 0.16;
+  will-change: transform;
 }
 
 /* Evenly distributed across the full document height (alternating left/right flanks,
@@ -184,8 +158,8 @@
 .stage-octagon-left {
   top: 22%;
   left: 24px;
-  color: var(--vermilion);
-  opacity: 0.15;
+  color: var(--gold-bright);
+  opacity: 0.16;
 }
 
 .stage-cloud-mid-right {
@@ -219,8 +193,8 @@
 .stage-octagon-right {
   top: 56%;
   right: 22px;
-  color: var(--vermilion);
-  opacity: 0.15;
+  color: var(--gold-bright);
+  opacity: 0.16;
 }
 
 .stage-knot-left {
@@ -249,12 +223,6 @@
   right: 26px;
   color: var(--blossom-coral);
   opacity: 0.2;
-}
-
-[data-lighting='night-shift'] .stage-octagon-left,
-[data-lighting='night-shift'] .stage-octagon-right {
-  color: var(--gold-bright);
-  opacity: 0.16;
 }
 
 /* Hide side gutter ornaments below 1180px so compact viewports stay clean */

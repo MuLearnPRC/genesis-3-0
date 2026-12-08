@@ -9,15 +9,3 @@
     align-items: center;
   }
 }
-
-[data-lighting='night-shift'] .tracks-section {
-  background-color: transparent;
-}
-
-@media (min-width: 961px) {
-  .tracks-section {
-    min-height: calc(100vh - var(--header-height));
-    display: flex;
-    align-items: center;
-  }
-}

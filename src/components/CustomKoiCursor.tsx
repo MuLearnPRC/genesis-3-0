@@ -19,8 +19,11 @@ function resolveCursorState(
   isPressed: boolean
 ): KoiCursorState {
   const introPhase = document.documentElement.getAttribute('data-intro');
-  if (introPhase === 'hold' || introPhase === 'transforming') {
+  if (introPhase === 'transforming') {
     return 'loading';
+  }
+  if (introPhase === 'hold') {
+    return isPressed ? 'select' : 'hover';
   }
 
   const el = target instanceof Element ? target : null;
@@ -42,7 +45,7 @@ function resolveCursorState(
 
   if (
     el?.closest(
-      'a, button, select, [role="button"], [role="tab"], [role="option"], summary, label[for], .env-cover-slot.is-closed'
+      'a, button, select, [role="button"], [role="tab"], [role="option"], summary, label[for]'
     )
   ) {
     return 'hover';

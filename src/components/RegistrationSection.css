@@ -10,10 +10,6 @@
   }
 }
 
-[data-lighting='night-shift'] .registration-section {
-  background-color: transparent;
-}
-
 .reg-rules-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -61,14 +57,10 @@
 .reg-rule-icon {
   position: relative;
   z-index: 2;
-  color: var(--vermilion);
+  color: var(--gold-bright);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-[data-lighting='night-shift'] .reg-rule-icon {
-  color: var(--gold-bright);
 }
 
 .reg-rule-copy {
@@ -102,7 +94,7 @@
 .makemypass-cta-box {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #b92914 0%, #6d120a 100%);
+  background: linear-gradient(135deg, #2b1213 0%, #140b0c 100%);
   border-radius: var(--radius-md);
   padding: var(--space-5) var(--space-6);
   display: flex;
@@ -137,10 +129,6 @@
   z-index: 2;
 }
 
-[data-lighting='night-shift'] .makemypass-cta-box {
-  background: linear-gradient(135deg, #2b1213 0%, #140b0c 100%);
-}
-
 .makemypass-copy h3 {
   font-size: var(--text-2xl);
   font-weight: 700;
@@ -151,6 +139,25 @@
   margin-top: 6px;
   font-size: var(--text-base);
   color: #f5dfd3;
+}
+
+.makemypass-perks {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.makemypass-perk-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-control);
+  background-color: rgba(14, 9, 10, 0.55);
+  border: 1px solid rgba(248, 210, 106, 0.55);
+  color: #f8d26a;
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
 .makemypass-btn {
@@ -183,12 +190,17 @@
 .important-dates-bar h3 {
   font-size: var(--text-xl);
   font-weight: 700;
-  color: var(--vermilion);
+  color: var(--ink-primary);
   text-align: center;
 }
 
-[data-lighting='night-shift'] .important-dates-bar h3 {
-  color: var(--ink-primary);
+.dates-brush-divider {
+  display: flex;
+  justify-content: center;
+  color: var(--metallic-gold);
+  opacity: 0.65;
+  line-height: 0;
+  margin-top: -6px;
 }
 
 .dates-grid {
@@ -213,10 +225,6 @@
 .date-val {
   font-size: var(--text-lg);
   font-weight: 600;
-  color: var(--vermilion);
-}
-
-[data-lighting='night-shift'] .date-val {
   color: var(--gold-bright);
 }
 
@@ -250,6 +258,12 @@
 }
 
 @media (max-width: 600px) {
+  .makemypass-cta-box,
+  .important-dates-bar,
+  .reg-rule-card {
+    padding: var(--space-4);
+  }
+
   .makemypass-btn {
     width: 100%;
   }

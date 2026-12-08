@@ -16,6 +16,7 @@ import {
   LuckyCoinsMotif,
   OctagonFrameMotif,
   StarburstMotif,
+  SumiBrushStrokeMotif,
 } from './Motifs';
 import './RegistrationSection.css';
 
@@ -144,9 +145,15 @@ export const RegistrationSection: React.FC = () => {
             </div>
             <h3>Ready to Enter the Courtyard?</h3>
             <p>
-              Team registration and Round 1 idea submissions are hosted directly on
-              MakeMyPass.
+              Round 1 online idea submissions are hosted on MakeMyPass with zero
+              upfront fee.
             </p>
+            <div className="makemypass-perks">
+              <span className="makemypass-perk-chip">No Upfront Fee</span>
+              <span className="makemypass-perk-chip">
+                Free Round 2 w/ 2+ μLearn Level 5+ Members
+              </span>
+            </div>
           </div>
           <a
             href={EVENT_CONFIG.makemypassUrl}
@@ -160,8 +167,11 @@ export const RegistrationSection: React.FC = () => {
         </div>
 
         {/* Important Dates Bar */}
-        <div className="important-dates-bar">
+        <div className="important-dates-bar ornate-frame">
           <h3>Important Dates</h3>
+          <div className="dates-brush-divider" aria-hidden="true">
+            <SumiBrushStrokeMotif size={150} />
+          </div>
           <div className="dates-grid">
             <div className="date-cell">
               <span className="date-label">Registration Opens</span>

@@ -70,9 +70,9 @@
 /* Bottom Architectural Meta Chrome */
 .intro-bottombar {
   position: absolute;
-  left: clamp(20px, 4vw, 48px);
-  bottom: clamp(18px, 3vw, 34px);
-  z-index: 3;
+  left: clamp(18px, 3.5vw, 40px);
+  bottom: max(18px, calc(12px + env(safe-area-inset-bottom)));
+  z-index: 5;
   display: flex;
   align-items: center;
   transition: opacity 360ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -115,11 +115,11 @@
 }
 
 .intro-word-genesis {
-  font-size: clamp(3.9rem, 12vw, 9.6rem);
+  font-size: clamp(3.15rem, 12.5vw, 9.6rem);
 }
 
 .intro-word-edition {
-  font-size: clamp(3.6rem, 11vw, 8.8rem);
+  font-size: clamp(2.9rem, 11vw, 8.8rem);
 }
 
 .intro-glyph-base {
@@ -195,21 +195,11 @@
 
 .first-load-intro.is-transforming .intro-word-genesis .intro-glyph-fill,
 .first-load-intro.is-settling .intro-word-genesis .intro-glyph-fill {
-  color: var(--vermilion);
-}
-
-[data-lighting='night-shift'] .first-load-intro.is-transforming .intro-word-genesis .intro-glyph-fill,
-[data-lighting='night-shift'] .first-load-intro.is-settling .intro-word-genesis .intro-glyph-fill {
   color: #f5ece0;
 }
 
 .first-load-intro.is-transforming .intro-word-edition .intro-glyph-fill,
 .first-load-intro.is-settling .intro-word-edition .intro-glyph-fill {
-  color: var(--gold-deep);
-}
-
-[data-lighting='night-shift'] .first-load-intro.is-transforming .intro-word-edition .intro-glyph-fill,
-[data-lighting='night-shift'] .first-load-intro.is-settling .intro-word-edition .intro-glyph-fill {
   color: var(--gold-bright);
 }
 
@@ -247,12 +237,13 @@
 }
 
 .intro-tap-hint {
-  margin-top: 14px;
+  margin-top: 16px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(246, 210, 121, 0.72);
+  color: rgba(246, 210, 121, 0.88);
   text-align: center;
   opacity: 0;
   animation:
@@ -269,15 +260,15 @@
     opacity: 1;
   }
   50% {
-    opacity: 0.45;
+    opacity: 0.65;
   }
 }
 
 .intro-bottom-note {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   letter-spacing: 0.06em;
-  color: rgba(223, 159, 43, 0.78);
+  color: rgba(245, 236, 224, 0.82);
   opacity: 0;
   animation: intro-fade-in 420ms cubic-bezier(0.23, 1, 0.32, 1) 100ms forwards;
 }

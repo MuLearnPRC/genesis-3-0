@@ -1,7 +1,7 @@
 /* ==========================================================================
    Pinned Roadmap Board (src/components/ui/how-it-works)
-   Staggered pinned note cards + animated winding SVG connector path,
-   harmonized with GENESIS 3.0 Courtyard & Night Shift tokens.
+   Staggered tilted milestone cards + animated winding SVG connector lines
+   with >= 14px accessible typography and clean mobile stacking.
    ========================================================================== */
 
 .hiw-root {
@@ -15,15 +15,11 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: linear-gradient(rgba(196, 32, 24, 0.065) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(245, 201, 94, 0.075) 1px, transparent 1px);
   background-size: 100% 34px;
   background-position: 0 4px;
   mask-image: radial-gradient(ellipse 82% 88% at 50% 50%, #000 55%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 82% 88% at 50% 50%, #000 55%, transparent 100%);
-}
-
-[data-lighting='night-shift'] .hiw-ruled-lines {
-  background-image: linear-gradient(rgba(245, 201, 94, 0.08) 1px, transparent 1px);
 }
 
 .hiw-inner {
@@ -38,7 +34,7 @@
   width: 100%;
   max-width: 1100px;
   margin-inline: auto;
-  height: var(--hiw-stage-height, 535px);
+  height: var(--hiw-stage-height, 570px);
 }
 
 .hiw-stage.is-single {
@@ -58,30 +54,15 @@
   z-index: 0;
 }
 
-.hiw-connector-path {
-  stroke: rgba(196, 32, 24, 0.34);
+.hiw-kanji-glyph {
+  fill: rgba(245, 201, 94, 0.62);
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'Cormorant Garamond', serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  user-select: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hiw-connector-path {
-    animation: hiw-dash-march 3s linear infinite;
-  }
-
-  @keyframes hiw-dash-march {
-    from {
-      stroke-dashoffset: 0;
-    }
-    to {
-      stroke-dashoffset: -140;
-    }
-  }
-}
-
-[data-lighting='night-shift'] .hiw-connector-path {
-  stroke: rgba(245, 201, 94, 0.42);
-}
-
-/* Desktop Positioned Pinned Note Cards (3x2 grid) */
+/* Desktop Positioned Pinned Note Cards (3x2 grid with winding lines) */
 .hiw-card-slot {
   position: absolute;
   top: var(--hiw-top, 0px);
@@ -125,23 +106,16 @@
   z-index: 30;
 }
 
-/* Outer Paper / Lacquer Mat */
+/* Outer Lacquer Mat */
 .hiw-card-mat {
-  background-color: var(--surface-elevated);
-  border: 1px solid var(--border-gold);
+  position: relative;
+  background-color: var(--surface-card);
+  border: 1px solid rgba(245, 201, 94, 0.36);
   border-radius: var(--radius-card);
   padding: 7px;
   box-shadow:
-    0 12px 26px rgba(42, 18, 15, 0.1),
-    0 2px 6px rgba(196, 32, 24, 0.06);
-}
-
-[data-lighting='night-shift'] .hiw-card-mat {
-  background-color: var(--surface-card);
-  border-color: rgba(245, 201, 94, 0.34);
-  box-shadow:
     0 16px 34px rgba(0, 0, 0, 0.48),
-    0 0 0 1px rgba(245, 201, 94, 0.08);
+    inset 0 0 0 2px rgba(245, 201, 94, 0.08);
 }
 
 .hiw-pin {
@@ -149,7 +123,7 @@
   width: 24px;
   height: 24px;
   margin: 1px auto 8px;
-  filter: drop-shadow(0 2px 4px rgba(42, 18, 15, 0.18));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
 }
 
 .hiw-card-note {
@@ -163,18 +137,18 @@
   overflow: hidden;
 }
 
-/* Theme Variants (Vermilion / Gold / Jade) */
+/* Theme Variants (Vermilion / Gold / Jade) — WCAG AA+ against #161011 */
 .hiw-theme-vermilion .hiw-pin {
   color: var(--vermilion);
 }
 
 .hiw-theme-vermilion .hiw-card-note {
-  background-color: rgba(196, 32, 24, 0.065);
-  border-color: rgba(196, 32, 24, 0.18);
+  background-color: rgba(196, 37, 28, 0.12);
+  border-color: rgba(227, 38, 61, 0.28);
 }
 
 .hiw-theme-vermilion .hiw-step-num {
-  color: var(--vermilion);
+  color: #ff7e75;
 }
 
 .hiw-theme-gold .hiw-pin {
@@ -182,49 +156,25 @@
 }
 
 .hiw-theme-gold .hiw-card-note {
-  background-color: rgba(223, 159, 43, 0.11);
-  border-color: rgba(223, 159, 43, 0.34);
-}
-
-.hiw-theme-gold .hiw-step-num {
-  color: var(--gold-deep);
-}
-
-[data-lighting='night-shift'] .hiw-theme-gold .hiw-step-num {
-  color: var(--gold-bright);
-}
-
-.hiw-theme-jade .hiw-pin {
-  color: var(--jade-signal);
-}
-
-.hiw-theme-jade .hiw-card-note {
-  background-color: rgba(35, 120, 112, 0.085);
-  border-color: rgba(35, 120, 112, 0.24);
-}
-
-.hiw-theme-jade .hiw-step-num {
-  color: var(--jade-signal);
-}
-
-[data-lighting='night-shift'] .hiw-theme-vermilion .hiw-card-note {
-  background-color: rgba(196, 37, 28, 0.12);
-  border-color: rgba(227, 38, 61, 0.28);
-}
-
-[data-lighting='night-shift'] .hiw-theme-gold .hiw-card-note {
   background-color: rgba(245, 201, 94, 0.1);
   border-color: rgba(245, 201, 94, 0.26);
 }
 
-[data-lighting='night-shift'] .hiw-theme-jade .hiw-card-note {
+.hiw-theme-gold .hiw-step-num {
+  color: var(--gold-bright);
+}
+
+.hiw-theme-jade .hiw-pin {
+  color: #5fd1c5;
+}
+
+.hiw-theme-jade .hiw-card-note {
   background-color: rgba(35, 120, 112, 0.16);
   border-color: rgba(56, 178, 166, 0.3);
 }
 
-[data-lighting='night-shift'] .hiw-theme-jade .hiw-pin,
-[data-lighting='night-shift'] .hiw-theme-jade .hiw-step-num {
-  color: #5fd1c5;
+.hiw-theme-jade .hiw-step-num {
+  color: #6fe3d7;
 }
 
 /* Inner Note Typography & Badges */
@@ -237,6 +187,7 @@
 }
 
 .hiw-step-num {
+  position: relative;
   font-family: var(--font-display);
   font-size: 1.85rem;
   font-weight: 700;
@@ -245,6 +196,22 @@
   font-feature-settings: 'lnum' 1;
   line-height: 1;
   letter-spacing: -0.02em;
+  padding-bottom: 4px;
+}
+
+.hiw-step-num::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: 0;
+  height: 4px;
+  background-color: currentColor;
+  opacity: 0.6;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M4 7 C42 2, 118 1.5, 196 6.5 C154 10, 64 10.5, 4 7 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M4 7 C42 2, 118 1.5, 196 6.5 C154 10, 64 10.5, 4 7 Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
 
 .hiw-note-badges {
@@ -255,18 +222,13 @@
 }
 
 .hiw-date-chip {
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--vermilion);
-  background-color: var(--surface-elevated);
+  color: var(--gold-bright);
+  background-color: rgba(14, 9, 10, 0.65);
   border: 1px solid var(--border-hairline);
   padding: 2px 8px;
   border-radius: var(--radius-control);
-}
-
-[data-lighting='night-shift'] .hiw-date-chip {
-  color: var(--gold-bright);
-  background-color: rgba(14, 9, 10, 0.55);
 }
 
 .hiw-status-chip {
@@ -275,29 +237,20 @@
   gap: 4px;
   padding: 2px 8px;
   border-radius: var(--radius-control);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 .hiw-status-chip.is-live {
-  background-color: var(--jade-soft);
-  color: var(--jade-signal);
-  border: 1px solid var(--jade-signal);
-}
-
-[data-lighting='night-shift'] .hiw-status-chip.is-live {
-  color: #6fe3d7;
-  border-color: rgba(111, 227, 215, 0.5);
+  background-color: rgba(35, 120, 112, 0.24);
+  color: #7eece0;
+  border: 1px solid rgba(111, 227, 215, 0.55);
 }
 
 .hiw-status-chip.is-upcoming {
-  background-color: var(--vermilion-soft);
-  color: var(--vermilion);
-  border: 1px solid var(--border-hairline);
-}
-
-[data-lighting='night-shift'] .hiw-status-chip.is-upcoming {
+  background-color: rgba(196, 32, 24, 0.16);
   color: var(--gold-bright);
+  border: 1px solid var(--border-hairline);
 }
 
 .hiw-card-title {
@@ -315,31 +268,26 @@
   gap: 5px;
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--jade-signal);
-}
-
-[data-lighting='night-shift'] .hiw-card-location {
   color: var(--amber-led);
 }
 
 .hiw-card-desc {
-  font-size: 0.84rem;
-  line-height: 1.44;
+  font-size: var(--text-sm);
+  line-height: 1.46;
   color: var(--ink-secondary);
 }
 
-/* Tablet / Mobile Stacked Layout (< 900px) */
-@media (max-width: 899px) {
+/* Tablet / Mobile Stacked Layout (< 960px) */
+@media (max-width: 959px) {
   .hiw-root {
-    padding: var(--space-4) 0 var(--space-8);
+    padding: var(--space-4) 0 var(--space-6);
   }
 
   .hiw-stage {
     height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-6);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
   }
 
   .hiw-connector-svg {
@@ -355,8 +303,15 @@
     top: auto;
     left: auto;
     right: auto;
-    width: min(100%, 420px);
+    width: 100%;
+    min-width: 0;
     max-width: none;
     transform: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .hiw-stage {
+    grid-template-columns: 1fr;
   }
 }

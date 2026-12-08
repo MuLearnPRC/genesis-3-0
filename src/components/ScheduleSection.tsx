@@ -1,14 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { EVENT_CONFIG } from '../config/event';
 import { FoldingFanMotif } from './Motifs';
 import HowItWorks, { type HowItWorksStep, type PinCardTheme } from './ui/how-it-works';
 import './ScheduleSection.css';
 
-type PhaseFilter = 'all' | 'registration' | 'hackathon';
-
 interface JourneyMilestone {
   step: string;
-  phase: Exclude<PhaseFilter, 'all'>;
+  phase: 'registration' | 'hackathon';
   time: string;
   title: string;
   location: string;
@@ -24,7 +22,7 @@ const JOURNEY_STEPS: JourneyMilestone[] = [
     time: '20 Dec 2026',
     title: 'Early Bird Starts',
     location: 'MakeMyPass Portal',
-    note: 'Kickstart your journey! Early Bird registrations open and the official Fire Goat Cyber-Lantern theme is revealed.',
+    note: 'Kickstart your journey! Early Bird registrations open and the official theme is revealed.',
     status: 'live',
     theme: 'vermilion',
   },
@@ -81,14 +79,7 @@ const JOURNEY_STEPS: JourneyMilestone[] = [
 ];
 
 export const ScheduleSection: React.FC = () => {
-  const [phase, setPhase] = useState<PhaseFilter>('all');
-
-  const visibleMilestones =
-    phase === 'all'
-      ? JOURNEY_STEPS
-      : JOURNEY_STEPS.filter((m) => m.phase === phase);
-
-  const pinnedSteps: HowItWorksStep[] = visibleMilestones.map((item) => ({
+  const pinnedSteps: HowItWorksStep[] = JOURNEY_STEPS.map((item) => ({
     number: item.step,
     date: item.time,
     title: item.title,
@@ -112,30 +103,7 @@ export const ScheduleSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="phase-tabs-wrap">
-          <div className="phase-tabs" role="tablist" aria-label="Filter journey milestones">
-            {(
-              [
-                { id: 'all', label: 'Full Roadmap' },
-                { id: 'registration', label: 'Round 1 & Selection' },
-                { id: 'hackathon', label: '24h Offline Event' },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={phase === tab.id}
-                className={`phase-tab ${phase === tab.id ? 'is-active' : ''}`}
-                onClick={() => setPhase(tab.id)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <HowItWorks key={phase} features={pinnedSteps} />
+        <HowItWorks features={pinnedSteps} />
       </div>
     </section>
   );

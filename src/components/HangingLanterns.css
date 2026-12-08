@@ -72,25 +72,16 @@
 }
 
 .lantern-ink-stroke {
-  stroke: #2c120d;
+  stroke: #e4a832;
   stroke-width: 1.5;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
 .lantern-brush-rib {
-  stroke: #2c120d;
-  stroke-opacity: 0.45;
-  stroke-width: 1.3;
-}
-
-[data-lighting='night-shift'] .lantern-ink-stroke {
-  stroke: #e4a832;
-}
-
-[data-lighting='night-shift'] .lantern-brush-rib {
   stroke: #181010;
   stroke-opacity: 0.52;
+  stroke-width: 1.3;
 }
 
 .lantern-mode-amber .lantern-body {

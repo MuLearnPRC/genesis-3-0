@@ -19,6 +19,24 @@
   will-change: transform, opacity;
 }
 
+/* Distant Sumi-e Sansui Ink-Wash Mountain Silhouette along horizon */
+.plane-ink-mountains {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: clamp(140px, 20vw, 230px);
+  z-index: 1;
+  color: #e4a832;
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.sumi-mountains-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 /* Blossom Branches tucked cleanly at top-left & top-right corners */
 .plane-blossom-left {
   top: 0;
@@ -52,14 +70,14 @@
 }
 
 .blossom-ink-bark {
-  fill: #3d1c16;
-  stroke: #240f0c;
+  fill: #4f251e;
+  stroke: rgba(248, 210, 106, 0.45);
   stroke-width: 1.1;
   stroke-linejoin: round;
 }
 
 .blossom-bark-highlight {
-  stroke: #6f392d;
+  stroke: rgba(248, 210, 106, 0.3);
   stroke-width: 1.6;
   fill: none;
 }
@@ -69,34 +87,17 @@
   stroke-width: 0.75;
 }
 
-[data-lighting='night-shift'] .blossom-ink-bark {
-  fill: #4f251e;
-  stroke: rgba(248, 210, 106, 0.45);
-}
-
-[data-lighting='night-shift'] .blossom-bark-highlight {
-  stroke: rgba(248, 210, 106, 0.3);
-}
-
 .bridge-ink-rail {
-  stroke: #3b1912;
-}
-
-.bridge-cloud-stroke {
-  stroke: #b98234;
-}
-
-[data-lighting='night-shift'] .bridge-ink-rail {
   stroke: rgba(248, 210, 106, 0.52);
 }
 
-[data-lighting='night-shift'] .bridge-cloud-stroke {
+.bridge-cloud-stroke {
   stroke: #df9f2b;
 }
 
 .blossom-leaf-blade {
-  fill: #4c9a87;
-  stroke: #2f6c5e;
+  fill: #34a67d;
+  stroke: #1b654c;
   stroke-width: 1.1;
   transition:
     fill 180ms var(--ease-out),
@@ -104,18 +105,9 @@
 }
 
 .blossom-leaf-vein {
-  stroke: #26594d;
+  stroke: #154d39;
   stroke-width: 1;
   fill: none;
-}
-
-[data-lighting='night-shift'] .blossom-leaf-blade {
-  fill: #34a67d;
-  stroke: #1b654c;
-}
-
-[data-lighting='night-shift'] .blossom-leaf-vein {
-  stroke: #154d39;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -227,58 +219,40 @@
 }
 
 .pagoda-window {
-  fill: #2e110c;
+  fill: #ffb24a;
+  filter: drop-shadow(0 0 8px rgba(255, 158, 44, 0.85));
   transition: fill 280ms var(--ease-out);
 }
 
 .pagoda-ink-outline {
-  stroke: #2c120d;
+  stroke: rgba(248, 210, 106, 0.62);
   stroke-width: 1.7;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
 .pagoda-ink-thin {
-  stroke: #2c120d;
+  stroke: rgba(248, 210, 106, 0.62);
   stroke-width: 1.2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
 .pagoda-ink-stroke {
-  stroke: #2c120d;
+  stroke: rgba(248, 210, 106, 0.62);
 }
 
 .pagoda-brush-ridge {
-  stroke: #3f1810;
+  stroke: #f8d26a;
+  stroke-opacity: 0.75;
   stroke-width: 2.1;
 }
 
 .pagoda-ground-brush {
-  fill: rgba(44, 18, 13, 0.72);
-}
-
-[data-lighting='night-shift'] .pagoda-ink-outline,
-[data-lighting='night-shift'] .pagoda-ink-thin,
-[data-lighting='night-shift'] .pagoda-ink-stroke {
-  stroke: rgba(248, 210, 106, 0.62);
-}
-
-[data-lighting='night-shift'] .pagoda-brush-ridge {
-  stroke: #f8d26a;
-  stroke-opacity: 0.75;
-}
-
-[data-lighting='night-shift'] .pagoda-ground-brush {
   fill: rgba(245, 201, 94, 0.35);
 }
 
-[data-lighting='night-shift'] .pagoda-window {
-  fill: #ffb24a;
-  filter: drop-shadow(0 0 8px rgba(255, 158, 44, 0.85));
-}
-
-[data-lighting='night-shift'] .pagoda-svg {
+.pagoda-svg {
   filter: drop-shadow(0 0 28px rgba(255, 46, 76, 0.2));
 }
 
@@ -409,8 +383,8 @@
 
   .plane-blossom-left,
   .plane-blossom-right {
-    width: 135px;
-    opacity: 0.65;
+    width: clamp(92px, 26vw, 130px);
+    opacity: 0.58;
   }
 
   .plane-bridge {

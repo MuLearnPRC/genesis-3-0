@@ -297,23 +297,25 @@ export const GlobalScrollStage3D: React.FC = () => {
         waveRef.current.style.transform = `translate3d(${wx.toFixed(2)}%, ${wy.toFixed(2)}%, 0) scale(${wScale.toFixed(3)})`;
       }
 
-      for (const { el, spec } of planePairs) {
-        const relScroll = (el.offsetTop - smoothScroll - vh * 0.42) / (vh * 0.95);
-        const p = -Math.max(-1.15, Math.min(1.15, relScroll));
+      if (vw > 1180) {
+        for (const { el, spec } of planePairs) {
+          const relScroll = (el.offsetTop - smoothScroll - vh * 0.42) / (vh * 0.95);
+          const p = -Math.max(-1.15, Math.min(1.15, relScroll));
 
-        const breathSin = Math.sin(t * spec.floatSpeed + spec.phase);
-        const breathCos = Math.cos(t * spec.floatSpeed * 0.85 + spec.phase);
+          const breathSin = Math.sin(t * spec.floatSpeed + spec.phase);
+          const breathCos = Math.cos(t * spec.floatSpeed * 0.85 + spec.phase);
 
-        const tx = p * spec.dx + breathSin * (spec.floatAmp * 0.7);
-        const ty = p * spec.dy + breathCos * spec.floatAmp;
-        const tz = p * spec.dz + breathSin * 14;
-        const rx = p * spec.rx + breathCos * 4;
-        const ry = p * spec.ry + breathSin * 7;
-        const rz = p * spec.rz + breathCos * 4;
+          const tx = p * spec.dx + breathSin * (spec.floatAmp * 0.7);
+          const ty = p * spec.dy + breathCos * spec.floatAmp;
+          const tz = p * spec.dz + breathSin * 14;
+          const rx = p * spec.rx + breathCos * 4;
+          const ry = p * spec.ry + breathSin * 7;
+          const rz = p * spec.rz + breathCos * 4;
 
-        el.style.transform =
-          `perspective(1400px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) ` +
-          `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
+          el.style.transform =
+            `perspective(1400px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) ` +
+            `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
+        }
       }
 
       rafId = window.requestAnimationFrame(tick);

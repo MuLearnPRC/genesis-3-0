@@ -2,10 +2,6 @@
   background: transparent;
 }
 
-[data-lighting='night-shift'] .hongbao-section {
-  background: transparent;
-}
-
 .hongbao-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
@@ -449,10 +445,6 @@
 .swag-tag {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--vermilion);
-}
-
-[data-lighting='night-shift'] .swag-tag {
   color: var(--amber-led);
 }
 
