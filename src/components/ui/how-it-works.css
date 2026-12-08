@@ -7,7 +7,7 @@
 .hiw-root {
   position: relative;
   width: 100%;
-  padding: var(--space-8) var(--space-4) var(--space-10);
+  padding: var(--space-3) var(--space-2) var(--space-4);
   background-color: transparent;
 }
 
@@ -29,16 +29,16 @@
 .hiw-inner {
   position: relative;
   z-index: 2;
-  max-width: 1040px;
+  max-width: 1120px;
   margin-inline: auto;
 }
 
 .hiw-stage {
   position: relative;
   width: 100%;
-  max-width: 1000px;
+  max-width: 1100px;
   margin-inline: auto;
-  height: var(--hiw-stage-height, 1140px);
+  height: var(--hiw-stage-height, 535px);
 }
 
 .hiw-stage.is-single {
@@ -46,7 +46,7 @@
   justify-content: center;
   align-items: flex-start;
   height: auto;
-  min-height: 320px;
+  min-height: 270px;
 }
 
 .hiw-connector-svg {
@@ -81,11 +81,13 @@
   stroke: rgba(245, 201, 94, 0.42);
 }
 
-/* Desktop Positioned Pinned Note Cards */
+/* Desktop Positioned Pinned Note Cards (3x2 grid) */
 .hiw-card-slot {
   position: absolute;
   top: var(--hiw-top, 0px);
-  width: 304px;
+  width: 30%;
+  min-width: 260px;
+  max-width: 332px;
   z-index: 5;
   transform: rotate(var(--hiw-rotate, 0deg));
   transition:
@@ -93,12 +95,16 @@
     z-index 0ms linear;
 }
 
-.hiw-card-slot.is-left {
-  left: 10.6%;
+.hiw-card-slot.is-col-0 {
+  left: 1.5%;
 }
 
-.hiw-card-slot.is-right {
-  right: 10.6%;
+.hiw-card-slot.is-col-1 {
+  left: 35%;
+}
+
+.hiw-card-slot.is-col-2 {
+  left: 68.5%;
 }
 
 .hiw-card-slot.is-centered {
@@ -124,7 +130,7 @@
   background-color: var(--surface-elevated);
   border: 1px solid var(--border-gold);
   border-radius: var(--radius-card);
-  padding: 9px;
+  padding: 7px;
   box-shadow:
     0 12px 26px rgba(42, 18, 15, 0.1),
     0 2px 6px rgba(196, 32, 24, 0.06);
@@ -140,19 +146,19 @@
 
 .hiw-pin {
   display: block;
-  width: 28px;
-  height: 28px;
-  margin: 2px auto 12px;
+  width: 24px;
+  height: 24px;
+  margin: 1px auto 8px;
   filter: drop-shadow(0 2px 4px rgba(42, 18, 15, 0.18));
 }
 
 .hiw-card-note {
   border-radius: var(--radius-control);
   border: 1px solid transparent;
-  padding: 16px;
+  padding: 13px 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   position: relative;
   overflow: hidden;
 }
@@ -232,7 +238,7 @@
 
 .hiw-step-num {
   font-family: var(--font-display);
-  font-size: 2.15rem;
+  font-size: 1.85rem;
   font-weight: 700;
   font-style: italic;
   font-variant-numeric: lining-nums;
@@ -296,9 +302,9 @@
 
 .hiw-card-title {
   font-family: var(--font-display);
-  font-size: 1.42rem;
+  font-size: 1.28rem;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.14;
   color: var(--ink-primary);
   margin-top: 2px;
 }
@@ -317,8 +323,8 @@
 }
 
 .hiw-card-desc {
-  font-size: var(--text-sm);
-  line-height: 1.5;
+  font-size: 0.84rem;
+  line-height: 1.44;
   color: var(--ink-secondary);
 }
 
@@ -341,14 +347,16 @@
   }
 
   .hiw-card-slot,
-  .hiw-card-slot.is-left,
-  .hiw-card-slot.is-right,
+  .hiw-card-slot.is-col-0,
+  .hiw-card-slot.is-col-1,
+  .hiw-card-slot.is-col-2,
   .hiw-card-slot.is-centered {
     position: relative;
     top: auto;
     left: auto;
     right: auto;
     width: min(100%, 420px);
+    max-width: none;
     transform: none;
   }
 }

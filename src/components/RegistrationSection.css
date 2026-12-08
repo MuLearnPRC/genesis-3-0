@@ -2,15 +2,23 @@
   background-color: transparent;
 }
 
+@media (min-width: 1021px) {
+  .registration-section {
+    min-height: calc(100vh - var(--header-height));
+    display: flex;
+    align-items: center;
+  }
+}
+
 [data-lighting='night-shift'] .registration-section {
   background-color: transparent;
 }
 
 .reg-rules-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-5);
-  margin-bottom: var(--space-8);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .reg-rule-card {
@@ -18,16 +26,24 @@
   background-color: var(--surface-elevated);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-  padding: var(--space-5);
+  padding: var(--space-4);
   display: flex;
   align-items: flex-start;
-  gap: var(--space-4);
+  gap: var(--space-3);
+}
+
+.reg-rule-card:nth-child(-n + 4) {
+  grid-column: span 3;
+}
+
+.reg-rule-card:nth-child(n + 5) {
+  grid-column: span 4;
 }
 
 .reg-rule-icon-wrap {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -37,6 +53,8 @@
 .reg-rule-octagon {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   color: var(--metallic-gold);
 }
 
@@ -57,19 +75,19 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .reg-rule-copy h3 {
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   font-weight: 700;
   color: var(--ink-primary);
 }
 
 .reg-rule-copy p {
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   color: var(--ink-secondary);
-  line-height: 1.55;
+  line-height: 1.48;
 }
 
 .reg-line {
@@ -86,14 +104,14 @@
   overflow: hidden;
   background: linear-gradient(135deg, #b92914 0%, #6d120a 100%);
   border-radius: var(--radius-md);
-  padding: var(--space-8);
+  padding: var(--space-5) var(--space-6);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
   flex-wrap: wrap;
   color: var(--ink-on-vermilion);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
 }
 
 .makemypass-starburst {
@@ -156,10 +174,10 @@
   background-color: var(--surface-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  padding: var(--space-6);
+  padding: var(--space-4) var(--space-6);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .important-dates-bar h3 {
@@ -202,9 +220,28 @@
   color: var(--gold-bright);
 }
 
-@media (max-width: 820px) {
+@media (max-width: 1020px) {
+  .reg-rules-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reg-rule-card:nth-child(-n + 4),
+  .reg-rule-card:nth-child(n + 5) {
+    grid-column: auto;
+  }
+
+  .reg-rule-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
   .reg-rules-grid {
     grid-template-columns: 1fr;
+  }
+
+  .reg-rule-card:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 
   .dates-grid {

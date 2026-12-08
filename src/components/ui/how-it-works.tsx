@@ -136,10 +136,17 @@ interface ComputedNodeGeometry {
   top: number;
   cx: number;
   cy: number;
-  isRight: boolean;
+  col: number;
+  row: number;
   rotateDeg: number;
   style: CSSProperties;
 }
+
+const COL_X = [170, 500, 830] as const;
+const ROW0_TOP = [0, 16, 4] as const;
+const ROW1_TOP = [268, 282, 266] as const;
+const ROW0_ROT = [2.2, -1.6, 2.0] as const;
+const ROW1_ROT = [-1.8, 1.6, -2.0] as const;
 
 function buildGeometry(count: number): {
   height: number;
@@ -148,13 +155,14 @@ function buildGeometry(count: number): {
 } {
   if (count <= 1) {
     return {
-      height: 360,
+      height: 290,
       nodes: [
         {
           top: 0,
           cx: 500,
-          cy: 155,
-          isRight: false,
+          cy: 130,
+          col: 1,
+          row: 0,
           rotateDeg: 0,
           style: {
             '--hiw-top': '0px',
@@ -167,18 +175,20 @@ function buildGeometry(count: number): {
   }
 
   const nodes: ComputedNodeGeometry[] = Array.from({ length: count }, (_, i) => {
-    const rowPair = Math.floor(i / 2);
-    const isRight = i % 2 === 1;
-    const top = rowPair * 400 + (isRight ? 150 : 0);
-    const cx = isRight ? 742 : 258;
-    const cy = top + 148;
-    const rotateDeg = isRight ? -4.5 : 4.5;
+    const row = Math.floor(i / 3);
+    const col = i % 3;
+    const topBase = row === 0 ? ROW0_TOP[col] : ROW1_TOP[col];
+    const top = row > 1 ? row * 268 + ROW0_TOP[col] : topBase;
+    const cx = COL_X[col];
+    const cy = top + 124;
+    const rotateDeg = row % 2 === 0 ? ROW0_ROT[col] : ROW1_ROT[col];
 
     return {
       top,
       cx,
       cy,
-      isRight,
+      col,
+      row,
       rotateDeg,
       style: {
         '--hiw-top': `${top}px`,
@@ -187,19 +197,19 @@ function buildGeometry(count: number): {
     };
   });
 
-  const lastNode = nodes[nodes.length - 1];
-  const height = lastNode.top + 345;
+  const maxBottom = Math.max(...nodes.map((n) => n.top + 252));
+  const height = maxBottom;
 
   const pathD = nodes.reduce((acc, node, index) => {
     if (index >= nodes.length - 1) return acc;
     const next = nodes[index + 1];
     const startMove = index === 0 ? `M ${node.cx} ${node.cy}` : acc;
 
-    if (!node.isRight) {
-      return `${startMove} C ${node.cx + 215} ${node.cy}, ${next.cx - 215} ${next.cy}, ${next.cx} ${next.cy}`;
+    if (node.row === next.row) {
+      return `${startMove} C ${node.cx + 115} ${node.cy - 20}, ${next.cx - 115} ${next.cy + 20}, ${next.cx} ${next.cy}`;
     }
 
-    return `${startMove} C 915 ${node.cy + 12}, 520 ${node.cy + 128}, ${next.cx} ${next.cy}`;
+    return `${startMove} C 940 ${node.cy + 90}, 60 ${next.cy - 90}, ${next.cx} ${next.cy}`;
   }, '');
 
   return { height, nodes, pathD };
@@ -245,9 +255,7 @@ export default function HowItWorks({
             const sideClass =
               data.length === 1
                 ? 'is-centered'
-                : geom.isRight
-                  ? 'is-right'
-                  : 'is-left';
+                : `is-col-${geom.col}`;
 
             return (
               <PinCard

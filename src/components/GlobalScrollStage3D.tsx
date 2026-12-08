@@ -43,14 +43,14 @@ const PLANE_SPECS: Record<string, PlaneMotionSpec> = {
  * per flank so they never overlap) while animating every plane smoothly in
  * 3D perspective using scroll-linked inertial parallax and idle drift.
  */
-/** Compact Chinese Dragon matching user reference gliding left-to-right along scroll rail */
+/** Articulated Chinese Dragon with traveling serpentine wave segments */
 const ScrollDragonSvg: React.FC = () => (
   <svg viewBox="0 0 180 84" className="scroll-dragon-svg" fill="none" aria-hidden="true">
     {/* Subtle Atmospheric Wind Swirls & Micro Clouds */}
     <g
       className="dragon-wind-swirls"
       stroke="var(--dragon-spine)"
-      strokeOpacity="0.45"
+      strokeOpacity="0.42"
       strokeWidth="1.5"
       strokeLinecap="round"
     >
@@ -67,8 +67,8 @@ const ScrollDragonSvg: React.FC = () => (
       />
     </g>
 
-    {/* Articulated Flared Tail Plume */}
-    <g className="dragon-tail-joint">
+    {/* Segment 3 (Trailing Wave): Flared Tail Plume + Rear Bend & Hind Claw */}
+    <g className="dragon-seg-tail">
       <path
         d="M34 38 C24 34, 14 33, 6 38 C13 42, 16 45, 10 49 C20 50, 29 47, 36 41 Z"
         fill="var(--dragon-spine)"
@@ -79,75 +79,68 @@ const ScrollDragonSvg: React.FC = () => (
         strokeWidth="1.4"
         strokeLinecap="round"
       />
+      <path
+        d="M52 54 L47 64 L41 68 L44 69 L48 66 L47 72 L50 72 L51 66 L56 69 L57 67 L53 63 L56 54 Z"
+        fill="var(--dragon-limb)"
+      />
     </g>
 
-    {/* Clawed Limbs */}
-    <g fill="var(--dragon-limb)">
-      {/* Rear Left Hind Leg */}
-      <path d="M52 54 L47 64 L41 68 L44 69 L48 66 L47 72 L50 72 L51 66 L56 69 L57 67 L53 63 L56 54 Z" />
-      {/* Mid Back Claw */}
-      <path d="M84 48 L88 56 L95 57 L93 59 L88 58 L91 63 L88 63 L85 58 L81 60 L82 54 Z" />
-      {/* Front Lower Claw */}
-      <path d="M126 53 L127 63 L121 67 L124 68 L128 65 L130 71 L133 70 L131 64 L137 66 L137 64 L131 61 L130 53 Z" />
-      {/* Front Raised Claw */}
-      <path d="M139 42 L147 36 L149 29 L151 31 L149 36 L154 34 L154 37 L149 38 L151 43 L148 43 L145 39 L140 45 Z" />
+    {/* Segment 2 (Mid Wave): Undulating Body, Dorsal Spikes, Mid & Front Claws */}
+    <g className="dragon-seg-mid">
+      <g fill="var(--dragon-limb)">
+        <path d="M84 48 L88 56 L95 57 L93 59 L88 58 L91 63 L88 63 L85 58 L81 60 L82 54 Z" />
+        <path d="M126 53 L127 63 L121 67 L124 68 L128 65 L130 71 L133 70 L131 64 L137 66 L137 64 L131 61 L130 53 Z" />
+        <path d="M139 42 L147 36 L149 29 L151 31 L149 36 L154 34 L154 37 L149 38 L151 43 L148 43 L145 39 L140 45 Z" />
+      </g>
+
+      <path
+        d="M34 38 C46 32, 54 53, 69 51 C85 49, 89 29, 105 31 C120 33, 122 54, 136 50 C145 47, 146 34, 143 26
+           L150 25 C154 37, 152 55, 137 59 C118 64, 113 41, 103 39 C93 38, 89 58, 70 60 C52 62, 43 42, 34 42 Z"
+        fill="var(--dragon-gold)"
+      />
+      <path
+        d="M35 42 C44 42, 53 60, 70 58 C88 56, 93 38, 103 39 C114 40, 119 61, 137 57 C148 54, 151 43, 150 32"
+        stroke="var(--dragon-spine)"
+        strokeOpacity="0.68"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M42 36 L44 31 L48 36 M54 44 L58 39 L60 46 M68 48 L72 42 L74 48
+           M81 40 L84 33 L88 37 M94 30 L98 24 L102 29 M108 31 L114 27 L115 34
+           M120 42 L126 39 L126 45 M133 48 L138 43 L139 49"
+        fill="var(--dragon-spine)"
+        stroke="var(--dragon-spine)"
+        strokeWidth="1"
+        strokeLinejoin="round"
+      />
+      <g
+        stroke="var(--dragon-scale)"
+        strokeOpacity="0.55"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+      >
+        <path d="M51 44 A4 4 0 0 1 56 47 M61 52 A4 4 0 0 1 67 52 M74 51 A4 4 0 0 1 79 47" />
+        <path d="M89 37 A4 4 0 0 1 95 34 M101 34 A4 4 0 0 1 107 36 M114 42 A4 4 0 0 1 119 47 M126 51 A4 4 0 0 1 132 51" />
+      </g>
     </g>
 
-    {/* Main Undulating Serpentine Body + Sage Belly + Dorsal Spikes */}
-    <path
-      d="M34 38 C46 32, 54 53, 69 51 C85 49, 89 29, 105 31 C120 33, 122 54, 136 50 C145 47, 146 34, 143 26
-         L150 25 C154 37, 152 55, 137 59 C118 64, 113 41, 103 39 C93 38, 89 58, 70 60 C52 62, 43 42, 34 42 Z"
-      fill="var(--dragon-gold)"
-    />
-    {/* Soft Sage Under-Belly Ribbon */}
-    <path
-      d="M35 42 C44 42, 53 60, 70 58 C88 56, 93 38, 103 39 C114 40, 119 61, 137 57 C148 54, 151 43, 150 32"
-      stroke="var(--dragon-spine)"
-      strokeOpacity="0.68"
-      strokeWidth="3.2"
-      strokeLinecap="round"
-      fill="none"
-    />
-    {/* Serrated Sage Dorsal Crest Spikes */}
-    <path
-      d="M42 36 L44 31 L48 36 M54 44 L58 39 L60 46 M68 48 L72 42 L74 48
-         M81 40 L84 33 L88 37 M94 30 L98 24 L102 29 M108 31 L114 27 L115 34
-         M120 42 L126 39 L126 45 M133 48 L138 43 L139 49"
-      fill="var(--dragon-spine)"
-      stroke="var(--dragon-spine)"
-      strokeWidth="1"
-      strokeLinejoin="round"
-    />
-    {/* Delicate Crescent Dragon Scales */}
-    <g
-      stroke="var(--dragon-scale)"
-      strokeOpacity="0.55"
-      strokeWidth="1.05"
-      strokeLinecap="round"
-    >
-      <path d="M51 44 A4 4 0 0 1 56 47 M61 52 A4 4 0 0 1 67 52 M74 51 A4 4 0 0 1 79 47" />
-      <path d="M89 37 A4 4 0 0 1 95 34 M101 34 A4 4 0 0 1 107 36 M114 42 A4 4 0 0 1 119 47 M126 51 A4 4 0 0 1 132 51" />
-    </g>
-
-    {/* Crowned Dragon Head, Antlers, Whiskers & Fangs */}
-    <g className="dragon-head-joint">
-      {/* Sweeping Antlers & Mane */}
+    {/* Segment 1 (Leading Wave): Crowned Head, Antlers, Whiskers & Fangs */}
+    <g className="dragon-seg-head">
       <path
         d="M144 17 L135 7 L142 12 L140 5 L147 14 Z M140 20 L131 15 L138 22 Z"
         fill="var(--dragon-spine)"
       />
-      {/* Head Silhouette + Open Snout */}
       <path
         d="M142 17 C148 13, 158 15, 164 19 C167 17, 170 19, 169 22 C168 25, 163 26, 158 25
            L164 31 C160 34, 152 33, 147 29 L142 26 Z"
         fill="var(--dragon-gold)"
       />
-      {/* Fangs & Crisp Eye */}
       <polygon points="159,25 161,28 163,25" fill="#fffaf0" />
       <polygon points="157,30 159,27 161,30" fill="#fffaf0" />
       <ellipse cx="154" cy="20" rx="2.3" ry="1.5" transform="rotate(-12 154 20)" fill="#fffaf0" />
       <circle cx="154.5" cy="20" r="1.05" fill="#4f4a34" />
-      {/* Flowing Whisker & Chin Beard */}
       <path
         d="M159 19 C169 15, 174 10, 166 7 M153 26 C145 31, 138 33, 131 30"
         stroke="var(--dragon-limb)"
@@ -163,6 +156,7 @@ export const GlobalScrollStage3D: React.FC = () => {
   const stageRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const dragonRef = useRef<HTMLDivElement>(null);
+  const dragonFlipRef = useRef<HTMLDivElement>(null);
   const waveRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -183,15 +177,23 @@ export const GlobalScrollStage3D: React.FC = () => {
 
     if (reduced) {
       const syncProgress = () => {
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const docProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        const vw =
+          progressRef.current?.parentElement?.clientWidth ||
+          document.documentElement.clientWidth ||
+          1200;
+        const maxScroll = Math.max(
+          1,
+          document.documentElement.scrollHeight - document.documentElement.clientHeight
+        );
+        const rawProgress = window.scrollY >= maxScroll - 2 ? 1 : window.scrollY / maxScroll;
+        const docProgress = Math.min(1, Math.max(0, rawProgress));
+        const dw = dragonRef.current?.offsetWidth || 78;
+        const dx = 2 + docProgress * Math.max(0, vw - dw * 0.94 - 4);
         if (progressRef.current) {
-          progressRef.current.style.transform = `scaleX(${docProgress.toFixed(4)})`;
+          const trail = docProgress >= 0.998 ? 1 : Math.min(1, (dx + dw * 0.72) / Math.max(1, vw));
+          progressRef.current.style.transform = `scaleX(${trail.toFixed(4)})`;
         }
         if (dragonRef.current) {
-          const vw = window.innerWidth || 1200;
-          const dw = dragonRef.current.offsetWidth || 76;
-          const dx = 16 + docProgress * Math.max(0, vw - dw - 32);
           dragonRef.current.style.transform = `translate3d(${dx.toFixed(1)}px, 0, 0)`;
         }
       };
@@ -204,6 +206,10 @@ export const GlobalScrollStage3D: React.FC = () => {
     let smoothScroll = window.scrollY;
     let lastScrollY = window.scrollY;
     let scrollVel = 0;
+    let smoothSpeedNorm = 0;
+    let smoothPitch = 0;
+    let dragonWavePhase = 0;
+    let dragonX = -1;
     let facing = 1;
     let prevTime = performance.now();
     const startTime = prevTime;
@@ -216,36 +222,72 @@ export const GlobalScrollStage3D: React.FC = () => {
       const scrollDy = targetScroll - lastScrollY;
       lastScrollY = targetScroll;
 
-      const instVel = Math.max(-3200, Math.min(3200, scrollDy / dt));
-      scrollVel += (instVel - scrollVel) * Math.min(1, dt * 10);
+      // Double-damped scroll velocity prevents jerky frame spikes while keeping scroll responsiveness
+      const instVel = Math.max(-2400, Math.min(2400, scrollDy / dt));
+      scrollVel += (instVel - scrollVel) * Math.min(1, dt * 6.5);
+      if (Math.abs(scrollVel) < 3 && Math.abs(instVel) < 1) {
+        scrollVel = 0;
+      }
 
-      if (scrollVel > 65) facing = 1;
-      else if (scrollVel < -65) facing = -1;
+      if (scrollVel > 110) facing = 1;
+      else if (scrollVel < -110) facing = -1;
 
-      smoothScroll += (targetScroll - smoothScroll) * 0.14;
+      smoothScroll += (targetScroll - smoothScroll) * Math.min(1, dt * 7.5);
       if (Math.abs(targetScroll - smoothScroll) < 0.05) {
         smoothScroll = targetScroll;
       }
 
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const docProgress = Math.min(1, Math.max(0, smoothScroll / maxScroll));
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - document.documentElement.clientHeight
+      );
+      const rawProgress = smoothScroll >= maxScroll - 2 ? 1 : smoothScroll / maxScroll;
+      const docProgress = Math.min(1, Math.max(0, rawProgress));
       const t = (now - startTime) * 0.001;
-      const vh = window.innerHeight || 900;
-      const vw = window.innerWidth || 1200;
+      const vh = document.documentElement.clientHeight || window.innerHeight || 900;
+      const vw =
+        progressRef.current?.parentElement?.clientWidth ||
+        document.documentElement.clientWidth ||
+        1200;
+
+      // Monotonic phase integration eliminates time-dilation jitter when speed fluctuates
+      const targetSpeedNorm = Math.min(1, Math.abs(scrollVel) / 1400);
+      smoothSpeedNorm += (targetSpeedNorm - smoothSpeedNorm) * Math.min(1, dt * 4.5);
+      dragonWavePhase += dt * (2.5 + smoothSpeedNorm * 3.8);
+
+      const dw = dragonRef.current?.offsetWidth || 78;
+      const targetDragonX = 2 + docProgress * Math.max(0, vw - dw * 0.94 - 4);
+      if (dragonX < 0) dragonX = targetDragonX;
+      else dragonX += (targetDragonX - dragonX) * Math.min(1, dt * 10);
 
       if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${docProgress.toFixed(4)})`;
+        const trailEdge = docProgress >= 0.996 && Math.abs(targetDragonX - dragonX) < 3
+          ? 1
+          : Math.min(1, Math.max(0, (dragonX + dw * 0.72) / Math.max(1, vw)));
+        progressRef.current.style.transform = `scaleX(${trailEdge.toFixed(4)})`;
       }
 
       if (dragonRef.current) {
-        const dw = dragonRef.current.offsetWidth || 76;
-        const travelX = 16 + docProgress * Math.max(0, vw - dw - 32);
-        const speedNorm = Math.min(1, Math.abs(scrollVel) / 1500);
-        const soarBob = Math.sin(t * (2.6 + speedNorm * 4) + docProgress * Math.PI * 5) * (1.8 + speedNorm * 2.2);
-        const pitch = Math.max(-7, Math.min(7, (scrollVel * 0.004) * facing));
+        const waveAmpY = 3.2 + smoothSpeedNorm * 3.4;
+        const soarWaveY = Math.sin(dragonWavePhase) * waveAmpY;
+        const waveSlopePitch = Math.cos(dragonWavePhase) * (3.2 + smoothSpeedNorm * 3.5);
+        smoothPitch += (waveSlopePitch - smoothPitch) * Math.min(1, dt * 6);
 
         dragonRef.current.style.transform =
-          `translate3d(${travelX.toFixed(1)}px, ${soarBob.toFixed(1)}px, 0) scaleX(${facing}) rotate(${pitch.toFixed(1)}deg)`;
+          `translate3d(${dragonX.toFixed(1)}px, ${soarWaveY.toFixed(1)}px, 0) rotate(${smoothPitch.toFixed(1)}deg)`;
+
+        // Traveling sine wave through head -> mid -> tail segments (no stiff cutout feel)
+        const headWaveRot = Math.sin(dragonWavePhase + 0.7) * (2.5 + smoothSpeedNorm * 2.5);
+        const midWaveY = Math.sin(dragonWavePhase - 0.5) * (1.2 + smoothSpeedNorm * 1.4);
+        const tailWaveRot = Math.sin(dragonWavePhase - 1.7) * (6 + smoothSpeedNorm * 6);
+
+        dragonRef.current.style.setProperty('--dw-head-rot', `${headWaveRot.toFixed(2)}deg`);
+        dragonRef.current.style.setProperty('--dw-mid-y', `${midWaveY.toFixed(2)}px`);
+        dragonRef.current.style.setProperty('--dw-tail-rot', `${tailWaveRot.toFixed(2)}deg`);
+      }
+
+      if (dragonFlipRef.current) {
+        dragonFlipRef.current.style.transform = `scaleX(${facing})`;
       }
 
       if (waveRef.current) {
@@ -283,11 +325,13 @@ export const GlobalScrollStage3D: React.FC = () => {
 
   return (
     <>
-      {/* Subtle Hairline Rail + Compact Soaring Chinese Dragon Scroll Runner */}
+      {/* Crimson Red Hairline Trail + Articulated Wave Dragon Scroll Runner */}
       <div className="scroll-progress-rail" aria-hidden="true">
         <div ref={progressRef} className="scroll-progress-fill" />
         <div ref={dragonRef} className="scroll-dragon-runner">
-          <ScrollDragonSvg />
+          <div ref={dragonFlipRef} className="scroll-dragon-flip">
+            <ScrollDragonSvg />
+          </div>
         </div>
       </div>
 

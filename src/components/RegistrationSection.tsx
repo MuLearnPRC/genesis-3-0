@@ -80,7 +80,7 @@ const REG_RULES: RegRule[] = [
   {
     icon: 'trophy',
     title: 'Prizes & Perks',
-    body: '₹50K Prize Pool, certificates, Fire Goat swag, and check-in Hongbao drops.',
+    body: '₹1,00,000 Prize Pool, certificates, Fire Goat swag, and check-in Hongbao drops.',
   },
 ];
 

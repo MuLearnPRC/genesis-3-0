@@ -5,7 +5,7 @@ interface MotifProps {
   size?: number;
 }
 
-/** Folding Hand Fan (Shanzi) from Reference Image 1 */
+/** Folding Hand Fan (Shanzi) with calligraphic brush ribs */
 export const FoldingFanMotif: React.FC<MotifProps> = ({ className = '', size = 96 }) => (
   <svg
     width={size}
@@ -19,30 +19,37 @@ export const FoldingFanMotif: React.FC<MotifProps> = ({ className = '', size = 9
       d="M60 64 L8 22 A64 64 0 0 1 112 22 Z"
       fill="currentColor"
       fillOpacity="0.92"
+      stroke="#5C2012"
+      strokeOpacity="0.48"
+      strokeWidth="1.5"
+      strokeLinejoin="round"
     />
     <path
       d="M60 64 L22 34 A46 46 0 0 1 98 34 Z"
       fill="#9E1B14"
       fillOpacity="0.32"
     />
-    {[24, 38, 52, 68, 82, 96].map((x) => (
-      <line
-        key={x}
-        x1="60"
-        y1="64"
-        x2={x}
-        y2={x < 40 || x > 80 ? 18 : 11}
-        stroke="#7D1609"
-        strokeOpacity="0.55"
-        strokeWidth="1.4"
-      />
-    ))}
-    <path d="M51 64 A10 10 0 0 0 69 64" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-    <circle cx="60" cy="64" r="3" fill="#7D1609" />
+    {[24, 38, 52, 68, 82, 96].map((x) => {
+      const tipY = x < 40 || x > 80 ? 18 : 11;
+      const midX = 60 + (x - 60) * 0.52;
+      const midY = 64 - (64 - tipY) * 0.56;
+      return (
+        <path
+          key={x}
+          d={`M 60 64 Q ${midX + (x < 60 ? -2 : 2)} ${midY}, ${x} ${tipY}`}
+          stroke="#6A1408"
+          strokeOpacity="0.58"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      );
+    })}
+    <path d="M51 64 A10 10 0 0 0 69 64" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
+    <circle cx="60" cy="64" r="3" fill="#6A1408" />
   </svg>
 );
 
-/** Traditional Octagonal Lattice Frame (Chuanghua) from Reference Image 1 */
+/** Traditional Octagonal Lattice Frame (Chuanghua) with rounded ink-brush corners */
 export const OctagonFrameMotif: React.FC<MotifProps> = ({ className = '', size = 84 }) => (
   <svg
     width={size}
@@ -56,12 +63,16 @@ export const OctagonFrameMotif: React.FC<MotifProps> = ({ className = '', size =
       points="32,6 68,6 94,32 94,68 68,94 32,94 6,68 6,32"
       stroke="currentColor"
       strokeWidth="3.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       fill="none"
     />
     <polygon
       points="35,14 65,14 86,35 86,65 65,86 35,86 14,65 14,35"
       stroke="currentColor"
       strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       fill="none"
     />
     {[
@@ -82,6 +93,7 @@ export const OctagonFrameMotif: React.FC<MotifProps> = ({ className = '', size =
         y2={y2}
         stroke="currentColor"
         strokeWidth="2.2"
+        strokeLinecap="round"
       />
     ))}
   </svg>
@@ -218,7 +230,7 @@ export const StarburstMotif: React.FC<MotifProps> = ({ className = '', size = 84
   </svg>
 );
 
-/** Curled Auspicious Cloud (Xiangyun) from Reference Image 1 */
+/** Curled Auspicious Cloud (Xiangyun) with ink-brush swirls */
 export const AuspiciousCloudMotif: React.FC<MotifProps> = ({ className = '', size = 120 }) => (
   <svg
     width={size}
@@ -232,6 +244,10 @@ export const AuspiciousCloudMotif: React.FC<MotifProps> = ({ className = '', siz
       d="M18 54 C 12 44, 22 32, 36 35 C 44 16, 74 10, 92 26 C 106 16, 134 22, 134 40 C 134 52, 120 58, 108 54 C 98 62, 76 62, 64 54 C 50 62, 28 60, 18 54 Z"
       fill="currentColor"
       fillOpacity="0.88"
+      stroke="#5C2012"
+      strokeOpacity="0.38"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
     />
     <path
       d="M34 45 C 34 38, 44 37, 46 43 C 47 48, 40 50, 38 46"
@@ -250,7 +266,7 @@ export const AuspiciousCloudMotif: React.FC<MotifProps> = ({ className = '', siz
   </svg>
 );
 
-/** Bamboo Stalk Motif from Reference Image 1 */
+/** Bamboo Stalk Motif with tapered sumi-e ink brush strokes */
 export const BambooStalkMotif: React.FC<MotifProps> = ({ className = '', size = 72 }) => (
   <svg
     width={size}
@@ -262,13 +278,20 @@ export const BambooStalkMotif: React.FC<MotifProps> = ({ className = '', size = 
   >
     {[18, 62, 106, 150].map((y) => (
       <g key={y}>
-        <rect x="34" y={y} width="12" height="38" rx="2" fill="currentColor" fillOpacity="0.82" />
-        <rect x="31" y={y - 3} width="18" height="4" rx="2" fill="currentColor" />
+        <path
+          d={`M 34 ${y} Q 35.5 ${y + 19}, 34 ${y + 38} L 46 ${y + 38} Q 44.5 ${y + 19}, 46 ${y} Z`}
+          fill="currentColor"
+          fillOpacity="0.84"
+        />
+        <path
+          d={`M 30 ${y - 2} Q 40 ${y - 4}, 50 ${y - 2} Q 40 ${y + 1.5}, 30 ${y - 2} Z`}
+          fill="currentColor"
+        />
       </g>
     ))}
-    <path d="M46 60 Q66 44 74 52 Q62 64 46 64 Z" fill="currentColor" />
-    <path d="M46 66 Q68 62 72 72 Q58 74 46 69 Z" fill="currentColor" fillOpacity="0.8" />
-    <path d="M34 104 Q14 88 6 96 Q18 108 34 108 Z" fill="currentColor" />
-    <path d="M34 148 Q12 138 8 148 Q20 156 34 152 Z" fill="currentColor" fillOpacity="0.8" />
+    <path d="M46 60 Q66 42, 75 51 Q62 65, 46 64 Z" fill="currentColor" />
+    <path d="M46 66 Q69 61, 73 72 Q58 75, 46 69 Z" fill="currentColor" fillOpacity="0.8" />
+    <path d="M34 104 Q13 86, 5 95 Q18 109, 34 108 Z" fill="currentColor" />
+    <path d="M34 148 Q11 136, 7 147 Q20 157, 34 152 Z" fill="currentColor" fillOpacity="0.8" />
   </svg>
 );

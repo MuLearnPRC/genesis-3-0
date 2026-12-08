@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, Compass, ExternalLink, Flame, MapPin, Trophy } from 'lucide-react';
+import { Calendar, ExternalLink, MapPin, Trophy } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { FireGoatMascot } from './FireGoatMascot';
 import { HangingLanterns } from './HangingLanterns';
@@ -27,16 +27,8 @@ function getCountdownParts() {
   return { days, hours, minutes, seconds };
 }
 
-const MASCOT_STATUSES = [
-  'Innovation Loading... Fasten your Seatbelts',
-  'Fire Goat Online · Wishing You 0 Bugs at 3 AM',
-  '5 Tracks Armed · ₹1,00,000 Prize Pool Ready',
-  'Lantern Archway Primed · Feb 6, 2027',
-] as const;
-
 export const HeroSection: React.FC<HeroSectionProps> = ({ nightShift }) => {
   const [countdown, setCountdown] = useState(getCountdownParts);
-  const [statusIndex, setStatusIndex] = useState(0);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -107,10 +99,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ nightShift }) => {
         </div>
 
         <div className="hero-coins-accent" aria-hidden="true">
-          <LuckyCoinsMotif size={116} />
+          <LuckyCoinsMotif size={96} />
         </div>
 
-        {/* REMINDER! Lacquer Terminal Window with Octagonal Mascot & Folding Fan Crest */}
+        {/* REMINDER! Lacquer Terminal Window with Octagonal Mascot & Countdown */}
         <div className="hero-terminal-window ornate-frame">
           <div className="terminal-titlebar">
             <div className="terminal-dots" aria-hidden="true">
@@ -119,42 +111,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ nightShift }) => {
               <span className="dot dot-jade" />
             </div>
             <span className="terminal-heading mono-data">REMINDER!</span>
-            <span className="terminal-tag mono-data">FIRE GOAT // 03</span>
+            <span aria-hidden="true" />
           </div>
 
           <div className="terminal-body">
-            <button
-              type="button"
-              className="hero-mascot-frame"
-              onClick={() => setStatusIndex((prev) => (prev + 1) % MASCOT_STATUSES.length)}
-              title="Click the Fire Goat mascot to cycle terminal status"
-              aria-label="Cycle Fire Goat terminal status message"
-            >
+            <div className="hero-mascot-frame">
               <div className="mascot-octagon-halo" aria-hidden="true">
-                <OctagonFrameMotif size={166} />
+                <OctagonFrameMotif size={150} />
               </div>
               <FireGoatMascot className="mascot-svg" nightShift={nightShift} />
-            </button>
+            </div>
 
             <div className="terminal-status-col">
               <div className="status-headline-block">
                 <h2 className="status-live-title">REGISTRATION LIVE</h2>
-                <p key={statusIndex} className="status-live-sub">
-                  {MASCOT_STATUSES[statusIndex]}
-                </p>
-                <div className="loading-bars" aria-hidden="true">
-                  <span className="bar-sq" />
-                  <span className="bar-sq" />
-                  <span className="bar-sq" />
-                  <span className="bar-track" />
-                </div>
               </div>
 
               <div className="countdown-stack">
-                <div className="countdown-label">
-                  <Flame size={15} aria-hidden="true" />
-
-                </div>
                 <div className="countdown-digits mono-data">
                   <div className="countdown-cell">
                     <span key={`d-${countdown.days}`} className="countdown-num">
@@ -198,10 +171,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ nightShift }) => {
           >
             <span>Register Now</span>
             <ExternalLink size={17} aria-hidden="true" />
-          </a>
-          <a href="#tracks" className="btn btn-secondary">
-            <Compass size={17} aria-hidden="true" />
-            <span>Explore Tracks</span>
           </a>
         </div>
 

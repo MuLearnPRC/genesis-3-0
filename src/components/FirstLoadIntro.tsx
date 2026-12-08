@@ -90,16 +90,10 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     }
   }, []);
 
-  // Measure and trigger flight back into Hero slots after outline + fill sweeps finish
-  useEffect(() => {
+  const handleEnter = useCallback(() => {
     if (phase !== 'hold') return;
-
-    const transformTimer = window.setTimeout(() => {
-      measureFlyDeltas();
-      onStartTransform();
-    }, 1420);
-
-    return () => window.clearTimeout(transformTimer);
+    measureFlyDeltas();
+    onStartTransform();
   }, [phase, measureFlyDeltas, onStartTransform]);
 
   // Keep landing target aligned if viewport resizes mid-flight
@@ -130,11 +124,14 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onSkip();
+      } else if (phase === 'hold' && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        handleEnter();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onSkip]);
+  }, [phase, handleEnter, onSkip]);
 
   const stageClass = [
     'first-load-intro',
@@ -155,24 +152,17 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
   } as React.CSSProperties;
 
   return (
-    <div className={stageClass} style={flyStyle} aria-hidden="true">
+    <div
+      className={stageClass}
+      style={flyStyle}
+      onClick={handleEnter}
+      role={phase === 'hold' ? 'dialog' : undefined}
+      aria-modal={phase === 'hold' ? true : undefined}
+      aria-label={phase === 'hold' ? 'GENESIS 3.0 welcome screen — click or tap anywhere to enter' : undefined}
+      aria-hidden={phase !== 'hold'}
+    >
       <div className="intro-backdrop" />
       <div className="intro-grid-lines" />
-
-      <div className="intro-topbar">
-        <span className="intro-kicker">
-          {EVENT_CONFIG.venueName} · {EVENT_CONFIG.eventDatesLabel} · 火羊年
-        </span>
-        <button
-          type="button"
-          className="intro-skip-btn"
-          onClick={onSkip}
-          tabIndex={phase === 'hold' ? 0 : -1}
-        >
-          <span>Enter Courtyard</span>
-          <span aria-hidden="true">→</span>
-        </button>
-      </div>
 
       <div className="intro-stage-center">
         <div ref={genesisSlotRef} className="intro-word-flyer intro-word-genesis">
@@ -197,16 +187,13 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
           </div>
         </div>
 
-        <p className="intro-subline">
-          {EVENT_CONFIG.subtitle} · {EVENT_CONFIG.themeTitle}
-        </p>
+        <p className="intro-tap-hint">Click or tap anywhere to enter</p>
       </div>
 
       <div className="intro-bottombar">
         <span className="intro-bottom-note">
           {EVENT_CONFIG.organizers}
         </span>
-        <span className="intro-bottom-note">03 // {EVENT_CONFIG.subtitle.toUpperCase()}</span>
       </div>
     </div>
   );

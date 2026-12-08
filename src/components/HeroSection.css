@@ -1,6 +1,11 @@
 .hero-section {
   position: relative;
-  padding-bottom: 185px;
+  min-height: min(960px, calc(100vh - var(--header-height)));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(62px, 8.5vh, 98px);
+  padding-bottom: clamp(120px, 15vh, 150px);
   background: transparent;
   overflow: hidden;
   transition: background-color 320ms var(--ease-out);
@@ -11,8 +16,12 @@
 }
 
 .hero-lantern-layer {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 6;
+  pointer-events: none;
 }
 
 .hero-courtyard-center {
@@ -22,9 +31,14 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--space-3);
-  margin-top: -18px;
-  max-width: 680px;
+  gap: 10px;
+  margin-top: 0;
+  max-width: 740px;
+  pointer-events: none;
+}
+
+.hero-courtyard-center > * {
+  pointer-events: auto;
 }
 
 @supports (animation-timeline: scroll()) {
@@ -57,13 +71,17 @@
   max-width: 100%;
   gap: var(--space-2);
   padding: 5px 14px;
-  border-radius: var(--radius-control);
+  border-radius: 6px;
   background-color: var(--vermilion);
-  border: 1px solid var(--metallic-gold);
+  border: 1.5px solid var(--metallic-gold);
   color: var(--gold-bright);
   font-size: var(--text-sm);
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(196, 32, 24, 0.22);
+  letter-spacing: 0.04em;
+  transform: rotate(-1deg);
+  box-shadow:
+    inset 0 0 0 2px rgba(245, 201, 94, 0.35),
+    0 4px 12px rgba(196, 32, 24, 0.24);
 }
 
 .hero-venue-strip {
@@ -100,7 +118,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-inline: 64px;
+  padding-inline: 52px;
 }
 
 .hero-starburst-left,
@@ -123,11 +141,11 @@
 
 .hero-title-serif {
   font-family: var(--font-display);
-  font-size: clamp(2.35rem, 1.5rem + 3.6vw, 4.5rem);
+  font-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.95rem);
   font-weight: 700;
   color: var(--vermilion);
   letter-spacing: -0.02em;
-  line-height: 1.06;
+  line-height: 1.04;
   font-variant-numeric: lining-nums;
   font-feature-settings: 'lnum' 1;
 }
@@ -150,13 +168,13 @@
 
 .hero-hackathon-subtitle {
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 1.35rem + 2.3vw, 3.15rem);
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.35rem);
   font-weight: 600;
   font-style: italic;
   color: var(--vermilion);
   letter-spacing: -0.01em;
-  line-height: 1.15;
-  margin-top: 8px;
+  line-height: 1.12;
+  margin-top: 4px;
   padding-inline: 8px;
   text-shadow: 0 2px 12px rgba(250, 242, 232, 0.92);
 }
@@ -201,7 +219,7 @@
 /* REMINDER! Lacquer Terminal Window */
 .hero-terminal-window {
   width: 100%;
-  max-width: 630px;
+  max-width: 580px;
   border-radius: var(--radius-md);
   background: linear-gradient(155deg, #211211 0%, #130b0b 100%);
   border: 1.5px solid var(--metallic-gold);
@@ -212,12 +230,11 @@
 }
 
 .terminal-titlebar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
   gap: var(--space-2);
-  padding: 9px var(--space-4);
+  padding: 8px var(--space-4);
   background-color: #2f1715;
   border-bottom: 1px solid rgba(223, 159, 43, 0.5);
 }
@@ -225,6 +242,7 @@
 .terminal-dots {
   display: inline-flex;
   gap: 7px;
+  justify-self: start;
 }
 
 .dot {
@@ -249,26 +267,22 @@
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-on-dark);
-}
-
-.terminal-tag {
-  font-size: var(--text-sm);
-  color: #f8d26a;
+  justify-self: center;
 }
 
 .terminal-body {
   position: relative;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-3) var(--space-5);
   display: grid;
-  grid-template-columns: 158px minmax(0, 1fr);
+  grid-template-columns: 142px minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .hero-mascot-frame {
   position: relative;
-  width: 156px;
-  height: 156px;
+  width: 140px;
+  height: 140px;
   margin-inline: auto;
   padding: 0;
   display: flex;
@@ -276,12 +290,6 @@
   justify-content: center;
   border-radius: var(--radius-sm);
   background: radial-gradient(circle at 50% 45%, rgba(196, 32, 24, 0.34), transparent 72%);
-  cursor: pointer;
-  transition: transform var(--duration-press) var(--ease-out);
-}
-
-.hero-mascot-frame:active {
-  transform: scale(0.95);
 }
 
 .mascot-octagon-halo {
@@ -296,14 +304,14 @@
 }
 
 .mascot-octagon-halo svg {
-  width: 148px;
-  height: 148px;
+  width: 134px;
+  height: 134px;
 }
 
 .mascot-svg {
   position: relative;
   z-index: 2;
-  width: 120px;
+  width: 108px;
   height: auto;
   display: block;
 }
@@ -312,7 +320,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .status-headline-block {
@@ -329,57 +337,12 @@
   line-height: 1.08;
 }
 
-.status-live-sub {
-  font-size: var(--text-base);
-  color: var(--ink-on-dark-muted);
-  animation: status-line-in 200ms var(--ease-out);
-}
-
-@keyframes status-line-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.loading-bars {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 2px;
-}
-
-.bar-sq {
-  width: 10px;
-  height: 10px;
-  background-color: #e4a832;
-}
-
-.bar-track {
-  width: 48px;
-  height: 10px;
-  border: 1.5px solid #e4a832;
-}
-
 .countdown-stack {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding-top: var(--space-3);
+  padding-top: var(--space-2);
   border-top: 1px solid rgba(223, 159, 43, 0.28);
-}
-
-.countdown-label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: #ffb042;
-  font-size: var(--text-sm);
-  font-weight: 600;
 }
 
 .countdown-digits {
@@ -449,11 +412,12 @@
 
 @media (max-width: 720px) {
   .hero-section {
-    padding-bottom: 120px;
+    padding-top: var(--space-6);
+    padding-bottom: 104px;
   }
 
   .hero-courtyard-center {
-    margin-top: 4px;
+    margin-top: 0;
   }
 
   .hero-editorial-lockup {
@@ -470,11 +434,6 @@
     text-align: center;
     gap: var(--space-4);
     padding: var(--space-4);
-  }
-
-  .loading-bars,
-  .countdown-label {
-    justify-content: center;
   }
 
   .hero-actions {

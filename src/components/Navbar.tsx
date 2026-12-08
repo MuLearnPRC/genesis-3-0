@@ -121,16 +121,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>{nightShift ? 'Night Shift' : 'Courtyard'}</span>
           </button>
 
-          <a
-            href={EVENT_CONFIG.makemypassUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary btn-sm nav-register-btn"
-          >
-            <span>Register Now</span>
-            <ExternalLink size={14} aria-hidden="true" />
-          </a>
-
           <button
             type="button"
             className="mobile-menu-btn"

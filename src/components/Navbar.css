@@ -15,9 +15,9 @@
 
 .navbar-inner {
   height: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-3);
   min-width: 0;
 }
@@ -27,6 +27,7 @@
   align-items: center;
   gap: var(--space-2);
   flex-shrink: 0;
+  justify-self: start;
 }
 
 .brand-lockup {
@@ -71,6 +72,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-5);
+  justify-self: center;
 }
 
 .nav-link {
@@ -86,18 +88,19 @@
 .nav-link::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  left: -2px;
+  right: -2px;
   bottom: 0;
-  height: 2px;
-  background-color: var(--vermilion);
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, var(--vermilion) 22%, var(--vermilion) 78%, transparent 100%);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--duration-ui) var(--ease-out);
 }
 
 [data-lighting='night-shift'] .nav-link::after {
-  background-color: var(--metallic-gold);
+  background: linear-gradient(90deg, transparent 0%, var(--metallic-gold) 22%, var(--metallic-gold) 78%, transparent 100%);
 }
 
 .nav-link.is-active {
@@ -132,6 +135,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  justify-self: end;
 }
 
 .lighting-toggle {
@@ -208,6 +212,11 @@
 }
 
 @media (max-width: 1080px) {
+  .navbar-inner {
+    display: flex;
+    justify-content: space-between;
+  }
+
   .nav-desktop {
     display: none;
   }
@@ -218,10 +227,6 @@
 }
 
 @media (max-width: 520px) {
-  .nav-register-btn {
-    display: none;
-  }
-
   .lighting-toggle span {
     display: none;
   }
