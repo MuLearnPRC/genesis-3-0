@@ -107,7 +107,7 @@ export const FooterSection: React.FC = () => {
             © 2027 {EVENT_CONFIG.fullName}. All rights reserved.
           </p>
           <div className="footer-organizers">
-            <span>Providence ________</span>
+            <span>HYVE</span>
             <EndlessKnotMotif size={20} className="footer-bottom-knot" />
             <span>μLearn PRC</span>
           </div>

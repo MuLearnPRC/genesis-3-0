@@ -5,7 +5,7 @@ export const EVENT_CONFIG = {
   subtitle: 'National-Level Hackathon',
   themeTitle: 'Cyber-Lantern Edition',
   prizePool: 'Prize Pool Worth ₹1,00,000',
-  organizers: 'μLearn PRC & ________',
+  organizers: 'μLearn PRC & HYVE',
   venueName: 'Providence College of Engineering',
   venueCity: 'Chengannur, Kerala',
   kickoffIso: '2027-02-06T09:00:00+05:30',
