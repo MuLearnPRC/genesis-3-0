@@ -3,7 +3,7 @@
   overflow: hidden;
   background: linear-gradient(180deg, #2b0f0d 0%, #160a09 100%);
   color: var(--ink-on-dark);
-  padding-top: var(--space-14);
+  padding-top: var(--space-12);
   padding-bottom: var(--space-10);
   border-top: 2px solid var(--metallic-gold);
 }
