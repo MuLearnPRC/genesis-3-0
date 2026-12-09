@@ -45,7 +45,6 @@ export const FooterSection: React.FC = () => {
             <p className="footer-summary">
               A 24-hour national-level student hackathon hosted in Chengannur.
             </p>
-            <span className="footer-script-motto">Crafted in Code &amp; Ink</span>
           </div>
 
           {/* Column 2: Location */}

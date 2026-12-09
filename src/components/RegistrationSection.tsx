@@ -81,7 +81,7 @@ const REG_RULES: RegRule[] = [
   {
     icon: 'trophy',
     title: 'Prizes and perks',
-    body: '₹1,00,000 prize pool, certificates, Lunar New Year swag, and check-in Hongbao drops.',
+    body: '₹1,00,000 prize pool, certificates, and Lunar New Year swag.',
   },
 ];
 
@@ -143,7 +143,7 @@ export const RegistrationSection: React.FC = () => {
               <GoldIngotMotif size={46} />
               <LuckyCoinsMotif size={96} />
             </div>
-            <h3>Ready to enter the courtyard?</h3>
+            <h3>Ready to register?</h3>
             <p>
               Round 1 online idea submissions run on MakeMyPass with zero upfront fee.
             </p>

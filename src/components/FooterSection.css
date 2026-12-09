@@ -80,17 +80,6 @@
   max-width: 34ch;
 }
 
-.footer-script-motto {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 600;
-  font-size: 1.25rem;
-  letter-spacing: 0.02em;
-  color: var(--gold-bright);
-  line-height: 1.2;
-  opacity: 0.9;
-}
-
 .footer-brush-rule {
   display: flex;
   justify-content: center;
