@@ -83,39 +83,65 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  flex-wrap: wrap;
+  gap: 10px;
+  flex-wrap: nowrap;
 }
 
-.track-folio-seal {
+/* Matches The Journey (.hiw-step-num) italic serif display numeral + brush stroke */
+.track-folio-num {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  font-style: italic;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ff7e75;
+  padding-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.track-folio-num::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: 0;
+  height: 4px;
+  background-color: currentColor;
+  opacity: 0.6;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M4 7 C42 2, 118 1.5, 196 6.5 C154 10, 64 10.5, 4 7 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M4 7 C42 2, 118 1.5, 196 6.5 C154 10, 64 10.5, 4 7 Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.track-folio-card:nth-child(even) .track-folio-num {
+  color: #6fe3d7;
+}
+
+.track-folio-card:nth-child(3) .track-folio-num {
+  color: var(--gold-bright);
+}
+
+.track-folio-head-tail {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background-color: var(--vermilion);
-  border: 1px solid var(--metallic-gold);
-  color: var(--gold-bright);
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .track-folio-icon {
   display: inline-flex;
   align-items: center;
-}
-
-.track-folio-num {
-  font-size: var(--text-sm);
-  font-weight: 700;
-}
-
-.track-folio-code {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--ink-secondary);
+  color: var(--metallic-gold);
+  opacity: 0.85;
 }
 
 .track-folio-rosette {
-  margin-left: auto;
   color: var(--metallic-gold);
   opacity: 0.55;
 }
@@ -129,10 +155,12 @@
 }
 
 .track-folio-title {
+  flex: 1;
+  min-width: 0;
   font-family: var(--font-display);
-  font-size: var(--text-xl);
+  font-size: clamp(1.02rem, 1.32vw, var(--text-xl));
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.1;
   color: var(--gold-bright);
 }
 

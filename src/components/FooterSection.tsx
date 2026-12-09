@@ -43,8 +43,7 @@ export const FooterSection: React.FC = () => {
               <span className="footer-edition-badge">{EVENT_CONFIG.edition}</span>
             </div>
             <p className="footer-summary">
-              A National Level Hackathon bringing innovation, cyber-lantern craft, and
-              student technology builders together.
+              A 24-hour national-level student hackathon hosted in Chengannur.
             </p>
             <span className="footer-script-motto">Crafted in Code &amp; Ink</span>
           </div>
@@ -63,7 +62,7 @@ export const FooterSection: React.FC = () => {
 
           {/* Column 3: Connect With Us */}
           <div className="footer-col">
-            <h3 className="footer-col-heading">Connect With Us</h3>
+            <h3 className="footer-col-heading">Connect with us</h3>
             <div className="footer-links-list">
               <a
                 href={EVENT_CONFIG.instagramUrl}

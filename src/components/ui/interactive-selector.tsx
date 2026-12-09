@@ -6,8 +6,7 @@ import './interactive-selector.css';
 
 export interface EnvelopeTrackOption {
   id: string;
-  code: string;
-  shortCode: string;
+  number?: string;
   title: string;
   tagline: string;
   description: string;
@@ -40,7 +39,7 @@ export default function InteractiveSelector({
     >
       <div className="tracks-bento-grid">
         {options.map((opt, idx) => {
-          const num = opt.shortCode.replace(/[^0-9]/g, '') || `0${idx + 1}`;
+          const num = opt.number ?? `0${idx + 1}`;
           const isSelected = selectedId === opt.id;
           return (
             <button
@@ -56,16 +55,15 @@ export default function InteractiveSelector({
               </span>
 
               <div className="track-folio-head">
-                <span className="track-folio-seal" aria-hidden="true">
+                <span className="track-folio-num tabular-nums">{num}</span>
+                <h3 className="track-folio-title">{opt.title}</h3>
+                <span className="track-folio-head-tail" aria-hidden="true">
                   <span className="track-folio-icon">{opt.icon}</span>
-                  <span className="track-folio-num mono-data">{num}</span>
+                  <PlumRosetteMotif size={20} className="track-folio-rosette" />
                 </span>
-                <span className="track-folio-code mono-data">{opt.code}</span>
-                <PlumRosetteMotif size={20} className="track-folio-rosette" />
               </div>
 
               <div className="track-folio-body">
-                <h3 className="track-folio-title">{opt.title}</h3>
                 <p className="track-folio-tagline">{opt.tagline}</p>
                 <p className="track-folio-desc">{opt.description}</p>
               </div>

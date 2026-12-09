@@ -128,7 +128,7 @@ export const HangingLanterns: React.FC = () => {
             } as React.CSSProperties
           }
           onClick={() => toggleLantern(lantern.id)}
-          aria-label={`${lantern.label} (${mode} LED — click to switch color)`}
+          aria-label={`${lantern.label} (${mode} LED, click to switch color)`}
           title="Click to switch lantern LED filament"
         >
           <span className="lantern-cord" aria-hidden="true" />

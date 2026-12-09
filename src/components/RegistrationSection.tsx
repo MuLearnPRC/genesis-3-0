@@ -34,17 +34,17 @@ const REG_RULES: RegRule[] = [
   },
   {
     icon: 'users',
-    title: 'Team Size',
-    body: 'Teams of 2–4 members. Cross-college teams are welcome and encouraged.',
+    title: 'Team size',
+    body: 'Teams of 2 to 4 members. Cross-college teams are welcome.',
   },
   {
     icon: 'clock',
     title: 'Duration',
-    body: '24-hour intensive offline hackathon with mentorship, night-shift fuel, and networking.',
+    body: '24-hour offline hackathon with mentor check-ins and dedicated campus workspace.',
   },
   {
     icon: 'fee',
-    title: 'Registration Fee',
+    title: 'Registration fee',
     body: (
       <>
         <span className="reg-line">Early Bird: ₹800 per team.</span>
@@ -56,7 +56,7 @@ const REG_RULES: RegRule[] = [
   },
   {
     icon: 'pay',
-    title: 'Payment Details',
+    title: 'Payment details',
     body: (
       <>
         <span className="reg-line">No upfront payment required.</span>
@@ -68,7 +68,7 @@ const REG_RULES: RegRule[] = [
   },
   {
     icon: 'layers',
-    title: 'Selection Process',
+    title: 'Selection process',
     body: (
       <>
         <span className="reg-line">Round 1: Online idea submission via MakeMyPass.</span>
@@ -80,8 +80,8 @@ const REG_RULES: RegRule[] = [
   },
   {
     icon: 'trophy',
-    title: 'Prizes & Perks',
-    body: '₹1,00,000 Prize Pool, certificates, Fire Goat swag, and check-in Hongbao drops.',
+    title: 'Prizes and perks',
+    body: '₹1,00,000 prize pool, certificates, Lunar New Year swag, and check-in Hongbao drops.',
   },
 ];
 
@@ -112,9 +112,9 @@ export const RegistrationSection: React.FC = () => {
           <div className="header-fan-crest" aria-hidden="true">
             <FoldingFanMotif size={88} />
           </div>
-          <h2>Registration Details</h2>
+          <h2>Registration details</h2>
           <p className="section-lead">
-            Everything you need to know before registering your team on MakeMyPass.
+            Review the eligibility rules and fee structure before registering on MakeMyPass.
           </p>
         </div>
 
@@ -143,10 +143,9 @@ export const RegistrationSection: React.FC = () => {
               <GoldIngotMotif size={46} />
               <LuckyCoinsMotif size={96} />
             </div>
-            <h3>Ready to Enter the Courtyard?</h3>
+            <h3>Ready to enter the courtyard?</h3>
             <p>
-              Round 1 online idea submissions are hosted on MakeMyPass with zero
-              upfront fee.
+              Round 1 online idea submissions run on MakeMyPass with zero upfront fee.
             </p>
             <div className="makemypass-perks">
               <span className="makemypass-perk-chip">No Upfront Fee</span>
@@ -168,7 +167,7 @@ export const RegistrationSection: React.FC = () => {
 
         {/* Important Dates Bar */}
         <div className="important-dates-bar ornate-frame">
-          <h3>Important Dates</h3>
+          <h3>Important dates</h3>
           <div className="dates-brush-divider" aria-hidden="true">
             <SumiBrushStrokeMotif size={150} />
           </div>

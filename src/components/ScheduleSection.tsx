@@ -69,10 +69,10 @@ const JOURNEY_STEPS: JourneyMilestone[] = [
   {
     step: '06',
     phase: 'hackathon',
-    time: '06–07 Feb 2027',
-    title: 'Offline Hackathon · Cyber-Lantern Finale',
+    time: '06 to 07 Feb 2027',
+    title: 'Offline hackathon, Lunar New Year finale',
     location: `${EVENT_CONFIG.venueName}`,
-    note: 'The main 24-hour offline hackathon under hanging paper lanterns—featuring Hongbao check-in, midnight bao, and live demos.',
+    note: 'The main 24-hour offline hackathon at campus, with Hongbao check-in and live project demos.',
     status: 'upcoming',
     theme: 'gold',
   },
@@ -96,10 +96,9 @@ export const ScheduleSection: React.FC = () => {
           <div className="header-fan-crest" aria-hidden="true">
             <FoldingFanMotif size={88} />
           </div>
-          <h2>The Journey</h2>
+          <h2>The journey</h2>
           <p className="section-lead">
-            From registration to victory, here is your roadmap to{' '}
-            {EVENT_CONFIG.fullName} at {EVENT_CONFIG.venueName}.
+            Key milestones for {EVENT_CONFIG.fullName} at {EVENT_CONFIG.venueName}.
           </p>
         </div>
 

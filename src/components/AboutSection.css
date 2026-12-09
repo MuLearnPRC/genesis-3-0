@@ -49,10 +49,13 @@
 .about-script-kicker {
   position: relative;
   z-index: 1;
-  font-family: var(--font-script);
-  font-size: 1.7rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
   color: var(--gold-bright);
-  line-height: 1.05;
+  line-height: 1.15;
   margin-top: 2px;
 }
 

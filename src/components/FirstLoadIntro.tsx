@@ -158,7 +158,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       onClick={handleEnter}
       role={phase === 'hold' ? 'dialog' : undefined}
       aria-modal={phase === 'hold' ? true : undefined}
-      aria-label={phase === 'hold' ? 'GENESIS 3.0 welcome screen — click or tap anywhere to enter' : undefined}
+      aria-label={phase === 'hold' ? 'GENESIS 3.0 welcome screen. Click or tap anywhere to enter.' : undefined}
       aria-hidden={phase !== 'hold'}
     >
       <div className="intro-backdrop" />
@@ -188,12 +188,6 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
         </div>
 
         <p className="intro-tap-hint">Click or tap anywhere to enter</p>
-      </div>
-
-      <div className="intro-bottombar">
-        <span className="intro-bottom-note">
-          {EVENT_CONFIG.organizers}
-        </span>
       </div>
     </div>
   );

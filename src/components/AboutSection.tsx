@@ -20,27 +20,27 @@ interface PillarItem {
 const PILLARS: PillarItem[] = [
   {
     icon: 'trophy',
-    title: 'National Level',
+    title: 'National level',
     description:
-      'Compete with the brightest minds from colleges across India in this flagship hackathon.',
+      'Compete alongside undergraduate teams from colleges across India.',
   },
   {
     icon: 'bulb',
-    title: 'Innovation Driven',
+    title: 'Applied engineering',
     description:
-      'Showcase your creativity and problem-solving skills to build solutions that matter.',
+      'Turn technical ideas into working software and hardware within 24 hours.',
   },
   {
     icon: 'users',
-    title: 'Team Collaboration',
+    title: 'Team collaboration',
     description:
-      'Work with your team to brainstorm, develop, and present innovative project ideas.',
+      'Work with your team to design, build, and present one cohesive project.',
   },
   {
     icon: 'rocket',
-    title: 'Launch Your Ideas',
+    title: 'Live product demos',
     description:
-      'Get the platform to transform your concepts into reality and make a real impact.',
+      'Ship a working prototype and pitch your build directly to mentors and judges.',
   },
 ];
 
@@ -69,21 +69,21 @@ export const AboutSection: React.FC = () => {
             <div className="about-fan-header" aria-hidden="true">
               <FoldingFanMotif size={82} />
             </div>
-            <span className="about-script-kicker">Chapter III · Fire Goat</span>
+            <span className="about-script-kicker">Chapter III · Lunar New Year</span>
             <h2>About {EVENT_CONFIG.fullName}</h2>
             <div className="about-brush-divider" aria-hidden="true">
               <SumiBrushStrokeMotif size={160} />
             </div>
             <p className="about-lead">
               <strong>{EVENT_CONFIG.fullName}</strong> is the third edition of our
-              national-level hackathon, organized by <strong>μLearn PRC</strong> in
-              collaboration with <strong>{EVENT_CONFIG.venueName}</strong>.
+              national-level hackathon, organized by <strong>μLearn PRC</strong> with{' '}
+              <strong>{EVENT_CONFIG.venueName}</strong>.
             </p>
             <p className="about-body">
-              After two hugely successful editions, GENESIS returns in February 2027
-              under the <strong>{EVENT_CONFIG.themeTitle}</strong> motif—continuing
-              its mission to empower student innovators and problem solvers where
-              innovation meets execution.
+              After two earlier editions, GENESIS returns in February 2027 under
+              the <strong>{EVENT_CONFIG.themeTitle}</strong> theme. The goal is
+              simple: give student builders 24 focused hours to ship working
+              projects.
             </p>
             <div className="about-cloud-seal" aria-hidden="true">
               <AuspiciousCloudMotif size={110} />

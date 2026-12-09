@@ -44,7 +44,7 @@ const PagodaTower: React.FC<PagodaTowerProps> = ({
       tabIndex={onActivate ? 0 : undefined}
       aria-label={
         onActivate
-          ? `${side === 'left' ? 'West' : 'East'} pagoda tower — press to send a courtyard traveler across the bridge`
+          ? `${side === 'left' ? 'West' : 'East'} pagoda tower, press to send a courtyard traveler across the bridge`
           : undefined
       }
       onMouseDown={(e) => {

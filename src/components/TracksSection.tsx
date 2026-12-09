@@ -6,8 +6,7 @@ import './TracksSection.css';
 
 interface TrackItem {
   id: string;
-  code: string;
-  shortCode: string;
+  number: string;
   name: string;
   tagline: string;
   description: string;
@@ -18,57 +17,52 @@ interface TrackItem {
 const TRACKS: TrackItem[] = [
   {
     id: 'codeforge',
-    code: 'TRACK 01 // FLAGSHIP',
-    shortCode: 'TRACK 01',
+    number: '01',
     name: 'CODEFORGE',
-    tagline: 'Building Scalable Solutions for Real-World Impact',
+    tagline: 'Web and mobile software built for live reliability',
     description:
-      'Web, mobile, and backend applications that solve real-world problems with clean engineering, strong execution, and live demo reliability.',
-    domainNote: 'Full-Stack Web, Mobile & Distributed Systems',
+      'Web, mobile, and backend apps engineered with clean architecture and dependable live demos.',
+    domainNote: 'Full-Stack Web & Mobile Systems',
     icon: 'code',
   },
   {
     id: 'ai-builders-lab',
-    code: 'TRACK 02 // APPLIED ML',
-    shortCode: 'TRACK 02',
+    number: '02',
     name: "AI BUILDER'S LAB",
-    tagline: 'From Models to Meaningful Products',
+    tagline: 'Applied machine learning for practical tools',
     description:
-      'AI/ML-based solutions with practical and real-world use cases.',
-    domainNote: 'Applied ML, Inference & Intelligent Workflows',
+      'AI and machine learning software designed for verifiable everyday workflows.',
+    domainNote: 'Applied ML & Inference Workflows',
     icon: 'ai',
   },
   {
     id: 'openstack',
-    code: 'TRACK 03 // PUBLIC GOOD',
-    shortCode: 'TRACK 03',
+    number: '03',
     name: 'OPENSTACK',
-    tagline: 'Open Source for the Public Good',
+    tagline: 'Open-source tools built for community use',
     description:
-      'Open-source tools and platforms built for communities and public benefit.',
-    domainNote: 'Civic Tech, Developer Tooling & Open Repositories',
+      'Public-good platforms and developer utilities built for open collaboration.',
+    domainNote: 'Civic Tech & Developer Tooling',
     icon: 'open',
   },
   {
     id: 'cyber-shield',
-    code: 'TRACK 04 // DEFENSE',
-    shortCode: 'TRACK 04',
+    number: '04',
     name: 'CYBER SHIELD',
-    tagline: 'Defending the Digital Frontier',
+    tagline: 'Practical defense for modern applications',
     description:
-      'Security solutions for threat detection, prevention, and safe systems.',
-    domainNote: 'Threat Detection, AppSec & Network Defense',
+      'Security tooling focused on threat detection and safer system architecture.',
+    domainNote: 'AppSec & Network Defense',
     icon: 'shield',
   },
   {
     id: 'privacy-by-design',
-    code: 'TRACK 05 // ZERO TRUST',
-    shortCode: 'TRACK 05',
+    number: '05',
     name: 'PRIVACY BY DESIGN',
-    tagline: 'Security Starts with Respect for Data',
+    tagline: 'Encrypted data systems built on user consent',
     description:
-      'Privacy-focused solutions using encryption, protection, and compliance.',
-    domainNote: 'Zero-Tracking Identity & Encrypted Data Systems',
+      'Privacy tools built on client-side encryption and strict data protection.',
+    domainNote: 'Encrypted Identity & Data Systems',
     icon: 'lock',
   },
 ];
@@ -91,8 +85,7 @@ const renderTrackIcon = (icon: TrackItem['icon']) => {
 export const TracksSection: React.FC = () => {
   const envelopeOptions: EnvelopeTrackOption[] = TRACKS.map((track) => ({
     id: track.id,
-    code: track.code,
-    shortCode: track.shortCode,
+    number: track.number,
     title: track.name,
     tagline: track.tagline,
     description: track.description,
@@ -107,9 +100,9 @@ export const TracksSection: React.FC = () => {
           <div className="header-fan-crest" aria-hidden="true">
             <FoldingFanMotif size={88} />
           </div>
-          <h2>Idea Tracks</h2>
+          <h2>Idea tracks</h2>
           <p className="section-lead">
-            Explore all five GENESIS 3.0 categories competing for the ₹1,00,000
+            Pick one of five GENESIS 3.0 tracks competing for the ₹1,00,000
             prize pool.
           </p>
         </div>

@@ -29,7 +29,7 @@ const HONGBAO_DROPS: HongbaoDrop[] = [
     detail:
       'Redeemable at the Courtyard Night Cart during the Saturday 00:30 Night Shift drop.',
     code: 'BAO-0206-HALL',
-    validNote: 'Valid Feb 6–7 · Main Courtyard',
+    validNote: 'Valid Feb 6 to 7 · Main Courtyard',
     icon: 'meal',
   },
   {
@@ -38,7 +38,7 @@ const HONGBAO_DROPS: HongbaoDrop[] = [
     title: '₹4,000 Cloud & GPU Compute Credit',
     detail:
       'Instant sandbox cluster allocation for inference, vector stores, and weekend deployments.',
-    code: 'FIREGOAT-GPU3',
+    code: 'LANTERN-GPU3',
     validNote: 'Activate at Check-In Terminal',
     icon: 'sponsor',
   },
@@ -125,8 +125,8 @@ export const HongbaoSwag: React.FC = () => {
           <h2>Check-In Hongbao &amp; Merch Kit</h2>
           <p className="section-lead">
             Every hacker receives a physical red envelope at GENESIS 3.0 check-in
-            alongside the Fire Goat pass. Unseal the digital preview below to inspect
-            what drops inside.
+            alongside the Lunar New Year pass. Open the digital preview below to
+            inspect what drops inside.
           </p>
         </div>
 
@@ -287,12 +287,12 @@ export const HongbaoSwag: React.FC = () => {
                   <div>
                     <h3 className="pass-holder-role">All-Hall Hacker Pass</h3>
                     <p className="pass-holder-note">
-                      Die-cut matte black acrylic badge with metallic gold Fire Goat foil.
+                      Die-cut matte black acrylic badge with metallic gold foil.
                     </p>
                   </div>
                 </div>
                 <div className="pass-footer-strip mono-data">
-                  <span>FEB 06–07, 2027</span>
+                  <span>FEB 06 TO 07, 2027</span>
                   <span>PROVIDENCE HALL</span>
                 </div>
               </div>
@@ -312,12 +312,12 @@ export const HongbaoSwag: React.FC = () => {
               </div>
               <div className="swag-item ornate-frame">
                 <div className="swag-item-head">
-                  <h4>Fire Goat Enamel Pin</h4>
+                  <h4>Lunar New Year Enamel Pin</h4>
                   <span className="swag-tag">Shipped Demo Reward</span>
                 </div>
                 <p>
-                  Hard-enamel geometric ram wearing studio headphones, awarded to every
-                  team that submits a working demo on Sunday.
+                  Hard-enamel geometric lantern badge awarded to every team that
+                  submits a working demo on Sunday.
                 </p>
                 <div className="swag-coins-footer" aria-hidden="true">
                   <LuckyCoinsMotif size={100} />

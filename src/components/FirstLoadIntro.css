@@ -67,22 +67,6 @@
   opacity: 0;
 }
 
-/* Bottom Architectural Meta Chrome */
-.intro-bottombar {
-  position: absolute;
-  left: clamp(18px, 3.5vw, 40px);
-  bottom: max(18px, calc(12px + env(safe-area-inset-bottom)));
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  transition: opacity 360ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.first-load-intro.is-transforming .intro-bottombar,
-.first-load-intro.is-settling .intro-bottombar {
-  opacity: 0;
-}
-
 /* Monumental Centered Display Typography (exact line-box match to Hero h1) */
 .intro-stage-center {
   position: relative;
@@ -262,15 +246,6 @@
   50% {
     opacity: 0.65;
   }
-}
-
-.intro-bottom-note {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  letter-spacing: 0.06em;
-  color: rgba(245, 236, 224, 0.82);
-  opacity: 0;
-  animation: intro-fade-in 420ms cubic-bezier(0.23, 1, 0.32, 1) 100ms forwards;
 }
 
 @keyframes intro-rect-wipe {
