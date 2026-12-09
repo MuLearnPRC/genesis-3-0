@@ -1,11 +1,23 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  CourtyardTravelers,
+  type ActiveTraveler,
+  type TravelerKind,
+} from './CourtyardTravelers';
+import { DistantArchitecture } from './DistantArchitecture';
 import './PagodaScenery.css';
 
 interface PagodaTowerProps {
   side: 'left' | 'right';
+  isDoorLit?: boolean;
+  onActivate?: () => void;
 }
 
-const PagodaTower: React.FC<PagodaTowerProps> = ({ side }) => {
+const PagodaTower: React.FC<PagodaTowerProps> = ({
+  side,
+  isDoorLit = false,
+  onActivate,
+}) => {
   const tiers = [
     { y: 78, w: 108, h: 40, lift: 14 },
     { y: 128, w: 130, h: 44, lift: 16 },
@@ -14,14 +26,45 @@ const PagodaTower: React.FC<PagodaTowerProps> = ({ side }) => {
     { y: 314, w: 208, h: 64, lift: 22 },
   ];
 
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (!onActivate) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onActivate();
+    }
+  };
+
   return (
     <svg
       viewBox="0 0 260 445"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`pagoda-svg pagoda-${side}`}
-      aria-hidden="true"
+      className={`pagoda-svg pagoda-${side}${isDoorLit ? ' is-door-lit' : ''}`}
+      role={onActivate ? 'button' : undefined}
+      tabIndex={onActivate ? 0 : undefined}
+      aria-label={
+        onActivate
+          ? `${side === 'left' ? 'West' : 'East'} pagoda tower — press to send a courtyard traveler across the bridge`
+          : undefined
+      }
+      onMouseDown={(e) => {
+        if (onActivate) e.preventDefault();
+      }}
+      onClick={(e) => {
+        if (!onActivate) return;
+        e.stopPropagation();
+        if (e.detail !== 0) {
+          e.currentTarget.blur();
+        }
+        onActivate();
+      }}
+      onKeyDown={handleKeyDown}
     >
+      {onActivate && (
+        <title>
+          {`Click to summon a traveler toward the ${side === 'left' ? 'east' : 'west'} pagoda`}
+        </title>
+      )}
       <defs>
         <linearGradient id={`roofGold-${side}`} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#FCE18B" />
@@ -116,7 +159,7 @@ const PagodaTower: React.FC<PagodaTowerProps> = ({ side }) => {
                     L ${cx - bodyWidth * 0.22} ${bodyTop + 20}
                     Q ${cx} ${bodyTop + 6}, ${cx + bodyWidth * 0.22} ${bodyTop + 20}
                     L ${cx + bodyWidth * 0.22} ${bodyBottom} Z`}
-                className="pagoda-window pagoda-ink-thin"
+                className="pagoda-window pagoda-door-arch pagoda-ink-thin"
               />
             ) : (
               <path
@@ -640,27 +683,182 @@ const SumiMountains: React.FC = () => (
       d="M 0 240 L 0 165 Q 140 85, 290 135 Q 430 45, 595 128 Q 730 70, 880 120 Q 1050 38, 1215 118 Q 1340 80, 1440 138 L 1440 240 Z"
       fill="url(#sumiPeakFar)"
     />
-    {/* Closer sumi-e ink ridge & brush edge */}
+    {/* Closer sumi-e ink ridge */}
     <path
       d="M 0 240 L 0 192 Q 185 118, 355 174 Q 515 112, 690 176 Q 890 108, 1085 172 Q 1275 114, 1440 178 L 1440 240 Z"
       fill="url(#sumiPeakNear)"
     />
-    <path
-      d="M 42 184 Q 185 118, 355 174 M 485 138 Q 575 122, 685 174 M 845 142 Q 975 108, 1110 170 M 1205 145 Q 1320 120, 1425 172"
-      stroke="currentColor"
-      strokeOpacity="0.18"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
   </svg>
 );
 
+const CROSSING_DURATION_MS = 6400;
+const FRAME_INTERVAL_MS = 155;
+const MAX_ACTIVE_TRAVELERS = 6;
+
+interface TravelerInstance {
+  id: number;
+  kind: TravelerKind;
+  direction: 'ltr' | 'rtl';
+  startTime: number;
+  arrivedLit: boolean;
+}
+
 export const PagodaScenery: React.FC = () => {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const leftPagodaRef = useRef<HTMLDivElement | null>(null);
+  const rightPagodaRef = useRef<HTMLDivElement | null>(null);
+  const bridgeRef = useRef<HTMLDivElement | null>(null);
+
+  const walkersRef = useRef<TravelerInstance[]>([]);
+  const nextTravelerId = useRef(1);
+  const nextKindIdx = useRef(0);
+  const rafRef = useRef<number | null>(null);
+  const doorTimersRef = useRef<{ left?: number; right?: number }>({});
+
+  const [renderedTravelers, setRenderedTravelers] = useState<ActiveTraveler[]>([]);
+  const [litDoor, setLitDoor] = useState<{ left: boolean; right: boolean }>({
+    left: false,
+    right: false,
+  });
+
+  const pulseDoor = useCallback((side: 'left' | 'right', durationMs = 950) => {
+    const existing = doorTimersRef.current[side];
+    if (existing !== undefined) {
+      window.clearTimeout(existing);
+    }
+    setLitDoor((prev) => ({ ...prev, [side]: true }));
+    doorTimersRef.current[side] = window.setTimeout(() => {
+      setLitDoor((prev) => ({ ...prev, [side]: false }));
+      doorTimersRef.current[side] = undefined;
+    }, durationMs);
+  }, []);
+
+  const tickWalkers = useCallback(function step(now: number) {
+    const stageEl = stageRef.current;
+    const leftEl = leftPagodaRef.current;
+    const rightEl = rightPagodaRef.current;
+    const bridgeEl = bridgeRef.current;
+
+    if (!stageEl || !leftEl || !rightEl || !bridgeEl) {
+      rafRef.current = null;
+      return;
+    }
+
+    const stageRect = stageEl.getBoundingClientRect();
+    const leftRect = leftEl.getBoundingClientRect();
+    const rightRect = rightEl.getBoundingClientRect();
+    const bridgeRect = bridgeEl.getBoundingClientRect();
+
+    const leftDoorX = leftRect.left - stageRect.left + leftRect.width * 0.56;
+    const rightDoorX = rightRect.left - stageRect.left + rightRect.width * 0.44;
+    const groundY = 14;
+    const bridgeStart = bridgeRect.left - stageRect.left + bridgeRect.width * 0.165;
+    const bridgeEnd = bridgeRect.left - stageRect.left + bridgeRect.width * 0.835;
+
+    const remaining: TravelerInstance[] = [];
+    const nextRendered: ActiveTraveler[] = [];
+
+    for (const w of walkersRef.current) {
+      const elapsed = now - w.startTime;
+      const t = elapsed / CROSSING_DURATION_MS;
+      if (t >= 1) {
+        continue;
+      }
+      remaining.push(w);
+
+      if (t >= 0.91 && !w.arrivedLit) {
+        w.arrivedLit = true;
+        pulseDoor(w.direction === 'ltr' ? 'right' : 'left', 800);
+      }
+
+      const x =
+        w.direction === 'ltr'
+          ? leftDoorX + (rightDoorX - leftDoorX) * t
+          : rightDoorX + (leftDoorX - rightDoorX) * t;
+
+      let yFromBottom = groundY;
+      if (x >= bridgeStart && x <= bridgeEnd && bridgeEnd > bridgeStart) {
+        const b = (x - bridgeStart) / (bridgeEnd - bridgeStart);
+        // Matches MoonBridgeAndClouds handrail deck arch (y = 152 rising to y = 61 on 185 viewBox)
+        const archShape = Math.max(0, 1 - Math.pow(Math.abs(b * 2 - 1), 1.45));
+        const deckSvgY = 154 - 93 * archShape;
+        const deckPxAboveBottom = ((185 - deckSvgY) / 185) * bridgeRect.height - 2;
+        yFromBottom = Math.max(groundY, deckPxAboveBottom);
+      }
+
+      const fadeIn = Math.min(1, t / 0.065);
+      const fadeOut = Math.min(1, (1 - t) / 0.065);
+      const opacity = Math.min(fadeIn, fadeOut);
+      const scale = 0.88 + 0.12 * Math.min(fadeIn, fadeOut);
+      const frame = (Math.floor(elapsed / FRAME_INTERVAL_MS) % 4) as 0 | 1 | 2 | 3;
+
+      nextRendered.push({
+        id: w.id,
+        kind: w.kind,
+        direction: w.direction,
+        x,
+        yFromBottom,
+        frame,
+        opacity,
+        scale,
+      });
+    }
+
+    walkersRef.current = remaining;
+    setRenderedTravelers(nextRendered);
+
+    if (remaining.length > 0) {
+      rafRef.current = window.requestAnimationFrame(step);
+    } else {
+      rafRef.current = null;
+    }
+  }, [pulseDoor]);
+
+  useEffect(() => {
+    const timers = doorTimersRef.current;
+    return () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+      }
+      if (timers.left !== undefined) window.clearTimeout(timers.left);
+      if (timers.right !== undefined) window.clearTimeout(timers.right);
+    };
+  }, []);
+
+  const handlePagodaClick = useCallback(
+    (side: 'left' | 'right') => {
+      const reducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      pulseDoor(side, 950);
+      if (reducedMotion) return;
+
+      const kind: TravelerKind = nextKindIdx.current % 2 === 0 ? 'man' : 'woman';
+      nextKindIdx.current += 1;
+
+      const walker: TravelerInstance = {
+        id: nextTravelerId.current++,
+        kind,
+        direction: side === 'left' ? 'ltr' : 'rtl',
+        startTime: performance.now(),
+        arrivedLit: false,
+      };
+
+      walkersRef.current = [...walkersRef.current.slice(-(MAX_ACTIVE_TRAVELERS - 1)), walker];
+      if (rafRef.current === null) {
+        rafRef.current = window.requestAnimationFrame(tickWalkers);
+      }
+    },
+    [pulseDoor, tickWalkers]
+  );
+
   return (
-    <div className="pagoda-stage-3d">
+    <div ref={stageRef} className="pagoda-stage-3d">
       <div className="scenery-plane plane-ink-mountains" aria-hidden="true">
         <SumiMountains />
       </div>
+
+      <DistantArchitecture />
 
       <div className="scenery-plane plane-blossom-left">
         <BlossomBranch side="left" />
@@ -669,14 +867,24 @@ export const PagodaScenery: React.FC = () => {
         <BlossomBranch side="right" />
       </div>
 
-      <div className="scenery-plane plane-pagoda-left" aria-hidden="true">
-        <PagodaTower side="left" />
+      <CourtyardTravelers travelers={renderedTravelers} />
+
+      <div ref={leftPagodaRef} className="scenery-plane plane-pagoda-left">
+        <PagodaTower
+          side="left"
+          isDoorLit={litDoor.left}
+          onActivate={() => handlePagodaClick('left')}
+        />
       </div>
-      <div className="scenery-plane plane-pagoda-right" aria-hidden="true">
-        <PagodaTower side="right" />
+      <div ref={rightPagodaRef} className="scenery-plane plane-pagoda-right">
+        <PagodaTower
+          side="right"
+          isDoorLit={litDoor.right}
+          onActivate={() => handlePagodaClick('right')}
+        />
       </div>
 
-      <div className="scenery-plane plane-bridge" aria-hidden="true">
+      <div ref={bridgeRef} className="scenery-plane plane-bridge" aria-hidden="true">
         <MoonBridgeAndClouds />
       </div>
     </div>

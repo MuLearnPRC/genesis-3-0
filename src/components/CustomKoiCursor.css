@@ -234,3 +234,27 @@
     }
   }
 }
+
+/* Flowing Chinese Calligraphy Trail Left Behind Moving Koi Cursor */
+.koi-trail-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.koi-trail-glyph {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  color: rgba(245, 201, 94, 0.72);
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform, opacity;
+}

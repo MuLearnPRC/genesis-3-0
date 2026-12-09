@@ -468,6 +468,39 @@ const SwimKoiArt: React.FC<{ direction: 'up' | 'down' }> = ({ direction }) => (
   </svg>
 );
 
+const TRAIL_KANJI = [
+  '創',
+  '新',
+  '火',
+  '燈',
+  '夢',
+  '想',
+  '道',
+  '途',
+  '勇',
+  '氣',
+  '光',
+  '明',
+  '智',
+  '慧',
+  '起',
+  '點',
+] as const;
+
+const TRAIL_POOL_SIZE = 28;
+const TRAIL_SPAWN_DISTANCE_PX = 22;
+const TRAIL_LIFETIME_MS = 760;
+
+interface TrailGlyphState {
+  active: boolean;
+  x0: number;
+  y0: number;
+  vx: number;
+  vy: number;
+  rot: number;
+  bornAt: number;
+}
+
 export const CustomKoiCursor: React.FC = () => {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -490,6 +523,24 @@ export const CustomKoiCursor: React.FC = () => {
   const targetRef = useRef<EventTarget | null>(null);
   const stateRef = useRef<KoiCursorState>('default');
   const scrollDirRef = useRef<'idle' | 'up' | 'down'>('idle');
+  const trailSpanRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const trailStateRef = useRef<TrailGlyphState[]>(
+    Array.from({ length: TRAIL_POOL_SIZE }, () => ({
+      active: false,
+      x0: 0,
+      y0: 0,
+      vx: 0,
+      vy: 0,
+      rot: 0,
+      bornAt: 0,
+    }))
+  );
+  const trailMetaRef = useRef({
+    lastX: -100,
+    lastY: -100,
+    slotIdx: 0,
+    kanjiIdx: 0,
+  });
 
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -617,6 +668,30 @@ export const CustomKoiCursor: React.FC = () => {
         }
       }
 
+      // Animate fading Chinese calligraphy trail characters behind cursor
+      if (!document.hidden && !prefersReduced) {
+        const states = trailStateRef.current;
+        const spans = trailSpanRefs.current;
+        for (let i = 0; i < TRAIL_POOL_SIZE; i++) {
+          const item = states[i];
+          if (!item.active) continue;
+          const span = spans[i];
+          if (!span) continue;
+          const progress = (now - item.bornAt) / TRAIL_LIFETIME_MS;
+          if (progress >= 1) {
+            item.active = false;
+            span.style.opacity = '0';
+          } else {
+            const alpha = Math.pow(1 - progress, 1.45) * 0.76;
+            const scale = 1 - progress * 0.28;
+            const px = item.x0 + item.vx * progress;
+            const py = item.y0 + item.vy * progress;
+            span.style.opacity = alpha.toFixed(3);
+            span.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${item.rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+          }
+        }
+      }
+
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -630,6 +705,8 @@ export const CustomKoiCursor: React.FC = () => {
 
       if (!swimRef.current.hasMoved) {
         posRef.current = { x, y, prevX: x, prevY: y };
+        trailMetaRef.current.lastX = x;
+        trailMetaRef.current.lastY = y;
         swimRef.current.hasMoved = true;
         // Snap DOM position immediately BEFORE showing so cursor never flashes at (0,0)
         if (nodeRef.current) {
@@ -651,6 +728,40 @@ export const CustomKoiCursor: React.FC = () => {
         posRef.current.prevY = posRef.current.y;
         posRef.current.x = x;
         posRef.current.y = y;
+
+        // Emit Chinese character trail when pointer advances smoothly along canvas
+        if (!prefersReduced) {
+          const meta = trailMetaRef.current;
+          const tdx = x - meta.lastX;
+          const tdy = y - meta.lastY;
+          const dist = Math.hypot(tdx, tdy);
+          if (dist >= TRAIL_SPAWN_DISTANCE_PX) {
+            const ux = tdx / dist;
+            const uy = tdy / dist;
+            const slot = meta.slotIdx % TRAIL_POOL_SIZE;
+            meta.slotIdx += 1;
+            const kanji = TRAIL_KANJI[meta.kanjiIdx % TRAIL_KANJI.length];
+            meta.kanjiIdx += 1;
+
+            const sway = (meta.kanjiIdx % 2 === 0 ? 1 : -1) * 7;
+            const item = trailStateRef.current[slot];
+            item.active = true;
+            item.x0 = x - ux * 16 + -uy * sway;
+            item.y0 = y - uy * 16 + ux * sway;
+            item.vx = -ux * 10 + -uy * (sway * 0.8);
+            item.vy = -uy * 10 + 9;
+            item.rot = clamp((Math.atan2(dy, dx) * 180) / Math.PI * 0.12, -14, 14);
+            item.bornAt = performance.now();
+
+            const span = trailSpanRefs.current[slot];
+            if (span) {
+              span.textContent = kanji;
+            }
+
+            meta.lastX = x;
+            meta.lastY = y;
+          }
+        }
       }
 
       targetRef.current = e.target;
@@ -729,12 +840,25 @@ export const CustomKoiCursor: React.FC = () => {
     cursorState !== 'loading';
 
   return (
-    <div
-      ref={nodeRef}
-      className={`koi-cursor koi-state-${cursorState} ${isVerticalSwim ? `koi-swim-vertical koi-swim-${scrollDir}` : ''} ${visible ? 'is-visible' : ''}`}
-      aria-hidden="true"
-    >
-      <div ref={bodyRotRef} className="koi-swim-pivot">
+    <>
+      <div className="koi-trail-layer" aria-hidden="true">
+        {Array.from({ length: TRAIL_POOL_SIZE }, (_, idx) => (
+          <span
+            key={idx}
+            ref={(el) => {
+              trailSpanRefs.current[idx] = el;
+            }}
+            className="koi-trail-glyph"
+          />
+        ))}
+      </div>
+
+      <div
+        ref={nodeRef}
+        className={`koi-cursor koi-state-${cursorState} ${isVerticalSwim ? `koi-swim-vertical koi-swim-${scrollDir}` : ''} ${visible ? 'is-visible' : ''}`}
+        aria-hidden="true"
+      >
+        <div ref={bodyRotRef} className="koi-swim-pivot">
         {isVerticalSwim && <SwimKoiArt direction={scrollDir} />}
 
         {!isVerticalSwim &&
@@ -804,5 +928,6 @@ export const CustomKoiCursor: React.FC = () => {
         )}
       </div>
     </div>
+    </>
   );
 };

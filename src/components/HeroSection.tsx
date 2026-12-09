@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Trophy } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { HangingLanterns } from './HangingLanterns';
@@ -25,13 +25,29 @@ function getCountdownParts() {
 
 export const HeroSection: React.FC = () => {
   const [countdown, setCountdown] = useState(getCountdownParts);
+  const [titleSketchKey, setTitleSketchKey] = useState(0);
+  const [isHoldingTitle, setIsHoldingTitle] = useState(false);
+  const holdTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       setCountdown(getCountdownParts());
     }, 1000);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+      if (holdTimerRef.current !== null) {
+        window.clearTimeout(holdTimerRef.current);
+      }
+    };
   }, []);
+
+  const clearHold = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    setIsHoldingTitle(false);
+  };
 
   const pad = (val: number) => String(val).padStart(2, '0');
 
@@ -60,15 +76,41 @@ export const HeroSection: React.FC = () => {
           <div className="hero-starburst-left" aria-hidden="true">
             <StarburstMotif size={74} />
           </div>
-          <h1 className="hero-title-serif">
+          <h1
+            className={`hero-title-serif${isHoldingTitle ? ' is-sketching' : ''}`}
+            onPointerDown={(e) => {
+              if (e.button !== 0 && e.pointerType === 'mouse') return;
+              clearHold();
+              holdTimerRef.current = window.setTimeout(() => {
+                holdTimerRef.current = null;
+                setTitleSketchKey((k) => k + 1);
+                setIsHoldingTitle(true);
+              }, 1000);
+            }}
+            onPointerUp={clearHold}
+            onPointerLeave={clearHold}
+            onPointerCancel={clearHold}
+          >
             <span className="hero-title-word" data-intro-target="genesis">
-              {EVENT_CONFIG.name}
+              <span className="hero-title-rest">{EVENT_CONFIG.name}</span>
+              {isHoldingTitle && (
+                <span key={`g-${titleSketchKey}`} className="hero-title-fx" aria-hidden="true">
+                  <span className="hero-title-outline">{EVENT_CONFIG.name}</span>
+                  <span className="hero-title-fill">{EVENT_CONFIG.name}</span>
+                </span>
+              )}
             </span>{' '}
             <span
               className="hero-title-numeral hero-title-word"
               data-intro-target="edition"
             >
-              {EVENT_CONFIG.edition}
+              <span className="hero-title-rest">{EVENT_CONFIG.edition}</span>
+              {isHoldingTitle && (
+                <span key={`e-${titleSketchKey}`} className="hero-title-fx" aria-hidden="true">
+                  <span className="hero-title-outline">{EVENT_CONFIG.edition}</span>
+                  <span className="hero-title-fill">{EVENT_CONFIG.edition}</span>
+                </span>
+              )}
             </span>
           </h1>
           <p className="hero-hackathon-subtitle">
