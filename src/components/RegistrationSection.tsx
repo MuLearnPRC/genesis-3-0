@@ -122,7 +122,7 @@ export const RegistrationSection: React.FC = () => {
           {REG_RULES.map((rule) => (
             <article key={rule.title} className="reg-rule-card ornate-frame">
               <div className="reg-rule-icon-wrap">
-                <OctagonFrameMotif size={52} className="reg-rule-octagon" />
+                <OctagonFrameMotif size={44} className="reg-rule-octagon" />
                 <span className="reg-rule-icon">{renderIcon(rule.icon)}</span>
               </div>
               <div className="reg-rule-copy">
