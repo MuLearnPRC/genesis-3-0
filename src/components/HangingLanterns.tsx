@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ProceduralCanvas } from './ProceduralCanvas';
 import './HangingLanterns.css';
 
 type LanternSilhouette = 'cylindrical' | 'round' | 'accordion';
@@ -13,6 +14,12 @@ interface LanternConfig {
   initialMode: 'amber' | 'crimson';
 }
 
+const LANTERN_DIMENSIONS: Record<LanternConfig['size'], { w: number; h: number }> = {
+  sm: { w: 40, h: 64 },
+  md: { w: 46, h: 73 },
+  lg: { w: 52, h: 82 },
+};
+
 /* Paired 3 left + 3 right hanging down from the canopy with an inner lantern framing each side */
 const LANTERNS: LanternConfig[] = [
   { id: 'l1', side: 'left', shape: 'cylindrical', size: 'sm', cordHeight: 62, label: 'East Outer Cylindrical Lantern', initialMode: 'amber' },
@@ -22,6 +29,156 @@ const LANTERNS: LanternConfig[] = [
   { id: 'l5', side: 'right', shape: 'accordion', size: 'lg', cordHeight: 112, label: 'West Accordion Lantern', initialMode: 'amber' },
   { id: 'l6', side: 'right', shape: 'round', size: 'sm', cordHeight: 60, label: 'West Outer Ribbed Blossom Lantern', initialMode: 'crimson' },
 ];
+
+function drawLanternCanvas(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  shape: LanternSilhouette,
+  mode: 'amber' | 'crimson',
+  time: number,
+  pulse: number,
+  phaseOffset: number
+) {
+  ctx.save();
+  ctx.scale(w / 64, h / 102);
+
+  const isAmber = mode === 'amber';
+  const flicker = 0.85 + 0.15 * Math.sin(time * 4.8 + phaseOffset) + pulse * 0.25;
+  const tasselSway = Math.sin(time * 2.1 + phaseOffset) * 3.5;
+
+  const bodyFill = isAmber ? '#c4251c' : '#981512';
+  const coreInner = isAmber ? '#ffe8a3' : '#ff8ca0';
+  const coreOuter = isAmber ? 'rgba(255, 158, 44, 0)' : 'rgba(255, 46, 76, 0)';
+  const coreMid = isAmber ? 'rgba(255, 190, 92, 0.88)' : 'rgba(255, 59, 87, 0.9)';
+
+  // Outer ambient aura
+  const aura = ctx.createRadialGradient(32, 39, 4, 32, 39, 30);
+  aura.addColorStop(0, isAmber ? `rgba(255, 168, 52, ${0.42 * flicker})` : `rgba(255, 46, 76, ${0.42 * flicker})`);
+  aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = aura;
+  ctx.fillRect(0, 0, 64, 102);
+
+  // Gold top cap
+  const drawCap = (y: number, capW: number, capH: number) => {
+    const grad = ctx.createLinearGradient(32 - capW / 2, y, 32 + capW / 2, y);
+    grad.addColorStop(0, '#9e6210');
+    grad.addColorStop(0.5, '#fce18b');
+    grad.addColorStop(1, '#9e6210');
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = '#e4a832';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.roundRect(32 - capW / 2, y, capW, capH, 2.5);
+    ctx.fill();
+    ctx.stroke();
+  };
+
+  // Silk lantern silhouette by shape
+  ctx.beginPath();
+  if (shape === 'cylindrical') {
+    ctx.moveTo(15, 14);
+    ctx.quadraticCurveTo(32, 12, 49, 14);
+    ctx.bezierCurveTo(52, 29, 52, 45, 49, 60);
+    ctx.quadraticCurveTo(32, 62, 15, 60);
+    ctx.bezierCurveTo(12, 45, 12, 29, 15, 14);
+  } else if (shape === 'accordion') {
+    ctx.moveTo(14, 14);
+    ctx.quadraticCurveTo(32, 12, 50, 14);
+    ctx.bezierCurveTo(54, 28, 54, 48, 50, 62);
+    ctx.quadraticCurveTo(32, 64, 14, 62);
+    ctx.bezierCurveTo(10, 48, 10, 28, 14, 14);
+  } else {
+    ctx.moveTo(16, 15);
+    ctx.quadraticCurveTo(32, 13, 48, 15);
+    ctx.bezierCurveTo(60, 27, 60, 51, 48, 63);
+    ctx.quadraticCurveTo(32, 65, 16, 63);
+    ctx.bezierCurveTo(4, 51, 4, 27, 16, 15);
+  }
+  ctx.closePath();
+
+  const bodyGrad = ctx.createRadialGradient(32, 37, 3, 32, 37, 26);
+  bodyGrad.addColorStop(0, isAmber ? '#df3526' : '#bd1e24');
+  bodyGrad.addColorStop(1, bodyFill);
+  ctx.fillStyle = bodyGrad;
+  ctx.fill();
+  ctx.strokeStyle = '#e4a832';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Procedural ribs
+  ctx.strokeStyle = 'rgba(24, 16, 16, 0.54)';
+  ctx.lineWidth = 1.25;
+  ctx.lineCap = 'round';
+  if (shape === 'cylindrical') {
+    [23, 41].forEach((rx) => {
+      const curve = rx < 32 ? -3 : 3;
+      ctx.beginPath();
+      ctx.moveTo(rx, 15);
+      ctx.quadraticCurveTo(rx + curve, 37, rx, 59);
+      ctx.stroke();
+    });
+  } else if (shape === 'accordion') {
+    for (let y = 21; y <= 53; y += 8) {
+      ctx.beginPath();
+      ctx.moveTo(13, y);
+      ctx.quadraticCurveTo(32, y + 2.2, 51, y);
+      ctx.stroke();
+    }
+  } else {
+    [-1, 0, 1].forEach((dir) => {
+      ctx.beginPath();
+      ctx.moveTo(32 + dir * 11, 15);
+      ctx.bezierCurveTo(32 + dir * 17, 29, 32 + dir * 17, 49, 32 + dir * 11, 63);
+      ctx.stroke();
+    });
+  }
+
+  // Animated glowing flame core
+  const coreGrad = ctx.createRadialGradient(32, 38, 1, 32, 38, 15 * flicker);
+  coreGrad.addColorStop(0, coreInner);
+  coreGrad.addColorStop(0.55, coreMid);
+  coreGrad.addColorStop(1, coreOuter);
+  ctx.fillStyle = coreGrad;
+  ctx.beginPath();
+  ctx.ellipse(32, 38, 11 * Math.min(1.2, flicker), 15 * Math.min(1.2, flicker), 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Top & bottom caps
+  drawCap(7, 26, 5.5);
+  if (shape === 'round') {
+    ctx.fillStyle = '#2a1b1c';
+    ctx.strokeStyle = '#e4a832';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.roundRect(17, 11.5, 30, 4.5, 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.roundRect(19, 62, 26, 4.5, 2);
+    ctx.fill();
+    ctx.stroke();
+  } else {
+    drawCap(shape === 'accordion' ? 62 : 60, 26, 5.5);
+  }
+
+  // Swaying bottom tassel cord & bead
+  const tasselTop = shape === 'round' ? 66.5 : 67;
+  ctx.strokeStyle = isAmber ? '#ff9e2c' : '#ff405e';
+  ctx.lineWidth = 1.9;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(32, tasselTop);
+  ctx.quadraticCurveTo(32 + tasselSway * 0.45, tasselTop + 13, 32 + tasselSway, tasselTop + 26);
+  ctx.stroke();
+
+  ctx.fillStyle = '#fce18b';
+  ctx.beginPath();
+  ctx.arc(32 + tasselSway * 0.2, tasselTop + 4, 2.3, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
 
 export const HangingLanterns: React.FC = () => {
   const [modes, setModes] = useState<Record<string, 'amber' | 'crimson'>>(() =>
@@ -35,87 +192,12 @@ export const HangingLanterns: React.FC = () => {
     }));
   };
 
-  const renderLanternBody = (shape: LanternSilhouette) => {
-    if (shape === 'cylindrical') {
-      return (
-        <>
-          <path
-            d="M 19 6 Q 32 4, 45 6 Q 46 9, 45 12 Q 32 13, 19 12 Q 18 9, 19 6 Z"
-            fill="#E4A832"
-            className="lantern-ink-stroke"
-          />
-          <path
-            d="M 15 13 Q 32 11, 49 13 C 52 28, 52 44, 49 59 Q 32 61, 15 59 C 12 44, 12 28, 15 13 Z"
-            className="lantern-body lantern-ink-stroke"
-          />
-          <path d="M 24 14 Q 21 36, 24 58" className="lantern-brush-rib" strokeLinecap="round" />
-          <path d="M 40 14 Q 43 36, 40 58" className="lantern-brush-rib" strokeLinecap="round" />
-          <rect x="24" y="22" width="16" height="28" rx="7" className="lantern-core" />
-          <path
-            d="M 19 59 Q 32 58, 45 59 Q 46 62, 45 65 Q 32 66, 19 65 Q 18 62, 19 59 Z"
-            fill="#E4A832"
-            className="lantern-ink-stroke"
-          />
-        </>
-      );
-    }
-    if (shape === 'accordion') {
-      return (
-        <>
-          <path
-            d="M 20 6 Q 32 4, 44 6 Q 45 9, 44 12 Q 32 13, 20 12 Q 19 9, 20 6 Z"
-            fill="#E4A832"
-            className="lantern-ink-stroke"
-          />
-          <path
-            d="M 14 13 Q 32 11, 50 13 C 54 27, 54 47, 50 61 Q 32 63, 14 61 C 10 47, 10 27, 14 13 Z"
-            className="lantern-body lantern-ink-stroke"
-          />
-          {[21, 29, 37, 45, 53].map((y) => (
-            <path
-              key={y}
-              d={`M 13 ${y} Q 32 ${y + 2}, 51 ${y}`}
-              className="lantern-brush-rib"
-              strokeLinecap="round"
-              fill="none"
-            />
-          ))}
-          <ellipse cx="32" cy="37" rx="10" ry="14" className="lantern-core" />
-          <path
-            d="M 20 61 Q 32 60, 44 61 Q 45 64, 44 66 Q 32 67, 20 66 Q 19 64, 20 61 Z"
-            fill="#E4A832"
-            className="lantern-ink-stroke"
-          />
-        </>
-      );
-    }
-    return (
-      <>
-        <path
-          d="M 20 4 Q 32 2.5, 44 4 Q 45 7, 44 10 Q 32 11, 20 10 Q 19 7, 20 4 Z"
-          fill="#E4A832"
-          className="lantern-ink-stroke"
-        />
-        <rect x="16" y="10" width="32" height="5" rx="2" fill="#2A1B1C" stroke="#E4A832" strokeWidth="1.2" />
-        <path
-          d="M 16 15 Q 32 13, 48 15 C 60 27, 60 51, 48 63 Q 32 65, 16 63 C 4 51, 4 27, 16 15 Z"
-          className="lantern-body lantern-ink-stroke"
-        />
-        <path
-          d="M 21 16 C 15 30, 15 49, 21 62 M 43 16 C 49 30, 49 49, 43 62 M 32 15 Q 31 39, 32 63"
-          className="lantern-brush-rib"
-          strokeLinecap="round"
-          fill="none"
-        />
-        <ellipse cx="32" cy="39" rx="11" ry="15" className="lantern-core" />
-        <rect x="18" y="62" width="28" height="5" rx="2" fill="#2A1B1C" stroke="#E4A832" strokeWidth="1.2" />
-      </>
-    );
-  };
-
   const renderGroup = (side: 'left' | 'right') =>
     LANTERNS.filter((l) => l.side === side).map((lantern, idx) => {
       const mode = modes[lantern.id];
+      const dims = LANTERN_DIMENSIONS[lantern.size];
+      const phaseOffset = idx * 1.4 + (side === 'right' ? 2.1 : 0);
+
       return (
         <button
           key={lantern.id}
@@ -128,33 +210,25 @@ export const HangingLanterns: React.FC = () => {
             } as React.CSSProperties
           }
           onClick={() => toggleLantern(lantern.id)}
-          aria-label={`${lantern.label} (${mode} LED, click to switch color)`}
-          title="Click to switch lantern LED filament"
+          aria-pressed={mode === 'crimson'}
+          aria-label={`${lantern.label} — click to toggle lantern glow`}
         >
           <span className="lantern-cord" aria-hidden="true" />
-          <svg viewBox="0 0 64 102" className="lantern-svg" fill="none" aria-hidden="true">
-            {renderLanternBody(lantern.shape)}
-            <rect
-              x="27"
-              y="68"
-              width="10"
-              height="10"
-              rx="2"
-              transform="rotate(45 32 73)"
-              stroke="#E4A832"
-              strokeWidth="1.5"
-              fill="#981610"
-            />
-            <path d="M 28 80 Q 26 88, 27 96" stroke="#E4A832" strokeWidth="1.6" strokeLinecap="round" />
-            <path d="M 32 80 Q 31.5 90, 32 99" stroke="#C42018" strokeWidth="1.9" strokeLinecap="round" />
-            <path d="M 36 80 Q 38 88, 37 96" stroke="#E4A832" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
+          <ProceduralCanvas
+            width={dims.w}
+            height={dims.h}
+            className="lantern-canvas"
+            interactive
+            draw={(ctx, w, h, { time, pulse }) =>
+              drawLanternCanvas(ctx, w, h, lantern.shape, mode, time, pulse, phaseOffset)
+            }
+          />
         </button>
       );
     });
 
   return (
-    <div className="lantern-canopy" aria-label="Interactive hanging hall lanterns">
+    <div className="lantern-canopy">
       <div className="lantern-cable" aria-hidden="true" />
       <div className="lantern-wings">
         <div className="lantern-wing lantern-wing-left">{renderGroup('left')}</div>

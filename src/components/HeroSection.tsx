@@ -141,7 +141,7 @@ export const HeroSection: React.FC = () => {
               <div className="status-headline-block">
                 <h2 className="status-live-title">REGISTRATION LIVE</h2>
                 <p className="countdown-target mono-data">
-                  Kickoff · 06 Feb 2027
+                  {EVENT_CONFIG.kickoffLabel}
                 </p>
               </div>
 

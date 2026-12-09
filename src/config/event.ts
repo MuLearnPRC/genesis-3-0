@@ -8,8 +8,9 @@ export const EVENT_CONFIG = {
   organizers: 'μLearn PRC & HYVE',
   venueName: 'Providence College of Engineering',
   venueCity: 'Chengannur, Kerala',
-  kickoffIso: '2027-02-06T09:00:00+05:30',
-  eventDatesLabel: 'Feb 6 to 7, 2027 · 24-Hour Offline',
+  kickoffIso: '2027-01-29T14:00:00+05:30',
+  kickoffLabel: 'Kickoff · 29 Jan 2027',
+  eventDatesLabel: 'Jan 29, 2027 · 24-Hour Offline',
   makemypassUrl: 'https://makemypass.com/event/genesis-3-0',
   instagramUrl: 'https://www.instagram.com/mulearn.prc',
   instagramHandle: '@mulearn_prc',
@@ -21,6 +22,6 @@ export const EVENT_CONFIG = {
   importantDates: {
     opens: '20 DEC 2026',
     closes: '28 JAN 2027',
-    hackathon: '06 to 07 FEB 2027',
+    hackathon: '29 JAN 2027',
   },
 } as const;

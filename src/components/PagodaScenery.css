@@ -31,7 +31,7 @@
   pointer-events: none;
 }
 
-.sumi-mountains-svg {
+.sumi-mountains-canvas {
   width: 100%;
   height: 100%;
   display: block;
@@ -52,7 +52,7 @@
   transform-origin: center bottom;
 }
 
-.distant-house-svg {
+.distant-house-canvas {
   width: 100%;
   height: auto;
   display: block;
@@ -103,151 +103,19 @@
   overflow: visible;
 }
 
-.blossom-svg {
-  overflow: visible;
-}
-
-.blossom-right {
-  transform: scaleX(-1);
-}
-
-.blossom-wood-hit,
-.blossom-leaf-hit,
-.blossom-flower-hit {
+.blossom-canvas-wrap {
   pointer-events: auto;
   cursor: pointer;
 }
 
-.blossom-ink-bark {
-  fill: #4f251e;
-  stroke: rgba(248, 210, 106, 0.45);
-  stroke-width: 1.1;
-  stroke-linejoin: round;
+.blossom-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.blossom-bark-highlight {
-  stroke: rgba(248, 210, 106, 0.3);
-  stroke-width: 1.6;
-  fill: none;
-}
-
-.blossom-petal-ink {
-  stroke: #7a241e;
-  stroke-width: 0.75;
-}
-
-.bridge-ink-rail {
-  stroke: rgba(248, 210, 106, 0.52);
-}
-
-.bridge-cloud-stroke {
-  stroke: #df9f2b;
-}
-
-.blossom-leaf-blade {
-  fill: #34a67d;
-  stroke: #1b654c;
-  stroke-width: 1.1;
-  transition:
-    fill 180ms var(--ease-out),
-    transform 180ms var(--ease-out);
-}
-
-.blossom-leaf-vein {
-  stroke: #154d39;
-  stroke-width: 1;
-  fill: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .blossom-leaf-hit:hover .blossom-leaf-blade {
-    fill: #5eb59f;
-  }
-
-  .blossom-flower-hit:hover .blossom-petals-group {
-    filter: brightness(1.08);
-  }
-}
-
-.blossom-bud {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0.4);
-  transition:
-    opacity 220ms var(--ease-out),
-    transform 240ms var(--ease-out);
-}
-
-.blossom-petals-group {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition:
-    opacity 380ms var(--ease-out),
-    transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.blossom-flower-hit.is-shed .blossom-petals-group {
-  opacity: 0;
-  transform: scale(0.25);
-  pointer-events: none;
-}
-
-.blossom-flower-hit.is-shed .blossom-bud {
-  opacity: 0.92;
-  transform: scale(1);
-}
-
-.blossom-branch-rustle {
-  transform-box: view-box;
-  transform-origin: 0 28px;
-  animation: branch-rustle 440ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes branch-rustle {
-  0% {
-    transform: rotate(0deg);
-  }
-  28% {
-    transform: rotate(2.4deg);
-  }
-  62% {
-    transform: rotate(-1.5deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
-}
-
-.falling-petal-wrap {
-  pointer-events: none;
-}
-
-.falling-petal {
-  pointer-events: none;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: petal-fall var(--petal-dur, 1700ms) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-}
-
-@keyframes petal-fall {
-  0% {
-    opacity: 0.98;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
-  30% {
-    opacity: 0.95;
-    transform: translate3d(calc(var(--petal-dx, 18px) * 0.4), calc(var(--petal-dy, 200px) * 0.28), 0)
-      rotate(calc(var(--petal-rot, 180deg) * 0.35)) scale(0.98);
-  }
-  75% {
-    opacity: 0.55;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--petal-dx, 24px), var(--petal-dy, 220px), 0)
-      rotate(var(--petal-rot, 240deg)) scale(0.72);
-  }
+.blossom-right {
+  transform: scaleX(-1);
 }
 
 /* Twin Multi-Tiered Pagodas Flanking Left & Right Margins */
@@ -267,77 +135,41 @@
   transform-origin: right bottom;
 }
 
-.pagoda-window {
-  fill: #ffb24a;
-  filter: drop-shadow(0 0 8px rgba(255, 158, 44, 0.85));
-  transition: fill 280ms var(--ease-out);
-}
-
-.pagoda-ink-outline {
-  stroke: rgba(248, 210, 106, 0.62);
-  stroke-width: 1.7;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.pagoda-ink-thin {
-  stroke: rgba(248, 210, 106, 0.62);
-  stroke-width: 1.2;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.pagoda-ink-stroke {
-  stroke: rgba(248, 210, 106, 0.62);
-}
-
-.pagoda-brush-ridge {
-  stroke: #f8d26a;
-  stroke-opacity: 0.75;
-  stroke-width: 2.1;
-}
-
-.pagoda-ground-brush {
-  fill: rgba(245, 201, 94, 0.35);
-}
-
-.pagoda-svg {
+.pagoda-canvas-btn {
   filter: drop-shadow(0 0 28px rgba(255, 46, 76, 0.2));
   transition: transform 240ms var(--ease-out), filter 260ms var(--ease-out);
 }
 
-.pagoda-svg[role='button'] {
+.pagoda-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pagoda-canvas-btn[role='button'] {
   pointer-events: auto;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
-.pagoda-svg[role='button']:focus {
+.pagoda-canvas-btn[role='button']:focus {
   outline: none;
 }
 
-.pagoda-svg[role='button']:focus-visible {
+.pagoda-canvas-btn[role='button']:focus-visible {
   outline: 2px solid var(--gold-bright);
   outline-offset: 4px;
   border-radius: 6px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .pagoda-svg[role='button']:hover {
+  .pagoda-canvas-btn[role='button']:hover {
     filter: drop-shadow(0 0 32px rgba(248, 210, 106, 0.32));
   }
-
-  .pagoda-svg[role='button']:hover .pagoda-door-arch {
-    fill: #ffd67a;
-  }
 }
 
-.pagoda-svg.is-door-lit .pagoda-door-arch {
-  fill: #ffea9f;
-}
-
-.pagoda-svg.is-door-lit {
+.pagoda-canvas-btn.is-door-lit {
   transform: translateY(-2px);
 }
 
@@ -350,29 +182,10 @@
   overflow: hidden;
 }
 
-.courtyard-traveler {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 50px;
-  height: 75px;
-  transform-origin: center bottom;
-  will-change: transform, opacity;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
-}
-
-.traveler-svg {
+.courtyard-travelers-canvas {
   width: 100%;
   height: 100%;
   display: block;
-  overflow: visible;
-}
-
-@media (max-width: 1120px) {
-  .courtyard-traveler {
-    width: 44px;
-    height: 66px;
-  }
 }
 
 /* Bottom Arched Moon Bridge & Sculptural Clouds in dedicated footer of hero */
@@ -385,7 +198,7 @@
   transform-origin: center bottom;
 }
 
-.moon-bridge-svg {
+.moon-bridge-canvas {
   width: 100%;
   height: auto;
   display: block;
@@ -544,9 +357,9 @@
 }
 
 /* First-load staggered settle into courtyard framing */
-:root[data-intro='hold'] .blossom-svg,
-:root[data-intro='hold'] .pagoda-svg,
-:root[data-intro='hold'] .moon-bridge-svg,
+:root[data-intro='hold'] .blossom-canvas-wrap,
+:root[data-intro='hold'] .pagoda-canvas-btn,
+:root[data-intro='hold'] .moon-bridge-canvas,
 :root[data-intro='hold'] .plane-distant-village {
   opacity: 0;
 }
@@ -571,18 +384,18 @@
   translate: 0 28px;
 }
 
-:root[data-intro='transforming'] .blossom-svg,
-:root[data-intro='settling'] .blossom-svg {
+:root[data-intro='transforming'] .blossom-canvas-wrap,
+:root[data-intro='settling'] .blossom-canvas-wrap {
   transition: opacity 480ms cubic-bezier(0.23, 1, 0.32, 1) 40ms;
 }
 
-:root[data-intro='transforming'] .pagoda-svg,
-:root[data-intro='settling'] .pagoda-svg {
+:root[data-intro='transforming'] .pagoda-canvas-btn,
+:root[data-intro='settling'] .pagoda-canvas-btn {
   transition: opacity 520ms cubic-bezier(0.23, 1, 0.32, 1) 60ms;
 }
 
-:root[data-intro='transforming'] .moon-bridge-svg,
-:root[data-intro='settling'] .moon-bridge-svg {
+:root[data-intro='transforming'] .moon-bridge-canvas,
+:root[data-intro='settling'] .moon-bridge-canvas {
   transition: opacity 540ms cubic-bezier(0.23, 1, 0.32, 1) 90ms;
 }
 

@@ -59,7 +59,7 @@ const JOURNEY_STEPS: JourneyMilestone[] = [
   {
     step: '05',
     phase: 'registration',
-    time: '31 Jan 2027',
+    time: '29 Jan 2027 (AM)',
     title: 'Shortlist Announcement',
     location: 'Email & Discord',
     note: 'Round 1 ideas are evaluated; shortlisted teams advance to the 24-hour offline hackathon at Providence.',
@@ -69,7 +69,7 @@ const JOURNEY_STEPS: JourneyMilestone[] = [
   {
     step: '06',
     phase: 'hackathon',
-    time: '06 to 07 Feb 2027',
+    time: '29 Jan 2027 · 2:00 PM',
     title: 'Offline hackathon, Lunar New Year finale',
     location: `${EVENT_CONFIG.venueName}`,
     note: 'The 24-hour offline hackathon on campus, ending with live project demos.',

@@ -85,7 +85,7 @@
   left: -4px;
   right: -4px;
   bottom: -1px;
-  height: 6px;
+  height: 4px;
   background: linear-gradient(
     90deg,
     transparent 0%,
@@ -94,10 +94,8 @@
     var(--gold-bright) 80%,
     transparent 100%
   );
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M4 7 C42 2, 118 1.5, 196 6.5 C154 10, 64 10.5, 4 7 Z' fill='%23000'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M4 7 C42 2, 118 1.5, 196 6.5 C154 10, 64 10.5, 4 7 Z' fill='%23000'/%3E%3C/svg%3E");
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
+  border-radius: 999px;
+  clip-path: polygon(0% 58%, 22% 18%, 60% 10%, 100% 54%, 76% 90%, 28% 92%);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--duration-ui) var(--ease-out);

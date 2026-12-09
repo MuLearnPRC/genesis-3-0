@@ -1,4 +1,5 @@
 import React from 'react';
+import { ProceduralCanvas } from './ProceduralCanvas';
 
 export type TravelerKind = 'man' | 'woman';
 
@@ -8,12 +9,12 @@ export interface ActiveTraveler {
   direction: 'ltr' | 'rtl';
   x: number;
   yFromBottom: number;
-  frame: 0 | 1 | 2 | 3;
+  walkPhase: number;
   opacity: number;
   scale: number;
 }
 
-interface PoseAngles {
+interface KinematicPose {
   frontLeg: number;
   backLeg: number;
   frontArm: number;
@@ -22,302 +23,522 @@ interface PoseAngles {
   hemTilt: number;
 }
 
-const WALK_POSES: readonly [PoseAngles, PoseAngles, PoseAngles, PoseAngles] = [
-  // Frame 0: wide stride, trailing heel lifted
-  { frontLeg: -18, backLeg: 20, frontArm: 14, backArm: -16, bobY: -1.2, hemTilt: -3 },
-  // Frame 1: passing mid-stance
-  { frontLeg: -4, backLeg: 5, frontArm: 4, backArm: -4, bobY: 0, hemTilt: 0 },
-  // Frame 2: opposite stride peak
-  { frontLeg: 19, backLeg: -17, frontArm: -15, backArm: 15, bobY: -1.4, hemTilt: 3 },
-  // Frame 3: recovery pass
-  { frontLeg: 5, backLeg: -5, frontArm: -4, backArm: 4, bobY: 0, hemTilt: 0 },
-];
+function computePose(walkPhase: number): KinematicPose {
+  const s = Math.sin(walkPhase);
+  const c = Math.cos(walkPhase);
+  return {
+    frontLeg: (s * 19 * Math.PI) / 180,
+    backLeg: (-s * 18 * Math.PI) / 180,
+    frontArm: (-s * 15 * Math.PI) / 180,
+    backArm: (s * 16 * Math.PI) / 180,
+    bobY: -Math.abs(c) * 1.6,
+    hemTilt: s * 3.4,
+  };
+}
 
-/** Man in traditional crimson & charcoal Hanfu with jade trim and topknot */
-const ManSprite: React.FC<{ pose: PoseAngles }> = ({ pose }) => (
-  <svg viewBox="0 0 64 96" className="traveler-svg" aria-hidden="true">
-    <ellipse cx="32" cy="92" rx="14" ry="3.2" fill="rgba(0, 0, 0, 0.45)" />
+function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
+  // Ground shadow
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+  ctx.beginPath();
+  ctx.ellipse(32, 92, 14, 3.2, 0, 0, Math.PI * 2);
+  ctx.fill();
 
-    <g transform={`translate(0, ${pose.bobY})`}>
-      {/* Back trailing arm & crimson sleeve */}
-      <g transform={`rotate(${pose.backArm}, 31, 31)`}>
-        <path
-          d="M 28 30 L 18 51 L 26 54 L 33 34 Z"
-          fill="#8E160F"
-          stroke="#E8B95E"
-          strokeWidth="0.9"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M 18 51 L 26 54 L 24 58 L 16 55 Z"
-          fill="#2A1B1A"
-          stroke="#E8B95E"
-          strokeWidth="0.8"
-        />
-      </g>
+  ctx.save();
+  ctx.translate(0, pose.bobY);
 
-      {/* Back leg + upturned traditional cloth shoe */}
-      <g transform={`rotate(${pose.backLeg}, 31, 68)`}>
-        <path d="M 27 66 L 24 89 L 30 89 L 33 66 Z" fill="#6F120C" />
-        <path
-          d="M 23 88 L 32 88 C 34 88, 35 86, 35 85 C 33 91, 25 91, 22 90 Z"
-          fill="#1F1211"
-          stroke="#E8B95E"
-          strokeWidth="0.85"
-          strokeLinejoin="round"
-        />
-      </g>
+  // Back arm & crimson sleeve
+  ctx.save();
+  ctx.translate(31, 31);
+  ctx.rotate(pose.backArm);
+  ctx.translate(-31, -31);
+  ctx.fillStyle = '#8e160f';
+  ctx.strokeStyle = '#e8b95e';
+  ctx.lineWidth = 0.9;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(28, 30);
+  ctx.lineTo(18, 51);
+  ctx.lineTo(26, 54);
+  ctx.lineTo(33, 34);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 
-      {/* Flowing lower crimson skirt & dark charcoal front panel */}
-      <path
-        d={`M 23 44 L ${18 - pose.hemTilt * 0.5} 83 Q 32 86, ${43 + pose.hemTilt * 0.4} 83 L 39 44 Z`}
-        fill="#9B1D14"
-        stroke="#E8B95E"
-        strokeWidth="0.95"
-        strokeLinejoin="round"
-      />
-      <path
-        d={`M 28 45 L ${26 - pose.hemTilt * 0.3} 83 Q 33 84, ${38 + pose.hemTilt * 0.3} 82 L 36 45 Z`}
-        fill="#2B1C1B"
-        stroke="#E8B95E"
-        strokeWidth="0.8"
-      />
+  ctx.fillStyle = '#2a1b1a';
+  ctx.beginPath();
+  ctx.moveTo(18, 51);
+  ctx.lineTo(26, 54);
+  ctx.lineTo(24, 58);
+  ctx.lineTo(16, 55);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
 
-      {/* Front leg + upturned cloth shoe */}
-      <g transform={`rotate(${pose.frontLeg}, 33, 68)`}>
-        <path d="M 30 66 L 31 89 L 37 89 L 36 66 Z" fill="#8C1810" />
-        <path
-          d="M 30 89 L 41 89 C 43 89, 45 86, 45 84 C 44 91, 35 92, 29 91 Z"
-          fill="#1F1211"
-          stroke="#F8D26A"
-          strokeWidth="0.9"
-          strokeLinejoin="round"
-        />
-      </g>
+  // Back leg & cloth shoe
+  ctx.save();
+  ctx.translate(31, 68);
+  ctx.rotate(pose.backLeg);
+  ctx.translate(-31, -68);
+  ctx.fillStyle = '#6f120c';
+  ctx.beginPath();
+  ctx.moveTo(27, 66);
+  ctx.lineTo(24, 89);
+  ctx.lineTo(30, 89);
+  ctx.lineTo(33, 66);
+  ctx.closePath();
+  ctx.fill();
 
-      {/* Upper torso: crimson robe + jade crossed collar + charcoal vest */}
-      <path
-        d="M 25 27 L 39 27 L 41 45 L 23 45 Z"
-        fill="#B42416"
-        stroke="#E8B95E"
-        strokeWidth="0.9"
-      />
-      {/* Charcoal vest / shoulder overlay with jade trim */}
-      <path
-        d="M 25 27 L 32 39 L 39 27 L 41 39 L 38 45 L 24 45 L 23 36 Z"
-        fill="#2C1D1B"
-        stroke="#2E746B"
-        strokeWidth="1.2"
-        strokeLinejoin="round"
-      />
-      {/* Jade crossed lapels */}
-      <path
-        d="M 29 27 L 35 37 L 38 27"
-        fill="none"
-        stroke="#2E746B"
-        strokeWidth="2.1"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+  ctx.fillStyle = '#1f1211';
+  ctx.strokeStyle = '#e8b95e';
+  ctx.lineWidth = 0.85;
+  ctx.beginPath();
+  ctx.moveTo(23, 88);
+  ctx.lineTo(32, 88);
+  ctx.bezierCurveTo(34, 88, 35, 86, 35, 85);
+  ctx.bezierCurveTo(33, 91, 25, 91, 22, 90);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
 
-      {/* Layered gold waist sash */}
-      <rect
-        x="23.5"
-        y="42"
-        width="17"
-        height="5"
-        rx="1"
-        fill="#DF9F2B"
-        stroke="#3A1D12"
-        strokeWidth="0.8"
-      />
-      <line x1="24" y1="44.5" x2="40" y2="44.5" stroke="#FCE18B" strokeWidth="1" />
+  // Flowing lower crimson skirt & dark charcoal panel
+  ctx.fillStyle = '#9b1d14';
+  ctx.strokeStyle = '#e8b95e';
+  ctx.lineWidth = 0.95;
+  ctx.beginPath();
+  ctx.moveTo(23, 44);
+  ctx.lineTo(18 - pose.hemTilt * 0.5, 83);
+  ctx.quadraticCurveTo(32, 86, 43 + pose.hemTilt * 0.4, 83);
+  ctx.lineTo(39, 44);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 
-      {/* Front wide flowing crimson sleeve & hand */}
-      <g transform={`rotate(${pose.frontArm}, 31, 31)`}>
-        <path
-          d="M 28 29 C 24 38, 22 49, 25 58 L 36 55 C 35 45, 35 35, 33 29 Z"
-          fill="#C4251C"
-          stroke="#F8D26A"
-          strokeWidth="0.95"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M 24.5 55 L 35.5 53 L 36 56 L 25 58 Z"
-          fill="#2C1D1B"
-          stroke="#E8B95E"
-          strokeWidth="0.75"
-        />
-        <circle cx="33.5" cy="59.5" r="2.3" fill="#F0C6A6" />
-      </g>
+  ctx.fillStyle = '#2b1c1b';
+  ctx.lineWidth = 0.8;
+  ctx.beginPath();
+  ctx.moveTo(28, 45);
+  ctx.lineTo(26 - pose.hemTilt * 0.3, 83);
+  ctx.quadraticCurveTo(33, 84, 38 + pose.hemTilt * 0.3, 82);
+  ctx.lineTo(36, 45);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 
-      {/* Neck + side-profile head + black topknot with gold pin */}
-      <rect x="29.5" y="21" width="5" height="6" rx="1.5" fill="#EEC2A1" />
-      <path
-        d="M 27.5 14 C 27.5 9.5, 36.5 9.5, 37.5 14.5 L 38.5 17.5 L 37.5 21.5 C 35.5 23, 29.5 23, 28 20.5 Z"
-        fill="#F2CBAF"
-        stroke="#5E3524"
-        strokeWidth="0.6"
-      />
-      {/* Hair cap & topknot */}
-      <path
-        d="M 26.5 16.5 C 26 9.5, 35 8, 37 12.2 C 34 12, 31 13.5, 30 16.5 L 28.5 20.5 Z"
-        fill="#160E0F"
-      />
-      <circle cx="30" cy="8.2" r="3.1" fill="#160E0F" />
-      <path d="M 27.2 10.2 L 32.8 10.2" stroke="#C4251C" strokeWidth="1.4" strokeLinecap="round" />
-      <line x1="25" y1="8.2" x2="34.5" y2="8.2" stroke="#F8D26A" strokeWidth="1.1" strokeLinecap="round" />
-      {/* Eye detail facing right */}
-      <line x1="34.2" y1="15.4" x2="36.2" y2="15.2" stroke="#2D1815" strokeWidth="0.9" strokeLinecap="round" />
-    </g>
-  </svg>
-);
+  // Front leg & upturned shoe
+  ctx.save();
+  ctx.translate(33, 68);
+  ctx.rotate(pose.frontLeg);
+  ctx.translate(-33, -68);
+  ctx.fillStyle = '#8c1810';
+  ctx.beginPath();
+  ctx.moveTo(30, 66);
+  ctx.lineTo(31, 89);
+  ctx.lineTo(37, 89);
+  ctx.lineTo(36, 66);
+  ctx.closePath();
+  ctx.fill();
 
-/** Woman in traditional crimson & gold Ruqun robe with jade sash & hairpin tassels */
-const WomanSprite: React.FC<{ pose: PoseAngles }> = ({ pose }) => (
-  <svg viewBox="0 0 64 96" className="traveler-svg" aria-hidden="true">
-    <ellipse cx="32" cy="92" rx="15" ry="3.2" fill="rgba(0, 0, 0, 0.45)" />
+  ctx.fillStyle = '#1f1211';
+  ctx.strokeStyle = '#f8d26a';
+  ctx.lineWidth = 0.9;
+  ctx.beginPath();
+  ctx.moveTo(30, 89);
+  ctx.lineTo(41, 89);
+  ctx.bezierCurveTo(43, 89, 45, 86, 45, 84);
+  ctx.bezierCurveTo(44, 91, 35, 92, 29, 91);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
 
-    <g transform={`translate(0, ${pose.bobY})`}>
-      {/* Flowing golden-ochre rear cloak hem */}
-      <path
-        d={`M 25 46 L ${13 - pose.hemTilt * 0.7} 85 Q 24 88, 34 86 L 36 46 Z`}
-        fill="#9F1C14"
-        stroke="#F2C86B"
-        strokeWidth="0.9"
-        strokeLinejoin="round"
-      />
+  // Upper torso & charcoal vest with jade lapels
+  ctx.fillStyle = '#b42416';
+  ctx.strokeStyle = '#e8b95e';
+  ctx.lineWidth = 0.9;
+  ctx.beginPath();
+  ctx.moveTo(25, 27);
+  ctx.lineTo(39, 27);
+  ctx.lineTo(41, 45);
+  ctx.lineTo(23, 45);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 
-      {/* Full pleated golden-ochre skirt over crimson slip */}
-      <path
-        d={`M 24 44 L ${18 - pose.hemTilt * 0.4} 86 Q 32 88, ${43 + pose.hemTilt * 0.35} 86 L 38 44 Z`}
-        fill="#C68A32"
-        stroke="#F8D26A"
-        strokeWidth="0.95"
-        strokeLinejoin="round"
-      />
-      <path
-        d={`M 29 45 L ${28 - pose.hemTilt * 0.25} 86 L 34 86 L 35 45 Z`}
-        fill="#9A1A14"
-        stroke="#F2C86B"
-        strokeWidth="0.7"
-      />
+  ctx.fillStyle = '#2c1d1b';
+  ctx.strokeStyle = '#2e746b';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(25, 27);
+  ctx.lineTo(32, 39);
+  ctx.lineTo(39, 27);
+  ctx.lineTo(41, 39);
+  ctx.lineTo(38, 45);
+  ctx.lineTo(24, 45);
+  ctx.lineTo(23, 36);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 
-      {/* Graceful walking embroidered slipper tip */}
-      <g transform={`rotate(${pose.frontLeg * 0.75}, 34, 72)`}>
-        <path
-          d="M 33 86 L 44 86 C 46 86, 47 84, 47 82.5 C 46 88, 39 89, 33 88.5 Z"
-          fill="#8E1610"
-          stroke="#F8D26A"
-          strokeWidth="0.9"
-          strokeLinejoin="round"
-        />
-      </g>
+  ctx.strokeStyle = '#2e746b';
+  ctx.lineWidth = 2.1;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(29, 27);
+  ctx.lineTo(35, 37);
+  ctx.lineTo(38, 27);
+  ctx.stroke();
 
-      {/* Upper crimson blouse with gold collar trim */}
-      <path
-        d="M 25 27 L 38 27 L 39 43 L 24 43 Z"
-        fill="#9A1B14"
-        stroke="#E6B85C"
-        strokeWidth="0.9"
-      />
-      <path
-        d="M 29 27 L 35.5 36 L 37.5 27"
-        fill="none"
-        stroke="#F5C95E"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+  // Layered gold waist sash
+  ctx.fillStyle = '#df9f2b';
+  ctx.strokeStyle = '#3a1d12';
+  ctx.lineWidth = 0.8;
+  ctx.beginPath();
+  ctx.roundRect(23.5, 42, 17, 5, 1);
+  ctx.fill();
+  ctx.stroke();
+  ctx.strokeStyle = '#fce18b';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(24, 44.5);
+  ctx.lineTo(40, 44.5);
+  ctx.stroke();
 
-      {/* Jade emerald floral obi waistband */}
-      <rect
-        x="24"
-        y="40.5"
-        width="14.5"
-        height="5.5"
-        rx="1"
-        fill="#2D756B"
-        stroke="#F8D26A"
-        strokeWidth="0.85"
-      />
-      <path d="M 26.5 43.2 Q 31 41.2, 36 43.2" stroke="#F8D26A" strokeWidth="0.7" fill="none" />
+  // Front sleeve & hand
+  ctx.save();
+  ctx.translate(31, 31);
+  ctx.rotate(pose.frontArm);
+  ctx.translate(-31, -31);
+  ctx.fillStyle = '#c4251c';
+  ctx.strokeStyle = '#f8d26a';
+  ctx.lineWidth = 0.95;
+  ctx.beginPath();
+  ctx.moveTo(28, 29);
+  ctx.bezierCurveTo(24, 38, 22, 49, 25, 58);
+  ctx.lineTo(36, 55);
+  ctx.bezierCurveTo(35, 45, 35, 35, 33, 29);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 
-      {/* Flowing wide sleeve + golden silk cuff wrap, gentle arm poise */}
-      <g transform={`rotate(${pose.frontArm * 0.65}, 31, 32)`}>
-        <path
-          d="M 25 32 C 21 40, 20 51, 25 59 L 36 53 C 35 43, 34 34, 31 30 Z"
-          fill="#9F1C14"
-          stroke="#F8D26A"
-          strokeWidth="0.95"
-          strokeLinejoin="round"
-        />
-        {/* Golden silk shawl drape curving around sleeve */}
-        <path
-          d="M 24 35 C 19 41, 21 50, 27 56 L 30 53 C 26 47, 25 40, 27 34 Z"
-          fill="#D49B42"
-          stroke="#FCE18B"
-          strokeWidth="0.7"
-        />
-        <circle cx="38" cy="49" r="2" fill="#F4D0B8" />
-      </g>
+  ctx.fillStyle = '#2c1d1b';
+  ctx.strokeStyle = '#e8b95e';
+  ctx.lineWidth = 0.75;
+  ctx.beginPath();
+  ctx.moveTo(24.5, 55);
+  ctx.lineTo(35.5, 53);
+  ctx.lineTo(36, 56);
+  ctx.lineTo(25, 58);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 
-      {/* Neck + delicate side profile face */}
-      <rect x="29.5" y="21.5" width="4.5" height="6" rx="1.5" fill="#F4D0B8" />
-      <path
-        d="M 27.5 14.5 C 27.5 10, 36 10, 37.5 14.8 L 38.5 17.5 L 37.2 21.2 C 35.5 22.8, 29.8 22.8, 28.2 20.5 Z"
-        fill="#F4D0B8"
-        stroke="#5E3524"
-        strokeWidth="0.55"
-      />
-      {/* Sculpted updo + gold floral crown + dangling hairpin tassels */}
-      <path
-        d="M 25.5 17 C 24 10.5, 32 7.5, 36 11.8 C 33 12.2, 30.5 14, 29.5 18 L 27.5 21 Z"
-        fill="#160E0F"
-      />
-      <ellipse cx="29.5" cy="8.2" rx="4.2" ry="3.2" fill="#160E0F" />
-      <path
-        d="M 27.5 8.5 Q 30 5.5, 32.8 8.5 Z"
-        fill="#F8D26A"
-        stroke="#7A4C10"
-        strokeWidth="0.5"
-      />
-      {/* Crossed gold hairpins + dangling tassel */}
-      <line x1="23" y1="6.8" x2="34" y2="11.2" stroke="#F8D26A" strokeWidth="1" strokeLinecap="round" />
-      <line x1="23.5" y1="11.5" x2="33.5" y2="7" stroke="#F8D26A" strokeWidth="1" strokeLinecap="round" />
-      <line x1="24" y1="11.5" x2="24" y2="19.5" stroke="#F8D26A" strokeWidth="0.9" />
-      <circle cx="24" cy="20" r="1" fill="#F8D26A" />
-      <line x1="34.2" y1="15.2" x2="36.2" y2="15" stroke="#2D1815" strokeWidth="0.85" strokeLinecap="round" />
-      <circle cx="37.2" cy="18.8" r="0.85" fill="#C4251C" />
-    </g>
-  </svg>
-);
+  ctx.fillStyle = '#f0c6a6';
+  ctx.beginPath();
+  ctx.arc(33.5, 59.5, 2.3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Neck, head & topknot
+  ctx.fillStyle = '#eec2a1';
+  ctx.beginPath();
+  ctx.roundRect(29.5, 21, 5, 6, 1.5);
+  ctx.fill();
+
+  ctx.fillStyle = '#f2cbaf';
+  ctx.strokeStyle = '#5e3524';
+  ctx.lineWidth = 0.6;
+  ctx.beginPath();
+  ctx.moveTo(27.5, 14);
+  ctx.bezierCurveTo(27.5, 9.5, 36.5, 9.5, 37.5, 14.5);
+  ctx.lineTo(38.5, 17.5);
+  ctx.lineTo(37.5, 21.5);
+  ctx.bezierCurveTo(35.5, 23, 29.5, 23, 28, 20.5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#160e0f';
+  ctx.beginPath();
+  ctx.moveTo(26.5, 16.5);
+  ctx.bezierCurveTo(26, 9.5, 35, 8, 37, 12.2);
+  ctx.bezierCurveTo(34, 12, 31, 13.5, 30, 16.5);
+  ctx.lineTo(28.5, 20.5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(30, 8.2, 3.1, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = '#c4251c';
+  ctx.lineWidth = 1.4;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(27.2, 10.2);
+  ctx.lineTo(32.8, 10.2);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#f8d26a';
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(25, 8.2);
+  ctx.lineTo(34.5, 8.2);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#2d1815';
+  ctx.lineWidth = 0.9;
+  ctx.beginPath();
+  ctx.moveTo(34.2, 15.4);
+  ctx.lineTo(36.2, 15.2);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawWomanCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+  ctx.beginPath();
+  ctx.ellipse(32, 92, 15, 3.2, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.save();
+  ctx.translate(0, pose.bobY);
+
+  // Flowing crimson rear cloak hem
+  ctx.fillStyle = '#9f1c14';
+  ctx.strokeStyle = '#f2c86b';
+  ctx.lineWidth = 0.9;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(25, 46);
+  ctx.lineTo(13 - pose.hemTilt * 0.7, 85);
+  ctx.quadraticCurveTo(24, 88, 34, 86);
+  ctx.lineTo(36, 46);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Pleated golden-ochre skirt
+  ctx.fillStyle = '#c68a32';
+  ctx.strokeStyle = '#f8d26a';
+  ctx.lineWidth = 0.95;
+  ctx.beginPath();
+  ctx.moveTo(24, 44);
+  ctx.lineTo(18 - pose.hemTilt * 0.4, 86);
+  ctx.quadraticCurveTo(32, 88, 43 + pose.hemTilt * 0.35, 86);
+  ctx.lineTo(38, 44);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#9a1a14';
+  ctx.strokeStyle = '#f2c86b';
+  ctx.lineWidth = 0.7;
+  ctx.beginPath();
+  ctx.moveTo(29, 45);
+  ctx.lineTo(28 - pose.hemTilt * 0.25, 86);
+  ctx.lineTo(34, 86);
+  ctx.lineTo(35, 45);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Embroidered slipper
+  ctx.save();
+  ctx.translate(34, 72);
+  ctx.rotate(pose.frontLeg * 0.75);
+  ctx.translate(-34, -72);
+  ctx.fillStyle = '#8e1610';
+  ctx.strokeStyle = '#f8d26a';
+  ctx.lineWidth = 0.9;
+  ctx.beginPath();
+  ctx.moveTo(33, 86);
+  ctx.lineTo(44, 86);
+  ctx.bezierCurveTo(46, 86, 47, 84, 47, 82.5);
+  ctx.bezierCurveTo(46, 88, 39, 89, 33, 88.5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Upper crimson blouse
+  ctx.fillStyle = '#9a1b14';
+  ctx.strokeStyle = '#e6b85c';
+  ctx.lineWidth = 0.9;
+  ctx.beginPath();
+  ctx.moveTo(25, 27);
+  ctx.lineTo(38, 27);
+  ctx.lineTo(39, 43);
+  ctx.lineTo(24, 43);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.strokeStyle = '#f5c95e';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(29, 27);
+  ctx.lineTo(35.5, 36);
+  ctx.lineTo(37.5, 27);
+  ctx.stroke();
+
+  // Jade obi waistband
+  ctx.fillStyle = '#2d756b';
+  ctx.strokeStyle = '#f8d26a';
+  ctx.lineWidth = 0.85;
+  ctx.beginPath();
+  ctx.roundRect(24, 40.5, 14.5, 5.5, 1);
+  ctx.fill();
+  ctx.stroke();
+
+  // Flowing wide sleeve + golden silk shawl
+  ctx.save();
+  ctx.translate(31, 32);
+  ctx.rotate(pose.frontArm * 0.65);
+  ctx.translate(-31, -32);
+  ctx.fillStyle = '#9f1c14';
+  ctx.strokeStyle = '#f8d26a';
+  ctx.lineWidth = 0.95;
+  ctx.beginPath();
+  ctx.moveTo(25, 32);
+  ctx.bezierCurveTo(21, 40, 20, 51, 25, 59);
+  ctx.lineTo(36, 53);
+  ctx.bezierCurveTo(35, 43, 34, 34, 31, 30);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#d49b42';
+  ctx.strokeStyle = '#fce18b';
+  ctx.lineWidth = 0.7;
+  ctx.beginPath();
+  ctx.moveTo(24, 35);
+  ctx.bezierCurveTo(19, 41, 21, 50, 27, 56);
+  ctx.lineTo(30, 53);
+  ctx.bezierCurveTo(26, 47, 25, 40, 27, 34);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#f4d0b8';
+  ctx.beginPath();
+  ctx.arc(38, 49, 2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Neck, face, updo & dangling hairpin tassel
+  ctx.fillStyle = '#f4d0b8';
+  ctx.beginPath();
+  ctx.roundRect(29.5, 21.5, 4.5, 6, 1.5);
+  ctx.fill();
+
+  ctx.strokeStyle = '#5e3524';
+  ctx.lineWidth = 0.55;
+  ctx.beginPath();
+  ctx.moveTo(27.5, 14.5);
+  ctx.bezierCurveTo(27.5, 10, 36, 10, 37.5, 14.8);
+  ctx.lineTo(38.5, 17.5);
+  ctx.lineTo(37.2, 21.2);
+  ctx.bezierCurveTo(35.5, 22.8, 29.8, 22.8, 28.2, 20.5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#160e0f';
+  ctx.beginPath();
+  ctx.moveTo(25.5, 17);
+  ctx.bezierCurveTo(24, 10.5, 32, 7.5, 36, 11.8);
+  ctx.bezierCurveTo(33, 12.2, 30.5, 14, 29.5, 18);
+  ctx.lineTo(27.5, 21);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(29.5, 8.2, 4.2, 3.2, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#f8d26a';
+  ctx.strokeStyle = '#7a4c10';
+  ctx.lineWidth = 0.5;
+  ctx.beginPath();
+  ctx.moveTo(27.5, 8.5);
+  ctx.quadraticCurveTo(30, 5.5, 32.8, 8.5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  const tasselSwing = pose.hemTilt * 0.4;
+  ctx.strokeStyle = '#f8d26a';
+  ctx.lineWidth = 1;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(23, 6.8);
+  ctx.lineTo(34, 11.2);
+  ctx.moveTo(23.5, 11.5);
+  ctx.lineTo(33.5, 7);
+  ctx.moveTo(24, 11.5);
+  ctx.lineTo(24 - tasselSwing, 19.5);
+  ctx.stroke();
+
+  ctx.fillStyle = '#f8d26a';
+  ctx.beginPath();
+  ctx.arc(24 - tasselSwing, 20, 1, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = '#2d1815';
+  ctx.lineWidth = 0.85;
+  ctx.beginPath();
+  ctx.moveTo(34.2, 15.2);
+  ctx.lineTo(36.2, 15);
+  ctx.stroke();
+
+  ctx.fillStyle = '#c4251c';
+  ctx.beginPath();
+  ctx.arc(37.2, 18.8, 0.85, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
 
 interface CourtyardTravelersProps {
   travelers: ActiveTraveler[];
 }
 
-/** Animated traditional travelers emerging from pagodas and crossing the moon bridge */
+/** Procedural Canvas layer rendering articulated travelers crossing the Moon Bridge */
 export const CourtyardTravelers: React.FC<CourtyardTravelersProps> = ({ travelers }) => {
   if (travelers.length === 0) return null;
 
   return (
     <div className="courtyard-travelers-layer" aria-hidden="true">
-      {travelers.map((tr) => {
-        const pose = WALK_POSES[tr.frame];
-        const flip = tr.direction === 'rtl' ? -1 : 1;
-        return (
-          <div
-            key={tr.id}
-            className="courtyard-traveler"
-            style={{
-              opacity: tr.opacity,
-              transform: `translate3d(${tr.x.toFixed(1)}px, ${(-tr.yFromBottom).toFixed(1)}px, 0) translateX(-50%) scaleX(${flip}) scale(${tr.scale.toFixed(3)})`,
-            }}
-          >
-            {tr.kind === 'man' ? <ManSprite pose={pose} /> : <WomanSprite pose={pose} />}
-          </div>
-        );
-      })}
+      <ProceduralCanvas
+        className="courtyard-travelers-canvas"
+        style={{ width: '100%', height: '100%' }}
+        draw={(ctx, _w, h) => {
+          const baseScale = h > 0 && window.innerWidth <= 1120 ? 66 / 96 : 75 / 96;
+          for (const tr of travelers) {
+            const pose = computePose(tr.walkPhase);
+            const flip = tr.direction === 'rtl' ? -1 : 1;
+            const spriteScale = baseScale * tr.scale;
+
+            ctx.save();
+            ctx.globalAlpha = tr.opacity;
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+            ctx.shadowBlur = 6;
+            ctx.shadowOffsetY = 2;
+            ctx.translate(tr.x, h - tr.yFromBottom);
+            ctx.scale(flip * spriteScale, spriteScale);
+            ctx.translate(-32, -96);
+
+            if (tr.kind === 'man') {
+              drawManCharacter(ctx, pose);
+            } else {
+              drawWomanCharacter(ctx, pose);
+            }
+            ctx.restore();
+          }
+        }}
+      />
     </div>
   );
 };

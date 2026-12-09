@@ -80,7 +80,7 @@ export const AboutSection: React.FC = () => {
               <strong>{EVENT_CONFIG.venueName}</strong>.
             </p>
             <p className="about-body">
-              After two earlier editions, GENESIS returns in February 2027 under
+              After two earlier editions, GENESIS returns in January 2027 under
               the <strong>{EVENT_CONFIG.themeTitle}</strong> theme. The goal is
               simple: give student builders 24 focused hours to ship working
               projects.

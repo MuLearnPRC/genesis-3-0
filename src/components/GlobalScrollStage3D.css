@@ -12,13 +12,16 @@
   overflow: hidden;
 }
 
-/* Subtle Japanese Washi rice-paper fiber & sumi ink wash overlay */
+/* Subtle CSS rice-paper micro-grain overlay */
 .stage-peach-backdrop::after {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='washi'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23washi)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  background-image:
+    repeating-radial-gradient(circle at 18% 32%, rgba(255, 248, 238, 0.38) 0 0.6px, transparent 0.6px 4.5px),
+    repeating-radial-gradient(circle at 74% 68%, rgba(217, 167, 74, 0.32) 0 0.5px, transparent 0.5px 5.5px);
+  background-size: 28px 28px, 34px 34px;
   mix-blend-mode: screen;
 }
 

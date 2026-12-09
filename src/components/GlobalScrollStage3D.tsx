@@ -137,45 +137,45 @@ export const GlobalScrollStage3D: React.FC = () => {
 
         {/* Far Depth Layer: Drifting Auspicious Clouds & Starbursts */}
         <div className="stage-plane stage-cloud-top-left">
-          <AuspiciousCloudMotif size={150} />
+          <AuspiciousCloudMotif size={150} interactive={false} />
         </div>
         <div className="stage-plane stage-cloud-mid-right">
-          <AuspiciousCloudMotif size={170} />
+          <AuspiciousCloudMotif size={170} interactive={false} />
         </div>
         <div className="stage-plane stage-cloud-low-left">
-          <AuspiciousCloudMotif size={140} />
+          <AuspiciousCloudMotif size={140} interactive={false} />
         </div>
 
         {/* Mid-Depth Perimeter: Rotating Octagons, Endless Knots, Bamboo & Lucky Coins */}
         <div className="stage-plane stage-octagon-left">
-          <OctagonFrameMotif size={135} />
+          <OctagonFrameMotif size={135} interactive={false} />
         </div>
         <div className="stage-plane stage-octagon-right">
-          <OctagonFrameMotif size={150} />
+          <OctagonFrameMotif size={150} interactive={false} />
         </div>
 
         <div className="stage-plane stage-bamboo-left">
-          <BambooStalkMotif size={64} />
+          <BambooStalkMotif size={64} interactive={false} />
         </div>
         <div className="stage-plane stage-bamboo-right">
-          <BambooStalkMotif size={68} />
+          <BambooStalkMotif size={68} interactive={false} />
         </div>
 
         <div className="stage-plane stage-knot-left">
-          <EndlessKnotMotif size={78} />
+          <EndlessKnotMotif size={78} interactive={false} />
         </div>
         <div className="stage-plane stage-knot-right">
-          <EndlessKnotMotif size={72} />
+          <EndlessKnotMotif size={72} interactive={false} />
         </div>
 
         <div className="stage-plane stage-coins-left">
-          <LuckyCoinsMotif size={130} />
+          <LuckyCoinsMotif size={130} interactive={false} />
         </div>
         <div className="stage-plane stage-starburst-right">
-          <StarburstMotif size={110} />
+          <StarburstMotif size={110} interactive={false} />
         </div>
         <div className="stage-plane stage-rosette-low-right">
-          <PlumRosetteMotif size={76} />
+          <PlumRosetteMotif size={76} interactive={false} />
         </div>
       </div>
     </>
