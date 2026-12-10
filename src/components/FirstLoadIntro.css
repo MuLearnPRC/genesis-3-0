@@ -1,5 +1,5 @@
 /* ==========================================================================
-   First-Load Portfolio Reveal (Runs once per session, zero oval masks)
+   Interactive First-Load Welcome & Calibration Stage
    ========================================================================== */
 
 .first-load-intro {
@@ -8,30 +8,52 @@
   z-index: 120;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: clamp(18px, 3vw, 34px) clamp(20px, 4vw, 48px);
+  justify-content: space-between;
+  padding: clamp(18px, 3vw, 32px) clamp(18px, 4vw, 44px);
   pointer-events: auto;
-  cursor: pointer;
+  cursor: crosshair;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
 }
 
 .intro-backdrop {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #130b0c 0%, #0c0708 56%, #160c0d 100%);
-  border-bottom: 1px solid rgba(223, 159, 43, 0.25);
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      rgba(255, 51, 75, 0.16) 0%,
+      rgba(13, 15, 24, 0.94) 46%,
+      #07080d 100%
+    );
+  border-bottom: 1px solid rgba(230, 179, 64, 0.28);
   transition: opacity 620ms cubic-bezier(0.23, 1, 0.32, 1);
   will-change: opacity;
 }
 
-/* Crisp rectangular architectural hairlines — zero ovals */
+.intro-stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 480ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* 3D pointer-tilted architectural frame */
 .intro-grid-lines {
   position: absolute;
-  inset: clamp(16px, 2.6vw, 30px);
-  border: 1px solid rgba(223, 159, 43, 0.14);
+  inset: clamp(14px, 2.4vw, 26px);
+  border: 1px solid rgba(223, 159, 43, 0.16);
+  border-radius: 10px;
   pointer-events: none;
-  transition: opacity 420ms cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 2;
+  transform: perspective(1200px) rotateX(var(--intro-rx, 0deg)) rotateY(var(--intro-ry, 0deg));
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .intro-grid-lines::before {
@@ -62,9 +84,69 @@
 
 .first-load-intro.is-transforming .intro-backdrop,
 .first-load-intro.is-settling .intro-backdrop,
+.first-load-intro.is-transforming .intro-stage-canvas,
+.first-load-intro.is-settling .intro-stage-canvas,
 .first-load-intro.is-transforming .intro-grid-lines,
-.first-load-intro.is-settling .intro-grid-lines {
+.first-load-intro.is-settling .intro-grid-lines,
+.first-load-intro.is-transforming .intro-lantern-layer,
+.first-load-intro.is-settling .intro-lantern-layer,
+.first-load-intro.is-transforming .intro-controls-block,
+.first-load-intro.is-settling .intro-controls-block,
+.first-load-intro.is-transforming .intro-bottombar,
+.first-load-intro.is-settling .intro-bottombar {
   opacity: 0;
+}
+
+/* Interactive Flanking Hanging Lanterns */
+.intro-lantern-layer {
+  position: absolute;
+  top: clamp(14px, 2.4vw, 26px);
+  left: clamp(28px, 6vw, 96px);
+  right: clamp(28px, 6vw, 96px);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 320ms ease-out;
+}
+
+.intro-lantern-btn {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  cursor: pointer;
+  transform-origin: top center;
+  animation: intro-lantern-swing 4.8s ease-in-out infinite alternate;
+  transition: filter 220ms ease;
+}
+
+.intro-lantern-right {
+  animation-delay: -2.2s;
+}
+
+.intro-lantern-btn.is-amber {
+  filter: drop-shadow(0 8px 18px rgba(255, 158, 44, 0.4));
+}
+
+.intro-lantern-btn.is-crimson {
+  filter: drop-shadow(0 8px 18px rgba(255, 46, 76, 0.42));
+}
+
+.intro-lantern-cord {
+  width: 1.5px;
+  height: clamp(26px, 4.5vh, 52px);
+  background: linear-gradient(180deg, rgba(217, 167, 74, 0.85), rgba(217, 167, 74, 0.3));
+}
+
+@keyframes intro-lantern-swing {
+  from {
+    transform: rotate(-2.4deg);
+  }
+  to {
+    transform: rotate(2.4deg);
+  }
 }
 
 /* Monumental Centered Display Typography (exact line-box match to Hero h1) */
@@ -78,6 +160,7 @@
   gap: clamp(2px, 0.6vw, 10px);
   margin-block: auto;
   padding-inline: 12px;
+  pointer-events: none;
 }
 
 .intro-word-flyer {
@@ -117,20 +200,20 @@
   user-select: none;
 }
 
-/* Outline Stroke Layer (paint-order: stroke fill masks overlapping font contours cleanly) */
+/* Outline Stroke Layer */
 .intro-glyph-outline {
-  color: #0d0809;
+  color: #07080d;
   paint-order: stroke fill;
   clip-path: inset(-18% 100% -22% -10%);
   transition: opacity 240ms ease-out;
 }
 
 .intro-word-genesis .intro-glyph-outline {
-  -webkit-text-stroke: 3.6px #e6392c;
+  -webkit-text-stroke: 3.6px #ff334b;
 }
 
 .intro-word-edition .intro-glyph-outline {
-  -webkit-text-stroke: 3.6px #f6d78e;
+  -webkit-text-stroke: 3.6px #f5c451;
 }
 
 .first-load-intro.is-drawing .intro-word-genesis .intro-glyph-outline {
@@ -141,7 +224,7 @@
   animation: intro-rect-wipe 480ms cubic-bezier(0.25, 0.9, 0.35, 1) 100ms forwards;
 }
 
-/* Solid Fill Layer (sweeps cleanly left-to-right right over outline) */
+/* Solid Fill Layer */
 .intro-glyph-fill {
   position: absolute;
   inset: 0;
@@ -150,19 +233,19 @@
 }
 
 .intro-word-genesis .intro-glyph-fill {
-  color: #da2a1f;
+  color: #ff334b;
 }
 
 .intro-word-edition .intro-glyph-fill {
-  color: #f6d279;
+  color: #f5c451;
 }
 
 .first-load-intro.is-drawing .intro-word-genesis .intro-glyph-fill {
-  animation: intro-rect-wipe 540ms cubic-bezier(0.77, 0, 0.175, 1) 500ms forwards;
+  animation: intro-rect-wipe 540ms cubic-bezier(0.77, 0, 0.175, 1) 460ms forwards;
 }
 
 .first-load-intro.is-drawing .intro-word-edition .intro-glyph-fill {
-  animation: intro-rect-wipe 520ms cubic-bezier(0.77, 0, 0.175, 1) 600ms forwards;
+  animation: intro-rect-wipe 520ms cubic-bezier(0.77, 0, 0.175, 1) 560ms forwards;
 }
 
 /* During FLIP flight into Hero target slot */
@@ -179,7 +262,7 @@
 
 .first-load-intro.is-transforming .intro-word-genesis .intro-glyph-fill,
 .first-load-intro.is-settling .intro-word-genesis .intro-glyph-fill {
-  color: #f5ece0;
+  color: #f8fafc;
 }
 
 .first-load-intro.is-transforming .intro-word-edition .intro-glyph-fill,
@@ -213,38 +296,144 @@
   transition: opacity 220ms ease-out;
 }
 
-.first-load-intro.is-transforming .intro-tap-hint,
-.first-load-intro.is-settling .intro-tap-hint {
-  animation: none;
-  opacity: 0;
-  transform: translateY(10px);
+/* Interactive Progress + Hold-or-Click Enter Seal */
+.intro-controls-block {
+  pointer-events: auto;
+  margin-top: clamp(14px, 2.2vh, 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transition: opacity 220ms ease-out;
+}
+
+.intro-progress-track {
+  width: min(240px, 68vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(217, 167, 74, 0.18);
+  overflow: hidden;
+}
+
+.intro-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--vermilion), var(--gold-bright));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.intro-enter-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 26px;
+  border-radius: var(--radius-control);
+  background: linear-gradient(135deg, var(--vermilion-fill), var(--vermilion-deep));
+  border: 1.5px solid var(--metallic-gold);
+  color: var(--ink-on-vermilion);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(248, 250, 252, 0.25),
+    0 10px 28px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(255, 51, 75, 0.35);
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    border-color var(--duration-ui) var(--ease-out),
+    box-shadow var(--duration-ui) var(--ease-out);
+}
+
+.intro-enter-btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+.intro-enter-charge {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: var(--hold-pct, 0%);
+  background: linear-gradient(90deg, rgba(245, 201, 94, 0.42), rgba(255, 158, 44, 0.65));
+  transition: width 40ms linear;
+}
+
+.intro-enter-btn:active,
+.intro-enter-btn.is-charging {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intro-enter-btn:hover {
+    border-color: var(--gold-bright);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 238, 0.35),
+      0 12px 32px rgba(0, 0, 0, 0.62),
+      0 0 32px rgba(245, 201, 94, 0.35);
+  }
 }
 
 .intro-tap-hint {
-  margin-top: 16px;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  font-size: clamp(0.68rem, 2.7vw, 0.76rem);
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
   text-transform: uppercase;
-  color: rgba(246, 210, 121, 0.88);
+  color: rgba(245, 196, 81, 0.85);
+  max-width: min(360px, 90vw);
+  text-wrap: balance;
   text-align: center;
-  opacity: 0;
-  animation:
-    intro-fade-in 420ms cubic-bezier(0.23, 1, 0.32, 1) 1150ms forwards,
-    intro-hint-pulse 2.2s ease-in-out 1570ms infinite;
-  transition:
-    opacity 200ms ease-out,
-    transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+  margin: 0;
 }
 
-@keyframes intro-hint-pulse {
-  0%,
-  100% {
-    opacity: 1;
+/* Bottom Interactive Telemetry Bar */
+.intro-bottombar {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  transition: opacity 260ms ease-out;
+}
+
+.intro-bottom-org {
+  color: var(--gold-bright);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.intro-bottom-sparks {
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 640px) {
+  .intro-lantern-layer {
+    display: none;
   }
-  50% {
-    opacity: 0.65;
+
+  .intro-bottombar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .intro-bottom-sparks {
+    display: none;
   }
 }
 
@@ -254,16 +443,5 @@
   }
   to {
     clip-path: inset(-18% -10% -22% -10%);
-  }
-}
-
-@keyframes intro-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }

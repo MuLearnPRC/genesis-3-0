@@ -24,24 +24,24 @@ export const MuLearnEmblem: React.FC<MuLearnEmblemProps> = ({
     >
       <defs>
         <linearGradient id="muGoldLeaf" x1="15%" y1="10%" x2="85%" y2="90%">
-          <stop offset="0%" stopColor="#FCE18B" />
-          <stop offset="48%" stopColor="#DF9F2B" />
-          <stop offset="100%" stopColor="#9C6512" />
+          <stop offset="0%" stopColor="#F5C451" />
+          <stop offset="48%" stopColor="#E6B340" />
+          <stop offset="100%" stopColor="#9E741E" />
         </linearGradient>
 
         <linearGradient id="muVermilionInlay" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#E6392C" />
-          <stop offset="100%" stopColor="#94160F" />
+          <stop offset="0%" stopColor="#FF334B" />
+          <stop offset="100%" stopColor="#8F1224" />
         </linearGradient>
 
         <radialGradient id="muEmblemAura" cx="50%" cy="50%" r="48%">
           <stop
             offset="0%"
-            stopColor={nightShift ? '#FF2E4C' : '#FF9E2C'}
+            stopColor={nightShift ? '#FF334B' : '#F5C451'}
             stopOpacity={nightShift ? '0.32' : '0.24'}
           />
-          <stop offset="62%" stopColor="#C4251C" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#130B0B" stopOpacity="0" />
+          <stop offset="62%" stopColor="#C81E34" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#07080D" stopOpacity="0" />
         </radialGradient>
       </defs>
 

@@ -47,10 +47,10 @@ function drawLanternCanvas(
   const flicker = 0.85 + 0.15 * Math.sin(time * 4.8 + phaseOffset) + pulse * 0.25;
   const tasselSway = Math.sin(time * 2.1 + phaseOffset) * 3.5;
 
-  const bodyFill = isAmber ? '#c4251c' : '#981512';
-  const coreInner = isAmber ? '#ffe8a3' : '#ff8ca0';
-  const coreOuter = isAmber ? 'rgba(255, 158, 44, 0)' : 'rgba(255, 46, 76, 0)';
-  const coreMid = isAmber ? 'rgba(255, 190, 92, 0.88)' : 'rgba(255, 59, 87, 0.9)';
+  const bodyFill = isAmber ? '#c81e34' : '#8f1224';
+  const coreInner = isAmber ? '#ffe99e' : '#ff6b7d';
+  const coreOuter = isAmber ? 'rgba(255, 159, 46, 0)' : 'rgba(255, 51, 75, 0)';
+  const coreMid = isAmber ? 'rgba(245, 196, 81, 0.88)' : 'rgba(255, 51, 75, 0.9)';
 
   // Outer ambient aura
   const aura = ctx.createRadialGradient(32, 39, 4, 32, 39, 30);
@@ -62,11 +62,11 @@ function drawLanternCanvas(
   // Gold top cap
   const drawCap = (y: number, capW: number, capH: number) => {
     const grad = ctx.createLinearGradient(32 - capW / 2, y, 32 + capW / 2, y);
-    grad.addColorStop(0, '#9e6210');
-    grad.addColorStop(0.5, '#fce18b');
-    grad.addColorStop(1, '#9e6210');
+    grad.addColorStop(0, '#9e741e');
+    grad.addColorStop(0.5, '#f5c451');
+    grad.addColorStop(1, '#9e741e');
     ctx.fillStyle = grad;
-    ctx.strokeStyle = '#e4a832';
+    ctx.strokeStyle = '#e6b340';
     ctx.lineWidth = 1.3;
     ctx.beginPath();
     ctx.roundRect(32 - capW / 2, y, capW, capH, 2.5);

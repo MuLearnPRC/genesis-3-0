@@ -1,8 +1,6 @@
 /* ==========================================================================
-   Custom Chinese Koi Cursor (src/components/CustomKoiCursor)
-   Compact, vivid Kohaku + Jade articulated koi cursor on desktop fine pointers.
-   All SVG animation pivots use percentage origins relative to the SVG box so
-   the tail fin, pectoral fins, and ripples flex naturally across browsers.
+   Procedural Directional Chinese Koi Cursor (src/components/CustomKoiCursor)
+   Full-360° directional swimming Kohaku koi rendered on HiDPI HTML5 Canvas.
    ========================================================================== */
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -21,218 +19,26 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 34px;
-  height: 34px;
+  width: 88px;
+  height: 88px;
+  margin-left: -44px;
+  margin-top: -44px;
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
   will-change: transform, opacity;
   transition: opacity 140ms var(--ease-out);
-
-  /* Hotspot anchored accurately right on the koi's nose tip (15%, 15% of 34px = ~5px) */
-  margin-left: -5px;
-  margin-top: -5px;
-
-  --koi-tail-angle: 0deg;
-  --koi-pec-angle: 0deg;
-
-  /* Obsidian Night Shift Kohaku Koi Palette */
-  --koi-gold-deep: #f0b649;
-  --koi-gold-body: #fae0a2;
-  --koi-vermilion: #ee3c2f;
-  --koi-vermilion-soft: rgba(238, 60, 47, 0.45);
-  --koi-jade: #55b99d;
-  --koi-jade-body: #84d0b9;
-  --koi-jade-deep: #39967c;
-  --koi-cream: #1c1213;
-  --koi-bracket: #f0b649;
 }
 
 .koi-cursor.is-visible {
   opacity: 1;
 }
 
-.koi-swim-pivot {
-  width: 100%;
-  height: 100%;
-  transform-origin: 18% 18%;
-  will-change: transform;
-}
-
-/* Text I-Beam and Loading spinner center their hotspot on (x, y) */
-.koi-cursor.koi-state-text {
-  width: 30px;
-  height: 38px;
-  margin-left: -15px;
-  margin-top: -19px;
-}
-
-.koi-cursor.koi-state-text .koi-swim-pivot {
-  transform-origin: 50% 50%;
-}
-
-.koi-cursor.koi-state-loading {
-  width: 42px;
-  height: 42px;
-  margin-left: -21px;
-  margin-top: -21px;
-}
-
-.koi-cursor.koi-state-loading .koi-swim-pivot {
-  transform-origin: 50% 50%;
-}
-
-/* Vertical Swim Up / Swim Down Scroll Poses */
-.koi-cursor.koi-swim-vertical {
-  width: 38px;
-  height: 44px;
-  margin-left: -19px;
-  margin-top: -22px;
-}
-
-.koi-cursor.koi-swim-vertical .koi-swim-pivot,
-.koi-cursor.koi-swim-vertical .koi-svg-swim {
-  transform-origin: 50% 50%;
-}
-
-.koi-svg {
-  width: 100%;
-  height: 100%;
+.koi-canvas {
   display: block;
-  overflow: visible;
-  transform-origin: 18% 18%;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
-  transition: transform 130ms var(--ease-out);
-}
-
-.koi-state-select .koi-svg {
-  transform: scale(0.92);
-}
-
-.koi-state-hover .koi-svg {
-  transform: scale(1.06);
-}
-
-/* Live Anatomical Swimming Joints (Percentage Origins Work Correctly Across Viewports) */
-@media (prefers-reduced-motion: no-preference) {
-  .koi-joint-tail {
-    transform-box: view-box;
-    transform-origin: 50% 54%;
-    transform: rotate(var(--koi-tail-angle, 0deg));
-  }
-
-  .koi-joint-pec-r {
-    transform-box: view-box;
-    transform-origin: 37% 28%;
-    transform: rotate(var(--koi-pec-angle, 0deg));
-  }
-
-  .koi-joint-pec-l {
-    transform-box: view-box;
-    transform-origin: 30% 40%;
-    transform: rotate(calc(var(--koi-pec-angle, 0deg) * -1));
-  }
-
-  .koi-joint-body {
-    transform-box: view-box;
-    transform-origin: 26% 24%;
-    animation: koi-body-breathe 2.6s ease-in-out infinite;
-  }
-
-  /* Vertical Scroll Swimming Joints & Speed-Coupled Water Wake Streams */
-  .koi-swim-tail {
-    transform-box: view-box;
-    transform-origin: 50% 66%;
-    transform: rotate(var(--koi-tail-angle, 0deg));
-  }
-
-  .koi-swim-pec-l {
-    transform-box: view-box;
-    transform-origin: 36% 32%;
-    transform: rotate(calc(var(--koi-pec-angle, 0deg) * -1));
-  }
-
-  .koi-swim-pec-r {
-    transform-box: view-box;
-    transform-origin: 64% 32%;
-    transform: rotate(var(--koi-pec-angle, 0deg));
-  }
-
-  .koi-swim-body {
-    transform-box: view-box;
-    transform-origin: 50% 24%;
-    animation: koi-body-breathe 1.6s ease-in-out infinite;
-  }
-
-  .koi-wake-line {
-    stroke-dasharray: 18 7;
-    animation: koi-wake-flow var(--koi-wake-duration, 0.85s) linear infinite;
-  }
-
-  .koi-wake-delayed {
-    animation-delay: -0.35s;
-  }
-
-  @keyframes koi-wake-flow {
-    from {
-      stroke-dashoffset: 0;
-    }
-    to {
-      stroke-dashoffset: -50;
-    }
-  }
-
-  .koi-ripple-ring {
-    transform-box: view-box;
-    transform-origin: 18% 16%;
-    animation: koi-ripple-expand 1.35s ease-out infinite;
-  }
-
-  .koi-ripple-2 {
-    animation-delay: 0.22s;
-  }
-
-  .koi-ripple-3 {
-    animation-delay: 0.44s;
-  }
-
-  .koi-svg-loading {
-    animation: koi-orbit-spin 2.1s linear infinite;
-    transform-origin: 50% 50%;
-  }
-
-  @keyframes koi-body-breathe {
-    0%,
-    100% {
-      transform: rotate(0deg);
-    }
-    50% {
-      transform: rotate(-2.2deg);
-    }
-  }
-
-  @keyframes koi-ripple-expand {
-    0% {
-      opacity: 0.95;
-      transform: scale(0.84);
-    }
-    70% {
-      opacity: 0.6;
-    }
-    100% {
-      opacity: 0.15;
-      transform: scale(1.24);
-    }
-  }
-
-  @keyframes koi-orbit-spin {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
-  }
+  width: 88px;
+  height: 88px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.58));
 }
 
 /* Flowing Chinese Calligraphy Trail Left Behind Moving Koi Cursor */
@@ -249,8 +55,8 @@
   top: 0;
   left: 0;
   opacity: 0;
-  color: rgba(245, 201, 94, 0.72);
-  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'Cormorant Garamond', serif;
+  color: rgba(245, 196, 81, 0.72);
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'Playfair Display', serif;
   font-size: 13px;
   font-weight: 600;
   line-height: 1;

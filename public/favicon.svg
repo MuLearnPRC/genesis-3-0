@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
     <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
-      <stop offset="0%" stop-color="#2d1314" />
-      <stop offset="100%" stop-color="#0e090a" />
+      <stop offset="0%" stop-color="#1b1726" />
+      <stop offset="100%" stop-color="#07080d" />
     </radialGradient>
     <linearGradient id="goldRim" x1="12%" y1="10%" x2="88%" y2="90%">
-      <stop offset="0%" stop-color="#fce18b" />
-      <stop offset="50%" stop-color="#d9a74a" />
-      <stop offset="100%" stop-color="#9c7228" />
+      <stop offset="0%" stop-color="#f5c451" />
+      <stop offset="50%" stop-color="#e6b340" />
+      <stop offset="100%" stop-color="#9e741e" />
     </linearGradient>
     <radialGradient id="lanternBody" cx="50%" cy="45%" r="55%">
-      <stop offset="0%" stop-color="#ff6e3a" />
-      <stop offset="48%" stop-color="#c4251c" />
-      <stop offset="100%" stop-color="#6d1209" />
+      <stop offset="0%" stop-color="#ff6b7d" />
+      <stop offset="48%" stop-color="#c81e34" />
+      <stop offset="100%" stop-color="#6b0d1b" />
     </radialGradient>
   </defs>
 
@@ -36,20 +36,20 @@
   <rect x="24" y="15" width="16" height="3.5" rx="1.5" fill="url(#goldRim)" />
 
   <!-- Glowing cyber-lantern oval -->
-  <ellipse cx="32" cy="32.5" rx="14.5" ry="14" fill="url(#lanternBody)" stroke="#f5c95e" stroke-width="1.4" />
-  <path d="M25 20.5 C21 27, 21 38, 25 44.5" stroke="#fce18b" stroke-opacity="0.45" stroke-width="1.1" />
-  <path d="M39 20.5 C43 27, 43 38, 39 44.5" stroke="#fce18b" stroke-opacity="0.45" stroke-width="1.1" />
+  <ellipse cx="32" cy="32.5" rx="14.5" ry="14" fill="url(#lanternBody)" stroke="#f5c451" stroke-width="1.4" />
+  <path d="M25 20.5 C21 27, 21 38, 25 44.5" stroke="#f5c451" stroke-opacity="0.45" stroke-width="1.1" />
+  <path d="M39 20.5 C43 27, 43 38, 39 44.5" stroke="#f5c451" stroke-opacity="0.45" stroke-width="1.1" />
 
   <!-- Bottom cap & tassel -->
   <rect x="25" y="46" width="14" height="3.2" rx="1.4" fill="url(#goldRim)" />
-  <line x1="32" y1="49.2" x2="32" y2="54.5" stroke="#ff9e2c" stroke-width="2" stroke-linecap="round" />
+  <line x1="32" y1="49.2" x2="32" y2="54.5" stroke="#ff9f2e" stroke-width="2" stroke-linecap="round" />
 
   <!-- Crisp G3 monogram -->
   <text
     x="32"
     y="37"
     text-anchor="middle"
-    fill="#fff8ee"
+    fill="#f8fafc"
     font-family="Georgia, 'Times New Roman', serif"
     font-size="14.5"
     font-weight="700"

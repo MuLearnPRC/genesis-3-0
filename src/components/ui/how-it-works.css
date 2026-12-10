@@ -56,7 +56,7 @@
 
 .hiw-kanji-glyph {
   fill: rgba(245, 201, 94, 0.62);
-  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'Cormorant Garamond', serif;
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'Playfair Display', serif;
   font-size: 12.5px;
   font-weight: 600;
   user-select: none;
@@ -143,12 +143,12 @@
 }
 
 .hiw-theme-vermilion .hiw-card-note {
-  background-color: rgba(196, 37, 28, 0.12);
-  border-color: rgba(227, 38, 61, 0.28);
+  background-color: rgba(255, 51, 75, 0.11);
+  border-color: rgba(255, 51, 75, 0.28);
 }
 
 .hiw-theme-vermilion .hiw-step-num {
-  color: #ff7e75;
+  color: var(--blossom-coral);
 }
 
 .hiw-theme-gold .hiw-pin {
@@ -165,16 +165,16 @@
 }
 
 .hiw-theme-jade .hiw-pin {
-  color: #5fd1c5;
+  color: var(--jade-signal);
 }
 
 .hiw-theme-jade .hiw-card-note {
-  background-color: rgba(35, 120, 112, 0.16);
-  border-color: rgba(56, 178, 166, 0.3);
+  background-color: rgba(45, 212, 191, 0.12);
+  border-color: rgba(45, 212, 191, 0.3);
 }
 
 .hiw-theme-jade .hiw-step-num {
-  color: #6fe3d7;
+  color: var(--jade-signal);
 }
 
 /* Inner Note Typography & Badges */
@@ -223,7 +223,7 @@
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--gold-bright);
-  background-color: rgba(14, 9, 10, 0.65);
+  background-color: rgba(7, 8, 13, 0.72);
   border: 1px solid var(--border-hairline);
   padding: 2px 8px;
   border-radius: var(--radius-control);
@@ -240,13 +240,13 @@
 }
 
 .hiw-status-chip.is-live {
-  background-color: rgba(35, 120, 112, 0.24);
-  color: #7eece0;
-  border: 1px solid rgba(111, 227, 215, 0.55);
+  background-color: rgba(45, 212, 191, 0.18);
+  color: var(--jade-signal);
+  border: 1px solid rgba(45, 212, 191, 0.5);
 }
 
 .hiw-status-chip.is-upcoming {
-  background-color: rgba(196, 32, 24, 0.16);
+  background-color: rgba(255, 51, 75, 0.14);
   color: var(--gold-bright);
   border: 1px solid var(--border-hairline);
 }

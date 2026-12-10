@@ -3,7 +3,7 @@
   top: 0;
   z-index: 40;
   height: var(--header-height);
-  background-color: rgba(14, 9, 10, 0.9);
+  background-color: rgba(7, 8, 13, 0.88);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-hairline);
   transition: background-color 280ms var(--ease-out);
@@ -45,7 +45,7 @@
   align-items: center;
   padding: 2px 9px;
   border-radius: 6px;
-  background-color: var(--vermilion);
+  background-color: var(--vermilion-fill);
   border: 1px solid var(--metallic-gold);
   color: var(--ink-on-vermilion);
   font-family: var(--font-mono);
@@ -133,8 +133,8 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-control);
   border: 1.5px solid var(--border-strong);
   color: var(--ink-primary);

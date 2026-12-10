@@ -40,8 +40,8 @@
   inset: -15% -10%;
   background: radial-gradient(
     ellipse 65% 52% at 75% 48%,
-    rgba(196, 37, 28, 0.2) 0%,
-    rgba(255, 158, 44, 0.06) 55%,
+    rgba(255, 51, 75, 0.16) 0%,
+    rgba(45, 212, 191, 0.06) 55%,
     transparent 80%
   );
   opacity: 0.9;

@@ -5,14 +5,15 @@ Official web portal for **GENESIS 3.0**, a 24-hour national-level offline hackat
 ## Event Overview
 
 - **Kickoff**: January 29, 2027 at 2:00 PM IST (`2027-01-29T14:00:00+05:30`)
-- **Format**: 24-hour offline hackathon (team size: 2–4 members; cross-college teams welcome)
+- **Format**: 24-hour offline hackathon (January 29 to 30, 2027 · team size: 2–4 members; cross-college teams welcome)
 - **Prize Pool**: ₹1,00,000
 - **Registration**: [MakeMyPass](https://makemypass.com/event/genesis-3-0) (no upfront fee; Early Bird ₹800 per team for Round 2 qualifiers, free if 2+ members are μLearn Level 5+)
 - **Key Dates**:
   - Registration Opens: `20 DEC 2026`
-  - Early Bird Ends: `15 JAN 2027`
-  - Registration Closes: `28 JAN 2027`
-  - Shortlist & Kickoff: `29 JAN 2027`
+  - Early Bird Ends: `26 DEC 2026`
+  - Registration Closes: `19 JAN 2027`
+  - Shortlist Announcement: `25 JAN 2027`
+  - Hackathon Dates: `29 to 30 JAN 2027`
 
 ## Hackathon Tracks
 

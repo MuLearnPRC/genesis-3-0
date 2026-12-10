@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Flame } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
+import { ProceduralCanvas } from './ProceduralCanvas';
 import './FirstLoadIntro.css';
 
 export type IntroPhase = 'hold' | 'transforming' | 'settling' | 'done';
@@ -21,6 +23,30 @@ interface FlyDeltas {
   es: number;
 }
 
+interface StageParticle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  color: string;
+  alpha: number;
+  targetAlpha: number;
+  phase: number;
+  glow: boolean;
+  burstTimeLeft: number;
+  fadingOut?: boolean;
+}
+
+interface ShockRipple {
+  x: number;
+  y: number;
+  maxR: number;
+  color: string;
+  age: number;
+  maxAge: number;
+}
+
 const DEFAULT_DELTAS: FlyDeltas = {
   gx: 0,
   gy: 0,
@@ -30,6 +56,96 @@ const DEFAULT_DELTAS: FlyDeltas = {
   es: 1,
 };
 
+const EMBER_COLORS = ['#f5c451', '#ff334b', '#2dd4bf', '#ff9f2e', '#f8fafc'] as const;
+const TAU = Math.PI * 2;
+
+function drawIntroLantern(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  mode: 'amber' | 'crimson',
+  time: number,
+  pulse: number,
+  phaseOffset: number
+) {
+  ctx.save();
+  ctx.scale(w / 56, h / 88);
+
+  const isAmber = mode === 'amber';
+  const flicker = 0.86 + 0.14 * Math.sin(time * 5.2 + phaseOffset) + pulse * 0.25;
+  const tasselSway = Math.sin(time * 2.4 + phaseOffset) * 3.2;
+
+  const aura = ctx.createRadialGradient(28, 35, 3, 28, 35, 26);
+  aura.addColorStop(
+    0,
+    isAmber
+      ? `rgba(255, 168, 52, ${0.42 * flicker})`
+      : `rgba(255, 46, 76, ${0.42 * flicker})`
+  );
+  aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = aura;
+  ctx.fillRect(0, 0, 56, 88);
+
+  ctx.beginPath();
+  ctx.moveTo(13, 14);
+  ctx.quadraticCurveTo(28, 12, 43, 14);
+  ctx.bezierCurveTo(49, 27, 49, 45, 43, 56);
+  ctx.quadraticCurveTo(28, 58, 13, 56);
+  ctx.bezierCurveTo(7, 45, 7, 27, 13, 14);
+  ctx.closePath();
+
+  const bodyGrad = ctx.createRadialGradient(28, 35, 2, 28, 35, 22);
+  bodyGrad.addColorStop(0, isAmber ? '#ff334b' : '#c81e34');
+  bodyGrad.addColorStop(1, isAmber ? '#8f1224' : '#5e0a16');
+  ctx.fillStyle = bodyGrad;
+  ctx.fill();
+  ctx.strokeStyle = '#e6b340';
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(20, 10, 10, 0.5)';
+  ctx.lineWidth = 1.1;
+  [-1, 0, 1].forEach((dir) => {
+    ctx.beginPath();
+    ctx.moveTo(28 + dir * 9, 14);
+    ctx.bezierCurveTo(28 + dir * 14, 28, 28 + dir * 14, 44, 28 + dir * 9, 56);
+    ctx.stroke();
+  });
+
+  const core = ctx.createRadialGradient(28, 35, 1, 28, 35, 13 * flicker);
+  core.addColorStop(0, isAmber ? '#ffe8a3' : '#ff9eb0');
+  core.addColorStop(0.55, isAmber ? 'rgba(255, 190, 92, 0.85)' : 'rgba(255, 59, 87, 0.88)');
+  core.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = core;
+  ctx.beginPath();
+  ctx.ellipse(28, 35, 9 * flicker, 13 * flicker, 0, 0, TAU);
+  ctx.fill();
+
+  ctx.fillStyle = '#d9a74a';
+  ctx.strokeStyle = '#fce18b';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(17, 9, 22, 5, 2);
+  ctx.roundRect(18, 56, 20, 5, 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.strokeStyle = isAmber ? '#ff9e2c' : '#ff3d5c';
+  ctx.lineWidth = 1.8;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(28, 61);
+  ctx.quadraticCurveTo(28 + tasselSway * 0.4, 72, 28 + tasselSway, 83);
+  ctx.stroke();
+
+  ctx.fillStyle = '#fce18b';
+  ctx.beginPath();
+  ctx.arc(28 + tasselSway * 0.2, 64.5, 2, 0, TAU);
+  ctx.fill();
+
+  ctx.restore();
+}
+
 export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
   phase,
   onStartTransform,
@@ -38,18 +154,91 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
   onSkip,
 }) => {
   const [deltas, setDeltas] = useState<FlyDeltas>(DEFAULT_DELTAS);
+  const [loadPct, setLoadPct] = useState(0);
+  const [lanternModes, setLanternModes] = useState<{ left: 'amber' | 'crimson'; right: 'amber' | 'crimson' }>({
+    left: 'amber',
+    right: 'crimson',
+  });
+  const [holdProgress, setHoldProgress] = useState(0);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
-  // Refs sit on the untransformed outer slots so resize recomputations stay exact
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const genesisSlotRef = useRef<HTMLDivElement | null>(null);
   const editionSlotRef = useRef<HTMLDivElement | null>(null);
 
+  const particlesRef = useRef<StageParticle[]>([]);
+  const maxParticlesRef = useRef<number>(420);
+  const ripplesRef = useRef<ShockRipple[]>([]);
+  const pointerRef = useRef({ x: 0.5, y: 0.5, active: false });
+  const loadPctRef = useRef(0);
+  const holdActiveRef = useRef(false);
+  const holdStartRef = useRef(0);
+  const enteredRef = useRef(false);
+  const phaseRef = useRef(phase);
+
+  useEffect(() => {
+    phaseRef.current = phase;
+    if (phase === 'hold') {
+      enteredRef.current = false;
+    }
+  }, [phase]);
+
+  const spawnFirework = useCallback((px: number, py: number, count = 28, radius = 98) => {
+    const color = EMBER_COLORS[Math.floor(Math.random() * 3)];
+    ripplesRef.current.push({
+      x: px,
+      y: py,
+      maxR: radius,
+      color,
+      age: 0,
+      maxAge: 0.78,
+    });
+
+    const pool = particlesRef.current;
+    for (let i = 0; i < count; i += 1) {
+      const a = (i / count) * TAU + (Math.random() - 0.5) * 0.28;
+      const speed = 85 + Math.random() * 210;
+      pool.push({
+        x: px,
+        y: py,
+        vx: Math.cos(a) * speed,
+        vy: Math.sin(a) * speed - 22,
+        r: 1.25 + Math.random() * 2.15,
+        color: EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)],
+        alpha: 0.96,
+        targetAlpha: 0.42 + Math.random() * 0.48,
+        phase: Math.random() * TAU,
+        glow: i % 3 === 0,
+        burstTimeLeft: 0.58 + Math.random() * 0.32,
+      });
+    }
+
+    // Mark oldest non-fading particles beyond the viewport cap to dissolve smoothly
+    // so firework particles persist to repel the cursor without overcrowding when idle.
+    const cap = maxParticlesRef.current;
+    let activeCount = 0;
+    for (let i = 0; i < pool.length; i += 1) {
+      if (!pool[i].fadingOut) activeCount += 1;
+    }
+    let excess = activeCount - cap;
+    if (excess > 0) {
+      for (let i = 0; i < pool.length && excess > 0; i += 1) {
+        if (!pool[i].fadingOut) {
+          pool[i].fadingOut = true;
+          excess -= 1;
+        }
+      }
+    }
+    // Hard memory guard in case tab was throttled
+    if (pool.length > cap + 140) {
+      particlesRef.current = pool.slice(-(cap + 140));
+    }
+  }, []);
+
   const measureFlyDeltas = useCallback(() => {
-    const targetGenesis = document.querySelector<HTMLElement>(
-      '[data-intro-target="genesis"]'
-    );
-    const targetEdition = document.querySelector<HTMLElement>(
-      '[data-intro-target="edition"]'
-    );
+    const targetGenesis = document.querySelector<HTMLElement>('[data-intro-target="genesis"]');
+    const targetEdition = document.querySelector<HTMLElement>('[data-intro-target="edition"]');
 
     if (
       !targetGenesis ||
@@ -60,7 +249,6 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       return;
     }
 
-    // Batch all DOM reads before state write
     const tGenRect = targetGenesis.getBoundingClientRect();
     const tEdRect = targetEdition.getBoundingClientRect();
     const iGenRect = genesisSlotRef.current.getBoundingClientRect();
@@ -68,33 +256,347 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
 
     if (iGenRect.width > 0 && iEdRect.width > 0) {
       setDeltas({
-        gx:
-          tGenRect.left +
-          tGenRect.width / 2 -
-          (iGenRect.left + iGenRect.width / 2),
-        gy:
-          tGenRect.top +
-          tGenRect.height / 2 -
-          (iGenRect.top + iGenRect.height / 2),
+        gx: tGenRect.left + tGenRect.width / 2 - (iGenRect.left + iGenRect.width / 2),
+        gy: tGenRect.top + tGenRect.height / 2 - (iGenRect.top + iGenRect.height / 2),
         gs: tGenRect.width / iGenRect.width,
-        ex:
-          tEdRect.left +
-          tEdRect.width / 2 -
-          (iEdRect.left + iEdRect.width / 2),
-        ey:
-          tEdRect.top +
-          tEdRect.height / 2 -
-          (iEdRect.top + iEdRect.height / 2),
+        ex: tEdRect.left + tEdRect.width / 2 - (iEdRect.left + iEdRect.width / 2),
+        ey: tEdRect.top + tEdRect.height / 2 - (iEdRect.top + iEdRect.height / 2),
         es: tEdRect.width / iEdRect.width,
       });
     }
   }, []);
 
   const handleEnter = useCallback(() => {
-    if (phase !== 'hold') return;
+    if (phaseRef.current !== 'hold' || enteredRef.current) return;
+    enteredRef.current = true;
+    holdActiveRef.current = false;
+    setHoldProgress(0);
+    setTilt({ rx: 0, ry: 0 });
+    const stage = stageRef.current;
+    if (stage) {
+      const rect = stage.getBoundingClientRect();
+      spawnFirework(rect.width / 2, rect.height / 2, 42, 185);
+    }
     measureFlyDeltas();
     onStartTransform();
-  }, [phase, measureFlyDeltas, onStartTransform]);
+  }, [measureFlyDeltas, onStartTransform, spawnFirework]);
+
+  // Smooth calibration progress 0 -> 100%
+  useEffect(() => {
+    if (phase !== 'hold') return;
+    let raf = 0;
+    const start = performance.now();
+    const duration = 1180;
+
+    const tickProgress = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const pct = Math.round(eased * 100);
+      loadPctRef.current = pct;
+      setLoadPct(pct);
+      if (t < 1) {
+        raf = window.requestAnimationFrame(tickProgress);
+      }
+    };
+
+    raf = window.requestAnimationFrame(tickProgress);
+    return () => window.cancelAnimationFrame(raf);
+  }, [phase]);
+
+  // Automatic 3–5 fireworks salvo every 3 seconds while intro is active
+  useEffect(() => {
+    if (phase !== 'hold') return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const childTimers: number[] = [];
+
+    const launchSalvo = () => {
+      const stage = stageRef.current;
+      if (!stage || document.hidden || phaseRef.current !== 'hold') return;
+      const rect = stage.getBoundingClientRect();
+      const count = 3 + Math.floor(Math.random() * 3); // 3 to 5 fireworks
+
+      for (let i = 0; i < count; i += 1) {
+        const delay = i * (160 + Math.random() * 140);
+        const timerId = window.setTimeout(() => {
+          if (phaseRef.current !== 'hold' || document.hidden) return;
+          const fx = rect.width * (0.12 + Math.random() * 0.76);
+          const fy = rect.height * (0.14 + Math.random() * 0.56);
+          spawnFirework(fx, fy, 28 + Math.floor(Math.random() * 12), 95 + Math.random() * 45);
+        }, delay);
+        childTimers.push(timerId);
+      }
+    };
+
+    const initialTimer = window.setTimeout(launchSalvo, 320);
+    const intervalId = window.setInterval(launchSalvo, 3000);
+
+    return () => {
+      window.clearTimeout(initialTimer);
+      window.clearInterval(intervalId);
+      childTimers.forEach((id) => window.clearTimeout(id));
+    };
+  }, [phase, spawnFirework]);
+
+  // Fullscreen interactive Canvas physics simulation (dense embers + permanent repel field)
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = canvas.clientWidth || window.innerWidth;
+    let height = canvas.clientHeight || window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const initParticles = (w: number, h: number) => {
+      const initialCount = w < 640 ? 105 : 190;
+      particlesRef.current = Array.from({ length: initialCount }, (_, i) => {
+        const baseAlpha = 0.34 + Math.random() * 0.54;
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 22,
+          vy: -10 - Math.random() * 22,
+          r: 0.95 + Math.random() * 2.3,
+          color: EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)],
+          alpha: baseAlpha,
+          targetAlpha: baseAlpha,
+          phase: Math.random() * TAU,
+          glow: i % 4 === 0,
+          burstTimeLeft: 0,
+        };
+      });
+    };
+
+    const syncSize = () => {
+      width = canvas.clientWidth || window.innerWidth;
+      height = canvas.clientHeight || window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      maxParticlesRef.current = width < 640 ? 220 : 420;
+      if (particlesRef.current.length === 0) {
+        initParticles(width, height);
+      }
+    };
+
+    syncSize();
+    const resizeObs = new ResizeObserver(syncSize);
+    resizeObs.observe(canvas);
+
+    let raf = 0;
+    let prev = performance.now();
+    const start = prev;
+
+    const tick = (now: number) => {
+      const dt = Math.min(Math.max((now - prev) / 1000, 0.004), 0.05);
+      prev = now;
+      const t = (now - start) * 0.001;
+
+      if (holdActiveRef.current && phaseRef.current === 'hold') {
+        const heldRatio = Math.min(1, (now - holdStartRef.current) / 680);
+        setHoldProgress(heldRatio);
+        if (heldRatio >= 1) {
+          handleEnter();
+        }
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const fade = phaseRef.current === 'hold' ? 1 : 0.25;
+      ctx.globalAlpha = fade;
+
+      const cx = width / 2;
+      const cy = height / 2;
+      const px = pointerRef.current.x * width;
+      const py = pointerRef.current.y * height;
+
+      if (pointerRef.current.active) {
+        const spot = ctx.createRadialGradient(px, py, 0, px, py, 220);
+        spot.addColorStop(0, 'rgba(245, 196, 81, 0.14)');
+        spot.addColorStop(0.5, 'rgba(255, 51, 75, 0.08)');
+        spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = spot;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      // Procedural orbiting Chuanghua octagonal calibration rings behind title
+      const sealRadius = Math.min(width, height) * (width < 640 ? 0.34 : 0.27);
+      const progAngle = (loadPctRef.current / 100) * TAU;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      ctx.save();
+      ctx.rotate(t * 0.12);
+      ctx.strokeStyle = 'rgba(217, 167, 74, 0.18)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 8]);
+      ctx.beginPath();
+      ctx.arc(0, 0, sealRadius * 1.14, 0, TAU);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.rotate(-t * 0.09 + (pointerRef.current.x - 0.5) * 0.35);
+      ctx.strokeStyle = 'rgba(245, 201, 94, 0.22)';
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      for (let k = 0; k < 8; k += 1) {
+        const a = (k * TAU) / 8 + Math.PI / 8;
+        const ox = Math.cos(a) * sealRadius;
+        const oy = Math.sin(a) * sealRadius;
+        if (k === 0) ctx.moveTo(ox, oy);
+        else ctx.lineTo(ox, oy);
+      }
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = 'rgba(245, 201, 94, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(0, 0, sealRadius * 0.9, -Math.PI / 2, -Math.PI / 2 + progAngle);
+      ctx.stroke();
+
+      ctx.restore();
+
+      // Update & draw persistent embers + settled firework particles with bounded pool & repel physics
+      const particles = particlesRef.current;
+      const survivors: StageParticle[] = [];
+      const isHoldPull = holdActiveRef.current;
+
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+
+        if (p.fadingOut) {
+          p.alpha -= dt * 1.45;
+          if (p.alpha <= 0.01) continue;
+        } else if (p.alpha !== p.targetAlpha) {
+          p.alpha += (p.targetAlpha - p.alpha) * Math.min(1, dt * 1.8);
+        }
+
+        if (!prefersReduced) {
+          const isBursting = p.burstTimeLeft > 0;
+          if (isBursting) {
+            p.burstTimeLeft = Math.max(0, p.burstTimeLeft - dt);
+            p.vy += 110 * dt;
+          } else {
+            p.vx += Math.sin(t * 0.95 + p.phase) * 11 * dt;
+            p.vy += (Math.cos(t * 0.75 + p.phase) * 6 - 4) * dt;
+          }
+
+          if (isHoldPull) {
+            const dx = cx - p.x;
+            const dy = cy - p.y;
+            const dist = Math.hypot(dx, dy) + 1;
+            p.vx += ((dx / dist) * 280 - (dy / dist) * 140) * dt;
+            p.vy += ((dy / dist) * 280 + (dx / dist) * 140) * dt;
+          } else if (pointerRef.current.active) {
+            const dx = px - p.x;
+            const dy = py - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 3 && dist < 230) {
+              const strength = (1 - dist / 230) * 240;
+              p.vx -= (dx / dist) * strength * 1.65 * dt;
+              p.vy -= (dy / dist) * strength * 1.65 * dt;
+            }
+          }
+
+          const damping = isBursting ? 0.16 : 0.28;
+          p.vx *= Math.pow(damping, dt);
+          p.vy *= Math.pow(damping, dt);
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+
+          // Keep newly burst firework particles inside stage bounds; wrap settled drifting particles
+          if (isBursting) {
+            if (p.x < 8) {
+              p.x = 8;
+              p.vx = Math.abs(p.vx) * 0.65;
+            } else if (p.x > width - 8) {
+              p.x = width - 8;
+              p.vx = -Math.abs(p.vx) * 0.65;
+            }
+            if (p.y < 8) {
+              p.y = 8;
+              p.vy = Math.abs(p.vy) * 0.65;
+            } else if (p.y > height - 8) {
+              p.y = height - 8;
+              p.vy = -Math.abs(p.vy) * 0.65;
+            }
+          } else {
+            if (p.x < -12) p.x = width + 12;
+            if (p.x > width + 12) p.x = -12;
+            if (p.y < -12) p.y = height + 12;
+            if (p.y > height + 12) p.y = -12;
+          }
+        }
+
+        survivors.push(p);
+
+        if (pointerRef.current.active && !p.fadingOut) {
+          const d = Math.hypot(px - p.x, py - p.y);
+          if (d < 130) {
+            ctx.strokeStyle = `rgba(245, 196, 81, ${((1 - d / 130) * 0.28).toFixed(3)})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+          }
+        }
+
+        const pulseAlpha = fade * (p.alpha * (0.68 + 0.32 * Math.sin(t * 2.7 + p.phase)));
+        if (p.glow || p.burstTimeLeft > 0) {
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = pulseAlpha * (p.burstTimeLeft > 0 ? 0.32 : 0.22);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 2.8, 0, TAU);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = pulseAlpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, TAU);
+        ctx.fill();
+      }
+      particlesRef.current = survivors;
+
+      // Draw expanding shock ripples
+      const nextRipples: ShockRipple[] = [];
+      for (const rip of ripplesRef.current) {
+        rip.age += dt;
+        if (rip.age >= rip.maxAge) continue;
+        nextRipples.push(rip);
+
+        const p = rip.age / rip.maxAge;
+        const r = 10 + (rip.maxR - 10) * (1 - Math.pow(1 - p, 3));
+        ctx.strokeStyle = rip.color;
+        ctx.globalAlpha = fade * (1 - p) * 0.65;
+        ctx.lineWidth = 2 * (1 - p) + 0.5;
+        ctx.beginPath();
+        ctx.arc(rip.x, rip.y, r, 0, TAU);
+        ctx.stroke();
+      }
+      ripplesRef.current = nextRipples;
+
+      ctx.globalAlpha = 1;
+      raf = window.requestAnimationFrame(tick);
+    };
+
+    raf = window.requestAnimationFrame(tick);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      resizeObs.disconnect();
+    };
+  }, [handleEnter]);
 
   // Keep landing target aligned if viewport resizes mid-flight
   useEffect(() => {
@@ -103,7 +605,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     return () => window.removeEventListener('resize', measureFlyDeltas);
   }, [phase, measureFlyDeltas]);
 
-  // Orchestrate transforming -> settling -> done after staggered courtyard elements finish
+  // Orchestrate transforming -> settling -> done
   useEffect(() => {
     if (phase === 'transforming') {
       const settleTimer = window.setTimeout(() => {
@@ -125,6 +627,8 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       if (event.key === 'Escape') {
         onSkip();
       } else if (phase === 'hold' && (event.key === 'Enter' || event.key === ' ')) {
+        const activeTag = document.activeElement?.tagName;
+        if (activeTag === 'BUTTON') return;
         event.preventDefault();
         handleEnter();
       }
@@ -132,6 +636,47 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [phase, handleEnter, onSkip]);
+
+  const handleBackdropPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (phase !== 'hold') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    pointerRef.current.x = nx;
+    pointerRef.current.y = ny;
+    pointerRef.current.active = true;
+
+    setTilt({
+      rx: (0.5 - ny) * 8,
+      ry: (nx - 0.5) * 10,
+    });
+  };
+
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (phase !== 'hold') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    spawnFirework(e.clientX - rect.left, e.clientY - rect.top, 28, 98);
+  };
+
+  const toggleIntroLantern = (side: 'left' | 'right', e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    setLanternModes((prev) => ({
+      ...prev,
+      [side]: prev[side] === 'amber' ? 'crimson' : 'amber',
+    }));
+    const stageRect = stageRef.current?.getBoundingClientRect();
+    const btnRect = e.currentTarget.getBoundingClientRect();
+    if (stageRect) {
+      spawnFirework(
+        btnRect.left - stageRect.left + btnRect.width / 2,
+        btnRect.top - stageRect.top + btnRect.height * 0.65,
+        26,
+        110
+      );
+    }
+  };
 
   const stageClass = [
     'first-load-intro',
@@ -149,21 +694,80 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     '--fly-edition-x': `${deltas.ex.toFixed(2)}px`,
     '--fly-edition-y': `${deltas.ey.toFixed(2)}px`,
     '--fly-edition-s': deltas.es.toFixed(4),
+    '--intro-rx': `${tilt.rx.toFixed(2)}deg`,
+    '--intro-ry': `${tilt.ry.toFixed(2)}deg`,
   } as React.CSSProperties;
 
   return (
     <div
+      ref={stageRef}
       className={stageClass}
       style={flyStyle}
-      onClick={handleEnter}
+      onPointerMove={handleBackdropPointerMove}
+      onPointerUp={(e) => {
+        if (e.pointerType !== 'mouse') {
+          pointerRef.current.active = false;
+          setTilt({ rx: 0, ry: 0 });
+        }
+      }}
+      onPointerCancel={() => {
+        pointerRef.current.active = false;
+        setTilt({ rx: 0, ry: 0 });
+      }}
+      onPointerLeave={() => {
+        pointerRef.current.active = false;
+        setTilt({ rx: 0, ry: 0 });
+      }}
+      onClick={handleBackdropClick}
       role={phase === 'hold' ? 'dialog' : undefined}
       aria-modal={phase === 'hold' ? true : undefined}
-      aria-label={phase === 'hold' ? 'GENESIS 3.0 welcome screen. Click or tap anywhere to enter.' : undefined}
+      aria-label={phase === 'hold' ? 'GENESIS 3.0 interactive welcome screen' : undefined}
       aria-hidden={phase !== 'hold'}
     >
       <div className="intro-backdrop" />
+      <canvas ref={canvasRef} className="intro-stage-canvas" aria-hidden="true" />
       <div className="intro-grid-lines" />
 
+      {/* Interactive Flanking Hanging Lanterns */}
+      <div className="intro-lantern-layer">
+        <button
+          type="button"
+          className={`intro-lantern-btn intro-lantern-left is-${lanternModes.left}`}
+          onClick={(e) => toggleIntroLantern('left', e)}
+          aria-pressed={lanternModes.left === 'crimson'}
+          aria-label="Toggle left intro lantern glow"
+        >
+          <span className="intro-lantern-cord" aria-hidden="true" />
+          <ProceduralCanvas
+            width={56}
+            height={88}
+            interactive
+            draw={(ctx, w, h, { time, pulse }) =>
+              drawIntroLantern(ctx, w, h, lanternModes.left, time, pulse, 0.3)
+            }
+          />
+        </button>
+
+        <button
+          type="button"
+          className={`intro-lantern-btn intro-lantern-right is-${lanternModes.right}`}
+          onClick={(e) => toggleIntroLantern('right', e)}
+          aria-pressed={lanternModes.right === 'crimson'}
+          aria-label="Toggle right intro lantern glow"
+        >
+          <span className="intro-lantern-cord" aria-hidden="true" />
+          <ProceduralCanvas
+            width={56}
+            height={88}
+            interactive
+            draw={(ctx, w, h, { time, pulse }) =>
+              drawIntroLantern(ctx, w, h, lanternModes.right, time, pulse, 2.2)
+            }
+          />
+        </button>
+      </div>
+
+      {/* Centered Monumental Typography + FLIP Targets + Interactive Enter Trigger */}
       <div className="intro-stage-center">
         <div ref={genesisSlotRef} className="intro-word-flyer intro-word-genesis">
           <div className="intro-word-mover">
@@ -187,7 +791,64 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
           </div>
         </div>
 
-        <p className="intro-tap-hint">Click or tap anywhere to enter</p>
+        <div className="intro-controls-block" onClick={(e) => e.stopPropagation()}>
+          <div className="intro-progress-track" aria-hidden="true">
+            <div
+              className="intro-progress-fill"
+              style={{ transform: `scaleX(${loadPct / 100})` }}
+            />
+          </div>
+
+          <button
+            type="button"
+            className={`intro-enter-btn ${holdProgress > 0 ? 'is-charging' : ''}`}
+            style={{ '--hold-pct': `${Math.round(holdProgress * 100)}%` } as React.CSSProperties}
+            onPointerDown={(e) => {
+              if (e.button !== 0 && e.pointerType === 'mouse') return;
+              holdActiveRef.current = true;
+              holdStartRef.current = performance.now();
+            }}
+            onPointerUp={() => {
+              if (!holdActiveRef.current) return;
+              holdActiveRef.current = false;
+              setHoldProgress(0);
+              handleEnter();
+            }}
+            onPointerLeave={() => {
+              holdActiveRef.current = false;
+              setHoldProgress(0);
+            }}
+            onPointerCancel={() => {
+              holdActiveRef.current = false;
+              setHoldProgress(0);
+            }}
+            onClick={() => {
+              handleEnter();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleEnter();
+              }
+            }}
+          >
+            <span className="intro-enter-charge" aria-hidden="true" />
+            <Flame size={17} aria-hidden="true" />
+            <span>
+              {holdProgress > 0.08 ? 'Igniting...' : `Enter ${EVENT_CONFIG.fullName}`}
+            </span>
+          </button>
+
+          <p className="intro-tap-hint mono-data">
+            Click or hold to enter · Click backdrop for fireworks
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom Interactive Telemetry Bar */}
+      <div className="intro-bottombar mono-data" onClick={(e) => e.stopPropagation()}>
+        <span className="intro-bottom-org">{EVENT_CONFIG.organizers}</span>
+        <span className="intro-bottom-sparks">Move cursor to part embers</span>
       </div>
     </div>
   );

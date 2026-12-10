@@ -54,420 +54,6 @@ function resolveCursorState(
   return 'default';
 }
 
-/** Articulated vivid Chinese Koi SVG with Kohaku vermilion markings, gold body, jade fins & live hinged joints */
-const LiveKoiArt: React.FC<{ variant?: 'kohaku' | 'jade' }> = ({
-  variant = 'kohaku',
-}) => {
-  const isJade = variant === 'jade';
-  const bodyColor = isJade ? 'var(--koi-jade-body)' : 'var(--koi-gold-body)';
-  const headCapColor = isJade ? 'var(--koi-jade-deep)' : 'var(--koi-gold-deep)';
-  const patchColor = isJade ? 'var(--koi-gold-deep)' : 'var(--koi-vermilion)';
-  const finColor = isJade ? 'var(--koi-gold-body)' : 'var(--koi-jade)';
-  const finEdge = isJade ? 'var(--koi-jade-deep)' : 'var(--koi-vermilion-soft)';
-
-  return (
-    <g>
-      {/* Articulated Rear Peduncle + Forked Tail Fin (sculls smoothly from tail wrist) */}
-      <g className="koi-joint-tail">
-        {/* Ventral / Anal Fins */}
-        <path
-          d="M42 52 C37 60, 38 68, 45 71 C47 64, 48 58, 45 52 Z"
-          fill={finColor}
-          stroke={finEdge}
-          strokeWidth="0.9"
-        />
-        <path
-          d="M55 46 C61 50, 66 56, 65 62 C60 58, 56 54, 53 49 Z"
-          fill={finColor}
-          stroke={finEdge}
-          strokeWidth="0.9"
-        />
-
-        {/* Flowed Caudal Tail Fin with warm fin rays */}
-        <path
-          d="M54 61 C52 72, 42 78, 33 81 C43 83, 53 81, 58 76
-             C61 85, 59 93, 51 98 C62 93, 69 83, 67 72 C65 66, 60 61, 54 61 Z"
-          fill={finColor}
-          stroke={headCapColor}
-          strokeOpacity="0.6"
-          strokeWidth="0.9"
-        />
-        <path
-          d="M57 65 C51 73, 45 77, 39 80 M59 67 C62 76, 61 85, 55 92 M62 67 C66 75, 65 82, 61 87"
-          stroke={headCapColor}
-          strokeOpacity="0.58"
-          strokeWidth="0.95"
-          strokeLinecap="round"
-        />
-      </g>
-
-      {/* Live Feathering Pectoral Fins */}
-      <g className="koi-joint-pec-r">
-        <path
-          d="M36 27 C46 19, 57 18, 64 24 C55 29, 47 32, 38 30 Z"
-          fill={finColor}
-          stroke={headCapColor}
-          strokeOpacity="0.65"
-          strokeWidth="1"
-        />
-        <path
-          d="M39 27 C47 23, 54 22, 59 24"
-          stroke={patchColor}
-          strokeOpacity="0.45"
-          strokeWidth="0.9"
-          strokeLinecap="round"
-        />
-      </g>
-
-      <g className="koi-joint-pec-l">
-        <path
-          d="M27 38 C19 46, 19 57, 28 61 C32 53, 33 45, 31 39 Z"
-          fill={finColor}
-          stroke={headCapColor}
-          strokeOpacity="0.65"
-          strokeWidth="1"
-        />
-        <path
-          d="M28 41 C24 47, 24 53, 27 57"
-          stroke={patchColor}
-          strokeOpacity="0.45"
-          strokeWidth="0.9"
-          strokeLinecap="round"
-        />
-      </g>
-
-      {/* Main Supple Body + Dorsal Fin */}
-      <g className="koi-joint-body">
-        {/* Flowing Dorsal Spine */}
-        <path
-          d="M36 28 C49 28, 60 36, 62 50 C55 46, 47 41, 40 34 Z"
-          fill={finColor}
-          stroke={headCapColor}
-          strokeOpacity="0.55"
-          strokeWidth="0.9"
-        />
-
-        {/* Koi Torso Silhouette */}
-        <path
-          d="M17 17 C24 13, 35 19, 44 30 C54 42, 60 55, 56 66 C52 68, 48 63, 44 55
-             C37 44, 27 37, 21 31 C14 25, 13 19, 17 17 Z"
-          fill={bodyColor}
-        />
-
-        {/* Vivid Kohaku Vermilion Markings across Shoulder & Mid-Back */}
-        <path
-          d="M25 22 C31 20, 38 25, 43 32 C39 36, 33 36, 28 32 C24 29, 23 24, 25 22 Z"
-          fill={patchColor}
-          fillOpacity="0.88"
-        />
-        <path
-          d="M44 41 C49 42, 54 48, 55 56 C50 56, 46 52, 43 46 Z"
-          fill={patchColor}
-          fillOpacity="0.85"
-        />
-
-        {/* Delicate Staggered Crescent Scales */}
-        <g
-          stroke={headCapColor}
-          strokeOpacity="0.55"
-          strokeWidth="1.05"
-          strokeLinecap="round"
-          fill="none"
-        >
-          <path d="M29 29 A4 4 0 0 1 35 30 M34 34 A4 4 0 0 1 40 35 M39 39 A4 4 0 0 1 45 40" />
-          <path d="M35 26 A4 4 0 0 1 41 28 M40 31 A4 4 0 0 1 46 33 M45 37 A4 4 0 0 1 51 39" />
-          <path d="M44 45 A3.8 3.8 0 0 1 50 47 M48 51 A3.5 3.5 0 0 1 54 53 M50 57 A3.2 3.2 0 0 1 55 59" />
-        </g>
-
-        {/* Gold Head Cap + Tancho Vermilion Crown Spot + Gill Curve */}
-        <path
-          d="M15 15 C20 12, 29 15, 34 22 C30 27, 25 30, 19 29 C13 24, 12 18, 15 15 Z"
-          fill={headCapColor}
-        />
-        <ellipse
-          cx="22"
-          cy="19"
-          rx="4.2"
-          ry="3.1"
-          transform="rotate(28 22 19)"
-          fill={patchColor}
-          fillOpacity="0.92"
-        />
-        <path
-          d="M21 29 C26 28, 31 25, 34 21"
-          stroke="var(--koi-cream)"
-          strokeOpacity="0.78"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          fill="none"
-        />
-
-        {/* Crisp Eye & Live Whisker Barbels */}
-        <circle cx="20" cy="23" r="2.4" fill="var(--koi-cream)" />
-        <circle cx="20" cy="23" r="1.25" fill={patchColor} />
-
-        <path
-          d="M19 14 C23 10, 29 11, 33 13"
-          className="koi-barbel"
-          stroke={patchColor}
-          strokeWidth="1.45"
-          strokeLinecap="round"
-          fill="none"
-        />
-        <path
-          d="M13 21 C11 26, 13 31, 15 34"
-          className="koi-barbel"
-          stroke={patchColor}
-          strokeWidth="1.45"
-          strokeLinecap="round"
-          fill="none"
-        />
-      </g>
-    </g>
-  );
-};
-
-/** Vertical Vivid Koi I-Beam matching koi_cursor_text_i_beam */
-const TextIBeamKoi: React.FC = () => (
-  <svg viewBox="0 0 80 100" className="koi-svg koi-svg-text" fill="none" aria-hidden="true">
-    {/* Top & Bottom Serif Flourishes */}
-    <path
-      d="M34 15 L14 15 C10 15, 9 10, 13 9 C16 8, 17 12, 14 13
-         M34 18 L18 18 C14 18, 13 23, 17 24 C20 25, 21 21, 18 20
-         M46 15 L66 15 C70 15, 71 10, 67 9 C64 8, 63 12, 66 13
-         M46 18 L62 18 C66 18, 67 23, 63 24 C60 25, 59 21, 62 20"
-      stroke="var(--koi-vermilion)"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-    />
-    <path
-      d="M28 86 L12 86 C9 86, 8 90, 12 91 C14 91, 15 88, 13 87
-         M52 86 L68 86 C71 86, 72 90, 68 91 C66 91, 65 88, 67 87"
-      stroke="var(--koi-gold-deep)"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-    />
-
-    {/* Live Feathering Side Fins & Tail */}
-    <path d="M33 32 C22 33, 18 40, 21 45 C27 42, 31 39, 34 36 Z" fill="var(--koi-jade)" />
-    <path d="M47 32 C58 33, 62 40, 59 45 C53 42, 49 39, 46 36 Z" fill="var(--koi-jade)" />
-    <path d="M34 55 C28 58, 28 64, 32 67 C35 64, 36 60, 36 56 Z" fill="var(--koi-jade)" />
-    <path d="M46 55 C52 58, 52 64, 48 67 C45 64, 44 60, 44 56 Z" fill="var(--koi-jade)" />
-
-    <path
-      d="M36 72 C32 80, 26 84, 21 86 C29 87, 36 84, 40 78 C44 84, 51 87, 59 86 C54 84, 48 80, 44 72 Z"
-      fill="var(--koi-jade)"
-    />
-
-    {/* Straight Vertical Koi Torso + Vermilion Kohaku Pattern */}
-    <path
-      d="M40 12 C47 13, 50 22, 49 36 C48 52, 46 64, 43 74 L37 74 C34 64, 32 52, 31 36 C30 22, 33 13, 40 12 Z"
-      fill="var(--koi-gold-body)"
-    />
-    <path
-      d="M40 12 C45 12, 48 18, 47 26 C42 29, 38 29, 33 26 C32 18, 35 12, 40 12 Z"
-      fill="var(--koi-gold-deep)"
-    />
-    <ellipse cx="40" cy="18" rx="4" ry="3.2" fill="var(--koi-vermilion)" />
-    <path d="M34 34 C38 31, 45 33, 46 41 C41 43, 35 41, 34 34 Z" fill="var(--koi-vermilion)" fillOpacity="0.88" />
-    <path d="M40 30 C44 38, 44 48, 40 55 C38 47, 38 36, 40 30 Z" fill="var(--koi-jade)" />
-
-    <g stroke="var(--koi-gold-deep)" strokeOpacity="0.55" strokeWidth="1.05" strokeLinecap="round">
-      <path d="M35 34 A3.5 3.5 0 0 1 41 34 M35 42 A3.5 3.5 0 0 1 41 42 M36 50 A3.5 3.5 0 0 1 42 50 M37 58 A3 3 0 0 1 43 58 M37 66 A2.8 2.8 0 0 1 42 66" />
-    </g>
-    <circle cx="36" cy="21" r="2.1" fill="var(--koi-cream)" />
-    <circle cx="36" cy="21" r="1.1" fill="var(--koi-vermilion)" />
-  </svg>
-);
-
-/** Vertical S-curved Koi SVG matching swim-up / swim-down water-wake reference */
-const SwimKoiArt: React.FC<{ direction: 'up' | 'down' }> = ({ direction }) => (
-  <svg viewBox="0 0 100 112" className="koi-svg koi-svg-swim" fill="none" aria-hidden="true">
-    <g transform={direction === 'down' ? 'translate(0, 112) scale(1, -1)' : undefined}>
-      {/* Animated Water Current & Swirl Wake Streams Flanking & Trailing the Koi */}
-      <g
-        className="koi-wake-streams"
-        stroke="var(--koi-gold-deep)"
-        strokeOpacity="0.55"
-        strokeWidth="1.45"
-        strokeLinecap="round"
-        fill="none"
-      >
-        <path
-          d="M28 40 C24 51, 31 61, 27 72 C25 77, 20 75, 23 70"
-          className="koi-wake-line"
-        />
-        <path
-          d="M21 47 C18 57, 23 68, 19 80"
-          className="koi-wake-line koi-wake-delayed"
-        />
-        <path
-          d="M72 40 C76 51, 69 61, 73 72 C75 77, 80 75, 77 70"
-          className="koi-wake-line"
-        />
-        <path
-          d="M79 47 C82 57, 77 68, 81 80"
-          className="koi-wake-line koi-wake-delayed"
-        />
-        <path
-          d="M36 86 C33 95, 38 102, 33 107 C29 109, 26 105, 30 103"
-          className="koi-wake-line"
-        />
-        <path
-          d="M66 85 C69 94, 65 101, 69 106"
-          className="koi-wake-line koi-wake-delayed"
-        />
-        {/* Decorative Cloud-Ripple Accents */}
-        <path
-          d="M11 76 C14 73, 19 73, 21 76 C23 76, 25 78, 22 79 L12 79 Z"
-          fill="var(--koi-gold-body)"
-          fillOpacity="0.4"
-          stroke="none"
-        />
-        <path
-          d="M77 83 C80 80, 85 80, 87 83 C89 83, 91 85, 88 86 L78 86 Z"
-          fill="var(--koi-gold-body)"
-          fillOpacity="0.4"
-          stroke="none"
-        />
-      </g>
-
-      {/* Articulated Lower Body Ventral Fins + Forked Tail Fin */}
-      <g className="koi-swim-tail">
-        <path
-          d="M42 58 C35 62, 33 70, 36 75 C40 72, 43 66, 44 60 Z"
-          fill="var(--koi-jade)"
-          stroke="var(--koi-gold-deep)"
-          strokeOpacity="0.55"
-          strokeWidth="0.9"
-        />
-        <path
-          d="M57 57 C64 61, 66 69, 63 74 C59 71, 57 66, 55 59 Z"
-          fill="var(--koi-jade)"
-          stroke="var(--koi-gold-deep)"
-          strokeOpacity="0.55"
-          strokeWidth="0.9"
-        />
-        {/* Bilobed Flowing Tail Fin */}
-        <path
-          d="M47 72 C41 82, 37 93, 42 105 C47 98, 50 91, 53 86 C58 92, 65 97, 73 96 C68 87, 62 78, 55 72 Z"
-          fill="var(--koi-jade)"
-          stroke="var(--koi-gold-deep)"
-          strokeOpacity="0.62"
-          strokeWidth="0.95"
-        />
-        <path
-          d="M49 76 C45 84, 43 92, 44 99 M52 76 C54 83, 57 88, 63 92 M54 75 C59 81, 64 87, 69 92"
-          stroke="var(--koi-gold-deep)"
-          strokeOpacity="0.6"
-          strokeWidth="0.95"
-          strokeLinecap="round"
-        />
-      </g>
-
-      {/* Live Feathering Pectoral Fins */}
-      <g className="koi-swim-pec-l">
-        <path
-          d="M38 30 C25 31, 18 39, 21 48 C28 45, 34 40, 38 35 Z"
-          fill="var(--koi-jade)"
-          stroke="var(--koi-gold-deep)"
-          strokeOpacity="0.65"
-          strokeWidth="1"
-        />
-        <path
-          d="M36 33 C29 36, 25 40, 23 45"
-          stroke="var(--koi-vermilion)"
-          strokeOpacity="0.45"
-          strokeWidth="0.9"
-          strokeLinecap="round"
-        />
-      </g>
-
-      <g className="koi-swim-pec-r">
-        <path
-          d="M62 30 C75 31, 82 39, 79 48 C72 45, 66 40, 62 35 Z"
-          fill="var(--koi-jade)"
-          stroke="var(--koi-gold-deep)"
-          strokeOpacity="0.65"
-          strokeWidth="1"
-        />
-        <path
-          d="M64 33 C71 36, 75 40, 77 45"
-          stroke="var(--koi-vermilion)"
-          strokeOpacity="0.45"
-          strokeWidth="0.9"
-          strokeLinecap="round"
-        />
-      </g>
-
-      {/* Main S-Curved Torso + Kohaku Markings + Dorsal Ridge */}
-      <g className="koi-swim-body">
-        <path
-          d="M50 8 C57 9, 63 17, 63 29 C63 42, 60 54, 56 65 C55 69, 54 73, 52 74 L47 74 C44 68, 43 59, 40 48 C36 36, 36 25, 39 17 C42 11, 46 8, 50 8 Z"
-          fill="var(--koi-gold-body)"
-        />
-        {/* Kohaku Vermilion Markings */}
-        <path
-          d="M40 28 C46 26, 54 29, 56 37 C50 39, 43 37, 40 33 Z"
-          fill="var(--koi-vermilion)"
-          fillOpacity="0.88"
-        />
-        <path
-          d="M44 48 C50 48, 55 52, 55 59 C49 60, 45 56, 44 51 Z"
-          fill="var(--koi-vermilion)"
-          fillOpacity="0.84"
-        />
-        {/* Sinuous Dorsal Fin */}
-        <path
-          d="M52 29 C62 36, 62 50, 57 62 C55 52, 53 40, 50 31 Z"
-          fill="var(--koi-jade)"
-          stroke="var(--koi-gold-deep)"
-          strokeOpacity="0.58"
-          strokeWidth="0.9"
-        />
-        {/* Crescent Scales */}
-        <g
-          stroke="var(--koi-gold-deep)"
-          strokeOpacity="0.55"
-          strokeWidth="1.05"
-          strokeLinecap="round"
-        >
-          <path d="M43 32 A3.8 3.8 0 0 1 49 32 M42 40 A3.8 3.8 0 0 1 48 40 M44 47 A3.6 3.6 0 0 1 50 47 M46 55 A3.4 3.4 0 0 1 52 55 M47 63 A3.2 3.2 0 0 1 52 63" />
-          <path d="M48 36 A3.8 3.8 0 0 1 54 36 M48 44 A3.8 3.8 0 0 1 54 44 M49 52 A3.5 3.5 0 0 1 55 52 M49 60 A3.2 3.2 0 0 1 54 60" />
-        </g>
-        {/* Golden Head Cap + Tancho Vermilion Spot + Gill Arc */}
-        <path
-          d="M50 8 C56 8, 61 15, 61 24 C55 27, 45 27, 39 24 C39 15, 44 8, 50 8 Z"
-          fill="var(--koi-gold-deep)"
-        />
-        <ellipse cx="50" cy="16" rx="4.5" ry="3.2" fill="var(--koi-vermilion)" fillOpacity="0.92" />
-        <path
-          d="M40 22 C44 26, 56 26, 60 22"
-          stroke="var(--koi-cream)"
-          strokeOpacity="0.72"
-          strokeWidth="1.3"
-          strokeLinecap="round"
-        />
-        {/* Eye & Twin Sweeping Barbels */}
-        <circle cx="44" cy="17.5" r="2.2" fill="var(--koi-cream)" />
-        <circle cx="44" cy="17.5" r="1.15" fill="var(--koi-vermilion)" />
-        <path
-          d="M41 13 C36 15, 33 19, 28 18"
-          stroke="var(--koi-vermilion)"
-          strokeWidth="1.45"
-          strokeLinecap="round"
-        />
-        <path
-          d="M59 13 C64 15, 67 19, 72 18"
-          stroke="var(--koi-vermilion)"
-          strokeWidth="1.45"
-          strokeLinecap="round"
-        />
-      </g>
-    </g>
-  </svg>
-);
-
 const TRAIL_KANJI = [
   '創',
   '新',
@@ -501,20 +87,297 @@ interface TrailGlyphState {
   bornAt: number;
 }
 
+const CANVAS_SIZE = 88;
+const HOTSPOT = CANVAS_SIZE / 2;
+const TAU = Math.PI * 2;
+
+const PALETTE = {
+  kohaku: {
+    body: '#f8fafc',
+    head: '#f5c451',
+    patch: '#ff334b',
+    fin: '#2dd4bf',
+    finEdge: 'rgba(255, 51, 75, 0.52)',
+    eyeCream: '#07080d',
+  },
+  jade: {
+    body: '#2dd4bf',
+    head: '#14b8a6',
+    patch: '#f5c451',
+    fin: '#f8fafc',
+    finEdge: 'rgba(45, 212, 191, 0.55)',
+    eyeCream: '#07080d',
+  },
+} as const;
+
+const SPINE_WIDTHS = [2.6, 5.2, 6.2, 5.7, 4.7, 3.6, 2.5, 1.6, 0.9] as const;
+
+/**
+ * Draw a procedural multi-segment swimming Koi oriented along +X with snout at (0, 0)
+ * and body trailing backward toward -X.
+ */
+function drawProceduralKoi(
+  ctx: CanvasRenderingContext2D,
+  variant: 'kohaku' | 'jade',
+  phase: number,
+  turnBend: number,
+  speedNorm: number,
+  scale = 1
+) {
+  const pal = PALETTE[variant];
+  const segCount = SPINE_WIDTHS.length;
+  const totalLen = 30;
+  const ampScale = 1 + speedNorm * 0.65;
+
+  const spine: Array<{ x: number; y: number; nx: number; ny: number }> = [];
+  for (let i = 0; i < segCount; i += 1) {
+    const s = i / (segCount - 1);
+    const sx = -2 - s * totalLen;
+    const wave =
+      Math.sin(phase - s * 3.7) * (0.25 + s * s * 4.6) * ampScale +
+      turnBend * s * s * 7.5;
+    spine.push({ x: sx, y: wave, nx: 0, ny: 1 });
+  }
+
+  for (let i = 0; i < segCount; i += 1) {
+    const prev = spine[Math.max(0, i - 1)];
+    const next = spine[Math.min(segCount - 1, i + 1)];
+    const tx = next.x - prev.x;
+    const ty = next.y - prev.y;
+    const len = Math.hypot(tx, ty) || 1;
+    spine[i].nx = -ty / len;
+    spine[i].ny = tx / len;
+  }
+
+  ctx.save();
+  ctx.scale(scale, scale);
+
+  // Articulated Forked Caudal Tail Fin trailing from final spine node
+  const tailBase = spine[segCount - 1];
+  const tailPrev = spine[segCount - 2];
+  const tailAngle = Math.atan2(tailBase.y - tailPrev.y, tailBase.x - tailPrev.x);
+  const tailFlutter = Math.sin(phase - 3.9) * (0.28 + speedNorm * 0.2);
+
+  ctx.save();
+  ctx.translate(tailBase.x, tailBase.y);
+  ctx.rotate(tailAngle + tailFlutter);
+  ctx.fillStyle = pal.fin;
+  ctx.strokeStyle = pal.head;
+  ctx.lineWidth = 0.75;
+  ctx.beginPath();
+  ctx.moveTo(1, 0);
+  ctx.bezierCurveTo(6, -5, 11, -7.5, 13.5, -5.5);
+  ctx.bezierCurveTo(11, -2.5, 9, -0.5, 6.5, 0);
+  ctx.bezierCurveTo(9, 0.5, 11, 2.5, 13.5, 5.5);
+  ctx.bezierCurveTo(11, 7.5, 6, 5, 1, 0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Ventral / Anal Fins near s = 0.62
+  const vNode = spine[5];
+  [-1, 1].forEach((side) => {
+    ctx.save();
+    ctx.translate(vNode.x, vNode.y);
+    ctx.rotate(Math.atan2(vNode.ny * side, vNode.nx * side) - side * 0.65 + Math.sin(phase - 2) * 0.14);
+    ctx.fillStyle = pal.fin;
+    ctx.strokeStyle = pal.finEdge;
+    ctx.lineWidth = 0.65;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(4, side * 3.5, 6.8, side * 1.2);
+    ctx.quadraticCurveTo(3.2, side * 0.2, 0, 0);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // Feathering Pectoral Fins near shoulder (spine[2])
+  const pNode = spine[2];
+  const pecBeat = Math.cos(phase * 0.9) * (0.24 + speedNorm * 0.18);
+  [-1, 1].forEach((side) => {
+    ctx.save();
+    ctx.translate(pNode.x + pNode.nx * side * 3.8, pNode.y + pNode.ny * side * 3.8);
+    ctx.rotate(side * (1.28 + pecBeat));
+    ctx.fillStyle = pal.fin;
+    ctx.strokeStyle = pal.head;
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(-2, side * 6.5, -6.5, side * 10.5, -10.5, side * 8.2);
+    ctx.bezierCurveTo(-7.5, side * 4.5, -4, side * 1.5, 0, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // Main Supple Torso Contour from left & right normals
+  const leftPts: Array<[number, number]> = [];
+  const rightPts: Array<[number, number]> = [];
+  for (let i = 0; i < segCount; i += 1) {
+    const p = spine[i];
+    const w = SPINE_WIDTHS[i];
+    leftPts.push([p.x + p.nx * w, p.y + p.ny * w]);
+    rightPts.push([p.x - p.nx * w, p.y - p.ny * w]);
+  }
+
+  ctx.fillStyle = pal.body;
+  ctx.beginPath();
+  ctx.moveTo(spine[0].x + 2.4, spine[0].y);
+  ctx.quadraticCurveTo(leftPts[0][0] + 1, leftPts[0][1], leftPts[1][0], leftPts[1][1]);
+  for (let i = 1; i < segCount - 1; i += 1) {
+    const mx = (leftPts[i][0] + leftPts[i + 1][0]) * 0.5;
+    const my = (leftPts[i][1] + leftPts[i + 1][1]) * 0.5;
+    ctx.quadraticCurveTo(leftPts[i][0], leftPts[i][1], mx, my);
+  }
+  ctx.lineTo(tailBase.x, tailBase.y);
+  for (let i = segCount - 1; i > 0; i -= 1) {
+    const mx = (rightPts[i][0] + rightPts[i - 1][0]) * 0.5;
+    const my = (rightPts[i][1] + rightPts[i - 1][1]) * 0.5;
+    ctx.quadraticCurveTo(rightPts[i][0], rightPts[i][1], mx, my);
+  }
+  ctx.quadraticCurveTo(rightPts[0][0] + 1, rightPts[0][1], spine[0].x + 2.4, spine[0].y);
+  ctx.closePath();
+  ctx.fill();
+
+  // Golden Head Cap + Tancho Crown Spot
+  ctx.fillStyle = pal.head;
+  ctx.beginPath();
+  ctx.ellipse(spine[1].x + 1.5, spine[1].y, 5.2, 4.3, 0, 0, TAU);
+  ctx.fill();
+
+  ctx.fillStyle = pal.patch;
+  ctx.beginPath();
+  ctx.ellipse(spine[1].x + 1.1, spine[1].y, 2.3, 1.7, 0, 0, TAU);
+  ctx.fill();
+
+  // Kohaku Shoulder & Rear Patches along flexed spine
+  ctx.fillStyle = pal.patch;
+  ctx.globalAlpha = 0.88;
+  ctx.beginPath();
+  ctx.ellipse(spine[3].x, spine[3].y, 4.2, 3.3, 0, 0, TAU);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(spine[6].x, spine[6].y, 2.7, 1.8, 0, 0, TAU);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // Flowing Dorsal Ridge Fin along spine[2..6]
+  ctx.fillStyle = pal.fin;
+  ctx.globalAlpha = 0.78;
+  ctx.beginPath();
+  ctx.moveTo(spine[2].x, spine[2].y);
+  for (let i = 3; i <= 6; i += 1) {
+    ctx.lineTo(spine[i].x, spine[i].y + 1.6);
+  }
+  for (let i = 6; i >= 2; i -= 1) {
+    ctx.lineTo(spine[i].x, spine[i].y - 0.6);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // Twin Eyes & Whisker Barbels
+  [-1, 1].forEach((side) => {
+    const ex = spine[1].x + 2 + spine[1].nx * side * 2.5;
+    const ey = spine[1].y + spine[1].ny * side * 2.5;
+    ctx.fillStyle = pal.eyeCream;
+    ctx.beginPath();
+    ctx.arc(ex, ey, 1.15, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = pal.patch;
+    ctx.beginPath();
+    ctx.arc(ex + 0.3, ey, 0.55, 0, TAU);
+    ctx.fill();
+
+    // Sweeping Barbels
+    const bx = spine[0].x + 1.2 + spine[0].nx * side * 1.4;
+    const by = spine[0].y + spine[0].ny * side * 1.4;
+    ctx.strokeStyle = pal.patch;
+    ctx.lineWidth = 0.9;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.quadraticCurveTo(bx + 1.8, by + side * 3.5, bx - 1.5, by + side * 5.5);
+    ctx.stroke();
+  });
+
+  ctx.restore();
+}
+
+function drawTextIBeamKoi(ctx: CanvasRenderingContext2D, time: number) {
+  ctx.save();
+  ctx.translate(HOTSPOT, HOTSPOT);
+  ctx.strokeStyle = '#ee3c2f';
+  ctx.lineWidth = 1.4;
+  ctx.lineCap = 'round';
+
+  // Top & Bottom serif brackets
+  ctx.beginPath();
+  ctx.moveTo(-10, -14);
+  ctx.lineTo(10, -14);
+  ctx.moveTo(-9, 14);
+  ctx.lineTo(9, 14);
+  ctx.stroke();
+
+  // Vertical slender koi rotated upward
+  ctx.rotate(-Math.PI / 2);
+  ctx.translate(15, 0);
+  drawProceduralKoi(ctx, 'kohaku', time * 3.2, 0, 0.1, 0.85);
+  ctx.restore();
+}
+
+function drawLoadingTwinKoi(ctx: CanvasRenderingContext2D, time: number) {
+  ctx.save();
+  ctx.translate(HOTSPOT, HOTSPOT);
+  ctx.rotate(time * 2.8);
+
+  // Orbit arcs
+  ctx.lineWidth = 1.4;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(240, 182, 73, 0.72)';
+  ctx.beginPath();
+  ctx.arc(0, 0, 20, -0.4, 1.5);
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(238, 60, 47, 0.65)';
+  ctx.beginPath();
+  ctx.arc(0, 0, 20, Math.PI - 0.4, Math.PI + 1.5);
+  ctx.stroke();
+
+  // Twin orbiting Kohaku & Jade koi
+  ctx.save();
+  ctx.translate(15, -3);
+  ctx.rotate(Math.PI * 0.55);
+  drawProceduralKoi(ctx, 'kohaku', time * 6.5, 0.35, 0.5, 0.68);
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(-15, 3);
+  ctx.rotate(-Math.PI * 0.45);
+  drawProceduralKoi(ctx, 'jade', time * 6.5 + Math.PI, 0.35, 0.5, 0.62);
+  ctx.restore();
+
+  ctx.restore();
+}
+
 export const CustomKoiCursor: React.FC = () => {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [cursorState, setCursorState] = useState<KoiCursorState>('default');
-  const [scrollDir, setScrollDir] = useState<'idle' | 'up' | 'down'>('idle');
 
   const nodeRef = useRef<HTMLDivElement | null>(null);
-  const bodyRotRef = useRef<HTMLDivElement | null>(null);
-  const posRef = useRef({ x: -100, y: -100, prevX: -100, prevY: -100 });
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const posRef = useRef({ x: -100, y: -100 });
   const swimRef = useRef({
-    tiltDeg: 0,
-    targetTiltDeg: 0,
+    heading: -Math.PI * 0.75,
+    targetHeading: -Math.PI * 0.75,
+    turnBend: 0,
     scrollVel: 0,
     lastScrollDirTime: 0,
+    scrollDir: 'idle' as 'idle' | 'up' | 'down',
     phase: 0,
     speed: 0,
     hasMoved: false,
@@ -522,7 +385,6 @@ export const CustomKoiCursor: React.FC = () => {
   const pressedRef = useRef(false);
   const targetRef = useRef<EventTarget | null>(null);
   const stateRef = useRef<KoiCursorState>('default');
-  const scrollDirRef = useRef<'idle' | 'up' | 'down'>('idle');
   const trailSpanRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const trailStateRef = useRef<TrailGlyphState[]>(
     Array.from({ length: TRAIL_POOL_SIZE }, () => ({
@@ -559,6 +421,7 @@ export const CustomKoiCursor: React.FC = () => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let rafId = 0;
     let lastTime = performance.now();
+    const startTime = lastTime;
     let lastScrollY = window.scrollY;
 
     const updateState = () => {
@@ -572,107 +435,145 @@ export const CustomKoiCursor: React.FC = () => {
     const tick = (now: number) => {
       const dt = Math.min(Math.max((now - lastTime) / 1000, 0.004), 0.05);
       lastTime = now;
+      const elapsedSec = (now - startTime) * 0.001;
 
       const curScrollY = window.scrollY;
       const scrollDy = curScrollY - lastScrollY;
       lastScrollY = curScrollY;
 
-      if (!document.hidden && nodeRef.current && bodyRotRef.current && swimRef.current.hasMoved) {
+      if (!document.hidden && nodeRef.current && canvasRef.current && swimRef.current.hasMoved) {
         const { x, y } = posRef.current;
         nodeRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
 
+        const swim = swimRef.current;
+        const state = stateRef.current;
+
         if (!prefersReduced) {
-          // Track smooth scroll velocity (px/s) for vertical swim pose & wake speed
           const instScrollVel = clamp(scrollDy / dt, -3600, 3600);
-          const scrollLerp = Math.abs(instScrollVel) > 10 ? Math.min(1, dt * 12) : Math.min(1, dt * 5.8);
-          swimRef.current.scrollVel += (instScrollVel - swimRef.current.scrollVel) * scrollLerp;
-          if (Math.abs(swimRef.current.scrollVel) < 6 && Math.abs(instScrollVel) < 1) {
-            swimRef.current.scrollVel = 0;
+          const scrollLerp =
+            Math.abs(instScrollVel) > 10 ? Math.min(1, dt * 12) : Math.min(1, dt * 5.8);
+          swim.scrollVel += (instScrollVel - swim.scrollVel) * scrollLerp;
+          if (Math.abs(swim.scrollVel) < 6 && Math.abs(instScrollVel) < 1) {
+            swim.scrollVel = 0;
           }
 
-          const absScrollVel = Math.abs(swimRef.current.scrollVel);
-          const scrollMag = Math.min(1, absScrollVel / 1350);
-
-          const state = stateRef.current;
+          const absScrollVel = Math.abs(swim.scrollVel);
           const canSwimVertically =
             !pressedRef.current && state !== 'text' && state !== 'loading';
 
           if (canSwimVertically && absScrollVel > 32) {
-            const nextDir: 'up' | 'down' = swimRef.current.scrollVel > 0 ? 'down' : 'up';
-            swimRef.current.lastScrollDirTime = now;
-            if (scrollDirRef.current !== nextDir) {
-              scrollDirRef.current = nextDir;
-              setScrollDir(nextDir);
-            }
+            swim.scrollDir = swim.scrollVel > 0 ? 'down' : 'up';
+            swim.lastScrollDirTime = now;
+            // Steer koi toward vertical scroll direction
+            swim.targetHeading = swim.scrollDir === 'down' ? Math.PI / 2 : -Math.PI / 2;
           } else if (
-            scrollDirRef.current !== 'idle' &&
-            (!canSwimVertically || (absScrollVel < 16 && now - swimRef.current.lastScrollDirTime > 150))
+            swim.scrollDir !== 'idle' &&
+            (!canSwimVertically || (absScrollVel < 16 && now - swim.lastScrollDirTime > 150))
           ) {
-            scrollDirRef.current = 'idle';
-            setScrollDir('idle');
+            swim.scrollDir = 'idle';
           }
 
-          // Decay pointer swim velocity smoothly back to relaxed idle rhythm
-          swimRef.current.speed *= Math.max(0, 1 - dt * 5.2);
-          swimRef.current.targetTiltDeg *= Math.max(0, 1 - dt * 4.0);
-          swimRef.current.tiltDeg +=
-            (swimRef.current.targetTiltDeg - swimRef.current.tiltDeg) * Math.min(1, dt * 10);
+          // Smooth shortest-arc turn toward direction of motion (full 360°)
+          const headingDiff = normalizeAngle(swim.targetHeading - swim.heading);
+          swim.heading = normalizeAngle(swim.heading + headingDiff * Math.min(1, dt * 16));
+          swim.turnBend += (clamp(headingDiff * 1.4, -1.2, 1.2) - swim.turnBend) * Math.min(1, dt * 10);
 
-          const activeVerticalSwim = scrollDirRef.current !== 'idle';
-          const combinedSpeed = swimRef.current.speed + absScrollVel * 0.55;
-          const beatRate = activeVerticalSwim
-            ? 6.4 + Math.min(absScrollVel * 0.0085, 12.5)
-            : 4.2 + Math.min(combinedSpeed * 0.012, 8.5);
-          swimRef.current.phase += dt * beatRate;
+          swim.speed *= Math.max(0, 1 - dt * 5.0);
+          const combinedSpeed = swim.speed + absScrollVel * 0.55;
+          const speedNorm = Math.min(1, combinedSpeed / 650);
+          const beatRate = 4.6 + speedNorm * 10.5;
+          swim.phase += dt * beatRate;
 
-          if (activeVerticalSwim) {
-            const dirSign = scrollDirRef.current === 'down' ? 1 : -1;
-            const swimRock = Math.sin(swimRef.current.phase) * (5 + 5.5 * scrollMag);
-            const glideStrideY = dirSign * Math.sin(swimRef.current.phase) * (1.8 + 2.8 * scrollMag);
-            const glideStrideX = Math.cos(swimRef.current.phase * 0.5) * (1.4 + 2 * scrollMag);
+          // Render procedural directional Koi onto HiDPI canvas
+          const canvas = canvasRef.current;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const targetBuf = Math.round(CANVAS_SIZE * dpr);
+          if (canvas.width !== targetBuf || canvas.height !== targetBuf) {
+            canvas.width = targetBuf;
+            canvas.height = targetBuf;
+          }
 
-            bodyRotRef.current.style.transform = `translate3d(${glideStrideX.toFixed(2)}px, ${glideStrideY.toFixed(2)}px, 0) rotate(${swimRock.toFixed(2)}deg)`;
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
 
-            const swimTailAmp = 9 + 11 * scrollMag;
-            const swimPecAmp = 8 + 8 * scrollMag;
-            nodeRef.current.style.setProperty(
-              '--koi-tail-angle',
-              `${(Math.sin(swimRef.current.phase) * swimTailAmp).toFixed(2)}deg`
-            );
-            nodeRef.current.style.setProperty(
-              '--koi-pec-angle',
-              `${(Math.cos(swimRef.current.phase * 0.9) * swimPecAmp).toFixed(2)}deg`
-            );
-            nodeRef.current.style.setProperty(
-              '--koi-wake-duration',
-              `${(1.05 - scrollMag * 0.65).toFixed(2)}s`
-            );
-          } else {
-            const isDirectionalState = state === 'default' || state === 'hover';
-            const idleSway = isDirectionalState ? Math.sin(swimRef.current.phase * 0.65) * 3.8 : 0;
-            const bankTilt = isDirectionalState ? swimRef.current.tiltDeg : 0;
+            if (state === 'text') {
+              drawTextIBeamKoi(ctx, elapsedSec);
+            } else if (state === 'loading') {
+              drawLoadingTwinKoi(ctx, elapsedSec);
+            } else {
+              // Hover water ripple rings centered at snout hotspot
+              if (state === 'hover') {
+                const rippleColors = ['#ee3c2f', '#f0b649', '#55b99d'];
+                rippleColors.forEach((col, rIdx) => {
+                  const p = ((elapsedSec * 0.9 + rIdx * 0.33) % 1);
+                  ctx.strokeStyle = col;
+                  ctx.globalAlpha = (1 - p) * 0.78;
+                  ctx.lineWidth = 1.6;
+                  ctx.beginPath();
+                  ctx.arc(HOTSPOT, HOTSPOT, 5 + p * 14, 0, TAU);
+                  ctx.stroke();
+                });
+                ctx.globalAlpha = 1;
+              }
 
-            bodyRotRef.current.style.transform = `rotate(${(bankTilt + idleSway).toFixed(2)}deg)`;
+              // Select targeting brackets around snout hotspot
+              if (state === 'select') {
+                ctx.strokeStyle = '#f0b649';
+                ctx.lineWidth = 1.8;
+                ctx.lineCap = 'square';
+                const b = 14;
+                const s = 5;
+                ctx.beginPath();
+                ctx.moveTo(HOTSPOT - b, HOTSPOT - b + s);
+                ctx.lineTo(HOTSPOT - b, HOTSPOT - b);
+                ctx.lineTo(HOTSPOT - b + s, HOTSPOT - b);
+                ctx.moveTo(HOTSPOT + b - s, HOTSPOT - b);
+                ctx.lineTo(HOTSPOT + b, HOTSPOT - b);
+                ctx.lineTo(HOTSPOT + b, HOTSPOT - b + s);
+                ctx.moveTo(HOTSPOT - b, HOTSPOT + b - s);
+                ctx.lineTo(HOTSPOT - b, HOTSPOT + b);
+                ctx.lineTo(HOTSPOT - b + s, HOTSPOT + b);
+                ctx.moveTo(HOTSPOT + b - s, HOTSPOT + b);
+                ctx.lineTo(HOTSPOT + b, HOTSPOT + b);
+                ctx.lineTo(HOTSPOT + b, HOTSPOT + b - s);
+                ctx.stroke();
+              }
 
-            const tailAmp = 7.5 + Math.min(swimRef.current.speed * 0.015, 7);
-            const pecAmp = 7;
-            nodeRef.current.style.setProperty(
-              '--koi-tail-angle',
-              `${(Math.sin(swimRef.current.phase) * tailAmp).toFixed(2)}deg`
-            );
-            nodeRef.current.style.setProperty(
-              '--koi-pec-angle',
-              `${(Math.cos(swimRef.current.phase * 0.85) * pecAmp).toFixed(2)}deg`
-            );
+              // Draw directional procedural Koi rotated along heading
+              ctx.save();
+              ctx.translate(HOTSPOT, HOTSPOT);
+              ctx.rotate(swim.heading);
+
+              // Trailing water wake lines when swimming briskly
+              if (speedNorm > 0.14 || swim.scrollDir !== 'idle') {
+                const wakeAlpha = Math.min(0.65, 0.22 + speedNorm * 0.45);
+                ctx.strokeStyle = `rgba(240, 182, 73, ${wakeAlpha.toFixed(3)})`;
+                ctx.lineWidth = 1.2;
+                ctx.lineCap = 'round';
+                [-1, 1].forEach((side) => {
+                  const waveOff = Math.sin(swim.phase - 2.2) * 1.8;
+                  ctx.beginPath();
+                  ctx.moveTo(-12, side * 9);
+                  ctx.quadraticCurveTo(-24, side * 12 + waveOff, -36, side * 10);
+                  ctx.stroke();
+                });
+              }
+
+              const kScale = state === 'select' ? 0.92 : state === 'hover' ? 1.06 : 1;
+              drawProceduralKoi(ctx, 'kohaku', swim.phase, swim.turnBend, speedNorm, kScale);
+              ctx.restore();
+            }
           }
         }
       }
 
-      // Animate fading Chinese calligraphy trail characters behind cursor
+      // Animate fading Chinese calligraphy trail behind cursor
       if (!document.hidden && !prefersReduced) {
         const states = trailStateRef.current;
         const spans = trailSpanRefs.current;
-        for (let i = 0; i < TRAIL_POOL_SIZE; i++) {
+        for (let i = 0; i < TRAIL_POOL_SIZE; i += 1) {
           const item = states[i];
           if (!item.active) continue;
           const span = spans[i];
@@ -698,17 +599,20 @@ export const CustomKoiCursor: React.FC = () => {
     rafId = window.requestAnimationFrame(tick);
 
     const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') {
+        document.documentElement.classList.remove('has-koi-cursor');
+        setVisible(false);
+        return;
+      }
 
       const x = e.clientX;
       const y = e.clientY;
 
       if (!swimRef.current.hasMoved) {
-        posRef.current = { x, y, prevX: x, prevY: y };
+        posRef.current = { x, y };
         trailMetaRef.current.lastX = x;
         trailMetaRef.current.lastY = y;
         swimRef.current.hasMoved = true;
-        // Snap DOM position immediately BEFORE showing so cursor never flashes at (0,0)
         if (nodeRef.current) {
           nodeRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         }
@@ -716,20 +620,14 @@ export const CustomKoiCursor: React.FC = () => {
         const dx = x - posRef.current.x;
         const dy = y - posRef.current.y;
         const step = Math.hypot(dx, dy);
-        if (step > 1.5) {
+        if (step > 1.2) {
           swimRef.current.speed = Math.min(900, swimRef.current.speed * 0.6 + step * 18);
-          // Natural tilt around default -135deg snout orientation without ever rotating upside down
-          const moveAngle = Math.atan2(dy, dx);
-          const defaultSnoutAngle = -Math.PI * 0.75; // upper-left
-          const relDiff = normalizeAngle(moveAngle - defaultSnoutAngle);
-          swimRef.current.targetTiltDeg = clamp((relDiff * 180) / Math.PI * 0.24, -22, 22);
+          swimRef.current.targetHeading = Math.atan2(dy, dx);
         }
-        posRef.current.prevX = posRef.current.x;
-        posRef.current.prevY = posRef.current.y;
         posRef.current.x = x;
         posRef.current.y = y;
 
-        // Emit Chinese character trail when pointer advances smoothly along canvas
+        // Emit Chinese character trail behind swimming direction
         if (!prefersReduced) {
           const meta = trailMetaRef.current;
           const tdx = x - meta.lastX;
@@ -746,8 +644,8 @@ export const CustomKoiCursor: React.FC = () => {
             const sway = (meta.kanjiIdx % 2 === 0 ? 1 : -1) * 7;
             const item = trailStateRef.current[slot];
             item.active = true;
-            item.x0 = x - ux * 16 + -uy * sway;
-            item.y0 = y - uy * 16 + ux * sway;
+            item.x0 = x - ux * 20 + -uy * sway;
+            item.y0 = y - uy * 20 + ux * sway;
             item.vx = -ux * 10 + -uy * (sway * 0.8);
             item.vy = -uy * 10 + 9;
             item.rot = clamp((Math.atan2(dy, dx) * 180) / Math.PI * 0.12, -14, 14);
@@ -771,6 +669,12 @@ export const CustomKoiCursor: React.FC = () => {
     };
 
     const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') {
+        pressedRef.current = false;
+        document.documentElement.classList.remove('has-koi-cursor');
+        setVisible(false);
+        return;
+      }
       pressedRef.current = true;
       targetRef.current = e.target;
       updateState();
@@ -833,12 +737,6 @@ export const CustomKoiCursor: React.FC = () => {
 
   if (!enabled) return null;
 
-  const isVerticalSwim =
-    scrollDir !== 'idle' &&
-    cursorState !== 'select' &&
-    cursorState !== 'text' &&
-    cursorState !== 'loading';
-
   return (
     <>
       <div className="koi-trail-layer" aria-hidden="true">
@@ -855,79 +753,16 @@ export const CustomKoiCursor: React.FC = () => {
 
       <div
         ref={nodeRef}
-        className={`koi-cursor koi-state-${cursorState} ${isVerticalSwim ? `koi-swim-vertical koi-swim-${scrollDir}` : ''} ${visible ? 'is-visible' : ''}`}
+        className={`koi-cursor koi-state-${cursorState} ${visible ? 'is-visible' : ''}`}
         aria-hidden="true"
       >
-        <div ref={bodyRotRef} className="koi-swim-pivot">
-        {isVerticalSwim && <SwimKoiArt direction={scrollDir} />}
-
-        {!isVerticalSwim &&
-          (cursorState === 'default' || cursorState === 'hover' || cursorState === 'select') && (
-          <svg viewBox="0 0 100 100" className="koi-svg" fill="none">
-            {cursorState === 'hover' && (
-              <g className="koi-ripples" strokeLinecap="round">
-                <path
-                  d="M10 22 A11 11 0 0 1 25 10"
-                  className="koi-ripple-ring koi-ripple-1"
-                  stroke="var(--koi-vermilion)"
-                  strokeWidth="2.1"
-                />
-                <path
-                  d="M6 25 A16 16 0 0 1 28 7"
-                  className="koi-ripple-ring koi-ripple-2"
-                  stroke="var(--koi-gold-deep)"
-                  strokeWidth="1.7"
-                />
-                <path
-                  d="M2 28 A21 21 0 0 1 32 4"
-                  className="koi-ripple-ring koi-ripple-3"
-                  stroke="var(--koi-jade)"
-                  strokeWidth="1.4"
-                />
-              </g>
-            )}
-
-            {cursorState === 'select' && (
-              <g
-                className="koi-select-brackets"
-                stroke="var(--koi-bracket)"
-                strokeWidth="2.3"
-                strokeLinecap="square"
-              >
-                <path d="M6 22 L6 8 L20 8 M10 12 L10 18 M10 12 L16 12" />
-                <path d="M66 8 L80 8 L80 22 M76 12 L76 18 M76 12 L70 12" />
-                <path d="M6 82 L6 96 L20 96 M10 92 L10 86 M10 92 L16 92" />
-                <path d="M66 96 L80 96 L80 82 M76 92 L76 86 M76 92 L70 92" />
-                <path d="M34 7 H52 M43 7 V12 M34 97 H52 M43 97 V92" strokeWidth="2.6" />
-              </g>
-            )}
-
-            <LiveKoiArt variant="kohaku" />
-          </svg>
-        )}
-
-        {cursorState === 'text' && <TextIBeamKoi />}
-
-        {cursorState === 'loading' && (
-          <svg viewBox="0 0 100 100" className="koi-svg koi-svg-loading" fill="none">
-            <g stroke="var(--koi-gold-deep)" strokeOpacity="0.68" strokeWidth="1.6" strokeLinecap="round">
-              <path d="M48 6 A44 44 0 0 1 88 28" />
-              <path d="M94 52 A44 44 0 0 1 70 90" stroke="var(--koi-vermilion)" strokeOpacity="0.58" />
-              <path d="M44 94 A44 44 0 0 1 8 62" />
-              <path d="M10 34 A44 44 0 0 1 36 10" stroke="var(--koi-jade)" strokeOpacity="0.62" />
-            </g>
-
-            <g transform="translate(26, 2) scale(0.76)">
-              <LiveKoiArt variant="kohaku" />
-            </g>
-
-            <g transform="translate(74, 96) rotate(180) scale(0.66)">
-              <LiveKoiArt variant="jade" />
-            </g>
-          </svg>
-        )}
+        <canvas
+          ref={canvasRef}
+          className="koi-canvas"
+          width={CANVAS_SIZE}
+          height={CANVAS_SIZE}
+        />
       </div>
-    </div>
     </>
   );
 };

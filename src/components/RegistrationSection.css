@@ -94,7 +94,7 @@
 .makemypass-cta-box {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #2b1213 0%, #140b0c 100%);
+  background: linear-gradient(135deg, #151828 0%, #0b0d16 100%);
   border-radius: var(--radius-md);
   padding: var(--space-5) var(--space-6);
   display: flex;
@@ -132,13 +132,13 @@
 .makemypass-copy h3 {
   font-size: var(--text-2xl);
   font-weight: 700;
-  color: #f8d26a;
+  color: var(--gold-bright);
 }
 
 .makemypass-copy p {
   margin-top: 6px;
   font-size: var(--text-base);
-  color: #f5dfd3;
+  color: var(--ink-secondary);
 }
 
 .makemypass-perks {
@@ -153,9 +153,9 @@
   align-items: center;
   padding: 4px 10px;
   border-radius: var(--radius-control);
-  background-color: rgba(14, 9, 10, 0.55);
-  border: 1px solid rgba(248, 210, 106, 0.55);
-  color: #f8d26a;
+  background-color: rgba(7, 8, 13, 0.65);
+  border: 1px solid rgba(245, 196, 81, 0.45);
+  color: var(--gold-bright);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -163,16 +163,16 @@
 .makemypass-btn {
   min-height: 50px;
   padding-inline: var(--space-8);
-  background-color: #f8d26a;
-  color: #1f0e0c;
-  border-color: #fff8ee;
+  background-color: var(--gold-bright);
+  color: var(--ink-obsidian);
+  border-color: var(--ink-primary);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .makemypass-btn:hover {
-    background-color: #ffe28c;
-    color: #1f0e0c;
-    border-color: #fff8ee;
+    background-color: #ffd670;
+    color: var(--ink-obsidian);
+    border-color: var(--ink-primary);
   }
 }
 
@@ -264,7 +264,17 @@
     padding: var(--space-4);
   }
 
+  .makemypass-perk-chip {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    padding: 5px 10px;
+  }
+
   .makemypass-btn {
     width: 100%;
+    padding-inline: var(--space-4);
+    font-size: clamp(0.88rem, 3.6vw, 0.98rem);
+    justify-content: center;
+    text-align: center;
   }
 }

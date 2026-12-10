@@ -1,55 +1,56 @@
 /* ==========================================================================
-   GENESIS 3.0 — Dark Obsidian, Crimson, Gold & Amber LED Tokens
+   GENESIS 3.0 — Midnight Obsidian, Electric Crimson, Luminous Gold & Jade Cyan
    ========================================================================== */
 
 :root {
-  /* Obsidian Canvas & Surfaces */
-  --bg-canvas: #0e090a;
-  --peach-wave: rgba(196, 37, 28, 0.16);
-  --surface-card: #161011;
-  --surface-elevated: #211517;
-  --surface-tint: #2d1314;
-  --surface-paper: #f3e8d6;
+  /* Midnight Obsidian Canvas & Stepped Surfaces */
+  --bg-canvas: #07080d;
+  --peach-wave: rgba(255, 51, 75, 0.14);
+  --surface-card: #0d0f18;
+  --surface-elevated: #131624;
+  --surface-tint: #1b1726;
+  --surface-paper: #f8fafc;
 
-  /* Core Brand: Crimson, Brushed Gold, Amber LED & Jade */
-  --vermilion: #c4251c;
-  --vermilion-deep: #88140e;
-  --vermilion-hover: #a61c14;
-  --vermilion-soft: rgba(196, 32, 24, 0.1);
-  --neon-crimson: #ff2e4c;
-  --crimson-glow: rgba(255, 46, 76, 0.36);
+  /* Core Brand: Electric Crimson, Luminous Gold & Jade Cyan */
+  --vermilion: #ff334b;
+  --vermilion-fill: #c81e34;
+  --vermilion-deep: #8f1224;
+  --vermilion-hover: #df243c;
+  --vermilion-soft: rgba(255, 51, 75, 0.14);
+  --neon-crimson: #ff334b;
+  --crimson-glow: rgba(255, 51, 75, 0.4);
 
-  --metallic-gold: #d9a74a;
-  --gold-bright: #f5c95e;
-  --gold-deep: #9c7228;
-  --amber-led: #ff9e2c;
-  --amber-glow: rgba(255, 158, 44, 0.4);
+  --metallic-gold: #e6b340;
+  --gold-bright: #f5c451;
+  --gold-deep: #9e741e;
+  --amber-led: #ff9f2e;
+  --amber-glow: rgba(245, 196, 81, 0.36);
 
-  --jade-signal: #34c78a;
-  --jade-soft: rgba(35, 120, 112, 0.13);
-  --blossom-coral: #e56d61;
+  --jade-signal: #2dd4bf;
+  --jade-soft: rgba(45, 212, 191, 0.14);
+  --blossom-coral: #ff6b7d;
 
-  /* Ink & Contrast */
-  --ink-primary: #f5ece0;
-  --ink-secondary: #cbbab3;
-  --ink-dim: #a4918a;
-  --ink-on-vermilion: #fff8ee;
-  --ink-on-dark: #f6ede0;
-  --ink-on-dark-muted: #cbbab3;
+  /* High-Contrast Ink Tokens */
+  --ink-primary: #f8fafc;
+  --ink-secondary: #c5ccd9;
+  --ink-dim: #94a3b8;
+  --ink-on-vermilion: #fff8f9;
+  --ink-on-dark: #f8fafc;
+  --ink-on-dark-muted: #c5ccd9;
 
-  --ink-obsidian: #24100e;
-  --ink-obsidian-muted: #5d3a33;
+  --ink-obsidian: #07080d;
+  --ink-obsidian-muted: #272c3f;
 
   /* Borders & Filigree Rules */
-  --border-hairline: rgba(217, 167, 74, 0.24);
-  --border-strong: rgba(217, 167, 74, 0.52);
-  --border-gold: rgba(217, 167, 74, 0.6);
-  --border-subtle: rgba(245, 236, 224, 0.12);
+  --border-hairline: rgba(245, 196, 81, 0.22);
+  --border-strong: rgba(245, 196, 81, 0.5);
+  --border-gold: rgba(245, 196, 81, 0.58);
+  --border-subtle: rgba(248, 250, 252, 0.12);
 
-  /* Typography Families */
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  /* Typography Families (Display Serif, Body Sans, Mono) */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Modular Type Scale (Base 16px, Ratio 1.25; strict 14px minimum) */
   --text-sm: 0.875rem;   /* 14px */
@@ -71,7 +72,7 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  /* Radii — Unified Tailored Rounded Scale */
+  /* Radii */
   --radius-control: 8px;
   --radius-card: 12px;
   --radius-xs: var(--radius-control);

@@ -68,7 +68,7 @@
   gap: var(--space-2);
   padding: 5px 14px;
   border-radius: 6px;
-  background-color: var(--vermilion);
+  background-color: var(--vermilion-fill);
   border: 1.5px solid var(--metallic-gold);
   color: var(--gold-bright);
   font-size: var(--text-sm);
@@ -180,26 +180,26 @@
 }
 
 .hero-title-outline {
-  color: #11090a;
+  color: #07080d;
   paint-order: stroke fill;
-  -webkit-text-stroke: 2.4px #e6392c;
+  -webkit-text-stroke: 2.4px #ff334b;
   animation: hero-glyph-wipe 460ms cubic-bezier(0.25, 0.9, 0.35, 1) 15ms forwards;
 }
 
 .hero-title-numeral .hero-title-outline {
-  -webkit-text-stroke: 2.4px #f6d78e;
+  -webkit-text-stroke: 2.4px #f5c451;
   animation-delay: 95ms;
 }
 
 .hero-title-fill {
-  color: #da2a1f;
+  color: #ff334b;
   animation:
     hero-glyph-wipe 520ms cubic-bezier(0.77, 0, 0.175, 1) 380ms forwards,
     hero-glyph-settle 380ms var(--ease-out) 820ms forwards;
 }
 
 .hero-title-numeral .hero-title-fill {
-  color: #f6d279;
+  color: #f5c451;
   animation: hero-glyph-wipe 500ms cubic-bezier(0.77, 0, 0.175, 1) 470ms forwards;
 }
 
@@ -214,10 +214,10 @@
 
 @keyframes hero-glyph-settle {
   from {
-    color: #da2a1f;
+    color: #ff334b;
   }
   to {
-    color: #f5ece0;
+    color: #f8fafc;
   }
 }
 
@@ -241,7 +241,7 @@
   line-height: 1.12;
   margin-top: 4px;
   padding-inline: 8px;
-  text-shadow: 0 2px 14px rgba(14, 9, 10, 0.85);
+  text-shadow: 0 2px 14px rgba(7, 8, 13, 0.85);
 }
 
 .hero-national-row {
@@ -256,7 +256,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  background: linear-gradient(135deg, rgba(33, 21, 23, 0.94), rgba(19, 11, 12, 0.98));
+  background: linear-gradient(135deg, rgba(19, 22, 36, 0.94), rgba(11, 13, 22, 0.98));
   border: 1.5px solid var(--gold-bright);
   color: var(--gold-bright);
   font-weight: 700;
@@ -277,9 +277,9 @@
   width: 100%;
   max-width: 460px;
   border-radius: var(--radius-md);
-  background: linear-gradient(155deg, #211211 0%, #130b0b 100%);
+  background: linear-gradient(155deg, #131624 0%, #0b0d16 100%);
   border: 1.5px solid var(--metallic-gold);
-  box-shadow: 0 20px 44px rgba(42, 18, 15, 0.25);
+  box-shadow: 0 20px 44px rgba(4, 6, 14, 0.45);
   overflow: hidden;
   text-align: center;
   color: var(--ink-on-dark);
@@ -307,7 +307,7 @@
   font-family: var(--font-display);
   font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2.05rem);
   font-weight: 700;
-  color: #f8d26a;
+  color: var(--gold-bright);
   line-height: 1.08;
 }
 
@@ -336,9 +336,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(223, 159, 43, 0.72) 30%,
-    rgba(248, 210, 106, 0.92) 50%,
-    rgba(223, 159, 43, 0.72) 70%,
+    rgba(230, 179, 64, 0.72) 30%,
+    rgba(245, 196, 81, 0.92) 50%,
+    rgba(230, 179, 64, 0.72) 70%,
     transparent 100%
   );
   border-radius: 999px;

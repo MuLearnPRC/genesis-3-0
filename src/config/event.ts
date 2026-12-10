@@ -10,7 +10,7 @@ export const EVENT_CONFIG = {
   venueCity: 'Chengannur, Kerala',
   kickoffIso: '2027-01-29T14:00:00+05:30',
   kickoffLabel: 'Kickoff · 29 Jan 2027',
-  eventDatesLabel: 'Jan 29, 2027 · 24-Hour Offline',
+  eventDatesLabel: 'Jan 29 to 30, 2027 · 24-Hour Offline',
   makemypassUrl: 'https://makemypass.com/event/genesis-3-0',
   instagramUrl: 'https://www.instagram.com/mulearn.prc',
   instagramHandle: '@mulearn_prc',
@@ -21,7 +21,7 @@ export const EVENT_CONFIG = {
   ],
   importantDates: {
     opens: '20 DEC 2026',
-    closes: '28 JAN 2027',
-    hackathon: '29 JAN 2027',
+    closes: '19 JAN 2027',
+    hackathon: '29 to 30 JAN 2027',
   },
 } as const;

@@ -73,19 +73,19 @@ const PagodaTower: React.FC<PagodaTowerProps> = ({
           ctx.scale(w / 260, h / 445);
 
           const roofGrad = ctx.createLinearGradient(20, 70, 240, 340);
-          roofGrad.addColorStop(0, '#fce18b');
-          roofGrad.addColorStop(0.52, '#df9f2b');
-          roofGrad.addColorStop(1, '#9e6210');
+          roofGrad.addColorStop(0, '#f5c451');
+          roofGrad.addColorStop(0.52, '#e6b340');
+          roofGrad.addColorStop(1, '#9e741e');
 
           const timberGrad = ctx.createLinearGradient(50, 0, 210, 0);
-          timberGrad.addColorStop(0, '#6d1209');
-          timberGrad.addColorStop(0.35, '#b42414');
-          timberGrad.addColorStop(0.65, '#c42818');
-          timberGrad.addColorStop(1, '#661008');
+          timberGrad.addColorStop(0, '#5e0a16');
+          timberGrad.addColorStop(0.35, '#a8182b');
+          timberGrad.addColorStop(0.65, '#c81e34');
+          timberGrad.addColorStop(1, '#550914');
 
           const baseWash = ctx.createLinearGradient(0, 385, 0, 420);
-          baseWash.addColorStop(0, 'rgba(59, 21, 16, 0.88)');
-          baseWash.addColorStop(1, 'rgba(30, 11, 9, 0.96)');
+          baseWash.addColorStop(0, 'rgba(21, 24, 40, 0.9)');
+          baseWash.addColorStop(1, 'rgba(7, 8, 13, 0.96)');
 
           const lanternPulse = 0.78 + 0.22 * Math.sin(time * 2.2 + (side === 'right' ? 1.5 : 0));
 
@@ -676,8 +676,8 @@ const MoonBridgeAndClouds: React.FC = () => (
       }
 
       // Arched bridge masonry body
-      ctx.fillStyle = '#8f180d';
-      ctx.strokeStyle = 'rgba(248, 210, 106, 0.62)';
+      ctx.fillStyle = '#8f1224';
+      ctx.strokeStyle = 'rgba(245, 196, 81, 0.62)';
       ctx.lineWidth = 1.7;
       ctx.lineJoin = 'round';
       ctx.beginPath();

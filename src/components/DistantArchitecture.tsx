@@ -3,18 +3,18 @@ import { ProceduralCanvas } from './ProceduralCanvas';
 
 function makeRoofGradient(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number) {
   const g = ctx.createLinearGradient(x0, y0, x1, y1);
-  g.addColorStop(0, '#fce18b');
-  g.addColorStop(0.55, '#df9f2b');
-  g.addColorStop(1, '#9e6210');
+  g.addColorStop(0, '#f5c451');
+  g.addColorStop(0.55, '#e6b340');
+  g.addColorStop(1, '#9e741e');
   return g;
 }
 
 function makeWallGradient(ctx: CanvasRenderingContext2D, x0: number, x1: number) {
   const g = ctx.createLinearGradient(x0, 0, x1, 0);
-  g.addColorStop(0, '#6d1209');
-  g.addColorStop(0.35, '#b42414');
-  g.addColorStop(0.65, '#c42818');
-  g.addColorStop(1, '#661008');
+  g.addColorStop(0, '#5e0a16');
+  g.addColorStop(0.35, '#a8182b');
+  g.addColorStop(0.65, '#c81e34');
+  g.addColorStop(1, '#550914');
   return g;
 }
 
