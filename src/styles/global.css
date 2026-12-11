@@ -40,6 +40,20 @@ body {
   width: 100%;
 }
 
+/* Lock scrolling on both html and body and hide underlying sections during first-load hold */
+:root[data-intro='hold'],
+:root[data-intro='hold'] body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+:root[data-intro='hold'] main > :not(#home),
+:root[data-intro='hold'] footer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .app-shell main,
 .app-shell footer {
   position: relative;

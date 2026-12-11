@@ -30,14 +30,33 @@ export function App() {
 
   useEffect(() => {
     if (introPhase !== 'hold') return;
-    const prevOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
+    if (window.scrollY !== 0) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+    const lockScroll = () => {
+      if (window.scrollY !== 0) {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
+    };
+    const preventWheel = (e: WheelEvent) => {
+      e.preventDefault();
+    };
+    window.addEventListener('scroll', lockScroll, { passive: true });
+    window.addEventListener('wheel', preventWheel, { passive: false });
     return () => {
-      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('scroll', lockScroll);
+      window.removeEventListener('wheel', preventWheel);
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
     };
   }, [introPhase]);
 
   const handleStartTransform = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     setIntroPhase('transforming');
   }, []);
 
