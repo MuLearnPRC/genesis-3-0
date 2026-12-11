@@ -1,6 +1,6 @@
 # GENESIS 3.0 — National-Level Innovation Challenge and 24-Hour Hackathon
 
-Official event portal for **GENESIS 3.0**, a national-level innovation challenge culminating in a 24-hour offline hackathon organised by **μLearn PRC, Providence College of Engineering, Chengannur, Kerala** (proposal submitted to **μLearn Foundation**).
+Official event portal for **GENESIS 3.0**, a national-level innovation challenge culminating in a 24-hour offline hackathon organised in collaboration by **μLearn PRC** and **HYVE** at **Providence College of Engineering, Chengannur, Kerala** (proposal submitted to **μLearn Foundation**).
 
 ## Introduction & Objectives
 
@@ -17,7 +17,7 @@ Official event portal for **GENESIS 3.0**, a national-level innovation challenge
 | Parameter | Details |
 | --- | --- |
 | **Event** | GENESIS 3.0 – National-Level Innovation Challenge and 24-Hour Hackathon |
-| **Organiser** | μLearn PRC, Providence College of Engineering |
+| **Organiser** | μLearn PRC & HYVE, Providence College of Engineering |
 | **Submitted To** | μLearn Foundation |
 | **Phase 1** | 4-hour Online Ideathon — `21 January 2027` |
 | **Phase 2** | 24-hour Offline Hackathon — `29–30 January 2027` |
@@ -61,7 +61,7 @@ Official event portal for **GENESIS 3.0**, a national-level innovation challenge
 
 ## Organisation, Logistics & Safety
 
-- **Organising Teams**: Core organising, Industry & sponsorship, Technical, Outreach & registration, Operations, Design & media, and Finance & documentation teams under μLearn PRC.
+- **Organising Teams**: Core organising, Industry & sponsorship, Technical, Outreach & registration, Operations, Design & media, and Finance & documentation teams under μLearn PRC & HYVE.
 - **Infrastructure & Logistics**: Seminar hall workspace, adequate tables/seating/power outlets for all teams, high-speed internet, projector/audio facilities, meals & refreshments, designated overnight rest areas, and volunteer help desk.
 - **Safety & Security**: Controlled entry/exit procedures, faculty/staff monitoring, security coordination, emergency contacts, and first-aid access aligned with institutional safety rules.
 - **Budget & Partnerships**: Total estimated budget of `₹2,40,000` funded primarily through industry sponsorships, ecosystem partners, and institutional/in-kind support, with outreach and network facilitation requested from **μLearn Foundation**.
@@ -102,7 +102,7 @@ Event config, countdown target, URLs, and coordinator contacts live in [`src/con
 
 ## Contact
 
-- **Organiser**: μLearn PRC, Providence College of Engineering, Chengannur, Kerala
+- **Organiser**: μLearn PRC & HYVE, Providence College of Engineering, Chengannur, Kerala
 - **Email**: `prc.mulearn@providence.edu.in`
 - **Instagram**: [@mulearn_prc](https://www.instagram.com/mulearn.prc)
 - **Coordinators**: George Benoy (`90745 63391`), Jesty Jose (`85904 93677`)

@@ -65,7 +65,7 @@ export const HeroSection: React.FC = () => {
       <div className="container hero-courtyard-center">
         {/* Vertical Seal Stamp inspired by Reference Image 2 */}
         <div className="hero-vertical-seal" aria-hidden="true">
-          <span>μLearn PRC presents</span>
+          <span>μLearn PRC &amp; HYVE present</span>
         </div>
 
         <div className="hero-editorial-lockup">

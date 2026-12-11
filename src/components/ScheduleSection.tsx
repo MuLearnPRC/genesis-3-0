@@ -21,7 +21,7 @@ const JOURNEY_STEPS: JourneyMilestone[] = [
     phase: 'registration',
     time: 'Dec 2026 – Early Jan 2027',
     title: 'Planning & Industry Outreach',
-    location: 'μLearn PRC Committee',
+    location: 'μLearn PRC & HYVE',
     note: 'Institutional coordination, industry partner onboarding, and sponsorship discussions.',
     status: 'live',
     theme: 'vermilion',

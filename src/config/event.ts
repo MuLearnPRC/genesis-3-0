@@ -5,7 +5,7 @@ export const EVENT_CONFIG = {
   subtitle: 'National-Level Innovation Challenge & 24-Hour Hackathon',
   themeTitle: 'Lunar New Year',
   highlightBadge: '25–30 Finalist Teams · Max 4 Members',
-  organizers: 'μLearn PRC · Providence College of Engineering',
+  organizers: 'μLearn PRC & HYVE',
   submittedTo: 'μLearn Foundation',
   venueName: 'Providence College of Engineering',
   venueCity: 'Chengannur, Kerala',

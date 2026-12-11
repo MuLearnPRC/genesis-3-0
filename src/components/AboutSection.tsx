@@ -69,7 +69,7 @@ export const AboutSection: React.FC = () => {
             <div className="about-fan-header" aria-hidden="true">
               <FoldingFanMotif size={82} />
             </div>
-            <span className="about-script-kicker">National Innovation Challenge · μLearn PRC</span>
+            <span className="about-script-kicker">National Innovation Challenge · μLearn PRC &amp; HYVE</span>
             <h2>About {EVENT_CONFIG.fullName}</h2>
             <div className="about-brush-divider" aria-hidden="true">
               <SumiBrushStrokeMotif size={160} />
@@ -77,7 +77,8 @@ export const AboutSection: React.FC = () => {
             <p className="about-lead">
               <strong>{EVENT_CONFIG.fullName}</strong> is a national-level
               innovation challenge culminating in a 24-hour offline hackathon,
-              organised by <strong>μLearn PRC</strong> at{' '}
+              organised in collaboration by <strong>μLearn PRC</strong> and{' '}
+              <strong>HYVE</strong> at{' '}
               <strong>{EVENT_CONFIG.venueName}, {EVENT_CONFIG.venueCity}</strong>.
             </p>
             <p className="about-body">
