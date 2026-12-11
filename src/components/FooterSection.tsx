@@ -43,7 +43,7 @@ export const FooterSection: React.FC = () => {
               <span className="footer-edition-badge">{EVENT_CONFIG.edition}</span>
             </div>
             <p className="footer-summary">
-              A 24-hour national-level student hackathon hosted in Chengannur.
+              National-level innovation challenge and 24-hour offline hackathon hosted in Chengannur, Kerala.
             </p>
           </div>
 
@@ -105,7 +105,7 @@ export const FooterSection: React.FC = () => {
             © 2027 {EVENT_CONFIG.fullName}. All rights reserved.
           </p>
           <div className="footer-organizers">
-            <span>HYVE</span>
+            <span>μLearn Foundation</span>
             <EndlessKnotMotif size={20} className="footer-bottom-knot" />
             <span>μLearn PRC</span>
           </div>

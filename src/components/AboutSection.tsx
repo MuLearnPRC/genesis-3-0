@@ -20,27 +20,27 @@ interface PillarItem {
 const PILLARS: PillarItem[] = [
   {
     icon: 'trophy',
-    title: 'National level',
+    title: 'Practical problem solving',
     description:
-      'Compete alongside undergraduate teams from colleges across India.',
+      'Apply technical knowledge to real-world challenges framed in consultation with industry partners.',
   },
   {
     icon: 'bulb',
-    title: 'Applied engineering',
+    title: 'Two-phase format',
     description:
-      'Turn technical ideas into working software and hardware within 24 hours.',
+      'Start with a 4-hour online ideathon on 21 Jan 2027; 25–30 shortlisted teams advance to the campus finale.',
   },
   {
     icon: 'users',
-    title: 'Team collaboration',
+    title: 'Industry & mentorship',
     description:
-      'Work with your team to design, build, and present one cohesive project.',
+      'Connect students across India with mentors, judges, industry professionals, and the μLearn ecosystem.',
   },
   {
     icon: 'rocket',
-    title: 'Live product demos',
+    title: '24-hour prototype build',
     description:
-      'Ship a working prototype and pitch your build directly to mentors and judges.',
+      'Collaborate across disciplines in Chengannur to develop and demonstrate a working solution within 24 hours.',
   },
 ];
 
@@ -69,21 +69,22 @@ export const AboutSection: React.FC = () => {
             <div className="about-fan-header" aria-hidden="true">
               <FoldingFanMotif size={82} />
             </div>
-            <span className="about-script-kicker">Chapter III · Lunar New Year</span>
+            <span className="about-script-kicker">National Innovation Challenge · μLearn PRC</span>
             <h2>About {EVENT_CONFIG.fullName}</h2>
             <div className="about-brush-divider" aria-hidden="true">
               <SumiBrushStrokeMotif size={160} />
             </div>
             <p className="about-lead">
-              <strong>{EVENT_CONFIG.fullName}</strong> is the third edition of our
-              national-level hackathon, organized by <strong>μLearn PRC</strong> with{' '}
-              <strong>{EVENT_CONFIG.venueName}</strong>.
+              <strong>{EVENT_CONFIG.fullName}</strong> is a national-level
+              innovation challenge culminating in a 24-hour offline hackathon,
+              organised by <strong>μLearn PRC</strong> at{' '}
+              <strong>{EVENT_CONFIG.venueName}, {EVENT_CONFIG.venueCity}</strong>.
             </p>
             <p className="about-body">
-              After two earlier editions, GENESIS returns in January 2027 under
-              the <strong>{EVENT_CONFIG.themeTitle}</strong> theme. The goal is
-              simple: give student builders 24 focused hours to ship working
-              projects.
+              Bringing together student innovators from colleges and universities
+              across India under the <strong>{EVENT_CONFIG.themeTitle}</strong>{' '}
+              theme, the event offers a two-phase journey to collaborate, learn
+              from industry mentors, and build practical prototypes.
             </p>
             <div className="about-cloud-seal" aria-hidden="true">
               <AuspiciousCloudMotif size={110} />

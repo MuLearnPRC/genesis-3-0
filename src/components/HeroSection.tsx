@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Trophy } from 'lucide-react';
+import { Users } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { HangingLanterns } from './HangingLanterns';
 import {
@@ -125,8 +125,8 @@ export const HeroSection: React.FC = () => {
 
         <div className="hero-national-row">
           <span className="prize-medallion">
-            <Trophy size={17} aria-hidden="true" />
-            <span>{EVENT_CONFIG.prizePool}</span>
+            <Users size={17} aria-hidden="true" />
+            <span>{EVENT_CONFIG.highlightBadge}</span>
           </span>
         </div>
 
@@ -139,7 +139,7 @@ export const HeroSection: React.FC = () => {
           <div className="terminal-body">
             <div className="terminal-status-col">
               <div className="status-headline-block">
-                <h2 className="status-live-title">REGISTRATION LIVE</h2>
+                <h2 className="status-live-title">PHASE 2 KICKOFF</h2>
                 <p className="countdown-target mono-data">
                   {EVENT_CONFIG.kickoffLabel}
                 </p>
@@ -187,7 +187,7 @@ export const HeroSection: React.FC = () => {
         </div>
 
         <p className="hero-organizer-line">
-          <span>Organized by:</span> <strong>{EVENT_CONFIG.organizers}</strong>
+          <span>Organised by:</span> <strong>{EVENT_CONFIG.organizers}</strong>
         </p>
       </div>
     </section>

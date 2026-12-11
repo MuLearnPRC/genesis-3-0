@@ -1,12 +1,12 @@
 import React from 'react';
 import {
-  CheckCircle2,
+  Building2,
   Clock,
   CreditCard,
   ExternalLink,
   GraduationCap,
   Layers,
-  Trophy,
+  ShieldCheck,
   Users,
 } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
@@ -23,65 +23,58 @@ import './RegistrationSection.css';
 interface RegRule {
   title: string;
   body: React.ReactNode;
-  icon: 'cap' | 'users' | 'clock' | 'fee' | 'pay' | 'layers' | 'trophy';
+  icon: 'cap' | 'users' | 'layers' | 'pay' | 'clock' | 'infra' | 'safety';
 }
 
 const REG_RULES: RegRule[] = [
   {
     icon: 'cap',
     title: 'Eligibility',
-    body: 'Open to all undergraduate students from recognized institutions across India.',
+    body: 'Open to eligible student teams from colleges and universities across India.',
   },
   {
     icon: 'users',
     title: 'Team size',
-    body: 'Teams of 2 to 4 members. Cross-college teams are welcome.',
+    body: 'Maximum of 4 members per team. Interdisciplinary team collaboration encouraged.',
   },
   {
-    icon: 'clock',
-    title: 'Duration',
-    body: '24-hour offline hackathon with mentor check-ins and dedicated campus workspace.',
-  },
-  {
-    icon: 'fee',
-    title: 'Registration fee',
+    icon: 'layers',
+    title: 'Two-phase selection',
     body: (
       <>
-        <span className="reg-line">Early Bird: ₹800 per team.</span>
+        <span className="reg-line">Phase 1: 4-hour Online Ideathon (21 Jan 2027).</span>
         <span className="reg-line">
-          FREE if any 2 members are Level 5+ in μLearn.
+          Approximately 25–30 teams are shortlisted for the offline finale.
         </span>
       </>
     ),
   },
   {
     icon: 'pay',
-    title: 'Payment details',
+    title: 'Finalist participation fee',
     body: (
       <>
-        <span className="reg-line">No upfront payment required.</span>
+        <span className="reg-line">₹2,500 per shortlisted finalist team.</span>
         <span className="reg-line">
-          Teams pay the registration fee only if they qualify for Round 2.
+          Collected after the shortlist announcement along with confirmation instructions.
         </span>
       </>
     ),
   },
   {
-    icon: 'layers',
-    title: 'Selection process',
-    body: (
-      <>
-        <span className="reg-line">Round 1: Online idea submission via MakeMyPass.</span>
-        <span className="reg-line">
-          Round 2: Shortlisted teams advance to the 24-hour offline hackathon.
-        </span>
-      </>
-    ),
+    icon: 'clock',
+    title: '24-hour offline finale',
+    body: 'Hosted 29–30 Jan 2027 with challenge briefing, mentor check-ins, progress reviews, and live project demos.',
   },
   {
-    icon: 'trophy',
-    title: 'Prizes and perks',
-    body: '₹1,00,000 prize pool, certificates, and Lunar New Year swag.',
+    icon: 'infra',
+    title: 'Infrastructure & hospitality',
+    body: 'Seminar hall seating, power outlets, high-speed internet, audio/projection, meals, refreshments, and overnight rest areas.',
+  },
+  {
+    icon: 'safety',
+    title: 'Safety & campus support',
+    body: 'Controlled entry and exit, faculty monitoring, security coordination, help desk signage, and first-aid support.',
   },
 ];
 
@@ -92,16 +85,16 @@ export const RegistrationSection: React.FC = () => {
         return <GraduationCap size={20} aria-hidden="true" />;
       case 'users':
         return <Users size={20} aria-hidden="true" />;
-      case 'clock':
-        return <Clock size={20} aria-hidden="true" />;
-      case 'fee':
-        return <CheckCircle2 size={20} aria-hidden="true" />;
-      case 'pay':
-        return <CreditCard size={20} aria-hidden="true" />;
       case 'layers':
         return <Layers size={20} aria-hidden="true" />;
-      case 'trophy':
-        return <Trophy size={20} aria-hidden="true" />;
+      case 'pay':
+        return <CreditCard size={20} aria-hidden="true" />;
+      case 'clock':
+        return <Clock size={20} aria-hidden="true" />;
+      case 'infra':
+        return <Building2 size={20} aria-hidden="true" />;
+      case 'safety':
+        return <ShieldCheck size={20} aria-hidden="true" />;
     }
   };
 
@@ -112,9 +105,9 @@ export const RegistrationSection: React.FC = () => {
           <div className="header-fan-crest" aria-hidden="true">
             <FoldingFanMotif size={88} />
           </div>
-          <h2>Registration details</h2>
+          <h2>Event & registration guide</h2>
           <p className="section-lead">
-            Review the eligibility rules and fee structure before registering on MakeMyPass.
+            Format, finalist selection, campus infrastructure, and participation guidelines for GENESIS 3.0.
           </p>
         </div>
 
@@ -143,14 +136,14 @@ export const RegistrationSection: React.FC = () => {
               <GoldIngotMotif size={46} />
               <LuckyCoinsMotif size={96} />
             </div>
-            <h3>Ready to register?</h3>
+            <h3>Ready for Phase 1?</h3>
             <p>
-              Round 1 online idea submissions run on MakeMyPass with zero upfront fee.
+              Register your team (up to 4 members) for the 4-hour online ideathon on 21 Jan 2027. Shortlisted finalists (25–30 teams) pay ₹2,500 per team for the 24-hour offline finale.
             </p>
             <div className="makemypass-perks">
-              <span className="makemypass-perk-chip">No Upfront Fee</span>
+              <span className="makemypass-perk-chip">Phase 1: 4-Hr Online Ideathon</span>
               <span className="makemypass-perk-chip">
-                Free Round 2 w/ 2+ μLearn Level 5+ Members
+                25–30 Finalist Teams · ₹2,500/Team If Selected
               </span>
             </div>
           </div>
@@ -173,19 +166,19 @@ export const RegistrationSection: React.FC = () => {
           </div>
           <div className="dates-grid">
             <div className="date-cell">
-              <span className="date-label">Registration Opens</span>
+              <span className="date-label">Phase 1: Online Ideathon</span>
               <span className="date-val mono-data">
-                {EVENT_CONFIG.importantDates.opens}
+                {EVENT_CONFIG.importantDates.phase1}
               </span>
             </div>
             <div className="date-cell">
-              <span className="date-label">Registration Closes</span>
+              <span className="date-label">Shortlist Announcement</span>
               <span className="date-val mono-data">
-                {EVENT_CONFIG.importantDates.closes}
+                {EVENT_CONFIG.importantDates.shortlist}
               </span>
             </div>
             <div className="date-cell">
-              <span className="date-label">Hackathon Date</span>
+              <span className="date-label">Phase 2: Offline Hackathon</span>
               <span className="date-val mono-data">
                 {EVENT_CONFIG.importantDates.hackathon}
               </span>

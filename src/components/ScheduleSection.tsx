@@ -19,60 +19,60 @@ const JOURNEY_STEPS: JourneyMilestone[] = [
   {
     step: '01',
     phase: 'registration',
-    time: '20 Dec 2026',
-    title: 'Early Bird Starts',
-    location: 'MakeMyPass Portal',
-    note: 'Early Bird registrations open on MakeMyPass.',
+    time: 'Dec 2026 – Early Jan 2027',
+    title: 'Planning & Industry Outreach',
+    location: 'μLearn PRC Committee',
+    note: 'Institutional coordination, industry partner onboarding, and sponsorship discussions.',
     status: 'live',
     theme: 'vermilion',
   },
   {
     step: '02',
     phase: 'registration',
-    time: '21 Dec 2026',
-    title: 'Website Goes Live',
-    location: 'GENESIS 3.0 Portal',
-    note: 'Event tracks, eligibility rules, and registration details go live.',
+    time: 'Before 21 Jan 2027',
+    title: 'Challenge & Registrations',
+    location: 'All-India Online Portal',
+    note: 'Challenge finalisation with industry partner, publicity, and student team registrations.',
     status: 'live',
     theme: 'jade',
   },
   {
     step: '03',
     phase: 'registration',
-    time: '26 Dec 2026',
-    title: 'Early Bird Ends',
-    location: 'MakeMyPass Portal',
-    note: 'Last day for Early Bird passes, or free slots for teams with 2+ μLearn Level 5+ members.',
+    time: '21 Jan 2027',
+    title: 'Phase 1: 4-Hr Online Ideathon',
+    location: 'Online · Common Challenge',
+    note: 'Teams analyse the common problem statement and submit concept, technical approach, and presentation.',
     status: 'upcoming',
     theme: 'gold',
   },
   {
     step: '04',
     phase: 'registration',
-    time: '19 Jan 2027',
-    title: 'Final Registrations Close',
-    location: 'Round 1 Cutoff',
-    note: 'Round 1 online idea submissions close on MakeMyPass.',
+    time: '22–23 Jan 2027',
+    title: 'Shortlist Announcement',
+    location: '25–30 Finalist Teams',
+    note: 'Submissions evaluated on problem understanding, innovation, feasibility, impact, and presentation.',
     status: 'upcoming',
     theme: 'vermilion',
   },
   {
     step: '05',
     phase: 'registration',
-    time: '25 Jan 2027',
-    title: 'Shortlist Announcement',
-    location: 'Email & Discord',
-    note: 'Round 1 ideas are evaluated; shortlisted teams advance to the 24-hour offline hackathon at Providence.',
+    time: '23–28 Jan 2027',
+    title: 'Finalist Confirmations & Prep',
+    location: '₹2,500 Fee · Campus Readiness',
+    note: 'Finalists confirm Phase 2 seats while venue, high-speed network, power, and logistics are arranged.',
     status: 'upcoming',
     theme: 'jade',
   },
   {
     step: '06',
     phase: 'hackathon',
-    time: '29 to 30 Jan 2027',
-    title: 'Offline hackathon, Lunar New Year finale',
+    time: '29–30 Jan 2027',
+    title: 'Phase 2: 24-Hr Offline Hackathon',
     location: `${EVENT_CONFIG.venueName}`,
-    note: 'The 24-hour offline hackathon on campus, ending with live project demos.',
+    note: 'Inauguration, 24-hour development, mentor reviews, working prototype demos, and results.',
     status: 'upcoming',
     theme: 'gold',
   },
@@ -96,9 +96,9 @@ export const ScheduleSection: React.FC = () => {
           <div className="header-fan-crest" aria-hidden="true">
             <FoldingFanMotif size={88} />
           </div>
-          <h2>The journey</h2>
+          <h2>Proposed timeline</h2>
           <p className="section-lead">
-            Key milestones for {EVENT_CONFIG.fullName} at {EVENT_CONFIG.venueName}.
+            Two-phase execution roadmap from the Phase 1 online ideathon to the 24-hour campus finale.
           </p>
         </div>
 

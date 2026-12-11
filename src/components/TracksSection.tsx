@@ -1,5 +1,5 @@
 import React from 'react';
-import { Code2, Cpu, Globe, Lock, ShieldCheck } from 'lucide-react';
+import { BrainCircuit, Code2, Cpu, Lightbulb, ShieldCheck } from 'lucide-react';
 import { FoldingFanMotif } from './Motifs';
 import InteractiveSelector, { type EnvelopeTrackOption } from './ui/interactive-selector';
 import './TracksSection.css';
@@ -11,74 +11,74 @@ interface TrackItem {
   tagline: string;
   description: string;
   domainNote: string;
-  icon: 'code' | 'ai' | 'open' | 'shield' | 'lock';
+  icon: 'ai' | 'shield' | 'code' | 'iot' | 'open';
 }
 
 const TRACKS: TrackItem[] = [
   {
-    id: 'codeforge',
+    id: 'ai-ml',
     number: '01',
-    name: 'CODEFORGE',
-    tagline: 'Web and mobile software built for live reliability',
+    name: 'AI & MACHINE LEARNING',
+    tagline: 'Intelligent systems for real-world challenges',
     description:
-      'Web, mobile, and backend apps engineered with clean architecture and dependable live demos.',
-    domainNote: 'Full-Stack Web & Mobile Systems',
-    icon: 'code',
-  },
-  {
-    id: 'ai-builders-lab',
-    number: '02',
-    name: "AI BUILDER'S LAB",
-    tagline: 'Applied machine learning for practical tools',
-    description:
-      'AI and machine learning software designed for verifiable everyday workflows.',
-    domainNote: 'Applied ML & Inference Workflows',
+      'Applied artificial intelligence and machine learning models built around practical problem statements.',
+    domainNote: 'Tentative Technology Area · 01',
     icon: 'ai',
   },
   {
-    id: 'openstack',
-    number: '03',
-    name: 'OPENSTACK',
-    tagline: 'Open-source tools built for community use',
+    id: 'cybersecurity',
+    number: '02',
+    name: 'CYBERSECURITY',
+    tagline: 'Practical defense and system resilience',
     description:
-      'Public-good platforms and developer utilities built for open collaboration.',
-    domainNote: 'Civic Tech & Developer Tooling',
-    icon: 'open',
-  },
-  {
-    id: 'cyber-shield',
-    number: '04',
-    name: 'CYBER SHIELD',
-    tagline: 'Practical defense for modern applications',
-    description:
-      'Security tooling focused on threat detection and safer system architecture.',
-    domainNote: 'AppSec & Network Defense',
+      'Security engineering focused on threat analysis, safer infrastructure, and trustworthy digital systems.',
+    domainNote: 'Tentative Technology Area · 02',
     icon: 'shield',
   },
   {
-    id: 'privacy-by-design',
-    number: '05',
-    name: 'PRIVACY BY DESIGN',
-    tagline: 'Encrypted data systems built on user consent',
+    id: 'web-mobile',
+    number: '03',
+    name: 'WEB & MOBILE APPS',
+    tagline: 'End-to-end applications built to ship',
     description:
-      'Privacy tools built on client-side encryption and strict data protection.',
-    domainNote: 'Encrypted Identity & Data Systems',
-    icon: 'lock',
+      'Full-stack web and mobile application development turning clear user needs into reliable working products.',
+    domainNote: 'Tentative Technology Area · 03',
+    icon: 'code',
+  },
+  {
+    id: 'iot',
+    number: '04',
+    name: 'INTERNET OF THINGS',
+    tagline: 'Connected hardware and real-time telemetry',
+    description:
+      'Sensor-driven embedded prototypes and connected IoT workflows designed for physical-world impact.',
+    domainNote: 'Tentative Technology Area · 04',
+    icon: 'iot',
+  },
+  {
+    id: 'open-innovation',
+    number: '05',
+    name: 'OPEN INNOVATION',
+    tagline: 'Interdisciplinary engineering without boundaries',
+    description:
+      'Open-ended technical concepts and collaborative solutions addressing real community or industry problems.',
+    domainNote: 'Tentative Technology Area · 05',
+    icon: 'open',
   },
 ];
 
 const renderTrackIcon = (icon: TrackItem['icon']) => {
   switch (icon) {
-    case 'code':
-      return <Code2 size={18} aria-hidden="true" />;
     case 'ai':
-      return <Cpu size={18} aria-hidden="true" />;
-    case 'open':
-      return <Globe size={18} aria-hidden="true" />;
+      return <BrainCircuit size={18} aria-hidden="true" />;
     case 'shield':
       return <ShieldCheck size={18} aria-hidden="true" />;
-    case 'lock':
-      return <Lock size={18} aria-hidden="true" />;
+    case 'code':
+      return <Code2 size={18} aria-hidden="true" />;
+    case 'iot':
+      return <Cpu size={18} aria-hidden="true" />;
+    case 'open':
+      return <Lightbulb size={18} aria-hidden="true" />;
   }
 };
 
@@ -100,10 +100,9 @@ export const TracksSection: React.FC = () => {
           <div className="header-fan-crest" aria-hidden="true">
             <FoldingFanMotif size={88} />
           </div>
-          <h2>Idea tracks</h2>
+          <h2>Technology areas</h2>
           <p className="section-lead">
-            Pick one of five GENESIS 3.0 tracks competing for the ₹1,00,000
-            prize pool.
+            Tentative challenge areas framed in consultation with our industry partner.
           </p>
         </div>
 
