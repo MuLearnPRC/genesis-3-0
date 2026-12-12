@@ -96,7 +96,7 @@
 }
 
 .first-load-intro.is-transforming .intro-stage-canvas {
-  opacity: 0.45;
+  opacity: 0.68;
   transition: opacity 740ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -289,12 +289,16 @@
 
 .first-load-intro.is-igniting .intro-word-flyer,
 .first-load-intro.is-ignite-climax .intro-word-flyer {
-  filter: drop-shadow(0 0 calc(10px + var(--ignite, 0) * 24px) rgba(245, 196, 81, calc(0.18 + var(--ignite, 0) * 0.48)));
+  filter: drop-shadow(0 0 calc(10px + var(--ignite, 0) * 28px) rgba(245, 196, 81, calc(0.18 + var(--ignite, 0) * 0.56)));
+}
+
+.first-load-intro.is-igniting .intro-word-mover {
+  transform: scale(calc(1 - var(--ignite, 0) * 0.055));
 }
 
 .first-load-intro.is-ignite-climax .intro-word-mover {
-  transform: scale(1.045);
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.065);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .first-load-intro.is-transforming .intro-word-genesis .intro-word-mover {

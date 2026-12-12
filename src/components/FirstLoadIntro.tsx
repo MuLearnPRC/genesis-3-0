@@ -45,6 +45,8 @@ interface ShockRipple {
   color: string;
   age: number;
   maxAge: number;
+  reverse?: boolean;
+  lineWidth?: number;
 }
 
 type IgniteMode = 'idle' | 'holding' | 'turbo' | 'draining' | 'climax';
@@ -293,26 +295,50 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       const rect = stage.getBoundingClientRect();
       const cx = rect.width / 2;
       const cy = rect.height / 2;
-      spawnFirework(cx, cy, 48, 220);
-      ripplesRef.current.push({
-        x: cx,
-        y: cy,
-        maxR: Math.max(rect.width, rect.height) * 0.42,
-        color: '#f5c451',
-        age: 0,
-        maxAge: 0.92,
-      });
-      // Blast swirling inward embers radially outward into celebration wave
+      const diag = Math.hypot(rect.width, rect.height);
+      spawnFirework(cx, cy, 68, Math.max(rect.width, rect.height) * 0.38);
+      ripplesRef.current.push(
+        {
+          x: cx,
+          y: cy,
+          maxR: diag * 0.46,
+          color: '#f8fafc',
+          age: 0,
+          maxAge: 0.62,
+          lineWidth: 3.4,
+        },
+        {
+          x: cx,
+          y: cy,
+          maxR: diag * 0.64,
+          color: '#f5c451',
+          age: 0,
+          maxAge: 0.86,
+          lineWidth: 2.8,
+        },
+        {
+          x: cx,
+          y: cy,
+          maxR: diag * 0.84,
+          color: '#ff334b',
+          age: 0,
+          maxAge: 1.05,
+          lineWidth: 2.4,
+        }
+      );
+      // Supernova radial blast pushing imploded particles outward in glowing streaks
       const pool = particlesRef.current;
       for (let i = 0; i < pool.length; i += 1) {
         const p = pool[i];
         const dx = p.x - cx;
         const dy = p.y - cy;
         const dist = Math.hypot(dx, dy) || 1;
-        const impulse = 220 + (1 - Math.min(1, dist / 460)) * 280;
-        p.vx += (dx / dist) * impulse;
-        p.vy += (dy / dist) * impulse;
-        p.burstTimeLeft = Math.max(p.burstTimeLeft, 0.52);
+        const nx = dist < 4 ? Math.cos(i * 2.399) : dx / dist;
+        const ny = dist < 4 ? Math.sin(i * 2.399) : dy / dist;
+        const impulse = 460 + (1 - Math.min(1, dist / 480)) * 540;
+        p.vx = p.vx * 0.25 + nx * impulse;
+        p.vy = p.vy * 0.25 + ny * impulse;
+        p.burstTimeLeft = Math.max(p.burstTimeLeft, 0.68);
       }
     }
     measureFlyDeltas();
@@ -327,6 +353,32 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     }
     const ig = igniteRef.current;
     if (ig.mode !== 'climax') {
+      if (ig.progress < 0.14 && stageRef.current) {
+        const rect = stageRef.current.getBoundingClientRect();
+        const minDim = Math.min(rect.width, rect.height);
+        ripplesRef.current.push(
+          {
+            x: rect.width / 2,
+            y: rect.height / 2,
+            maxR: minDim * 0.56,
+            color: '#f5c451',
+            age: 0,
+            maxAge: 0.48,
+            reverse: true,
+            lineWidth: 2.4,
+          },
+          {
+            x: rect.width / 2,
+            y: rect.height / 2,
+            maxR: minDim * 0.4,
+            color: '#ff334b',
+            age: 0,
+            maxAge: 0.42,
+            reverse: true,
+            lineWidth: 2.0,
+          }
+        );
+      }
       ig.mode = 'turbo';
       if (igniteStageRef.current === 'idle') {
         igniteStageRef.current = 'charging';
@@ -455,7 +507,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
         if (ig.mode === 'holding') {
           ig.progress = Math.min(1, ig.progress + dt * 0.92);
         } else if (ig.mode === 'turbo') {
-          ig.progress = Math.min(1, ig.progress + dt * 2.45);
+          ig.progress = Math.min(1, ig.progress + dt * 1.95);
         } else if (ig.mode === 'draining') {
           ig.progress = Math.max(0, ig.progress - dt * 2.1);
           if (ig.progress <= 0) {
@@ -478,17 +530,19 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
 
         if (ig.progress >= 1 && ig.mode !== 'climax') {
           ig.mode = 'climax';
-          ig.peakRemaining = 0.14;
+          ig.peakRemaining = 0.16;
           igniteStageRef.current = 'climax';
           setIgniteStage('climax');
-          // Pre-ignition pulse ripple before title launches into Hero
+          // Singularity compression ring collapse into core before supernova detonation
           ripplesRef.current.push({
             x: width / 2,
             y: height / 2,
-            maxR: Math.min(width, height) * 0.32,
-            color: '#ff334b',
+            maxR: Math.min(width, height) * 0.24,
+            color: '#f8fafc',
             age: 0,
-            maxAge: 0.62,
+            maxAge: 0.18,
+            reverse: true,
+            lineWidth: 2.8,
           });
         } else if (ig.mode === 'climax') {
           ig.peakRemaining -= dt;
@@ -499,8 +553,8 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       }
 
       const targetFade =
-        phaseRef.current === 'hold' ? 1 : phaseRef.current === 'transforming' ? 0.36 : 0;
-      canvasFadeRef.current += (targetFade - canvasFadeRef.current) * (1 - Math.exp(-4.8 * dt));
+        phaseRef.current === 'hold' ? 1 : phaseRef.current === 'transforming' ? 0.58 : 0;
+      canvasFadeRef.current += (targetFade - canvasFadeRef.current) * (1 - Math.exp(-4.2 * dt));
       const fade = canvasFadeRef.current;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -514,10 +568,21 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       const igniteLevel = ig.progress;
 
       if (igniteLevel > 0.01 && phaseRef.current === 'hold') {
-        const coreR = Math.min(width, height) * (0.16 + igniteLevel * 0.28);
-        const aura = ctx.createRadialGradient(cx, cy, 4, cx, cy, coreR);
-        aura.addColorStop(0, `rgba(245, 196, 81, ${(0.28 * igniteLevel).toFixed(3)})`);
-        aura.addColorStop(0.5, `rgba(255, 51, 75, ${(0.18 * igniteLevel).toFixed(3)})`);
+        const isClimaxFlash = ig.mode === 'climax';
+        const coreR = Math.min(width, height) * (isClimaxFlash ? 0.34 : 0.16 + igniteLevel * 0.26);
+        const aura = ctx.createRadialGradient(cx, cy, 2, cx, cy, coreR);
+        aura.addColorStop(
+          0,
+          isClimaxFlash
+            ? 'rgba(255, 250, 232, 0.92)'
+            : `rgba(245, 196, 81, ${(0.28 + igniteLevel * 0.34).toFixed(3)})`
+        );
+        aura.addColorStop(
+          0.42,
+          isClimaxFlash
+            ? 'rgba(245, 196, 81, 0.55)'
+            : `rgba(255, 51, 75, ${(0.18 + igniteLevel * 0.22).toFixed(3)})`
+        );
         aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = aura;
         ctx.fillRect(0, 0, width, height);
@@ -535,27 +600,31 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       // Procedural orbiting Chuanghua octagonal calibration rings behind title
       const sealRadius = Math.min(width, height) * (width < 640 ? 0.34 : 0.27);
       const progAngle = (loadPctRef.current / 100) * TAU;
-      const spinBoost = 1 + igniteLevel * 8.5;
+      const spinBoost = 1 + igniteLevel * 9.5;
+      const contraction = ig.mode === 'climax' ? 0.52 : 1 - igniteLevel * 0.44;
 
       ctx.save();
       ctx.translate(cx, cy);
 
       ctx.save();
       ctx.rotate(t * 0.12 * spinBoost);
-      ctx.strokeStyle = `rgba(230, 179, 64, ${(0.18 + igniteLevel * 0.36).toFixed(3)})`;
-      ctx.lineWidth = 1 + igniteLevel * 0.8;
+      ctx.strokeStyle = `rgba(230, 179, 64, ${(0.18 + igniteLevel * 0.44).toFixed(3)})`;
+      ctx.lineWidth = 1 + igniteLevel * 1.1;
       ctx.setLineDash([4, 8]);
       ctx.beginPath();
-      ctx.arc(0, 0, sealRadius * (1.14 - igniteLevel * 0.1), 0, TAU);
+      ctx.arc(0, 0, sealRadius * 1.14 * contraction, 0, TAU);
       ctx.stroke();
       ctx.restore();
 
       ctx.save();
       ctx.rotate(-t * 0.09 * spinBoost + (pointerRef.current.x - 0.5) * 0.35);
-      ctx.strokeStyle = `rgba(245, 196, 81, ${(0.22 + igniteLevel * 0.48).toFixed(3)})`;
-      ctx.lineWidth = 1.25 + igniteLevel * 1.1;
+      ctx.strokeStyle =
+        ig.mode === 'climax'
+          ? 'rgba(248, 250, 252, 0.92)'
+          : `rgba(245, 196, 81, ${(0.22 + igniteLevel * 0.56).toFixed(3)})`;
+      ctx.lineWidth = 1.25 + igniteLevel * 1.5;
       ctx.beginPath();
-      const octR = sealRadius * (1 - igniteLevel * 0.08);
+      const octR = sealRadius * contraction;
       for (let k = 0; k < 8; k += 1) {
         const a = (k * TAU) / 8 + Math.PI / 8;
         const ox = Math.cos(a) * octR;
@@ -568,20 +637,22 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       ctx.restore();
 
       ctx.strokeStyle = `rgba(245, 196, 81, ${(0.55 + igniteLevel * 0.42).toFixed(3)})`;
-      ctx.lineWidth = 2 + igniteLevel * 2.2;
+      ctx.lineWidth = 2 + igniteLevel * 2.4;
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.arc(0, 0, sealRadius * 0.9, -Math.PI / 2, -Math.PI / 2 + progAngle);
+      ctx.arc(0, 0, sealRadius * 0.9 * contraction, -Math.PI / 2, -Math.PI / 2 + progAngle);
       ctx.stroke();
 
       ctx.restore();
 
-      // Update & draw persistent embers + settled firework particles with bounded pool & repel physics
+      // Update & draw persistent embers + settled firework particles with implosion suction & blast streaks
       const particles = particlesRef.current;
       const survivors: StageParticle[] = [];
       const isCharging =
         phaseRef.current === 'hold' && (ig.mode === 'holding' || ig.mode === 'turbo');
-      const vortexFactor = isCharging ? 1 + igniteLevel * 2.8 : 0;
+      const vortexFactor = isCharging
+        ? (ig.mode === 'turbo' ? 2.4 : 1.1) + igniteLevel * 3.4
+        : 0;
 
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i];
@@ -665,6 +736,18 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
         }
 
         const pulseAlpha = fade * (p.alpha * (0.68 + 0.32 * Math.sin(t * 2.7 + p.phase)));
+        const speedMag = Math.hypot(p.vx, p.vy);
+        if (speedMag > 110) {
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = pulseAlpha * 0.65;
+          ctx.lineWidth = Math.max(1, p.r * 0.95);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - p.vx * 0.032, p.y - p.vy * 0.032);
+          ctx.stroke();
+        }
+
         if (p.glow || p.burstTimeLeft > 0) {
           ctx.fillStyle = p.color;
           ctx.globalAlpha = pulseAlpha * (p.burstTimeLeft > 0 ? 0.32 : 0.22);
@@ -681,7 +764,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       }
       particlesRef.current = survivors;
 
-      // Draw expanding shock ripples
+      // Draw expanding & imploding shock ripples
       const nextRipples: ShockRipple[] = [];
       for (const rip of ripplesRef.current) {
         rip.age += dt;
@@ -689,10 +772,13 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
         nextRipples.push(rip);
 
         const p = rip.age / rip.maxAge;
-        const r = 10 + (rip.maxR - 10) * (1 - Math.pow(1 - p, 3));
+        const r = rip.reverse
+          ? 12 + (rip.maxR - 12) * Math.pow(1 - p, 2)
+          : 10 + (rip.maxR - 10) * (1 - Math.pow(1 - p, 3));
+        const baseWidth = rip.lineWidth ?? 2;
         ctx.strokeStyle = rip.color;
-        ctx.globalAlpha = fade * (1 - p) * 0.65;
-        ctx.lineWidth = 2 * (1 - p) + 0.5;
+        ctx.globalAlpha = fade * (rip.reverse ? 0.25 + p * 0.65 : (1 - p) * 0.72);
+        ctx.lineWidth = rip.reverse ? baseWidth * (0.5 + p * 0.8) : baseWidth * (1 - p) + 0.6;
         ctx.beginPath();
         ctx.arc(rip.x, rip.y, r, 0, TAU);
         ctx.stroke();
