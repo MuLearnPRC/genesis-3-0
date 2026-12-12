@@ -12,6 +12,10 @@
   overflow: hidden;
 }
 
+:root[data-intro='hold'] .stage-peach-backdrop {
+  visibility: hidden;
+}
+
 /* Subtle CSS rice-paper micro-grain overlay */
 .stage-peach-backdrop::after {
   content: '';

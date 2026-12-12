@@ -30,6 +30,7 @@ interface StageParticle {
   vy: number;
   r: number;
   color: string;
+  colorIdx: number;
   alpha: number;
   targetAlpha: number;
   phase: number;
@@ -50,6 +51,43 @@ interface ShockRipple {
 }
 
 type IgniteMode = 'idle' | 'holding' | 'turbo' | 'draining' | 'climax';
+
+function createGlowSprite(color: string): HTMLCanvasElement {
+  const size = 32;
+  const off = document.createElement('canvas');
+  off.width = size;
+  off.height = size;
+  const octx = off.getContext('2d');
+  if (octx) {
+    const c = size / 2;
+    const grad = octx.createRadialGradient(c, c, 0, c, c, c);
+    grad.addColorStop(0, color);
+    grad.addColorStop(0.26, color);
+    grad.addColorStop(0.52, `${color}44`);
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    octx.fillStyle = grad;
+    octx.fillRect(0, 0, size, size);
+  }
+  return off;
+}
+
+function createRadialSprite(stops: ReadonlyArray<[number, string]>): HTMLCanvasElement {
+  const size = 128;
+  const off = document.createElement('canvas');
+  off.width = size;
+  off.height = size;
+  const octx = off.getContext('2d');
+  if (octx) {
+    const c = size / 2;
+    const grad = octx.createRadialGradient(c, c, 0, c, c, c);
+    for (const [offset, col] of stops) {
+      grad.addColorStop(offset, col);
+    }
+    octx.fillStyle = grad;
+    octx.fillRect(0, 0, size, size);
+  }
+  return off;
+}
 
 const DEFAULT_DELTAS: FlyDeltas = {
   gx: 0,
@@ -170,9 +208,11 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const genesisSlotRef = useRef<HTMLDivElement | null>(null);
   const editionSlotRef = useRef<HTMLDivElement | null>(null);
+  const chargeBarRef = useRef<HTMLSpanElement | null>(null);
+  const chargeGlowRef = useRef<HTMLSpanElement | null>(null);
 
   const particlesRef = useRef<StageParticle[]>([]);
-  const maxParticlesRef = useRef<number>(420);
+  const maxParticlesRef = useRef<number>(300);
   const ripplesRef = useRef<ShockRipple[]>([]);
   const pointerRef = useRef({ x: 0.5, y: 0.5, active: false });
   const loadPctRef = useRef(0);
@@ -193,13 +233,16 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       igniteRef.current = { mode: 'idle', progress: 0, peakRemaining: 0 };
       igniteStageRef.current = 'idle';
       canvasFadeRef.current = 1;
-      if (stageRef.current) {
-        stageRef.current.style.setProperty('--ignite', '0');
+      if (chargeBarRef.current) {
+        chargeBarRef.current.style.transform = 'scaleX(0)';
+      }
+      if (chargeGlowRef.current) {
+        chargeGlowRef.current.style.opacity = '0';
       }
     }
   }, [phase]);
 
-  const spawnFirework = useCallback((px: number, py: number, count = 28, radius = 98) => {
+  const spawnFirework = useCallback((px: number, py: number, count = 24, radius = 98) => {
     const color = EMBER_COLORS[Math.floor(Math.random() * 3)];
     ripplesRef.current.push({
       x: px,
@@ -207,20 +250,22 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       maxR: radius,
       color,
       age: 0,
-      maxAge: 0.78,
+      maxAge: 0.76,
     });
 
     const pool = particlesRef.current;
     for (let i = 0; i < count; i += 1) {
       const a = (i / count) * TAU + (Math.random() - 0.5) * 0.28;
       const speed = 85 + Math.random() * 210;
+      const colorIdx = Math.floor(Math.random() * EMBER_COLORS.length);
       pool.push({
         x: px,
         y: py,
         vx: Math.cos(a) * speed,
         vy: Math.sin(a) * speed - 22,
         r: 1.25 + Math.random() * 2.15,
-        color: EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)],
+        color: EMBER_COLORS[colorIdx],
+        colorIdx,
         alpha: 0.96,
         targetAlpha: 0.42 + Math.random() * 0.48,
         phase: Math.random() * TAU,
@@ -230,7 +275,6 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     }
 
     // Mark oldest non-fading particles beyond the viewport cap to dissolve smoothly
-    // so firework particles persist to repel the cursor without overcrowding when idle.
     const cap = maxParticlesRef.current;
     let activeCount = 0;
     for (let i = 0; i < pool.length; i += 1) {
@@ -245,9 +289,8 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
         }
       }
     }
-    // Hard memory guard in case tab was throttled
-    if (pool.length > cap + 140) {
-      particlesRef.current = pool.slice(-(cap + 140));
+    if (pool.length > cap + 90) {
+      particlesRef.current = pool.slice(-(cap + 90));
     }
   }, []);
 
@@ -286,8 +329,11 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     enteredRef.current = true;
     igniteRef.current.mode = 'climax';
     igniteRef.current.progress = 1;
-    if (stageRef.current) {
-      stageRef.current.style.setProperty('--ignite', '1');
+    if (chargeBarRef.current) {
+      chargeBarRef.current.style.transform = 'scaleX(1)';
+    }
+    if (chargeGlowRef.current) {
+      chargeGlowRef.current.style.opacity = '1';
     }
     setTilt({ rx: 0, ry: 0 });
     const stage = stageRef.current;
@@ -296,7 +342,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       const cx = rect.width / 2;
       const cy = rect.height / 2;
       const diag = Math.hypot(rect.width, rect.height);
-      spawnFirework(cx, cy, 68, Math.max(rect.width, rect.height) * 0.38);
+      spawnFirework(cx, cy, 44, Math.max(rect.width, rect.height) * 0.36);
       ripplesRef.current.push(
         {
           x: cx,
@@ -453,21 +499,40 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     if (!ctx) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const emberSprites = EMBER_COLORS.map((c) => createGlowSprite(c));
+    const chargeAuraSprite = createRadialSprite([
+      [0, 'rgba(245, 196, 81, 0.56)'],
+      [0.42, 'rgba(255, 51, 75, 0.32)'],
+      [1, 'rgba(0, 0, 0, 0)'],
+    ]);
+    const climaxAuraSprite = createRadialSprite([
+      [0, 'rgba(255, 250, 232, 0.94)'],
+      [0.42, 'rgba(245, 196, 81, 0.58)'],
+      [1, 'rgba(0, 0, 0, 0)'],
+    ]);
+    const spotSprite = createRadialSprite([
+      [0, 'rgba(245, 196, 81, 0.14)'],
+      [0.5, 'rgba(255, 51, 75, 0.08)'],
+      [1, 'rgba(0, 0, 0, 0)'],
+    ]);
+
     let width = canvas.clientWidth || window.innerWidth;
     let height = canvas.clientHeight || window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const initParticles = (w: number, h: number) => {
-      const initialCount = w < 640 ? 105 : 190;
+      const initialCount = w < 640 ? 85 : 150;
       particlesRef.current = Array.from({ length: initialCount }, (_, i) => {
         const baseAlpha = 0.34 + Math.random() * 0.54;
+        const colorIdx = Math.floor(Math.random() * EMBER_COLORS.length);
         return {
           x: Math.random() * w,
           y: Math.random() * h,
           vx: (Math.random() - 0.5) * 22,
           vy: -10 - Math.random() * 22,
           r: 0.95 + Math.random() * 2.3,
-          color: EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)],
+          color: EMBER_COLORS[colorIdx],
+          colorIdx,
           alpha: baseAlpha,
           targetAlpha: baseAlpha,
           phase: Math.random() * TAU,
@@ -480,10 +545,10 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     const syncSize = () => {
       width = canvas.clientWidth || window.innerWidth;
       height = canvas.clientHeight || window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
-      maxParticlesRef.current = width < 640 ? 220 : 420;
+      maxParticlesRef.current = width < 640 ? 160 : 300;
       if (particlesRef.current.length === 0) {
         initParticles(width, height);
       }
@@ -519,8 +584,11 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
           }
         }
 
-        if (stageRef.current) {
-          stageRef.current.style.setProperty('--ignite', ig.progress.toFixed(4));
+        if (chargeBarRef.current) {
+          chargeBarRef.current.style.transform = `scaleX(${ig.progress.toFixed(4)})`;
+        }
+        if (chargeGlowRef.current) {
+          chargeGlowRef.current.style.opacity = ig.progress.toFixed(3);
         }
 
         if (ig.progress > 0 && ig.mode !== 'climax' && igniteStageRef.current === 'idle') {
@@ -570,31 +638,19 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       if (igniteLevel > 0.01 && phaseRef.current === 'hold') {
         const isClimaxFlash = ig.mode === 'climax';
         const coreR = Math.min(width, height) * (isClimaxFlash ? 0.34 : 0.16 + igniteLevel * 0.26);
-        const aura = ctx.createRadialGradient(cx, cy, 2, cx, cy, coreR);
-        aura.addColorStop(
-          0,
-          isClimaxFlash
-            ? 'rgba(255, 250, 232, 0.92)'
-            : `rgba(245, 196, 81, ${(0.28 + igniteLevel * 0.34).toFixed(3)})`
+        ctx.globalAlpha = fade * (isClimaxFlash ? 1 : 0.45 + igniteLevel * 0.55);
+        ctx.drawImage(
+          isClimaxFlash ? climaxAuraSprite : chargeAuraSprite,
+          cx - coreR,
+          cy - coreR,
+          coreR * 2,
+          coreR * 2
         );
-        aura.addColorStop(
-          0.42,
-          isClimaxFlash
-            ? 'rgba(245, 196, 81, 0.55)'
-            : `rgba(255, 51, 75, ${(0.18 + igniteLevel * 0.22).toFixed(3)})`
-        );
-        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = aura;
-        ctx.fillRect(0, 0, width, height);
+        ctx.globalAlpha = fade;
       }
 
-      if (pointerRef.current.active) {
-        const spot = ctx.createRadialGradient(px, py, 0, px, py, 220);
-        spot.addColorStop(0, 'rgba(245, 196, 81, 0.14)');
-        spot.addColorStop(0.5, 'rgba(255, 51, 75, 0.08)');
-        spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = spot;
-        ctx.fillRect(0, 0, width, height);
+      if (pointerRef.current.active && ig.mode === 'idle') {
+        ctx.drawImage(spotSprite, px - 220, py - 220, 440, 440);
       }
 
       // Procedural orbiting Chuanghua octagonal calibration rings behind title
@@ -653,6 +709,12 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       const vortexFactor = isCharging
         ? (ig.mode === 'turbo' ? 2.4 : 1.1) + igniteLevel * 3.4
         : 0;
+
+      const allowPointerLines =
+        pointerRef.current.active &&
+        ig.mode === 'idle' &&
+        phaseRef.current === 'hold';
+      ctx.lineCap = 'round';
 
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i];
@@ -723,7 +785,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
 
         survivors.push(p);
 
-        if (pointerRef.current.active && !p.fadingOut) {
+        if (allowPointerLines && !p.fadingOut) {
           const d = Math.hypot(px - p.x, py - p.y);
           if (d < 130) {
             ctx.strokeStyle = `rgba(245, 196, 81, ${((1 - d / 130) * 0.28).toFixed(3)})`;
@@ -736,31 +798,27 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
         }
 
         const pulseAlpha = fade * (p.alpha * (0.68 + 0.32 * Math.sin(t * 2.7 + p.phase)));
-        const speedMag = Math.hypot(p.vx, p.vy);
-        if (speedMag > 110) {
+        const speedSq = p.vx * p.vx + p.vy * p.vy;
+        if (speedSq > 22500) {
           ctx.strokeStyle = p.color;
-          ctx.globalAlpha = pulseAlpha * 0.65;
-          ctx.lineWidth = Math.max(1, p.r * 0.95);
-          ctx.lineCap = 'round';
+          ctx.globalAlpha = pulseAlpha * 0.62;
+          ctx.lineWidth = Math.max(1, p.r * 0.9);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p.x - p.vx * 0.032, p.y - p.vy * 0.032);
+          ctx.lineTo(p.x - p.vx * 0.03, p.y - p.vy * 0.03);
           ctx.stroke();
         }
 
-        if (p.glow || p.burstTimeLeft > 0) {
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = pulseAlpha * (p.burstTimeLeft > 0 ? 0.32 : 0.22);
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 2.8, 0, TAU);
-          ctx.fill();
-        }
-
-        ctx.fillStyle = p.color;
+        const stampSize = p.glow || p.burstTimeLeft > 0 ? p.r * 6.2 : p.r * 3.8;
+        const halfStamp = stampSize * 0.5;
         ctx.globalAlpha = pulseAlpha;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, TAU);
-        ctx.fill();
+        ctx.drawImage(
+          emberSprites[p.colorIdx],
+          p.x - halfStamp,
+          p.y - halfStamp,
+          stampSize,
+          stampSize
+        );
       }
       particlesRef.current = survivors;
 
@@ -836,7 +894,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
   }, [phase, startIgnitionTurbo, onSkip]);
 
   const handleBackdropPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (phase !== 'hold') return;
+    if (phase !== 'hold' || igniteRef.current.mode !== 'idle') return;
     const rect = e.currentTarget.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
 
@@ -1038,7 +1096,8 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
               }
             }}
           >
-            <span className="intro-enter-charge" aria-hidden="true" />
+            <span ref={chargeGlowRef} className="intro-enter-glow" aria-hidden="true" />
+            <span ref={chargeBarRef} className="intro-enter-charge" aria-hidden="true" />
             <Flame size={17} aria-hidden="true" />
             <span>
               {igniteStage === 'climax'
