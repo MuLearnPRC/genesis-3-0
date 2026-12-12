@@ -30,7 +30,7 @@
     ),
     #07080d;
   border-bottom: 1px solid rgba(230, 179, 64, 0.28);
-  transition: opacity 620ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: opacity 740ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity;
 }
 
@@ -86,17 +86,32 @@
 
 .first-load-intro.is-transforming .intro-backdrop,
 .first-load-intro.is-settling .intro-backdrop,
-.first-load-intro.is-transforming .intro-stage-canvas,
-.first-load-intro.is-settling .intro-stage-canvas,
 .first-load-intro.is-transforming .intro-grid-lines,
 .first-load-intro.is-settling .intro-grid-lines,
 .first-load-intro.is-transforming .intro-lantern-layer,
 .first-load-intro.is-settling .intro-lantern-layer,
-.first-load-intro.is-transforming .intro-controls-block,
-.first-load-intro.is-settling .intro-controls-block,
 .first-load-intro.is-transforming .intro-bottombar,
 .first-load-intro.is-settling .intro-bottombar {
   opacity: 0;
+}
+
+.first-load-intro.is-transforming .intro-stage-canvas {
+  opacity: 0.45;
+  transition: opacity 740ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.first-load-intro.is-settling .intro-stage-canvas {
+  opacity: 0;
+  transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.first-load-intro.is-transforming .intro-controls-block,
+.first-load-intro.is-settling .intro-controls-block {
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Interactive Flanking Hanging Lanterns */
@@ -272,16 +287,26 @@
   color: var(--gold-bright);
 }
 
+.first-load-intro.is-igniting .intro-word-flyer,
+.first-load-intro.is-ignite-climax .intro-word-flyer {
+  filter: drop-shadow(0 0 calc(10px + var(--ignite, 0) * 24px) rgba(245, 196, 81, calc(0.18 + var(--ignite, 0) * 0.48)));
+}
+
+.first-load-intro.is-ignite-climax .intro-word-mover {
+  transform: scale(1.045);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .first-load-intro.is-transforming .intro-word-genesis .intro-word-mover {
   transform: translate3d(var(--fly-genesis-x, 0px), var(--fly-genesis-y, 0px), 0)
     scale(var(--fly-genesis-s, 1));
-  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 740ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .first-load-intro.is-transforming .intro-word-edition .intro-word-mover {
   transform: translate3d(var(--fly-edition-x, 0px), var(--fly-edition-y, 0px), 0)
     scale(var(--fly-edition-s, 1));
-  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+  transition: transform 740ms cubic-bezier(0.22, 1, 0.36, 1) 45ms;
 }
 
 .first-load-intro.is-settling .intro-word-genesis .intro-word-mover {
@@ -306,7 +331,9 @@
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  transition: opacity 220ms ease-out;
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .intro-progress-track {
@@ -363,14 +390,33 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  width: var(--hold-pct, 0%);
-  background: linear-gradient(90deg, rgba(245, 201, 94, 0.42), rgba(255, 158, 44, 0.65));
-  transition: width 40ms linear;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 196, 81, 0.48) 0%,
+    rgba(255, 159, 46, 0.72) 60%,
+    rgba(248, 250, 252, 0.45) 100%
+  );
+  transform-origin: left center;
+  transform: scaleX(var(--ignite, 0));
+  will-change: transform;
 }
 
-.intro-enter-btn:active,
 .intro-enter-btn.is-charging {
-  transform: scale(0.97);
+  transform: scale(calc(0.985 + var(--ignite, 0) * 0.04));
+  border-color: var(--gold-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 250, 252, 0.38),
+    0 12px 34px rgba(0, 0, 0, 0.65),
+    0 0 calc(26px + var(--ignite, 0) * 34px) rgba(245, 196, 81, calc(0.25 + var(--ignite, 0) * 0.45));
+}
+
+.first-load-intro.is-ignite-climax .intro-enter-btn {
+  transform: scale(1.06);
+  border-color: #f8fafc;
+  box-shadow:
+    0 0 48px rgba(245, 196, 81, 0.75),
+    0 0 24px rgba(255, 51, 75, 0.65);
 }
 
 @media (hover: hover) and (pointer: fine) {

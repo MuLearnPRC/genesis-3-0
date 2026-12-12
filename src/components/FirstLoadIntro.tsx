@@ -47,6 +47,8 @@ interface ShockRipple {
   maxAge: number;
 }
 
+type IgniteMode = 'idle' | 'holding' | 'turbo' | 'draining' | 'climax';
+
 const DEFAULT_DELTAS: FlyDeltas = {
   gx: 0,
   gy: 0,
@@ -159,7 +161,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     left: 'amber',
     right: 'crimson',
   });
-  const [holdProgress, setHoldProgress] = useState(0);
+  const [igniteStage, setIgniteStage] = useState<'idle' | 'charging' | 'climax'>('idle');
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -172,8 +174,13 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
   const ripplesRef = useRef<ShockRipple[]>([]);
   const pointerRef = useRef({ x: 0.5, y: 0.5, active: false });
   const loadPctRef = useRef(0);
-  const holdActiveRef = useRef(false);
-  const holdStartRef = useRef(0);
+  const igniteRef = useRef<{ mode: IgniteMode; progress: number; peakRemaining: number }>({
+    mode: 'idle',
+    progress: 0,
+    peakRemaining: 0,
+  });
+  const igniteStageRef = useRef<'idle' | 'charging' | 'climax'>('idle');
+  const canvasFadeRef = useRef(1);
   const enteredRef = useRef(false);
   const phaseRef = useRef(phase);
 
@@ -181,6 +188,12 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     phaseRef.current = phase;
     if (phase === 'hold') {
       enteredRef.current = false;
+      igniteRef.current = { mode: 'idle', progress: 0, peakRemaining: 0 };
+      igniteStageRef.current = 'idle';
+      canvasFadeRef.current = 1;
+      if (stageRef.current) {
+        stageRef.current.style.setProperty('--ignite', '0');
+      }
     }
   }, [phase]);
 
@@ -269,17 +282,58 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
   const handleEnter = useCallback(() => {
     if (phaseRef.current !== 'hold' || enteredRef.current) return;
     enteredRef.current = true;
-    holdActiveRef.current = false;
-    setHoldProgress(0);
+    igniteRef.current.mode = 'climax';
+    igniteRef.current.progress = 1;
+    if (stageRef.current) {
+      stageRef.current.style.setProperty('--ignite', '1');
+    }
     setTilt({ rx: 0, ry: 0 });
     const stage = stageRef.current;
     if (stage) {
       const rect = stage.getBoundingClientRect();
-      spawnFirework(rect.width / 2, rect.height / 2, 42, 185);
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      spawnFirework(cx, cy, 48, 220);
+      ripplesRef.current.push({
+        x: cx,
+        y: cy,
+        maxR: Math.max(rect.width, rect.height) * 0.42,
+        color: '#f5c451',
+        age: 0,
+        maxAge: 0.92,
+      });
+      // Blast swirling inward embers radially outward into celebration wave
+      const pool = particlesRef.current;
+      for (let i = 0; i < pool.length; i += 1) {
+        const p = pool[i];
+        const dx = p.x - cx;
+        const dy = p.y - cy;
+        const dist = Math.hypot(dx, dy) || 1;
+        const impulse = 220 + (1 - Math.min(1, dist / 460)) * 280;
+        p.vx += (dx / dist) * impulse;
+        p.vy += (dy / dist) * impulse;
+        p.burstTimeLeft = Math.max(p.burstTimeLeft, 0.52);
+      }
     }
     measureFlyDeltas();
     onStartTransform();
   }, [measureFlyDeltas, onStartTransform, spawnFirework]);
+
+  const startIgnitionTurbo = useCallback(() => {
+    if (phaseRef.current !== 'hold' || enteredRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      handleEnter();
+      return;
+    }
+    const ig = igniteRef.current;
+    if (ig.mode !== 'climax') {
+      ig.mode = 'turbo';
+      if (igniteStageRef.current === 'idle') {
+        igniteStageRef.current = 'charging';
+        setIgniteStage('charging');
+      }
+    }
+  }, [handleEnter]);
 
   // Smooth calibration progress 0 -> 100%
   useEffect(() => {
@@ -396,24 +450,78 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       prev = now;
       const t = (now - start) * 0.001;
 
-      if (holdActiveRef.current && phaseRef.current === 'hold') {
-        const heldRatio = Math.min(1, (now - holdStartRef.current) / 680);
-        setHoldProgress(heldRatio);
-        if (heldRatio >= 1) {
-          handleEnter();
+      const ig = igniteRef.current;
+      if (phaseRef.current === 'hold' && !enteredRef.current) {
+        if (ig.mode === 'holding') {
+          ig.progress = Math.min(1, ig.progress + dt * 0.92);
+        } else if (ig.mode === 'turbo') {
+          ig.progress = Math.min(1, ig.progress + dt * 2.45);
+        } else if (ig.mode === 'draining') {
+          ig.progress = Math.max(0, ig.progress - dt * 2.1);
+          if (ig.progress <= 0) {
+            ig.mode = 'idle';
+            if (igniteStageRef.current !== 'idle') {
+              igniteStageRef.current = 'idle';
+              setIgniteStage('idle');
+            }
+          }
+        }
+
+        if (stageRef.current) {
+          stageRef.current.style.setProperty('--ignite', ig.progress.toFixed(4));
+        }
+
+        if (ig.progress > 0 && ig.mode !== 'climax' && igniteStageRef.current === 'idle') {
+          igniteStageRef.current = 'charging';
+          setIgniteStage('charging');
+        }
+
+        if (ig.progress >= 1 && ig.mode !== 'climax') {
+          ig.mode = 'climax';
+          ig.peakRemaining = 0.14;
+          igniteStageRef.current = 'climax';
+          setIgniteStage('climax');
+          // Pre-ignition pulse ripple before title launches into Hero
+          ripplesRef.current.push({
+            x: width / 2,
+            y: height / 2,
+            maxR: Math.min(width, height) * 0.32,
+            color: '#ff334b',
+            age: 0,
+            maxAge: 0.62,
+          });
+        } else if (ig.mode === 'climax') {
+          ig.peakRemaining -= dt;
+          if (ig.peakRemaining <= 0) {
+            handleEnter();
+          }
         }
       }
 
+      const targetFade =
+        phaseRef.current === 'hold' ? 1 : phaseRef.current === 'transforming' ? 0.36 : 0;
+      canvasFadeRef.current += (targetFade - canvasFadeRef.current) * (1 - Math.exp(-4.8 * dt));
+      const fade = canvasFadeRef.current;
+
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
-
-      const fade = phaseRef.current === 'hold' ? 1 : 0.25;
       ctx.globalAlpha = fade;
 
       const cx = width / 2;
       const cy = height / 2;
       const px = pointerRef.current.x * width;
       const py = pointerRef.current.y * height;
+      const igniteLevel = ig.progress;
+
+      if (igniteLevel > 0.01 && phaseRef.current === 'hold') {
+        const coreR = Math.min(width, height) * (0.16 + igniteLevel * 0.28);
+        const aura = ctx.createRadialGradient(cx, cy, 4, cx, cy, coreR);
+        aura.addColorStop(0, `rgba(245, 196, 81, ${(0.28 * igniteLevel).toFixed(3)})`);
+        aura.addColorStop(0.5, `rgba(255, 51, 75, ${(0.18 * igniteLevel).toFixed(3)})`);
+        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, width, height);
+      }
 
       if (pointerRef.current.active) {
         const spot = ctx.createRadialGradient(px, py, 0, px, py, 220);
@@ -427,29 +535,31 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       // Procedural orbiting Chuanghua octagonal calibration rings behind title
       const sealRadius = Math.min(width, height) * (width < 640 ? 0.34 : 0.27);
       const progAngle = (loadPctRef.current / 100) * TAU;
+      const spinBoost = 1 + igniteLevel * 8.5;
 
       ctx.save();
       ctx.translate(cx, cy);
 
       ctx.save();
-      ctx.rotate(t * 0.12);
-      ctx.strokeStyle = 'rgba(217, 167, 74, 0.18)';
-      ctx.lineWidth = 1;
+      ctx.rotate(t * 0.12 * spinBoost);
+      ctx.strokeStyle = `rgba(230, 179, 64, ${(0.18 + igniteLevel * 0.36).toFixed(3)})`;
+      ctx.lineWidth = 1 + igniteLevel * 0.8;
       ctx.setLineDash([4, 8]);
       ctx.beginPath();
-      ctx.arc(0, 0, sealRadius * 1.14, 0, TAU);
+      ctx.arc(0, 0, sealRadius * (1.14 - igniteLevel * 0.1), 0, TAU);
       ctx.stroke();
       ctx.restore();
 
       ctx.save();
-      ctx.rotate(-t * 0.09 + (pointerRef.current.x - 0.5) * 0.35);
-      ctx.strokeStyle = 'rgba(245, 201, 94, 0.22)';
-      ctx.lineWidth = 1.25;
+      ctx.rotate(-t * 0.09 * spinBoost + (pointerRef.current.x - 0.5) * 0.35);
+      ctx.strokeStyle = `rgba(245, 196, 81, ${(0.22 + igniteLevel * 0.48).toFixed(3)})`;
+      ctx.lineWidth = 1.25 + igniteLevel * 1.1;
       ctx.beginPath();
+      const octR = sealRadius * (1 - igniteLevel * 0.08);
       for (let k = 0; k < 8; k += 1) {
         const a = (k * TAU) / 8 + Math.PI / 8;
-        const ox = Math.cos(a) * sealRadius;
-        const oy = Math.sin(a) * sealRadius;
+        const ox = Math.cos(a) * octR;
+        const oy = Math.sin(a) * octR;
         if (k === 0) ctx.moveTo(ox, oy);
         else ctx.lineTo(ox, oy);
       }
@@ -457,8 +567,8 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       ctx.stroke();
       ctx.restore();
 
-      ctx.strokeStyle = 'rgba(245, 201, 94, 0.55)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = `rgba(245, 196, 81, ${(0.55 + igniteLevel * 0.42).toFixed(3)})`;
+      ctx.lineWidth = 2 + igniteLevel * 2.2;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.arc(0, 0, sealRadius * 0.9, -Math.PI / 2, -Math.PI / 2 + progAngle);
@@ -469,7 +579,9 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       // Update & draw persistent embers + settled firework particles with bounded pool & repel physics
       const particles = particlesRef.current;
       const survivors: StageParticle[] = [];
-      const isHoldPull = holdActiveRef.current;
+      const isCharging =
+        phaseRef.current === 'hold' && (ig.mode === 'holding' || ig.mode === 'turbo');
+      const vortexFactor = isCharging ? 1 + igniteLevel * 2.8 : 0;
 
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i];
@@ -491,12 +603,12 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
             p.vy += (Math.cos(t * 0.75 + p.phase) * 6 - 4) * dt;
           }
 
-          if (isHoldPull) {
+          if (vortexFactor > 0) {
             const dx = cx - p.x;
             const dy = cy - p.y;
             const dist = Math.hypot(dx, dy) + 1;
-            p.vx += ((dx / dist) * 280 - (dy / dist) * 140) * dt;
-            p.vy += ((dy / dist) * 280 + (dx / dist) * 140) * dt;
+            p.vx += ((dx / dist) * 290 * vortexFactor - (dy / dist) * 195 * vortexFactor) * dt;
+            p.vy += ((dy / dist) * 290 * vortexFactor + (dx / dist) * 195 * vortexFactor) * dt;
           } else if (pointerRef.current.active) {
             const dx = px - p.x;
             const dy = py - p.y;
@@ -610,14 +722,14 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     if (phase === 'transforming') {
       const settleTimer = window.setTimeout(() => {
         onStartSettle();
-      }, 720);
+      }, 760);
       return () => window.clearTimeout(settleTimer);
     }
 
     if (phase === 'settling') {
       const doneTimer = window.setTimeout(() => {
         onComplete();
-      }, 360);
+      }, 380);
       return () => window.clearTimeout(doneTimer);
     }
   }, [phase, onStartSettle, onComplete]);
@@ -630,12 +742,12 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
         const activeTag = document.activeElement?.tagName;
         if (activeTag === 'BUTTON') return;
         event.preventDefault();
-        handleEnter();
+        startIgnitionTurbo();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [phase, handleEnter, onSkip]);
+  }, [phase, startIgnitionTurbo, onSkip]);
 
   const handleBackdropPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (phase !== 'hold') return;
@@ -681,6 +793,8 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
   const stageClass = [
     'first-load-intro',
     'is-drawing',
+    igniteStage === 'charging' ? 'is-igniting' : '',
+    igniteStage === 'climax' ? 'is-ignite-climax' : '',
     phase === 'transforming' ? 'is-transforming' : '',
     phase === 'settling' ? 'is-settling' : '',
   ]
@@ -801,41 +915,51 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
 
           <button
             type="button"
-            className={`intro-enter-btn ${holdProgress > 0 ? 'is-charging' : ''}`}
-            style={{ '--hold-pct': `${Math.round(holdProgress * 100)}%` } as React.CSSProperties}
+            className={`intro-enter-btn ${igniteStage !== 'idle' ? 'is-charging' : ''}`}
             onPointerDown={(e) => {
               if (e.button !== 0 && e.pointerType === 'mouse') return;
-              holdActiveRef.current = true;
-              holdStartRef.current = performance.now();
+              if (igniteRef.current.mode === 'climax') return;
+              igniteRef.current.mode = 'holding';
+              if (igniteStageRef.current === 'idle') {
+                igniteStageRef.current = 'charging';
+                setIgniteStage('charging');
+              }
             }}
             onPointerUp={() => {
-              if (!holdActiveRef.current) return;
-              holdActiveRef.current = false;
-              setHoldProgress(0);
-              handleEnter();
+              if (igniteRef.current.mode === 'holding') {
+                startIgnitionTurbo();
+              }
             }}
             onPointerLeave={() => {
-              holdActiveRef.current = false;
-              setHoldProgress(0);
+              if (igniteRef.current.mode === 'holding') {
+                igniteRef.current.mode = 'draining';
+              }
             }}
             onPointerCancel={() => {
-              holdActiveRef.current = false;
-              setHoldProgress(0);
+              if (igniteRef.current.mode === 'holding') {
+                igniteRef.current.mode = 'draining';
+              }
             }}
             onClick={() => {
-              handleEnter();
+              if (igniteRef.current.mode !== 'climax') {
+                startIgnitionTurbo();
+              }
             }}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                handleEnter();
+                startIgnitionTurbo();
               }
             }}
           >
             <span className="intro-enter-charge" aria-hidden="true" />
             <Flame size={17} aria-hidden="true" />
             <span>
-              {holdProgress > 0.08 ? 'Igniting...' : `Enter ${EVENT_CONFIG.fullName}`}
+              {igniteStage === 'climax'
+                ? 'Ignited'
+                : igniteStage === 'charging'
+                  ? 'Igniting...'
+                  : `Enter ${EVENT_CONFIG.fullName}`}
             </span>
           </button>
 
