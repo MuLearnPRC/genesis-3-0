@@ -61,7 +61,11 @@ export const ProceduralCanvas: React.FC<ProceduralCanvasProps> = ({
 
     let cssW = fluid ? (canvas.clientWidth || width || 100) : (width ?? (canvas.clientWidth || 100));
     let cssH = fluid ? (canvas.clientHeight || height || 100) : (height ?? (canvas.clientHeight || 100));
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let cachedColor = getComputedStyle(canvas).color || 'rgb(230, 179, 64)';
+    const isInsideIntro = canvas.closest('.first-load-intro') !== null;
+    let introPaused =
+      !isInsideIntro && document.documentElement.getAttribute('data-intro') === 'hold';
     let inView = true;
     let rafId: number | null = null;
     let lastTime = performance.now();
@@ -70,7 +74,8 @@ export const ProceduralCanvas: React.FC<ProceduralCanvasProps> = ({
     const syncBufferSize = () => {
       cssW = fluid ? (canvas.clientWidth || width || 100) : (width ?? (canvas.clientWidth || 100));
       cssH = fluid ? (canvas.clientHeight || height || 100) : (height ?? (canvas.clientHeight || 100));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      cachedColor = getComputedStyle(canvas).color || 'rgb(230, 179, 64)';
       const targetW = Math.max(1, Math.round(cssW * dpr));
       const targetH = Math.max(1, Math.round(cssH * dpr));
       if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -91,23 +96,19 @@ export const ProceduralCanvas: React.FC<ProceduralCanvasProps> = ({
         pulseValRef.current = 0;
       }
 
-      syncBufferSize();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cssW, cssH);
-
-      const computedColor =
-        getComputedStyle(canvas).color || 'rgb(217, 167, 74)';
 
       drawRef.current(ctx, cssW, cssH, {
         time: (now - startTime) * 0.001,
         hover: hoverValRef.current,
         pulse: pulseValRef.current,
-        color: computedColor,
+        color: cachedColor,
       });
     };
 
     const loop = (now: number) => {
-      if (!inView || document.hidden) {
+      if (!inView || document.hidden || introPaused) {
         rafId = null;
         return;
       }
@@ -120,7 +121,7 @@ export const ProceduralCanvas: React.FC<ProceduralCanvasProps> = ({
     };
 
     const startLoop = () => {
-      if (rafId === null && inView) {
+      if (rafId === null && inView && !introPaused) {
         lastTime = performance.now();
         rafId = window.requestAnimationFrame(loop);
       }
@@ -129,6 +130,28 @@ export const ProceduralCanvas: React.FC<ProceduralCanvasProps> = ({
 
     syncBufferSize();
     renderFrame(performance.now());
+
+    const introObs = !isInsideIntro
+      ? new MutationObserver(() => {
+          const nextPaused = document.documentElement.getAttribute('data-intro') === 'hold';
+          if (nextPaused !== introPaused) {
+            introPaused = nextPaused;
+            if (!introPaused && inView && !document.hidden) {
+              if (prefersReduced) {
+                renderFrame(performance.now());
+              } else {
+                startLoop();
+              }
+            }
+          }
+        })
+      : null;
+    if (introObs) {
+      introObs.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-intro'],
+      });
+    }
 
     const resizeObs =
       fluid || width === undefined || height === undefined
@@ -143,7 +166,7 @@ export const ProceduralCanvas: React.FC<ProceduralCanvasProps> = ({
       (entries) => {
         for (const entry of entries) {
           inView = entry.isIntersecting;
-          if (inView) {
+          if (inView && !introPaused) {
             if (prefersReduced) {
               renderFrame(performance.now());
             } else {
@@ -157,18 +180,19 @@ export const ProceduralCanvas: React.FC<ProceduralCanvasProps> = ({
     viewObs.observe(canvas);
 
     const onVisibilityChange = () => {
-      if (!document.hidden && inView && !prefersReduced) {
+      if (!document.hidden && inView && !introPaused && !prefersReduced) {
         startLoop();
       }
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
 
-    if (!prefersReduced) {
+    if (!prefersReduced && !introPaused) {
       startLoop();
     }
 
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      introObs?.disconnect();
       resizeObs?.disconnect();
       viewObs.disconnect();
       document.removeEventListener('visibilitychange', onVisibilityChange);

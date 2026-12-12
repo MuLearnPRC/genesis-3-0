@@ -51,7 +51,7 @@ export const GlobalScrollStage3D: React.FC = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
 
-    const planePairs: Array<{ el: HTMLElement; spec: PlaneMotionSpec }> = [];
+    const planePairs: Array<{ el: HTMLElement; spec: PlaneMotionSpec; offsetTop: number }> = [];
 
     if (stageRef.current) {
       const nodes = Array.from(
@@ -60,10 +60,32 @@ export const GlobalScrollStage3D: React.FC = () => {
       for (const el of nodes) {
         const key = Array.from(el.classList).find((cls: string) => cls in PLANE_SPECS);
         if (key) {
-          planePairs.push({ el, spec: PLANE_SPECS[key] });
+          planePairs.push({ el, spec: PLANE_SPECS[key], offsetTop: el.offsetTop });
         }
       }
     }
+
+    let cachedMaxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight - document.documentElement.clientHeight
+    );
+    let cachedVh = document.documentElement.clientHeight || window.innerHeight || 900;
+    let cachedVw = document.documentElement.clientWidth || 1200;
+
+    const refreshLayoutMetrics = () => {
+      cachedVh = document.documentElement.clientHeight || window.innerHeight || 900;
+      cachedVw = document.documentElement.clientWidth || 1200;
+      cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - cachedVh);
+      for (let i = 0; i < planePairs.length; i += 1) {
+        planePairs[i].offsetTop = planePairs[i].el.offsetTop;
+      }
+    };
+
+    const resizeObs = new ResizeObserver(refreshLayoutMetrics);
+    if (document.body) {
+      resizeObs.observe(document.body);
+    }
+    window.addEventListener('resize', refreshLayoutMetrics);
 
     let rafId = 0;
     let smoothScroll = window.scrollY;
@@ -74,21 +96,21 @@ export const GlobalScrollStage3D: React.FC = () => {
       const dt = Math.min(Math.max((now - prevTime) / 1000, 0.004), 0.05);
       prevTime = now;
 
+      const introState = document.documentElement.getAttribute('data-intro');
+      if (introState === 'hold' || introState === 'transforming') {
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+
       const targetScroll = window.scrollY;
       smoothScroll += (targetScroll - smoothScroll) * Math.min(1, dt * 7.5);
       if (Math.abs(targetScroll - smoothScroll) < 0.05) {
         smoothScroll = targetScroll;
       }
 
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - document.documentElement.clientHeight
-      );
-      const rawProgress = smoothScroll >= maxScroll - 2 ? 1 : smoothScroll / maxScroll;
+      const rawProgress = smoothScroll >= cachedMaxScroll - 2 ? 1 : smoothScroll / cachedMaxScroll;
       const docProgress = Math.min(1, Math.max(0, rawProgress));
       const t = (now - startTime) * 0.001;
-      const vh = document.documentElement.clientHeight || window.innerHeight || 900;
-      const vw = document.documentElement.clientWidth || 1200;
 
       if (waveRef.current) {
         const wx = Math.sin(docProgress * Math.PI) * -3.5;
@@ -97,9 +119,10 @@ export const GlobalScrollStage3D: React.FC = () => {
         waveRef.current.style.transform = `translate3d(${wx.toFixed(2)}%, ${wy.toFixed(2)}%, 0) scale(${wScale.toFixed(3)})`;
       }
 
-      if (vw > 1180) {
-        for (const { el, spec } of planePairs) {
-          const relScroll = (el.offsetTop - smoothScroll - vh * 0.42) / (vh * 0.95);
+      if (cachedVw > 1180) {
+        for (let i = 0; i < planePairs.length; i += 1) {
+          const { el, spec, offsetTop } = planePairs[i];
+          const relScroll = (offsetTop - smoothScroll - cachedVh * 0.42) / (cachedVh * 0.95);
           const p = -Math.max(-1.15, Math.min(1.15, relScroll));
 
           const breathSin = Math.sin(t * spec.floatSpeed + spec.phase);
@@ -122,7 +145,11 @@ export const GlobalScrollStage3D: React.FC = () => {
     };
 
     rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      resizeObs.disconnect();
+      window.removeEventListener('resize', refreshLayoutMetrics);
+    };
   }, []);
 
   return (

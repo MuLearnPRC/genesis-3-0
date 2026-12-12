@@ -191,9 +191,17 @@
 :root[data-intro='hold'] .navbar {
   opacity: 0;
   translate: 0 -16px;
+  backdrop-filter: none;
 }
 
-:root[data-intro='transforming'] .navbar,
+:root[data-intro='transforming'] .navbar {
+  backdrop-filter: none;
+  transition:
+    opacity 460ms cubic-bezier(0.23, 1, 0.32, 1) 20ms,
+    translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 20ms,
+    background-color 280ms var(--ease-out);
+}
+
 :root[data-intro='settling'] .navbar {
   transition:
     opacity 460ms cubic-bezier(0.23, 1, 0.32, 1) 20ms,

@@ -48,7 +48,9 @@ body {
 }
 
 :root[data-intro='hold'] main > :not(#home),
-:root[data-intro='hold'] footer {
+:root[data-intro='hold'] footer,
+:root[data-intro='transforming'] main > :not(#home),
+:root[data-intro='transforming'] footer {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;

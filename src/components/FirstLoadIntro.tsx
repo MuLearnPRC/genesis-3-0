@@ -210,6 +210,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
   const editionSlotRef = useRef<HTMLDivElement | null>(null);
   const chargeBarRef = useRef<HTMLSpanElement | null>(null);
   const chargeGlowRef = useRef<HTMLSpanElement | null>(null);
+  const enterBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const particlesRef = useRef<StageParticle[]>([]);
   const maxParticlesRef = useRef<number>(300);
@@ -239,6 +240,14 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       if (chargeGlowRef.current) {
         chargeGlowRef.current.style.opacity = '0';
       }
+      if (
+        document.activeElement instanceof HTMLElement &&
+        stageRef.current &&
+        !stageRef.current.contains(document.activeElement)
+      ) {
+        document.activeElement.blur();
+      }
+      enterBtnRef.current?.focus({ preventScroll: true });
     }
   }, [phase]);
 
@@ -518,7 +527,10 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
 
     let width = canvas.clientWidth || window.innerWidth;
     let height = canvas.clientHeight || window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let dpr =
+      width >= 1600
+        ? Math.min(window.devicePixelRatio || 1, 1.25)
+        : Math.min(window.devicePixelRatio || 1, 1.5);
 
     const initParticles = (w: number, h: number) => {
       const initialCount = w < 640 ? 85 : 150;
@@ -545,7 +557,10 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     const syncSize = () => {
       width = canvas.clientWidth || window.innerWidth;
       height = canvas.clientHeight || window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr =
+        width >= 1600
+          ? Math.min(window.devicePixelRatio || 1, 1.25)
+          : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       maxParticlesRef.current = width < 640 ? 160 : 300;
@@ -1058,6 +1073,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
           </div>
 
           <button
+            ref={enterBtnRef}
             type="button"
             className={`intro-enter-btn ${igniteStage !== 'idle' ? 'is-charging' : ''}`}
             onPointerDown={(e) => {
