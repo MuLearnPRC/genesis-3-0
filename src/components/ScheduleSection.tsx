@@ -94,7 +94,7 @@ export const ScheduleSection: React.FC = () => {
       <div className="container scroll-3d-reveal">
         <div className="section-header section-header-ornate">
           <div className="header-fan-crest" aria-hidden="true">
-            <FoldingFanMotif size={88} />
+            <FoldingFanMotif size={76} />
           </div>
           <h2>Proposed timeline</h2>
           <p className="section-lead">

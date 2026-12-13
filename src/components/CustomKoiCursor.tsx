@@ -55,27 +55,23 @@ function resolveCursorState(
 }
 
 const TRAIL_KANJI = [
-  '創',
-  '新',
-  '火',
-  '燈',
-  '夢',
-  '想',
-  '道',
-  '途',
-  '勇',
-  '氣',
+  'シ',
+  'テ',
+  'ィ',
+  'ポ',
+  'ッ',
+  'プ',
+  '東',
+  '京',
   '光',
-  '明',
-  '智',
-  '慧',
-  '起',
-  '點',
+  '夢',
+  '波',
+  '星',
 ] as const;
 
 const TRAIL_POOL_SIZE = 28;
-const TRAIL_SPAWN_DISTANCE_PX = 22;
-const TRAIL_LIFETIME_MS = 760;
+const TRAIL_SPAWN_DISTANCE_PX = 26;
+const TRAIL_LIFETIME_MS = 1050;
 
 interface TrailGlyphState {
   active: boolean;
@@ -93,27 +89,27 @@ const TAU = Math.PI * 2;
 
 const PALETTE = {
   kohaku: {
-    body: '#f8fafc',
-    head: '#f5c451',
-    patch: '#ff334b',
-    fin: '#2dd4bf',
-    finEdge: 'rgba(255, 51, 75, 0.52)',
-    eyeCream: '#07080d',
+    body: '#f6f1fa',
+    head: '#f5cfab',
+    patch: '#f29b7e',
+    fin: '#6ec7cf',
+    finEdge: 'rgba(242, 155, 126, 0.55)',
+    eyeCream: '#0d1b24',
   },
   jade: {
-    body: '#2dd4bf',
-    head: '#14b8a6',
-    patch: '#f5c451',
-    fin: '#f8fafc',
-    finEdge: 'rgba(45, 212, 191, 0.55)',
-    eyeCream: '#07080d',
+    body: '#6ec7cf',
+    head: '#489ba3',
+    patch: '#dcd0ee',
+    fin: '#f5cfab',
+    finEdge: 'rgba(220, 208, 238, 0.58)',
+    eyeCream: '#0d1b24',
   },
 } as const;
 
 const SPINE_WIDTHS = [2.6, 5.2, 6.2, 5.7, 4.7, 3.6, 2.5, 1.6, 0.9] as const;
 
 const SIDES = [-1, 1] as const;
-const HOVER_RIPPLE_COLORS = ['#ff334b', '#f5c451', '#2dd4bf'] as const;
+const HOVER_RIPPLE_COLORS = ['#f29b7e', '#6ec7cf', '#dcd0ee'] as const;
 
 // Preallocated reusable spine buffers to prevent per-frame GC churn
 const SPINE_X = new Float64Array(9);
@@ -368,12 +364,12 @@ function drawLoadingTwinKoi(ctx: CanvasRenderingContext2D, time: number) {
   // Orbit arcs
   ctx.lineWidth = 1.4;
   ctx.lineCap = 'round';
-  ctx.strokeStyle = 'rgba(245, 196, 81, 0.72)';
+  ctx.strokeStyle = 'rgba(110, 199, 207, 0.78)';
   ctx.beginPath();
   ctx.arc(0, 0, 20, -0.4, 1.5);
   ctx.stroke();
 
-  ctx.strokeStyle = 'rgba(255, 51, 75, 0.65)';
+  ctx.strokeStyle = 'rgba(242, 155, 126, 0.72)';
   ctx.beginPath();
   ctx.arc(0, 0, 20, Math.PI - 0.4, Math.PI + 1.5);
   ctx.stroke();
@@ -621,7 +617,7 @@ export const CustomKoiCursor: React.FC = () => {
             // Trailing water wake lines when swimming briskly
             if (speedNorm > 0.14 || swim.scrollDir !== 'idle') {
               const wakeAlpha = Math.min(0.65, 0.22 + speedNorm * 0.45);
-              ctx.strokeStyle = `rgba(245, 196, 81, ${wakeAlpha.toFixed(3)})`;
+              ctx.strokeStyle = `rgba(110, 199, 207, ${wakeAlpha.toFixed(3)})`;
               ctx.lineWidth = 1.2;
               ctx.lineCap = 'round';
               const waveOff = Math.sin(swim.phase - 2.2) * 1.8;
@@ -641,7 +637,7 @@ export const CustomKoiCursor: React.FC = () => {
         }
       }
 
-      // Animate fading Chinese calligraphy trail behind cursor
+      // Animate fading Japanese City Pop character trail behind cursor
       if (!document.hidden && !prefersReduced) {
         const states = trailStateRef.current;
         const spans = trailSpanRefs.current;
@@ -655,8 +651,8 @@ export const CustomKoiCursor: React.FC = () => {
             item.active = false;
             span.style.opacity = '0';
           } else {
-            const alpha = Math.pow(1 - progress, 1.45) * 0.76;
-            const scale = 1 - progress * 0.28;
+            const alpha = Math.pow(1 - progress, 1.35) * 0.92;
+            const scale = 1 - progress * 0.22;
             const px = item.x0 + item.vx * progress;
             const py = item.y0 + item.vy * progress;
             span.style.opacity = alpha.toFixed(3);

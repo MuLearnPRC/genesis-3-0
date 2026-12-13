@@ -16,17 +16,16 @@
   visibility: hidden;
 }
 
-/* Subtle CSS rice-paper micro-grain overlay */
 .stage-peach-backdrop::after {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.03;
-  background-image:
-    repeating-radial-gradient(circle at 18% 32%, rgba(255, 248, 238, 0.38) 0 0.6px, transparent 0.6px 4.5px),
-    repeating-radial-gradient(circle at 74% 68%, rgba(217, 167, 74, 0.32) 0 0.5px, transparent 0.5px 5.5px);
-  background-size: 28px 28px, 34px 34px;
-  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle at 50% 18%,
+    rgba(242, 155, 126, 0.08) 0%,
+    transparent 55%
+  );
+  pointer-events: none;
 }
 
 .global-scroll-stage-3d {
@@ -44,9 +43,10 @@
   inset: -15% -10%;
   background: radial-gradient(
     ellipse 65% 52% at 75% 48%,
-    rgba(255, 51, 75, 0.16) 0%,
-    rgba(45, 212, 191, 0.06) 55%,
-    transparent 80%
+    rgba(242, 155, 126, 0.16) 0%,
+    rgba(110, 199, 207, 0.1) 46%,
+    rgba(220, 208, 238, 0.06) 72%,
+    transparent 85%
   );
   opacity: 0.9;
   transition: opacity 320ms var(--ease-out);

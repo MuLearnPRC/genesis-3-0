@@ -11,9 +11,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(217, 167, 74, 0.5) 12%,
-    rgba(255, 46, 76, 0.45) 50%,
-    rgba(217, 167, 74, 0.5) 88%,
+    rgba(110, 199, 207, 0.52) 16%,
+    rgba(242, 155, 126, 0.5) 50%,
+    rgba(220, 208, 238, 0.5) 84%,
     transparent 100%
   );
 }

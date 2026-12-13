@@ -12,11 +12,7 @@ import {
 import { EVENT_CONFIG } from '../config/event';
 import {
   FoldingFanMotif,
-  GoldIngotMotif,
   LuckyCoinsMotif,
-  OctagonFrameMotif,
-  StarburstMotif,
-  SumiBrushStrokeMotif,
 } from './Motifs';
 import './RegistrationSection.css';
 
@@ -103,9 +99,9 @@ export const RegistrationSection: React.FC = () => {
       <div className="container scroll-3d-reveal">
         <div className="section-header section-header-ornate">
           <div className="header-fan-crest" aria-hidden="true">
-            <FoldingFanMotif size={88} />
+            <FoldingFanMotif size={76} />
           </div>
-          <h2>Event & registration guide</h2>
+          <h2>Event &amp; registration guide</h2>
           <p className="section-lead">
             Format, finalist selection, campus infrastructure, and participation guidelines for GENESIS 3.0.
           </p>
@@ -115,7 +111,6 @@ export const RegistrationSection: React.FC = () => {
           {REG_RULES.map((rule) => (
             <article key={rule.title} className="reg-rule-card ornate-frame">
               <div className="reg-rule-icon-wrap">
-                <OctagonFrameMotif size={44} className="reg-rule-octagon" />
                 <span className="reg-rule-icon">{renderIcon(rule.icon)}</span>
               </div>
               <div className="reg-rule-copy">
@@ -128,24 +123,14 @@ export const RegistrationSection: React.FC = () => {
 
         {/* Direct MakeMyPass Redirect Banner */}
         <div className="makemypass-cta-box ornate-frame">
-          <div className="makemypass-starburst" aria-hidden="true">
-            <StarburstMotif size={140} />
-          </div>
           <div className="makemypass-copy">
             <div className="makemypass-ingot-row" aria-hidden="true">
-              <GoldIngotMotif size={46} />
               <LuckyCoinsMotif size={96} />
             </div>
             <h3>Ready for Phase 1?</h3>
             <p>
               Register your team (up to 4 members) for the 4-hour online ideathon on 21 Jan 2027. Shortlisted finalists (25–30 teams) pay ₹2,500 per team for the 24-hour offline finale.
             </p>
-            <div className="makemypass-perks">
-              <span className="makemypass-perk-chip">Phase 1: 4-Hr Online Ideathon</span>
-              <span className="makemypass-perk-chip">
-                25–30 Finalist Teams · ₹2,500/Team If Selected
-              </span>
-            </div>
           </div>
           <a
             href={EVENT_CONFIG.makemypassUrl}
@@ -161,9 +146,6 @@ export const RegistrationSection: React.FC = () => {
         {/* Important Dates Bar */}
         <div className="important-dates-bar ornate-frame">
           <h3>Important dates</h3>
-          <div className="dates-brush-divider" aria-hidden="true">
-            <SumiBrushStrokeMotif size={150} />
-          </div>
           <div className="dates-grid">
             <div className="date-cell">
               <span className="date-label">Phase 1: Online Ideathon</span>

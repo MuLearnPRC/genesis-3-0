@@ -40,7 +40,7 @@
   height: 88px;
 }
 
-/* Flowing Chinese Calligraphy Trail Left Behind Moving Koi Cursor */
+/* Flowing Japanese Kana & Kanji Trail Left Behind Moving Koi Cursor */
 .koi-trail-layer {
   position: fixed;
   inset: 0;
@@ -54,10 +54,11 @@
   top: 0;
   left: 0;
   opacity: 0;
-  color: rgba(245, 196, 81, 0.72);
-  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'Playfair Display', serif;
-  font-size: 13px;
-  font-weight: 600;
+  color: rgba(245, 207, 171, 0.92);
+  text-shadow: 0 0 8px rgba(110, 199, 207, 0.48);
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
   line-height: 1;
   user-select: none;
   pointer-events: none;

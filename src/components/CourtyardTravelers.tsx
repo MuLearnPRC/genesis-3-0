@@ -46,13 +46,13 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.save();
   ctx.translate(0, pose.bobY);
 
-  // Back arm & crimson sleeve
+  // Back arm & City Pop teal haori jacket sleeve
   ctx.save();
   ctx.translate(31, 31);
   ctx.rotate(pose.backArm);
   ctx.translate(-31, -31);
-  ctx.fillStyle = '#8e160f';
-  ctx.strokeStyle = '#e8b95e';
+  ctx.fillStyle = '#2b6b74';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 0.9;
   ctx.lineJoin = 'round';
   ctx.beginPath();
@@ -64,7 +64,7 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = '#2a1b1a';
+  ctx.fillStyle = '#172e3d';
   ctx.beginPath();
   ctx.moveTo(18, 51);
   ctx.lineTo(26, 54);
@@ -75,12 +75,12 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.stroke();
   ctx.restore();
 
-  // Back leg & cloth shoe
+  // Back leg & geta/sneaker
   ctx.save();
   ctx.translate(31, 68);
   ctx.rotate(pose.backLeg);
   ctx.translate(-31, -68);
-  ctx.fillStyle = '#6f120c';
+  ctx.fillStyle = '#193545';
   ctx.beginPath();
   ctx.moveTo(27, 66);
   ctx.lineTo(24, 89);
@@ -89,8 +89,8 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = '#1f1211';
-  ctx.strokeStyle = '#e8b95e';
+  ctx.fillStyle = '#0d1b24';
+  ctx.strokeStyle = '#6ec7cf';
   ctx.lineWidth = 0.85;
   ctx.beginPath();
   ctx.moveTo(23, 88);
@@ -102,9 +102,9 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.stroke();
   ctx.restore();
 
-  // Flowing lower crimson skirt & dark charcoal panel
-  ctx.fillStyle = '#9b1d14';
-  ctx.strokeStyle = '#e8b95e';
+  // Flowing City Pop Ocean Teal Hakama skirt & twilight panel
+  ctx.fillStyle = '#327780';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 0.95;
   ctx.beginPath();
   ctx.moveTo(23, 44);
@@ -115,7 +115,7 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = '#2b1c1b';
+  ctx.fillStyle = '#172e3d';
   ctx.lineWidth = 0.8;
   ctx.beginPath();
   ctx.moveTo(28, 45);
@@ -126,12 +126,12 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.fill();
   ctx.stroke();
 
-  // Front leg & upturned shoe
+  // Front leg & sneaker/tabi
   ctx.save();
   ctx.translate(33, 68);
   ctx.rotate(pose.frontLeg);
   ctx.translate(-33, -68);
-  ctx.fillStyle = '#8c1810';
+  ctx.fillStyle = '#255a61';
   ctx.beginPath();
   ctx.moveTo(30, 66);
   ctx.lineTo(31, 89);
@@ -140,8 +140,8 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = '#1f1211';
-  ctx.strokeStyle = '#f8d26a';
+  ctx.fillStyle = '#0d1b24';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 0.9;
   ctx.beginPath();
   ctx.moveTo(30, 89);
@@ -153,9 +153,9 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.stroke();
   ctx.restore();
 
-  // Upper torso & charcoal vest with jade lapels
-  ctx.fillStyle = '#b42416';
-  ctx.strokeStyle = '#e8b95e';
+  // Upper torso & twilight teal haori with peach/apricot collar
+  ctx.fillStyle = '#489ba3';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 0.9;
   ctx.beginPath();
   ctx.moveTo(25, 27);
@@ -166,8 +166,8 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = '#2c1d1b';
-  ctx.strokeStyle = '#2e746b';
+  ctx.fillStyle = '#172e3d';
+  ctx.strokeStyle = '#f29b7e';
   ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.moveTo(25, 27);
@@ -181,7 +181,7 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.fill();
   ctx.stroke();
 
-  ctx.strokeStyle = '#2e746b';
+  ctx.strokeStyle = '#f29b7e';
   ctx.lineWidth = 2.1;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -190,15 +190,15 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.lineTo(38, 27);
   ctx.stroke();
 
-  // Layered gold waist sash
-  ctx.fillStyle = '#df9f2b';
-  ctx.strokeStyle = '#3a1d12';
+  // Apricot waist sash
+  ctx.fillStyle = '#f5cfab';
+  ctx.strokeStyle = '#172e3d';
   ctx.lineWidth = 0.8;
   ctx.beginPath();
   ctx.roundRect(23.5, 42, 17, 5, 1);
   ctx.fill();
   ctx.stroke();
-  ctx.strokeStyle = '#fce18b';
+  ctx.strokeStyle = '#dcd0ee';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(24, 44.5);
@@ -210,8 +210,8 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.translate(31, 31);
   ctx.rotate(pose.frontArm);
   ctx.translate(-31, -31);
-  ctx.fillStyle = '#c4251c';
-  ctx.strokeStyle = '#f8d26a';
+  ctx.fillStyle = '#489ba3';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 0.95;
   ctx.beginPath();
   ctx.moveTo(28, 29);
@@ -222,8 +222,8 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = '#2c1d1b';
-  ctx.strokeStyle = '#e8b95e';
+  ctx.fillStyle = '#172e3d';
+  ctx.strokeStyle = '#f29b7e';
   ctx.lineWidth = 0.75;
   ctx.beginPath();
   ctx.moveTo(24.5, 55);
@@ -271,7 +271,7 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.arc(30, 8.2, 3.1, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = '#c4251c';
+  ctx.strokeStyle = '#f29b7e';
   ctx.lineWidth = 1.4;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -279,7 +279,7 @@ function drawManCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) {
   ctx.lineTo(32.8, 10.2);
   ctx.stroke();
 
-  ctx.strokeStyle = '#f8d26a';
+  ctx.strokeStyle = '#6ec7cf';
   ctx.lineWidth = 1.1;
   ctx.beginPath();
   ctx.moveTo(25, 8.2);
@@ -305,9 +305,9 @@ function drawWomanCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) 
   ctx.save();
   ctx.translate(0, pose.bobY);
 
-  // Flowing crimson rear cloak hem
-  ctx.fillStyle = '#9f1c14';
-  ctx.strokeStyle = '#f2c86b';
+  // Flowing Sunset Peach yukata sleeve hem & Pastel Lavender hakama
+  ctx.fillStyle = '#f29b7e';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 0.9;
   ctx.lineJoin = 'round';
   ctx.beginPath();
@@ -319,9 +319,9 @@ function drawWomanCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) 
   ctx.fill();
   ctx.stroke();
 
-  // Pleated golden-ochre skirt
-  ctx.fillStyle = '#c68a32';
-  ctx.strokeStyle = '#f8d26a';
+  // Pleated Pastel Lavender skirt
+  ctx.fillStyle = '#dcd0ee';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 0.95;
   ctx.beginPath();
   ctx.moveTo(24, 44);
@@ -332,8 +332,8 @@ function drawWomanCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) 
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = '#9a1a14';
-  ctx.strokeStyle = '#f2c86b';
+  ctx.fillStyle = '#489ba3';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 0.7;
   ctx.beginPath();
   ctx.moveTo(29, 45);
@@ -344,13 +344,13 @@ function drawWomanCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) 
   ctx.fill();
   ctx.stroke();
 
-  // Embroidered slipper
+  // Embroidered geta sandal / shoe
   ctx.save();
   ctx.translate(34, 72);
   ctx.rotate(pose.frontLeg * 0.75);
   ctx.translate(-34, -72);
-  ctx.fillStyle = '#8e1610';
-  ctx.strokeStyle = '#f8d26a';
+  ctx.fillStyle = '#193545';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 0.9;
   ctx.beginPath();
   ctx.moveTo(33, 86);
@@ -362,9 +362,9 @@ function drawWomanCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) 
   ctx.stroke();
   ctx.restore();
 
-  // Upper crimson blouse
-  ctx.fillStyle = '#9a1b14';
-  ctx.strokeStyle = '#e6b85c';
+  // Upper Sunset Peach kimono top
+  ctx.fillStyle = '#f29b7e';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 0.9;
   ctx.beginPath();
   ctx.moveTo(25, 27);
@@ -375,7 +375,7 @@ function drawWomanCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) 
   ctx.fill();
   ctx.stroke();
 
-  ctx.strokeStyle = '#f5c95e';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 2;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -384,22 +384,22 @@ function drawWomanCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) 
   ctx.lineTo(37.5, 27);
   ctx.stroke();
 
-  // Jade obi waistband
-  ctx.fillStyle = '#2d756b';
-  ctx.strokeStyle = '#f8d26a';
+  // Ocean Teal obi waistband
+  ctx.fillStyle = '#489ba3';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 0.85;
   ctx.beginPath();
   ctx.roundRect(24, 40.5, 14.5, 5.5, 1);
   ctx.fill();
   ctx.stroke();
 
-  // Flowing wide sleeve + golden silk shawl
+  // Flowing wide yukata sleeve + Apricot silk ribbon
   ctx.save();
   ctx.translate(31, 32);
   ctx.rotate(pose.frontArm * 0.65);
   ctx.translate(-31, -32);
-  ctx.fillStyle = '#9f1c14';
-  ctx.strokeStyle = '#f8d26a';
+  ctx.fillStyle = '#f29b7e';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 0.95;
   ctx.beginPath();
   ctx.moveTo(25, 32);
@@ -410,8 +410,8 @@ function drawWomanCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) 
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = '#d49b42';
-  ctx.strokeStyle = '#fce18b';
+  ctx.fillStyle = '#6ec7cf';
+  ctx.strokeStyle = '#dcd0ee';
   ctx.lineWidth = 0.7;
   ctx.beginPath();
   ctx.moveTo(24, 35);
@@ -458,8 +458,8 @@ function drawWomanCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) 
   ctx.ellipse(29.5, 8.2, 4.2, 3.2, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = '#f8d26a';
-  ctx.strokeStyle = '#7a4c10';
+  ctx.fillStyle = '#f5cfab';
+  ctx.strokeStyle = '#172e3d';
   ctx.lineWidth = 0.5;
   ctx.beginPath();
   ctx.moveTo(27.5, 8.5);
@@ -469,7 +469,7 @@ function drawWomanCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) 
   ctx.stroke();
 
   const tasselSwing = pose.hemTilt * 0.4;
-  ctx.strokeStyle = '#f8d26a';
+  ctx.strokeStyle = '#dcd0ee';
   ctx.lineWidth = 1;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -481,22 +481,50 @@ function drawWomanCharacter(ctx: CanvasRenderingContext2D, pose: KinematicPose) 
   ctx.lineTo(24 - tasselSwing, 19.5);
   ctx.stroke();
 
-  ctx.fillStyle = '#f8d26a';
+  ctx.fillStyle = '#f5cfab';
   ctx.beginPath();
   ctx.arc(24 - tasselSwing, 20, 1, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = '#2d1815';
+  ctx.strokeStyle = '#172e3d';
   ctx.lineWidth = 0.85;
   ctx.beginPath();
   ctx.moveTo(34.2, 15.2);
   ctx.lineTo(36.2, 15);
   ctx.stroke();
 
-  ctx.fillStyle = '#c4251c';
+  ctx.fillStyle = '#f29b7e';
   ctx.beginPath();
   ctx.arc(37.2, 18.8, 0.85, 0, Math.PI * 2);
   ctx.fill();
+
+  // Traditional Japanese Wagasa Paper Parasol held over shoulder
+  ctx.save();
+  ctx.translate(31, 34);
+  ctx.rotate(-0.28 + pose.hemTilt * 0.012);
+  // Bamboo Shaft
+  ctx.strokeStyle = '#f5cfab';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(0, 12);
+  ctx.lineTo(-4, -34);
+  ctx.stroke();
+  // Pastel Sunset Parasol Canopy
+  ctx.beginPath();
+  ctx.moveTo(-25, -24);
+  ctx.quadraticCurveTo(-4, -40, 17, -24);
+  ctx.quadraticCurveTo(-4, -21, -25, -24);
+  ctx.closePath();
+  const parasolGrad = ctx.createLinearGradient(-25, -36, 17, -22);
+  parasolGrad.addColorStop(0, '#f29b7e');
+  parasolGrad.addColorStop(0.52, '#f5cfab');
+  parasolGrad.addColorStop(1, '#dcd0ee');
+  ctx.fillStyle = parasolGrad;
+  ctx.fill();
+  ctx.strokeStyle = '#489ba3';
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
+  ctx.restore();
 
   ctx.restore();
 }

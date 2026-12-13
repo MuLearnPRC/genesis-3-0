@@ -1,51 +1,59 @@
 /* ==========================================================================
-   GENESIS 3.0 — Midnight Obsidian, Electric Crimson, Luminous Gold & Jade Cyan
+   GENESIS 3.0 — Japanese City Pop (Teal · Peach · Apricot · Pastel Lavender)
    ========================================================================== */
 
 :root {
-  /* Midnight Obsidian Canvas & Stepped Surfaces */
-  --bg-canvas: #07080d;
-  --peach-wave: rgba(255, 51, 75, 0.14);
-  --surface-card: #0d0f18;
-  --surface-elevated: #131624;
-  --surface-tint: #1b1726;
-  --surface-paper: #f8fafc;
+  /* Deep Twilight Abyssal Teal Canvas & Stepped Surfaces */
+  --bg-canvas: #0d1b24;
+  --peach-wave: rgba(242, 155, 126, 0.16);
+  --surface-card: #122430;
+  --surface-elevated: #172e3d;
+  --surface-tint: #232544;
+  --surface-paper: #f6f1fa;
 
-  /* Core Brand: Electric Crimson, Luminous Gold & Jade Cyan */
-  --vermilion: #ff334b;
-  --vermilion-fill: #c81e34;
-  --vermilion-deep: #8f1224;
-  --vermilion-hover: #df243c;
-  --vermilion-soft: rgba(255, 51, 75, 0.14);
-  --neon-crimson: #ff334b;
-  --crimson-glow: rgba(255, 51, 75, 0.4);
+  /* Core City Pop Palette: Ocean Teal, Sunset Peach, Warm Apricot & Pastel Lavender */
+  --vermilion: #f29b7e;
+  --vermilion-fill: #f29b7e;
+  --vermilion-deep: #dc7b63;
+  --vermilion-hover: #f7b199;
+  --vermilion-soft: rgba(242, 155, 126, 0.16);
+  --neon-crimson: #dcd0ee;
+  --crimson-glow: rgba(242, 155, 126, 0.42);
 
-  --metallic-gold: #e6b340;
-  --gold-bright: #f5c451;
-  --gold-deep: #9e741e;
-  --amber-led: #ff9f2e;
-  --amber-glow: rgba(245, 196, 81, 0.36);
+  --metallic-gold: #e9b990;
+  --gold-bright: #f5cfab;
+  --gold-deep: #489ba3;
+  --amber-led: #f29b7e;
+  --amber-glow: rgba(245, 207, 171, 0.36);
 
-  --jade-signal: #2dd4bf;
-  --jade-soft: rgba(45, 212, 191, 0.14);
-  --blossom-coral: #ff6b7d;
+  --jade-signal: #6ec7cf;
+  --jade-soft: rgba(72, 155, 163, 0.18);
+  --blossom-coral: #dcd0ee;
+
+  /* Explicit City Pop Swatch Tokens */
+  --city-teal: #489ba3;
+  --city-teal-bright: #6ec7cf;
+  --city-peach: #f29b7e;
+  --city-apricot: #f5cfab;
+  --city-lavender: #dcd0ee;
+  --city-lavender-deep: #9d8cc2;
 
   /* High-Contrast Ink Tokens */
-  --ink-primary: #f8fafc;
-  --ink-secondary: #c5ccd9;
-  --ink-dim: #94a3b8;
-  --ink-on-vermilion: #fff8f9;
-  --ink-on-dark: #f8fafc;
-  --ink-on-dark-muted: #c5ccd9;
+  --ink-primary: #f6f1fa;
+  --ink-secondary: #ced9e2;
+  --ink-dim: #95b1bf;
+  --ink-on-vermilion: #0d1b24;
+  --ink-on-dark: #f6f1fa;
+  --ink-on-dark-muted: #ced9e2;
 
-  --ink-obsidian: #07080d;
-  --ink-obsidian-muted: #272c3f;
+  --ink-obsidian: #0d1b24;
+  --ink-obsidian-muted: #243e4f;
 
-  /* Borders & Filigree Rules */
-  --border-hairline: rgba(245, 196, 81, 0.22);
-  --border-strong: rgba(245, 196, 81, 0.5);
-  --border-gold: rgba(245, 196, 81, 0.58);
-  --border-subtle: rgba(248, 250, 252, 0.12);
+  /* Borders & Retro Trim Rules */
+  --border-hairline: rgba(110, 199, 207, 0.24);
+  --border-strong: rgba(242, 155, 126, 0.5);
+  --border-gold: rgba(245, 207, 171, 0.52);
+  --border-subtle: rgba(220, 208, 238, 0.14);
 
   /* Typography Families (Display Serif, Body Sans, Mono) */
   --font-display: 'Playfair Display', Georgia, serif;

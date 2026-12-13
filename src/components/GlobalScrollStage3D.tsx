@@ -1,12 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import {
-  AuspiciousCloudMotif,
   BambooStalkMotif,
-  EndlessKnotMotif,
-  LuckyCoinsMotif,
-  OctagonFrameMotif,
+  FujiSunMotif,
   PlumRosetteMotif,
-  StarburstMotif,
 } from './Motifs';
 import './GlobalScrollStage3D.css';
 
@@ -162,47 +158,18 @@ export const GlobalScrollStage3D: React.FC = () => {
       {/* Full-Height 3D Scroll Diorama Layer (Evenly Spaced Across All Sections) */}
       <div ref={stageRef} className="global-scroll-stage-3d" aria-hidden="true">
 
-        {/* Far Depth Layer: Drifting Auspicious Clouds & Starbursts */}
+        {/* Subtle Perimeter Atmospheric Elements (Quiet Framing, Zero Clutter) */}
         <div className="stage-plane stage-cloud-top-left">
-          <AuspiciousCloudMotif size={150} interactive={false} />
+          <FujiSunMotif size={156} interactive={false} />
         </div>
-        <div className="stage-plane stage-cloud-mid-right">
-          <AuspiciousCloudMotif size={170} interactive={false} />
-        </div>
-        <div className="stage-plane stage-cloud-low-left">
-          <AuspiciousCloudMotif size={140} interactive={false} />
-        </div>
-
-        {/* Mid-Depth Perimeter: Rotating Octagons, Endless Knots, Bamboo & Lucky Coins */}
-        <div className="stage-plane stage-octagon-left">
-          <OctagonFrameMotif size={135} interactive={false} />
-        </div>
-        <div className="stage-plane stage-octagon-right">
-          <OctagonFrameMotif size={150} interactive={false} />
-        </div>
-
         <div className="stage-plane stage-bamboo-left">
           <BambooStalkMotif size={64} interactive={false} />
         </div>
         <div className="stage-plane stage-bamboo-right">
           <BambooStalkMotif size={68} interactive={false} />
         </div>
-
-        <div className="stage-plane stage-knot-left">
-          <EndlessKnotMotif size={78} interactive={false} />
-        </div>
-        <div className="stage-plane stage-knot-right">
-          <EndlessKnotMotif size={72} interactive={false} />
-        </div>
-
-        <div className="stage-plane stage-coins-left">
-          <LuckyCoinsMotif size={130} interactive={false} />
-        </div>
-        <div className="stage-plane stage-starburst-right">
-          <StarburstMotif size={110} interactive={false} />
-        </div>
         <div className="stage-plane stage-rosette-low-right">
-          <PlumRosetteMotif size={76} interactive={false} />
+          <PlumRosetteMotif size={78} interactive={false} />
         </div>
       </div>
     </>

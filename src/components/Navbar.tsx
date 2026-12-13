@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ExternalLink, Menu, X } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
+import { EndlessKnotMotif } from './Motifs';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -68,13 +69,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
       <div className="container navbar-inner">
         <div className="brand-group">
           <a href="#home" className="brand-lockup" aria-label="GENESIS 3.0 Home">
+            <EndlessKnotMotif size={26} interactive={false} />
             <span className="brand-title">{EVENT_CONFIG.name}</span>
           </a>
           <button
             type="button"
             className="brand-edition-badge"
             onClick={onReplayIntro}
-            title="Replay GENESIS 3.0 opening reveal"
+            title="Replay GENESIS 3.0 opening reveal (第三回 · シティーポップ)"
             aria-label="Replay GENESIS 3.0 opening reveal"
           >
             {EVENT_CONFIG.edition}

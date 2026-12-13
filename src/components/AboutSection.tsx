@@ -2,12 +2,8 @@ import React from 'react';
 import { Lightbulb, Rocket, Trophy, Users } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import {
-  AuspiciousCloudMotif,
   EnsoMotif,
   FoldingFanMotif,
-  OctagonFrameMotif,
-  PlumRosetteMotif,
-  SumiBrushStrokeMotif,
 } from './Motifs';
 import './AboutSection.css';
 
@@ -67,13 +63,9 @@ export const AboutSection: React.FC = () => {
               <EnsoMotif size={220} />
             </div>
             <div className="about-fan-header" aria-hidden="true">
-              <FoldingFanMotif size={82} />
+              <FoldingFanMotif size={72} />
             </div>
-            <span className="about-script-kicker">National Innovation Challenge · μLearn PRC &amp; HYVE</span>
             <h2>About {EVENT_CONFIG.fullName}</h2>
-            <div className="about-brush-divider" aria-hidden="true">
-              <SumiBrushStrokeMotif size={160} />
-            </div>
             <p className="about-lead">
               <strong>{EVENT_CONFIG.fullName}</strong> is a national-level
               innovation challenge culminating in a 24-hour offline hackathon,
@@ -87,19 +79,12 @@ export const AboutSection: React.FC = () => {
               theme, the event offers a two-phase journey to collaborate, learn
               from industry mentors, and build practical prototypes.
             </p>
-            <div className="about-cloud-seal" aria-hidden="true">
-              <AuspiciousCloudMotif size={110} />
-            </div>
           </div>
 
           <div className="about-pillars">
             {PILLARS.map((pillar) => (
               <article key={pillar.title} className="pillar-item ornate-frame">
-                <div className="pillar-corner-rosette" aria-hidden="true">
-                  <PlumRosetteMotif size={30} />
-                </div>
                 <div className="pillar-icon-wrap">
-                  <OctagonFrameMotif size={56} className="pillar-octagon" />
                   <span className="pillar-icon">{renderIcon(pillar.icon)}</span>
                 </div>
                 <div>

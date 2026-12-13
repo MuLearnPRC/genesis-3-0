@@ -1,11 +1,11 @@
 .footer-section {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #121524 0%, #07080d 100%);
+  background: linear-gradient(180deg, #172e3d 0%, #0d1b24 100%);
   color: var(--ink-on-dark);
   padding-top: var(--space-12);
   padding-bottom: var(--space-10);
-  border-top: 2px solid var(--metallic-gold);
+  border-top: 2px solid var(--city-peach);
 }
 
 .footer-ornaments-bg {
@@ -19,6 +19,14 @@
   bottom: 24px;
   left: 24px;
   color: var(--metallic-gold);
+  opacity: 0.22;
+}
+
+.footer-fuji-center {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
   opacity: 0.14;
 }
 
@@ -27,7 +35,7 @@
   bottom: 16px;
   right: 28px;
   color: var(--metallic-gold);
-  opacity: 0.14;
+  opacity: 0.22;
 }
 
 .footer-bottom-knot {

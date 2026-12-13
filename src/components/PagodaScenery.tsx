@@ -14,14 +14,13 @@ interface PagodaTowerProps {
   onActivate?: () => void;
 }
 
-const PAGODA_TIERS = [
-  { y: 78, w: 108, h: 40, lift: 14 },
-  { y: 128, w: 130, h: 44, lift: 16 },
-  { y: 184, w: 154, h: 48, lift: 18 },
-  { y: 246, w: 180, h: 52, lift: 20 },
-  { y: 314, w: 208, h: 64, lift: 22 },
+const CASTLE_TIERS = [
+  { topY: 88, bodyH: 48, bodyW: 78, roofW: 118, karahafu: false },
+  { topY: 162, bodyH: 58, bodyW: 116, roofW: 164, karahafu: true },
+  { topY: 248, bodyH: 68, bodyW: 158, roofW: 212, karahafu: false },
 ] as const;
 
+/** Left: Glowing City Pop Tokyo Tower (東京タワー). Right: Japanese Tenshukaku Castle Keep (天守閣). */
 const PagodaTower: React.FC<PagodaTowerProps> = ({
   side,
   isDoorLit = false,
@@ -42,12 +41,12 @@ const PagodaTower: React.FC<PagodaTowerProps> = ({
       tabIndex={onActivate ? 0 : undefined}
       aria-label={
         onActivate
-          ? `${side === 'left' ? 'West' : 'East'} pagoda tower, press to send a courtyard traveler across the bridge`
+          ? `${side === 'left' ? 'Tokyo Tower' : 'Tenshukaku Castle'}, press to send a traveler across the bridge`
           : undefined
       }
       title={
         onActivate
-          ? `Click to summon a traveler toward the ${side === 'left' ? 'east' : 'west'} pagoda`
+          ? `Click to summon a traveler toward the ${side === 'left' ? 'castle keep' : 'Tokyo Tower'}`
           : undefined
       }
       onMouseDown={(e) => {
@@ -71,226 +70,341 @@ const PagodaTower: React.FC<PagodaTowerProps> = ({
         draw={(ctx, w, h, { time }) => {
           ctx.save();
           ctx.scale(w / 260, h / 445);
+          const pulse = 0.78 + 0.22 * Math.sin(time * 2.2 + (side === 'right' ? 1.5 : 0));
 
-          const roofGrad = ctx.createLinearGradient(20, 70, 240, 340);
-          roofGrad.addColorStop(0, '#f5c451');
-          roofGrad.addColorStop(0.52, '#e6b340');
-          roofGrad.addColorStop(1, '#9e741e');
-
-          const timberGrad = ctx.createLinearGradient(50, 0, 210, 0);
-          timberGrad.addColorStop(0, '#5e0a16');
-          timberGrad.addColorStop(0.35, '#a8182b');
-          timberGrad.addColorStop(0.65, '#c81e34');
-          timberGrad.addColorStop(1, '#550914');
-
-          const baseWash = ctx.createLinearGradient(0, 385, 0, 420);
-          baseWash.addColorStop(0, 'rgba(21, 24, 40, 0.9)');
-          baseWash.addColorStop(1, 'rgba(7, 8, 13, 0.96)');
-
-          const lanternPulse = 0.78 + 0.22 * Math.sin(time * 2.2 + (side === 'right' ? 1.5 : 0));
-
-          // Calligraphic Spire & Finial
-          ctx.strokeStyle = 'rgba(248, 210, 106, 0.62)';
-          ctx.lineWidth = 3.2;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(130, 6);
-          ctx.bezierCurveTo(128.4, 20, 131.6, 34, 130, 56);
-          ctx.stroke();
-
-          ctx.strokeStyle = '#df9f2b';
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(130, 7);
-          ctx.bezierCurveTo(129, 19, 131, 34, 130, 55);
-          ctx.stroke();
-
-          ctx.lineWidth = 1.2;
-          ctx.strokeStyle = 'rgba(248, 210, 106, 0.62)';
-          ctx.fillStyle = '#f8d26a';
-          ctx.beginPath();
-          ctx.moveTo(123, 19);
-          ctx.quadraticCurveTo(130, 15, 137, 19);
-          ctx.quadraticCurveTo(130, 23, 123, 19);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = '#df9f2b';
-          ctx.beginPath();
-          ctx.moveTo(120, 29);
-          ctx.quadraticCurveTo(130, 24, 140, 29);
-          ctx.quadraticCurveTo(130, 34, 120, 29);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = roofGrad;
-          ctx.beginPath();
-          ctx.moveTo(118, 52);
-          ctx.quadraticCurveTo(126, 42, 130, 33);
-          ctx.quadraticCurveTo(134, 42, 142, 52);
-          ctx.quadraticCurveTo(130, 49, 118, 52);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          // 5 Pagoda Tiers
-          PAGODA_TIERS.forEach((tier, idx) => {
+          if (side === 'left') {
+            // === TOKYO TOWER (東京タワー) ===
             const cx = 130;
-            const halfW = tier.w / 2;
-            const roofSpan = halfW + 31;
-            const bodyLeft = cx - halfW + 15;
-            const bodyWidth = tier.w - 30;
-            const bodyTop = tier.y + 11;
-            const bodyBottom = bodyTop + tier.h;
-            const isGround = idx === PAGODA_TIERS.length - 1;
+            const trussGrad = ctx.createLinearGradient(0, 50, 0, 405);
+            trussGrad.addColorStop(0, '#f5cfab');
+            trussGrad.addColorStop(0.55, '#f29b7e');
+            trussGrad.addColorStop(1, '#d97358');
 
-            // Tapered timber wall
-            ctx.fillStyle = timberGrad;
-            ctx.strokeStyle = 'rgba(248, 210, 106, 0.62)';
-            ctx.lineWidth = 1.7;
-            ctx.lineJoin = 'round';
+            // Subtle twilight ground pedestal
+            ctx.fillStyle = 'rgba(13, 27, 36, 0.96)';
+            ctx.strokeStyle = 'rgba(110, 199, 207, 0.52)';
+            ctx.lineWidth = 1.6;
             ctx.beginPath();
-            ctx.moveTo(bodyLeft + 1, bodyTop);
-            ctx.quadraticCurveTo(cx, bodyTop - 1, bodyLeft + bodyWidth - 1, bodyTop);
-            ctx.quadraticCurveTo(bodyLeft + bodyWidth + 1, bodyTop + tier.h * 0.55, bodyLeft + bodyWidth, bodyBottom);
-            ctx.quadraticCurveTo(cx, bodyBottom + 1.2, bodyLeft, bodyBottom);
-            ctx.quadraticCurveTo(bodyLeft - 1, bodyTop + tier.h * 0.55, bodyLeft + 1, bodyTop);
+            ctx.moveTo(22, 418);
+            ctx.lineTo(30, 386);
+            ctx.lineTo(230, 386);
+            ctx.lineTo(238, 418);
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
 
-            // Vertical timber grain accents
-            ctx.strokeStyle = 'rgba(74, 13, 7, 0.45)';
-            ctx.lineWidth = 1.2;
+            // Iconic 4 Sweeping Eiffel-Tapered Outer Chords
+            const evalHalfW = (y: number) => {
+              const u = Math.max(0, Math.min(1, (y - 115) / (386 - 115)));
+              return 11 + Math.pow(u, 1.55) * 79;
+            };
+
+            // Horizontal and X-brace Steel Lattice Bays (y = 134 to 382)
+            const levels = [136, 166, 196, 224, 258, 290, 322, 354, 386];
+            ctx.strokeStyle = trussGrad;
+            ctx.lineCap = 'round';
+            for (let i = 0; i < levels.length - 1; i += 1) {
+              const y0 = levels[i];
+              const y1 = levels[i + 1];
+              const hw0 = evalHalfW(y0);
+              const hw1 = evalHalfW(y1);
+
+              // Horizontal Girder
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.moveTo(cx - hw0, y0);
+              ctx.lineTo(cx + hw0, y0);
+              ctx.stroke();
+
+              // Criss-Cross X-Bracing
+              ctx.lineWidth = 1.15;
+              ctx.globalAlpha = 0.78;
+              ctx.beginPath();
+              ctx.moveTo(cx - hw0, y0);
+              ctx.lineTo(cx + hw1, y1);
+              ctx.moveTo(cx + hw0, y0);
+              ctx.lineTo(cx - hw1, y1);
+              // Inner spine struts on wide lower bays
+              if (i >= 4) {
+                ctx.moveTo(cx - hw0 * 0.45, y0);
+                ctx.lineTo(cx, y1);
+                ctx.moveTo(cx + hw0 * 0.45, y0);
+                ctx.lineTo(cx, y1);
+              }
+              ctx.stroke();
+              ctx.globalAlpha = 1;
+            }
+
+            // Outer Left & Right Structural Chords (Sunset Peach)
+            ctx.strokeStyle = trussGrad;
+            ctx.lineWidth = 3.2;
+            [-1, 1].forEach((dir) => {
+              ctx.beginPath();
+              for (let y = 115; y <= 386; y += 12) {
+                const px = cx + dir * evalHalfW(y);
+                if (y === 115) ctx.moveTo(px, y);
+                else ctx.lineTo(px, y);
+              }
+              ctx.lineTo(cx + dir * evalHalfW(386), 386);
+              ctx.stroke();
+            });
+
+            // Glowing White-Apricot Illumination Bands along Truss (Classic Tokyo Tower Pattern)
+            ctx.strokeStyle = `rgba(246, 241, 250, ${(0.5 + pulse * 0.35).toFixed(2)})`;
+            ctx.lineWidth = 2.2;
+            [176, 286, 336].forEach((bandY) => {
+              const bhw = evalHalfW(bandY);
+              ctx.beginPath();
+              ctx.moveTo(cx - bhw, bandY);
+              ctx.lineTo(cx + bhw, bandY);
+              ctx.stroke();
+            });
+
+            // Base Leg Archway Span
+            ctx.fillStyle = '#0d1b24';
             ctx.beginPath();
-            ctx.moveTo(bodyLeft + 5, bodyTop + 4);
-            ctx.quadraticCurveTo(bodyLeft + 4.5, bodyTop + tier.h * 0.5, bodyLeft + 5, bodyBottom - 4);
-            ctx.moveTo(bodyLeft + bodyWidth - 5, bodyTop + 4);
-            ctx.quadraticCurveTo(bodyLeft + bodyWidth - 4.5, bodyTop + tier.h * 0.5, bodyLeft + bodyWidth - 5, bodyBottom - 4);
+            ctx.moveTo(cx - 56, 386);
+            ctx.quadraticCurveTo(cx, 338, cx + 56, 386);
+            ctx.closePath();
+            ctx.fill();
+
+            // FootTown Ground Pavilion & Illuminated Entrance
+            ctx.fillStyle = '#172e3d';
+            ctx.strokeStyle = '#6ec7cf';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.roundRect(68, 360, 124, 30, 3);
+            ctx.fill();
             ctx.stroke();
 
-            // Glowing window / ground door
             ctx.save();
-            ctx.shadowColor = isDoorLit && isGround ? 'rgba(255, 234, 159, 0.95)' : `rgba(255, 158, 44, ${0.75 * lanternPulse})`;
-            ctx.shadowBlur = isDoorLit && isGround ? 14 : 8;
-            ctx.fillStyle = isDoorLit && isGround ? '#ffea9f' : '#ffb24a';
-            ctx.strokeStyle = 'rgba(248, 210, 106, 0.62)';
-            ctx.lineWidth = 1.2;
+            ctx.shadowColor = isDoorLit ? 'rgba(245, 207, 171, 0.95)' : `rgba(110, 199, 207, ${0.72 * pulse})`;
+            ctx.shadowBlur = isDoorLit ? 14 : 8;
+            ctx.fillStyle = isDoorLit ? '#f5cfab' : '#f29b7e';
+            ctx.beginPath();
+            ctx.roundRect(cx - 14, 368, 28, 22, 3);
+            ctx.fill();
+            ctx.restore();
 
-            if (isGround) {
-              ctx.beginPath();
-              ctx.moveTo(cx - 17, bodyBottom);
-              ctx.lineTo(cx - 17, bodyBottom - 26);
-              ctx.quadraticCurveTo(cx, bodyBottom - 40, cx + 17, bodyBottom - 26);
-              ctx.lineTo(cx + 17, bodyBottom);
-              ctx.closePath();
-              ctx.fill();
-              ctx.stroke();
-            } else {
-              const winW = Math.min(28, bodyWidth * 0.36);
-              ctx.beginPath();
-              ctx.roundRect(cx - winW / 2, bodyTop + 9, winW, tier.h - 17, 3);
-              ctx.fill();
-              ctx.stroke();
+            // Main Observation Deck (150m, Two-Tiered)
+            ctx.fillStyle = '#172e3d';
+            ctx.strokeStyle = '#f5cfab';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.roundRect(cx - 46, 232, 92, 22, 4);
+            ctx.fill();
+            ctx.stroke();
+
+            // Glowing Cyan/Apricot Panoramic Windows on Main Deck
+            ctx.save();
+            ctx.shadowColor = `rgba(110, 199, 207, ${0.75 * pulse})`;
+            ctx.shadowBlur = 10;
+            ctx.fillStyle = '#6ec7cf';
+            for (let wx = cx - 39; wx <= cx + 31; wx += 14) {
+              ctx.fillRect(wx, 237, 9, 5.5);
+              ctx.fillStyle = '#f5cfab';
+              ctx.fillRect(wx, 245, 9, 4.5);
+              ctx.fillStyle = '#6ec7cf';
             }
             ctx.restore();
 
-            // Jade under-eave brackets
-            ctx.fillStyle = '#257068';
-            ctx.strokeStyle = 'rgba(248, 210, 106, 0.62)';
-            ctx.lineWidth = 1.2;
+            // Top Observatory Deck (250m)
+            ctx.fillStyle = '#172e3d';
+            ctx.strokeStyle = '#dcd0ee';
+            ctx.lineWidth = 1.4;
             ctx.beginPath();
-            ctx.moveTo(bodyLeft - 4, bodyTop + 3);
-            ctx.lineTo(bodyLeft + 10, bodyTop + 3);
-            ctx.lineTo(bodyLeft + 5, bodyTop + 10);
-            ctx.closePath();
+            ctx.roundRect(cx - 24, 114, 48, 15, 3);
             ctx.fill();
             ctx.stroke();
+            ctx.fillStyle = '#f29b7e';
+            ctx.fillRect(cx - 17, 118.5, 34, 6);
 
+            // Tall Broadcasting Antenna Spire & Aviation Beacon
+            ctx.strokeStyle = '#f5cfab';
+            ctx.lineWidth = 2.6;
             ctx.beginPath();
-            ctx.moveTo(bodyLeft + bodyWidth + 4, bodyTop + 3);
-            ctx.lineTo(bodyLeft + bodyWidth - 10, bodyTop + 3);
-            ctx.lineTo(bodyLeft + bodyWidth - 5, bodyTop + 10);
-            ctx.closePath();
-            ctx.fill();
+            ctx.moveTo(cx, 114);
+            ctx.lineTo(cx, 62);
             ctx.stroke();
-
-            // Sweeping upturned roof eave
-            ctx.fillStyle = roofGrad;
-            ctx.strokeStyle = 'rgba(248, 210, 106, 0.62)';
-            ctx.lineWidth = 1.7;
+            ctx.strokeStyle = '#dcd0ee';
+            ctx.lineWidth = 1.6;
             ctx.beginPath();
-            ctx.moveTo(cx - roofSpan, tier.y - tier.lift + 11);
-            ctx.bezierCurveTo(
-              cx - halfW * 0.85,
-              tier.y - 3,
-              cx - halfW * 0.35,
-              tier.y - 17,
-              cx,
-              tier.y - 23
-            );
-            ctx.bezierCurveTo(
-              cx + halfW * 0.35,
-              tier.y - 17,
-              cx + halfW * 0.85,
-              tier.y - 3,
-              cx + roofSpan,
-              tier.y - tier.lift + 11
-            );
-            ctx.quadraticCurveTo(cx + halfW * 0.72, tier.y + 13, cx, tier.y + 14);
-            ctx.quadraticCurveTo(cx - halfW * 0.72, tier.y + 13, cx - roofSpan, tier.y - tier.lift + 11);
-            ctx.closePath();
-            ctx.fill();
+            ctx.moveTo(cx, 62);
+            ctx.lineTo(cx, 18);
             ctx.stroke();
-
-            // Brush ridge highlight
-            ctx.strokeStyle = 'rgba(248, 210, 106, 0.75)';
-            ctx.lineWidth = 2.1;
-            ctx.beginPath();
-            ctx.moveTo(cx - roofSpan + 4, tier.y - tier.lift + 12);
-            ctx.quadraticCurveTo(cx, tier.y + 15, cx + roofSpan - 4, tier.y - tier.lift + 12);
-            ctx.stroke();
-
-            // Hanging corner eave lanterns swaying gently
-            const eaveSway = Math.sin(time * 2.1 + idx * 0.7) * 1.4;
-            [cx - roofSpan + 9, cx + roofSpan - 9].forEach((lx) => {
-              const ly = tier.y - tier.lift + 11;
-              ctx.strokeStyle = '#df9f2b';
-              ctx.lineWidth = 1.2;
+            ctx.strokeStyle = '#6ec7cf';
+            ctx.lineWidth = 1.3;
+            [56, 78, 96].forEach((cy, idx) => {
+              const arm = 6 + idx * 3;
               ctx.beginPath();
-              ctx.moveTo(lx, ly);
-              ctx.lineTo(lx + eaveSway, ly + 8);
+              ctx.moveTo(cx - arm, cy);
+              ctx.lineTo(cx + arm, cy);
               ctx.stroke();
-
-              ctx.fillStyle = '#ff9e2c';
-              ctx.beginPath();
-              ctx.ellipse(lx + eaveSway, ly + 10.5, 2.3, 3.3, 0, 0, Math.PI * 2);
-              ctx.fill();
             });
-          });
 
-          // Stepped lacquer plinth base
-          ctx.fillStyle = baseWash;
-          ctx.strokeStyle = 'rgba(248, 210, 106, 0.62)';
-          ctx.lineWidth = 1.7;
-          ctx.beginPath();
-          ctx.moveTo(28, 389);
-          ctx.quadraticCurveTo(130, 385, 232, 389);
-          ctx.lineTo(243, 417);
-          ctx.quadraticCurveTo(130, 421, 17, 417);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
+            const beaconGlow = 0.45 + 0.55 * Math.sin(time * 3.6);
+            ctx.fillStyle = `rgba(242, 155, 126, ${beaconGlow.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(cx, 16, 3.6, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // === JAPANESE CASTLE KEEP (TENSHUKAKU 天守閣) ===
+            const cx = 130;
 
-          ctx.fillStyle = 'rgba(245, 201, 94, 0.35)';
-          ctx.beginPath();
-          ctx.moveTo(8, 424);
-          ctx.bezierCurveTo(60, 418, 200, 418, 252, 424);
-          ctx.bezierCurveTo(200, 428.5, 60, 428.5, 8, 424);
-          ctx.closePath();
-          ctx.fill();
+            // Battered Curved Ishigaki Stone Fortress Base
+            const stoneGrad = ctx.createLinearGradient(0, 318, 0, 418);
+            stoneGrad.addColorStop(0, '#254857');
+            stoneGrad.addColorStop(0.55, '#193545');
+            stoneGrad.addColorStop(1, '#0d1b24');
+            ctx.fillStyle = stoneGrad;
+            ctx.strokeStyle = 'rgba(110, 199, 207, 0.58)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(22, 418);
+            ctx.quadraticCurveTo(40, 368, 46, 320);
+            ctx.lineTo(214, 320);
+            ctx.quadraticCurveTo(220, 368, 238, 418);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Subtle Ashlar Masonry Courses on Ishigaki
+            ctx.strokeStyle = 'rgba(220, 208, 238, 0.16)';
+            ctx.lineWidth = 1;
+            [344, 368, 392].forEach((sy, rowIdx) => {
+              const margin = 42 - rowIdx * 6;
+              ctx.beginPath();
+              ctx.moveTo(margin, sy);
+              ctx.lineTo(260 - margin, sy);
+              ctx.stroke();
+            });
+
+            // Illuminated Castle Otemon Wooden Gatehouse
+            ctx.save();
+            ctx.shadowColor = isDoorLit ? 'rgba(245, 207, 171, 0.95)' : `rgba(242, 155, 126, ${0.65 * pulse})`;
+            ctx.shadowBlur = isDoorLit ? 14 : 8;
+            ctx.fillStyle = isDoorLit ? '#f5cfab' : '#f29b7e';
+            ctx.strokeStyle = '#f5cfab';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.roundRect(cx - 19, 364, 38, 54, [4, 4, 0, 0]);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // Stepped Japanese Plaster Walls & Broad Horizontal Kawara Tiled Roofs
+            const roofGrad = ctx.createLinearGradient(0, 70, 0, 320);
+            roofGrad.addColorStop(0, '#dcd0ee');
+            roofGrad.addColorStop(0.5, '#489ba3');
+            roofGrad.addColorStop(1, '#193545');
+
+            const plasterGrad = ctx.createLinearGradient(60, 0, 200, 0);
+            plasterGrad.addColorStop(0, '#b8b0cf');
+            plasterGrad.addColorStop(0.35, '#f6f1fa');
+            plasterGrad.addColorStop(0.7, '#dcd0ee');
+            plasterGrad.addColorStop(1, '#9b96b8');
+
+            CASTLE_TIERS.slice()
+              .reverse()
+              .forEach((tier, revIdx) => {
+                const bodyLeft = cx - tier.bodyW / 2;
+                const roofHalf = tier.roofW / 2;
+                const roofPeakY = tier.topY - 22;
+
+                // Crisp Shikkui Plaster Story Wall
+                ctx.fillStyle = plasterGrad;
+                ctx.strokeStyle = '#172e3d';
+                ctx.lineWidth = 1.4;
+                ctx.fillRect(bodyLeft, tier.topY, tier.bodyW, tier.bodyH);
+                ctx.strokeRect(bodyLeft, tier.topY, tier.bodyW, tier.bodyH);
+
+                // Dark Timber Lattice & Glowing Shoji Windows
+                const winCount = revIdx === 0 ? 4 : revIdx === 1 ? 3 : 2;
+                const winW = 14;
+                const gap = (tier.bodyW - winCount * winW) / (winCount + 1);
+                ctx.save();
+                ctx.shadowColor = `rgba(245, 207, 171, ${0.65 * pulse})`;
+                ctx.shadowBlur = 7;
+                for (let k = 0; k < winCount; k += 1) {
+                  const wx = bodyLeft + gap + k * (winW + gap);
+                  ctx.fillStyle = revIdx % 2 === 0 ? '#f29b7e' : '#f5cfab';
+                  ctx.fillRect(wx, tier.topY + 14, winW, 18);
+                  ctx.strokeStyle = '#172e3d';
+                  ctx.lineWidth = 1;
+                  ctx.strokeRect(wx, tier.topY + 14, winW, 18);
+                }
+                ctx.restore();
+
+                // Broad Slightly-Swept Flat Japanese Kawara Tiled Roof (Wide Eaves)
+                ctx.fillStyle = roofGrad;
+                ctx.strokeStyle = '#f5cfab';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(cx - roofHalf, tier.topY + 6);
+                ctx.quadraticCurveTo(cx - roofHalf * 0.55, roofPeakY + 14, cx - tier.bodyW * 0.34, roofPeakY);
+                ctx.lineTo(cx + tier.bodyW * 0.34, roofPeakY);
+                ctx.quadraticCurveTo(cx + roofHalf * 0.55, roofPeakY + 14, cx + roofHalf, tier.topY + 6);
+                ctx.quadraticCurveTo(cx, tier.topY + 10, cx - roofHalf, tier.topY + 6);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Decorative White-Gold Chidori-Hafu / Karahafu Gable Dormer on Middle Tier
+                if (tier.karahafu) {
+                  ctx.fillStyle = '#f6f1fa';
+                  ctx.strokeStyle = '#f29b7e';
+                  ctx.lineWidth = 1.6;
+                  ctx.beginPath();
+                  ctx.moveTo(cx - 28, tier.topY + 4);
+                  ctx.quadraticCurveTo(cx, tier.topY - 22, cx + 28, tier.topY + 4);
+                  ctx.closePath();
+                  ctx.fill();
+                  ctx.stroke();
+                  ctx.fillStyle = '#489ba3';
+                  ctx.beginPath();
+                  ctx.arc(cx, tier.topY - 5, 4.5, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              });
+
+            // Twin Golden Shachihoko Roof Finials at Top Keep Ridge (y ~ 56)
+            const ridgeY = 66;
+            ctx.strokeStyle = '#f5cfab';
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.moveTo(cx - 28, ridgeY);
+            ctx.lineTo(cx + 28, ridgeY);
+            ctx.stroke();
+
+            [-26, 26].forEach((dx, idx) => {
+              const dir = idx === 0 ? -1 : 1;
+              ctx.fillStyle = '#f5cfab';
+              ctx.strokeStyle = '#f29b7e';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(cx + dx, ridgeY);
+              ctx.quadraticCurveTo(cx + dx + dir * 3, ridgeY - 12, cx + dx - dir * 2, ridgeY - 17);
+              ctx.quadraticCurveTo(cx + dx - dir * 5, ridgeY - 10, cx + dx - dir * 2, ridgeY);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+            });
+
+            // Small Stone Ishi-doro Lantern beside Castle Terrace
+            ctx.fillStyle = '#254857';
+            ctx.strokeStyle = '#6ec7cf';
+            ctx.lineWidth = 1.1;
+            ctx.fillRect(30, 396, 10, 22);
+            ctx.fillStyle = '#f5cfab';
+            ctx.fillRect(31.5, 386, 7, 8);
+            ctx.fillStyle = '#489ba3';
+            ctx.beginPath();
+            ctx.moveTo(26, 387);
+            ctx.lineTo(35, 380);
+            ctx.lineTo(44, 387);
+            ctx.closePath();
+            ctx.fill();
+          }
 
           ctx.restore();
         }}
@@ -332,7 +446,7 @@ const BRANCH_LEAVES = [
   { x: 284, y: 74, rot: -18, s: 0.8 },
 ];
 
-const PETAL_COLORS = ['#E56D61', '#F4ACA2', '#D9433B', '#F8D26A'] as const;
+const PETAL_COLORS = ['#F29B7E', '#DCD0EE', '#F5CFAB', '#FCE8F3'] as const;
 
 interface PhysicsPetal {
   x: number;
@@ -470,9 +584,9 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
           ctx.rotate(swayAngle);
           ctx.translate(0, -28);
 
-          // Calligraphic bark bough & twigs
-          ctx.fillStyle = '#4f251e';
-          ctx.strokeStyle = 'rgba(248, 210, 106, 0.45)';
+          // Sakura bark bough & twigs
+          ctx.fillStyle = '#252542';
+          ctx.strokeStyle = 'rgba(220, 208, 238, 0.48)';
           ctx.lineWidth = 1.1;
           ctx.lineJoin = 'round';
 
@@ -486,7 +600,7 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
           ctx.fill();
           ctx.stroke();
 
-          ctx.strokeStyle = 'rgba(248, 210, 106, 0.3)';
+          ctx.strokeStyle = 'rgba(110, 199, 207, 0.35)';
           ctx.lineWidth = 1.6;
           ctx.lineCap = 'round';
           ctx.beginPath();
@@ -519,8 +633,8 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
             ctx.rotate((leaf.rot * Math.PI) / 180 + leafSway);
             ctx.scale(leaf.s, leaf.s);
 
-            ctx.fillStyle = '#34a67d';
-            ctx.strokeStyle = '#1b654c';
+            ctx.fillStyle = '#489ba3';
+            ctx.strokeStyle = '#234d56';
             ctx.lineWidth = 1.1;
             ctx.beginPath();
             ctx.moveTo(0, 0);
@@ -530,7 +644,7 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
             ctx.fill();
             ctx.stroke();
 
-            ctx.strokeStyle = '#154d39';
+            ctx.strokeStyle = '#6ec7cf';
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(2, 0);
@@ -539,7 +653,7 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
             ctx.restore();
           });
 
-          // Blossoms
+          // Sakura Blossoms
           BRANCH_BLOSSOMS.forEach((b, idx) => {
             const isShed = shedSetRef.current.has(idx);
             ctx.save();
@@ -547,11 +661,11 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
             ctx.scale(b.s, b.s);
 
             if (isShed) {
-              ctx.fillStyle = '#9e3a32';
+              ctx.fillStyle = '#f29b7e';
               ctx.beginPath();
               ctx.arc(0, 0, 3.4, 0, Math.PI * 2);
               ctx.fill();
-              ctx.fillStyle = '#f8d26a';
+              ctx.fillStyle = '#f5cfab';
               ctx.beginPath();
               ctx.arc(0, 0, 1.6, 0, Math.PI * 2);
               ctx.fill();
@@ -560,16 +674,16 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
               ctx.rotate(petalSpin);
               for (let p = 0; p < 5; p += 1) {
                 const a = (p * Math.PI * 2) / 5 - Math.PI / 2;
-                ctx.fillStyle = p % 2 === 0 ? '#e56d61' : '#f4aca2';
-                ctx.strokeStyle = '#7a241e';
+                ctx.fillStyle = p % 2 === 0 ? '#f29b7e' : '#dcd0ee';
+                ctx.strokeStyle = '#232544';
                 ctx.lineWidth = 0.75;
                 ctx.beginPath();
                 ctx.arc(Math.cos(a) * 7, Math.sin(a) * 7, 5.8, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
               }
-              ctx.fillStyle = '#f8d26a';
-              ctx.strokeStyle = '#7a241e';
+              ctx.fillStyle = '#f5cfab';
+              ctx.strokeStyle = '#232544';
               ctx.lineWidth = 0.8;
               ctx.beginPath();
               ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
@@ -614,7 +728,7 @@ const BlossomBranch: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
   );
 };
 
-/** Procedural Arched Moon Bridge with drifting clouds & rising lantern embers */
+/** Procedural Sacred Japanese Shinkyo Lacquer Bridge (神橋) with Giboshi Post Finials & Stone Lanterns */
 const MoonBridgeAndClouds: React.FC = () => (
   <ProceduralCanvas
     width={900}
@@ -625,154 +739,161 @@ const MoonBridgeAndClouds: React.FC = () => (
       ctx.save();
       ctx.scale(w / 900, h / 185);
 
-      const cloudGrad = ctx.createLinearGradient(0, 122, 0, 180);
-      cloudGrad.addColorStop(0, '#fffdf7');
-      cloudGrad.addColorStop(1, '#efd9b4');
+      const startX = 185;
+      const endX = 715;
+      const span = endX - startX;
+      const deckYAt = (x: number) => {
+        const u = Math.max(0, Math.min(1, (x - startX) / span));
+        return 154 - 52 * Math.sin(u * Math.PI);
+      };
 
-      // Lower & upper bridge rails
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = 'rgba(248, 210, 106, 0.52)';
-      ctx.lineWidth = 5.4;
-      ctx.beginPath();
-      ctx.moveTo(148, 152);
-      ctx.quadraticCurveTo(315, 108, 450, 61);
-      ctx.quadraticCurveTo(585, 108, 752, 152);
-      ctx.stroke();
+      // Twin Carved Stone Ishi-doro Shrine Lanterns Flanking Bridge Approaches
+      [152, 748].forEach((lx, idx) => {
+        const glow = 0.72 + 0.25 * Math.sin(time * 2.4 + idx * 1.4);
+        ctx.fillStyle = '#172e3d';
+        ctx.strokeStyle = 'rgba(110, 199, 207, 0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(lx - 7, 166, 14, 14);
+        ctx.strokeRect(lx - 7, 166, 14, 14);
+        ctx.fillRect(lx - 4, 146, 8, 20);
+        ctx.strokeRect(lx - 4, 146, 8, 20);
 
-      ctx.strokeStyle = '#dfc79f';
-      ctx.lineWidth = 3.2;
-      ctx.beginPath();
-      ctx.moveTo(150, 152);
-      ctx.quadraticCurveTo(315, 108, 450, 61);
-      ctx.quadraticCurveTo(585, 108, 750, 152);
-      ctx.stroke();
+        ctx.save();
+        ctx.shadowColor = `rgba(245, 207, 171, ${glow})`;
+        ctx.shadowBlur = 9;
+        ctx.fillStyle = '#f5cfab';
+        ctx.fillRect(lx - 6, 134, 12, 12);
+        ctx.restore();
 
-      ctx.strokeStyle = 'rgba(248, 210, 106, 0.52)';
-      ctx.lineWidth = 6.8;
-      ctx.beginPath();
-      ctx.moveTo(146, 124);
-      ctx.quadraticCurveTo(315, 81, 450, 37);
-      ctx.quadraticCurveTo(585, 81, 754, 124);
-      ctx.stroke();
-
-      ctx.strokeStyle = '#df9f2b';
-      ctx.lineWidth = 4.2;
-      ctx.beginPath();
-      ctx.moveTo(148, 124);
-      ctx.quadraticCurveTo(315, 81, 450, 37);
-      ctx.quadraticCurveTo(585, 81, 752, 124);
-      ctx.stroke();
-
-      // Vertical balusters computed along the parabolic arch
-      ctx.strokeStyle = '#8b5a18';
-      ctx.lineWidth = 3.4;
-      for (let x = 175; x <= 725; x += 38) {
-        const dist = Math.abs(450 - x);
-        const topY = dist < 135 ? 38 + (dist / 135) * 44 : 82 + ((dist - 135) / 165) * 42;
+        // Curved Stone Kasa Roof Cap
+        ctx.fillStyle = '#254857';
+        ctx.strokeStyle = '#dcd0ee';
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.moveTo(x, topY);
-        ctx.lineTo(x, topY + 26);
+        ctx.moveTo(lx - 13, 135);
+        ctx.quadraticCurveTo(lx, 123, lx + 13, 135);
+        ctx.closePath();
+        ctx.fill();
         ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(lx, 124, 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = '#f29b7e';
+        ctx.fill();
+      });
+
+      // Shimmering Bay Water Horizon Under Span (Clean Hiroshi Nagai Reflections)
+      const shimmer = Math.sin(time * 1.6) * 6;
+      const waterY = [168, 174, 180];
+      waterY.forEach((wy, idx) => {
+        ctx.strokeStyle =
+          idx === 0
+            ? 'rgba(110, 199, 207, 0.42)'
+            : idx === 1
+              ? 'rgba(242, 155, 126, 0.36)'
+              : 'rgba(220, 208, 238, 0.3)';
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(210 + idx * 35 + shimmer * (idx % 2 === 0 ? 1 : -1), wy);
+        ctx.lineTo(690 - idx * 35 + shimmer * (idx % 2 === 0 ? 1 : -1), wy);
+        ctx.stroke();
+      });
+
+      // Twin Heavy Timber Pier Supports Anchored in Bay Water
+      [272, 628].forEach((px) => {
+        const py = deckYAt(px);
+        ctx.fillStyle = '#172e3d';
+        ctx.strokeStyle = '#6ec7cf';
+        ctx.lineWidth = 1.4;
+        ctx.fillRect(px - 7, py + 12, 14, 178 - (py + 12));
+        ctx.strokeRect(px - 7, py + 12, 14, 178 - (py + 12));
+      });
+
+      // Graceful Semicircular Lacquer Bridge Span & Deep Teal Under-Arch
+      ctx.beginPath();
+      for (let x = startX; x <= endX; x += 10) {
+        const y = deckYAt(x);
+        if (x === startX) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.lineTo(endX, deckYAt(endX) + 17);
+      for (let x = endX; x >= startX; x -= 10) {
+        ctx.lineTo(x, deckYAt(x) + 17);
+      }
+      ctx.closePath();
+
+      const spanGrad = ctx.createLinearGradient(0, 95, 0, 170);
+      spanGrad.addColorStop(0, '#f29b7e');
+      spanGrad.addColorStop(0.6, '#d97358');
+      spanGrad.addColorStop(1, '#193545');
+      ctx.fillStyle = spanGrad;
+      ctx.fill();
+      ctx.strokeStyle = '#f5cfab';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Vertical Railing Posts & Authentic Japanese Bronze Giboshi Onion Finials (擬宝珠)
+      const postCount = 9;
+      for (let i = 0; i <= postCount; i += 1) {
+        const px = startX + (span * i) / postCount;
+        const deckY = deckYAt(px);
+        const railTop = deckY - 22;
+
+        ctx.strokeStyle = '#6ec7cf';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(px, deckY);
+        ctx.lineTo(px, railTop);
+        ctx.stroke();
+
+        // Onion-shaped bronze/apricot Giboshi cap on alternate posts + ends
+        if (i % 2 === 0 || i === postCount) {
+          ctx.fillStyle = '#f5cfab';
+          ctx.strokeStyle = '#0d1b24';
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(px - 4.2, railTop + 1);
+          ctx.quadraticCurveTo(px - 4.5, railTop - 5, px, railTop - 9.5);
+          ctx.quadraticCurveTo(px + 4.5, railTop - 5, px + 4.2, railTop + 1);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
       }
 
-      // Arched bridge masonry body
-      ctx.fillStyle = '#8f1224';
-      ctx.strokeStyle = 'rgba(245, 196, 81, 0.62)';
-      ctx.lineWidth = 1.7;
-      ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(210, 180);
-      ctx.lineTo(210, 146);
-      ctx.quadraticCurveTo(330, 105, 450, 63);
-      ctx.quadraticCurveTo(570, 105, 690, 146);
-      ctx.lineTo(690, 180);
-      ctx.lineTo(586, 180);
-      ctx.ellipse(450, 180, 136, 108, 0, 0, Math.PI, true);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
+      // Upper & Mid Flowing Japanese Handrails along the Circular Curve
+      [11, 21].forEach((offset, idx) => {
+        ctx.strokeStyle = idx === 1 ? '#f5cfab' : '#dcd0ee';
+        ctx.lineWidth = idx === 1 ? 3.4 : 2.1;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let x = startX; x <= endX; x += 8) {
+          const ry = deckYAt(x) - offset;
+          if (x === startX) ctx.moveTo(x, ry);
+          else ctx.lineTo(x, ry);
+        }
+        ctx.stroke();
+      });
 
-      ctx.strokeStyle = '#f2cb79';
-      ctx.lineWidth = 3.8;
-      ctx.beginPath();
-      ctx.ellipse(450, 180, 124, 96, 0, Math.PI, 0, false);
-      ctx.stroke();
-
-      ctx.strokeStyle = 'rgba(248, 210, 106, 0.52)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.ellipse(450, 180, 116, 88, 0, Math.PI, 0, false);
-      ctx.stroke();
-
-      // Drifting sculptural clouds flanking the bridge
-      const driftL = Math.sin(time * 0.7) * 5;
-      ctx.save();
-      ctx.translate(driftL, 0);
-      ctx.fillStyle = cloudGrad;
-      ctx.strokeStyle = '#df9f2b';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(40, 180);
-      ctx.bezierCurveTo(40, 148, 86, 138, 120, 152);
-      ctx.bezierCurveTo(138, 128, 198, 122, 224, 148);
-      ctx.bezierCurveTo(254, 136, 304, 150, 308, 180);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(118, 164);
-      ctx.bezierCurveTo(134, 150, 168, 150, 184, 164);
-      ctx.stroke();
-      ctx.restore();
-
-      const driftR = -Math.sin(time * 0.7 + 0.8) * 5;
-      ctx.save();
-      ctx.translate(driftR, 0);
-      ctx.fillStyle = cloudGrad;
-      ctx.strokeStyle = '#df9f2b';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(860, 180);
-      ctx.bezierCurveTo(860, 148, 814, 138, 780, 152);
-      ctx.bezierCurveTo(762, 128, 702, 122, 676, 148);
-      ctx.bezierCurveTo(646, 136, 596, 150, 592, 180);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(782, 164);
-      ctx.bezierCurveTo(766, 150, 732, 150, 716, 164);
-      ctx.stroke();
-      ctx.restore();
-
-      // Floating gold firefly sparks above bridge arch
-      for (let i = 0; i < 8; i += 1) {
-        const phase = ((time * 0.35 + i * 0.14) % 1);
-        const fx = 280 + i * 48 + Math.sin(time * 1.8 + i) * 14;
-        const fy = 150 - phase * 95;
-        ctx.fillStyle = i % 2 === 0 ? '#fce18b' : '#ff9e2c';
+      // Soft Floating Twilight Sparks over Bridge
+      for (let i = 0; i < 6; i += 1) {
+        const phase = (time * 0.32 + i * 0.17) % 1;
+        const fx = 280 + i * 68 + Math.sin(time * 1.7 + i) * 12;
+        const fy = 128 - phase * 68;
+        ctx.fillStyle = i % 2 === 0 ? '#f5cfab' : '#6ec7cf';
         ctx.globalAlpha = Math.sin(phase * Math.PI) * 0.65;
         ctx.beginPath();
-        ctx.arc(fx, fy, 1.8, 0, Math.PI * 2);
+        ctx.arc(fx, fy, 1.7, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
-
-      // Sweeping sumi-e ground brushstroke
-      ctx.fillStyle = 'rgba(245, 201, 94, 0.35)';
-      ctx.beginPath();
-      ctx.moveTo(24, 181);
-      ctx.bezierCurveTo(180, 176, 720, 176, 876, 181);
-      ctx.bezierCurveTo(720, 184.5, 180, 184.5, 24, 181);
-      ctx.closePath();
-      ctx.fill();
 
       ctx.restore();
     }}
   />
 );
 
-/** Procedural Japanese Sumi-e Sansui Mountain Ridges synthesized via harmonic waves */
+/** Procedural Mt. Fuji Silhouette, Tokyo Skytree, Waterfront Torii & Gliding Shinkansen Horizon */
 const SumiMountains: React.FC = () => (
   <ProceduralCanvas
     width={1440}
@@ -783,6 +904,56 @@ const SumiMountains: React.FC = () => (
       ctx.save();
       ctx.scale(w / 1440, h / 240);
 
+      // Silhouetted Tokyo Skytree Spire on Right Horizon (x ~ 1145)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(110, 199, 207, 0.48)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(1134, 224);
+      ctx.lineTo(1143, 102);
+      ctx.lineTo(1147, 102);
+      ctx.lineTo(1156, 224);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(1145, 74);
+      ctx.lineTo(1145, 102);
+      ctx.stroke();
+      ctx.strokeRect(1137, 126, 16, 4);
+      ctx.strokeRect(1135, 154, 20, 5);
+      ctx.fillStyle = `rgba(110, 199, 207, ${(0.45 + 0.5 * Math.cos(time * 3.2)).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(1145, 73, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Iconic Mt. Fuji silhouette centered gently on the horizon
+      const fujiGrad = ctx.createLinearGradient(0, 62, 0, 240);
+      fujiGrad.addColorStop(0, 'rgba(220, 208, 238, 0.34)');
+      fujiGrad.addColorStop(0.45, 'rgba(72, 155, 163, 0.25)');
+      fujiGrad.addColorStop(1, 'rgba(13, 27, 36, 0.04)');
+      ctx.fillStyle = fujiGrad;
+      ctx.beginPath();
+      ctx.moveTo(410, 240);
+      ctx.quadraticCurveTo(600, 198, 686, 72);
+      ctx.lineTo(754, 72);
+      ctx.quadraticCurveTo(840, 198, 1030, 240);
+      ctx.closePath();
+      ctx.fill();
+
+      // Snow cap in Pastel Lavender & Apricot
+      ctx.fillStyle = 'rgba(245, 207, 171, 0.28)';
+      ctx.beginPath();
+      ctx.moveTo(646, 128);
+      ctx.lineTo(686, 72);
+      ctx.lineTo(754, 72);
+      ctx.lineTo(794, 128);
+      ctx.lineTo(758, 118);
+      ctx.lineTo(734, 134);
+      ctx.lineTo(706, 118);
+      ctx.lineTo(676, 134);
+      ctx.closePath();
+      ctx.fill();
+
       const drawRidge = (
         baseY: number,
         amp1: number,
@@ -790,13 +961,14 @@ const SumiMountains: React.FC = () => (
         freq1: number,
         freq2: number,
         phase: number,
+        rgba: string,
         topAlpha: number,
         botAlpha: number
       ) => {
         const grad = ctx.createLinearGradient(0, baseY - amp1 - amp2, 0, 240);
-        grad.addColorStop(0, `rgba(228, 168, 50, ${topAlpha})`);
-        grad.addColorStop(0.75, `rgba(228, 168, 50, ${botAlpha})`);
-        grad.addColorStop(1, 'rgba(228, 168, 50, 0)');
+        grad.addColorStop(0, `rgba(${rgba}, ${topAlpha})`);
+        grad.addColorStop(0.75, `rgba(${rgba}, ${botAlpha})`);
+        grad.addColorStop(1, `rgba(${rgba}, 0)`);
 
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -814,8 +986,90 @@ const SumiMountains: React.FC = () => (
         ctx.fill();
       };
 
-      drawRidge(165, 75, 24, 3.2, 7.5, 0.3 + Math.sin(time * 0.25) * 0.02, 0.16, 0.04);
-      drawRidge(192, 54, 18, 4.1, 8.8, 1.1 - Math.sin(time * 0.2) * 0.02, 0.22, 0.06);
+      drawRidge(165, 65, 22, 3.2, 7.5, 0.3 + Math.sin(time * 0.25) * 0.02, '72, 155, 163', 0.24, 0.06);
+      drawRidge(192, 48, 16, 4.1, 8.8, 1.1 - Math.sin(time * 0.2) * 0.02, '242, 155, 126', 0.2, 0.05);
+
+      // Elevated Shinkansen Viaduct & Gliding Bullet Train across Tokyo Bay
+      ctx.fillStyle = 'rgba(18, 36, 48, 0.72)';
+      ctx.fillRect(0, 198, 1440, 5);
+      ctx.strokeStyle = 'rgba(110, 199, 207, 0.28)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, 198);
+      ctx.lineTo(1440, 198);
+      ctx.stroke();
+
+      const trainProgress = ((time * 0.068) % 1.35) - 0.18;
+      const tx = trainProgress * 1440;
+      const ty = 191;
+      ctx.save();
+      ctx.translate(tx, ty);
+      // Aerodynamic 3-car Shinkansen silhouette
+      ctx.fillStyle = 'rgba(246, 241, 250, 0.85)';
+      ctx.beginPath();
+      ctx.moveTo(-125, 6.5);
+      ctx.lineTo(118, 6.5);
+      ctx.quadraticCurveTo(136, 6.5, 144, 3);
+      ctx.quadraticCurveTo(132, -2, 114, -2);
+      ctx.lineTo(-125, -2);
+      ctx.closePath();
+      ctx.fill();
+      // City Pop Teal & Peach livery stripe
+      ctx.fillStyle = '#489ba3';
+      ctx.fillRect(-125, 3, 256, 1.8);
+      ctx.fillStyle = '#f29b7e';
+      ctx.fillRect(-125, 1.5, 252, 1.2);
+      // Glowing Apricot Passenger Windows
+      ctx.fillStyle = '#f5cfab';
+      for (let wx = -118; wx <= 106; wx += 9) {
+        if (Math.abs(wx + 38) < 3 || Math.abs(wx - 44) < 3) continue;
+        ctx.fillRect(wx, -0.4, 5, 1.6);
+      }
+      // Headlight beam cone
+      const beam = ctx.createLinearGradient(142, 3, 195, 3);
+      beam.addColorStop(0, 'rgba(245, 207, 171, 0.45)');
+      beam.addColorStop(1, 'rgba(245, 207, 171, 0)');
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(142, 3);
+      ctx.lineTo(195, -5);
+      ctx.lineTo(195, 11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Center Waterfront Torii Gate Silhouette (x = 720, y base ~ 170)
+      ctx.save();
+      ctx.translate(720, 146);
+      ctx.fillStyle = 'rgba(242, 155, 126, 0.68)';
+      ctx.fillRect(-16, 4, 4, 28);
+      ctx.fillRect(12, 4, 4, 28);
+      ctx.beginPath();
+      ctx.moveTo(-25, 0);
+      ctx.quadraticCurveTo(0, 4.5, 25, 0);
+      ctx.lineTo(23, 5);
+      ctx.quadraticCurveTo(0, 8.5, -23, 5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(245, 207, 171, 0.72)';
+      ctx.fillRect(-20, 10, 40, 2.5);
+      ctx.restore();
+
+      // Gentle drifting ambient Sakura petals across Tokyo horizon
+      for (let i = 0; i < 16; i += 1) {
+        const px = ((i * 97 + time * (16 + (i % 4) * 5)) % 1460) - 10;
+        const py = 20 + ((i * 31 + time * (9 + (i % 3) * 4)) % 190);
+        const rot = time * 1.6 + i;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(rot);
+        ctx.globalAlpha = 0.45;
+        ctx.fillStyle = i % 2 === 0 ? '#f29b7e' : '#dcd0ee';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 3.6, 2.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
 
       ctx.restore();
     }}
@@ -882,8 +1136,8 @@ export const PagodaScenery: React.FC = () => {
     const leftDoorX = leftRect.left - stageRect.left + leftRect.width * 0.56;
     const rightDoorX = rightRect.left - stageRect.left + rightRect.width * 0.44;
     const groundY = 14;
-    const bridgeStart = bridgeRect.left - stageRect.left + bridgeRect.width * 0.165;
-    const bridgeEnd = bridgeRect.left - stageRect.left + bridgeRect.width * 0.835;
+    const bridgeStart = bridgeRect.left - stageRect.left + bridgeRect.width * 0.205;
+    const bridgeEnd = bridgeRect.left - stageRect.left + bridgeRect.width * 0.795;
 
     const remaining: TravelerInstance[] = [];
     const nextRendered: ActiveTraveler[] = [];
@@ -909,8 +1163,8 @@ export const PagodaScenery: React.FC = () => {
       let yFromBottom = groundY;
       if (x >= bridgeStart && x <= bridgeEnd && bridgeEnd > bridgeStart) {
         const b = (x - bridgeStart) / (bridgeEnd - bridgeStart);
-        const archShape = Math.max(0, 1 - Math.pow(Math.abs(b * 2 - 1), 1.45));
-        const deckSvgY = 154 - 93 * archShape;
+        const archShape = Math.sin(b * Math.PI);
+        const deckSvgY = 154 - 52 * archShape;
         const deckPxAboveBottom = ((185 - deckSvgY) / 185) * bridgeRect.height - 2;
         yFromBottom = Math.max(groundY, deckPxAboveBottom);
       }

@@ -3,7 +3,7 @@ export const EVENT_CONFIG = {
   edition: '3.0',
   fullName: 'GENESIS 3.0',
   subtitle: 'National-Level Innovation Challenge & 24-Hour Hackathon',
-  themeTitle: 'Lunar New Year',
+  themeTitle: 'Japanese City Pop',
   highlightBadge: '25–30 Finalist Teams · Max 4 Members',
   organizers: 'μLearn PRC & HYVE',
   submittedTo: 'μLearn Foundation',

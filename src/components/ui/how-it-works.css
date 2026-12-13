@@ -12,14 +12,7 @@
 }
 
 .hiw-ruled-lines {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: linear-gradient(rgba(245, 201, 94, 0.075) 1px, transparent 1px);
-  background-size: 100% 34px;
-  background-position: 0 4px;
-  mask-image: radial-gradient(ellipse 82% 88% at 50% 50%, #000 55%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 82% 88% at 50% 50%, #000 55%, transparent 100%);
+  display: none;
 }
 
 .hiw-inner {
@@ -55,8 +48,8 @@
 }
 
 .hiw-kanji-glyph {
-  fill: rgba(245, 201, 94, 0.62);
-  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'Playfair Display', serif;
+  fill: rgba(245, 207, 171, 0.65);
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Playfair Display', serif;
   font-size: 12.5px;
   font-weight: 600;
   user-select: none;
@@ -106,30 +99,25 @@
   z-index: 30;
 }
 
-/* Outer Lacquer Mat */
+/* Single-Layer City Pop Milestone Card (zero nested inner cards) */
 .hiw-card-mat {
   position: relative;
   background-color: var(--surface-card);
-  border: 1px solid rgba(245, 201, 94, 0.36);
+  border: 1px solid var(--border-hairline);
   border-radius: var(--radius-card);
-  padding: 7px;
-  box-shadow:
-    0 16px 34px rgba(0, 0, 0, 0.48),
-    inset 0 0 0 2px rgba(245, 201, 94, 0.08);
+  padding: 8px 6px 6px;
 }
 
 .hiw-pin {
   display: block;
-  width: 24px;
-  height: 24px;
-  margin: 1px auto 8px;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+  width: 22px;
+  height: 22px;
+  margin: 0 auto 6px;
 }
 
 .hiw-card-note {
   border-radius: var(--radius-control);
-  border: 1px solid transparent;
-  padding: 13px 14px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -137,44 +125,29 @@
   overflow: hidden;
 }
 
-/* Theme Variants (Vermilion / Gold / Jade) — WCAG AA+ against #161011 */
+/* Theme Variants (Sunset Peach / Apricot Lavender / Ocean Teal) */
 .hiw-theme-vermilion .hiw-pin {
-  color: var(--vermilion);
-}
-
-.hiw-theme-vermilion .hiw-card-note {
-  background-color: rgba(255, 51, 75, 0.11);
-  border-color: rgba(255, 51, 75, 0.28);
+  color: var(--city-peach);
 }
 
 .hiw-theme-vermilion .hiw-step-num {
-  color: var(--blossom-coral);
+  color: var(--city-peach);
 }
 
 .hiw-theme-gold .hiw-pin {
-  color: var(--metallic-gold);
-}
-
-.hiw-theme-gold .hiw-card-note {
-  background-color: rgba(245, 201, 94, 0.1);
-  border-color: rgba(245, 201, 94, 0.26);
+  color: var(--city-lavender);
 }
 
 .hiw-theme-gold .hiw-step-num {
-  color: var(--gold-bright);
+  color: var(--city-apricot);
 }
 
 .hiw-theme-jade .hiw-pin {
-  color: var(--jade-signal);
-}
-
-.hiw-theme-jade .hiw-card-note {
-  background-color: rgba(45, 212, 191, 0.12);
-  border-color: rgba(45, 212, 191, 0.3);
+  color: var(--city-teal-bright);
 }
 
 .hiw-theme-jade .hiw-step-num {
-  color: var(--jade-signal);
+  color: var(--city-teal-bright);
 }
 
 /* Inner Note Typography & Badges */
@@ -202,14 +175,13 @@
 .hiw-step-num::after {
   content: '';
   position: absolute;
-  left: -2px;
-  right: -4px;
+  left: 0;
+  width: 28px;
   bottom: 0;
-  height: 3.5px;
+  height: 2px;
   background-color: currentColor;
-  opacity: 0.6;
-  border-radius: 999px;
-  clip-path: polygon(0% 58%, 22% 18%, 60% 10%, 100% 54%, 76% 90%, 28% 92%);
+  opacity: 0.55;
+  border-radius: 2px;
 }
 
 .hiw-note-badges {
@@ -223,7 +195,7 @@
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--gold-bright);
-  background-color: rgba(7, 8, 13, 0.72);
+  background-color: rgba(13, 27, 36, 0.78);
   border: 1px solid var(--border-hairline);
   padding: 2px 8px;
   border-radius: var(--radius-control);
@@ -240,13 +212,13 @@
 }
 
 .hiw-status-chip.is-live {
-  background-color: rgba(45, 212, 191, 0.18);
+  background-color: rgba(110, 199, 207, 0.18);
   color: var(--jade-signal);
-  border: 1px solid rgba(45, 212, 191, 0.5);
+  border: 1px solid rgba(110, 199, 207, 0.5);
 }
 
 .hiw-status-chip.is-upcoming {
-  background-color: rgba(255, 51, 75, 0.14);
+  background-color: rgba(242, 155, 126, 0.15);
   color: var(--gold-bright);
   border: 1px solid var(--border-hairline);
 }

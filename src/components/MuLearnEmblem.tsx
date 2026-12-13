@@ -24,24 +24,25 @@ export const MuLearnEmblem: React.FC<MuLearnEmblemProps> = ({
     >
       <defs>
         <linearGradient id="muGoldLeaf" x1="15%" y1="10%" x2="85%" y2="90%">
-          <stop offset="0%" stopColor="#F5C451" />
-          <stop offset="48%" stopColor="#E6B340" />
-          <stop offset="100%" stopColor="#9E741E" />
+          <stop offset="0%" stopColor="#F5CFAB" />
+          <stop offset="50%" stopColor="#F29B7E" />
+          <stop offset="100%" stopColor="#6EC7CF" />
         </linearGradient>
 
         <linearGradient id="muVermilionInlay" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FF334B" />
-          <stop offset="100%" stopColor="#8F1224" />
+          <stop offset="0%" stopColor="#489BA3" />
+          <stop offset="55%" stopColor="#F29B7E" />
+          <stop offset="100%" stopColor="#DCD0EE" />
         </linearGradient>
 
         <radialGradient id="muEmblemAura" cx="50%" cy="50%" r="48%">
           <stop
             offset="0%"
-            stopColor={nightShift ? '#FF334B' : '#F5C451'}
-            stopOpacity={nightShift ? '0.32' : '0.24'}
+            stopColor={nightShift ? '#6EC7CF' : '#F29B7E'}
+            stopOpacity={nightShift ? '0.32' : '0.26'}
           />
-          <stop offset="62%" stopColor="#C81E34" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#07080D" stopOpacity="0" />
+          <stop offset="62%" stopColor="#489BA3" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#0D1B24" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -89,8 +90,8 @@ export const MuLearnEmblem: React.FC<MuLearnEmblemProps> = ({
       {/* Crisp inner gold highlight stroke for calligraphic depth */}
       <path
         d="M 39.5 31 L 39.5 94 M 80.5 31 L 80.5 67 C 80.5 80, 84.5 85.5, 93 85.5"
-        stroke="#FCE18B"
-        strokeOpacity="0.48"
+        stroke="#F5CFAB"
+        strokeOpacity="0.62"
         strokeWidth="1.5"
         strokeLinecap="round"
         fill="none"

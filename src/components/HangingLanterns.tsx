@@ -47,26 +47,26 @@ function drawLanternCanvas(
   const flicker = 0.85 + 0.15 * Math.sin(time * 4.8 + phaseOffset) + pulse * 0.25;
   const tasselSway = Math.sin(time * 2.1 + phaseOffset) * 3.5;
 
-  const bodyFill = isAmber ? '#c81e34' : '#8f1224';
-  const coreInner = isAmber ? '#ffe99e' : '#ff6b7d';
-  const coreOuter = isAmber ? 'rgba(255, 159, 46, 0)' : 'rgba(255, 51, 75, 0)';
-  const coreMid = isAmber ? 'rgba(245, 196, 81, 0.88)' : 'rgba(255, 51, 75, 0.9)';
+  const bodyFill = isAmber ? '#255e67' : '#e07b63';
+  const coreInner = isAmber ? '#eefdff' : '#fff0db';
+  const coreOuter = isAmber ? 'rgba(110, 199, 207, 0)' : 'rgba(242, 155, 126, 0)';
+  const coreMid = isAmber ? 'rgba(110, 199, 207, 0.88)' : 'rgba(245, 207, 171, 0.9)';
 
-  // Outer ambient aura
+  // Outer City Pop neon chochin aura
   const aura = ctx.createRadialGradient(32, 39, 4, 32, 39, 30);
-  aura.addColorStop(0, isAmber ? `rgba(255, 168, 52, ${0.42 * flicker})` : `rgba(255, 46, 76, ${0.42 * flicker})`);
+  aura.addColorStop(0, isAmber ? `rgba(110, 199, 207, ${0.42 * flicker})` : `rgba(242, 155, 126, ${0.44 * flicker})`);
   aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = aura;
   ctx.fillRect(0, 0, 64, 102);
 
-  // Gold top cap
+  // Dark slate & Apricot trim cap
   const drawCap = (y: number, capW: number, capH: number) => {
     const grad = ctx.createLinearGradient(32 - capW / 2, y, 32 + capW / 2, y);
-    grad.addColorStop(0, '#9e741e');
-    grad.addColorStop(0.5, '#f5c451');
-    grad.addColorStop(1, '#9e741e');
+    grad.addColorStop(0, '#132632');
+    grad.addColorStop(0.5, '#f5cfab');
+    grad.addColorStop(1, '#132632');
     ctx.fillStyle = grad;
-    ctx.strokeStyle = '#e6b340';
+    ctx.strokeStyle = '#dcd0ee';
     ctx.lineWidth = 1.3;
     ctx.beginPath();
     ctx.roundRect(32 - capW / 2, y, capW, capH, 2.5);
@@ -98,12 +98,12 @@ function drawLanternCanvas(
   ctx.closePath();
 
   const bodyGrad = ctx.createRadialGradient(32, 37, 3, 32, 37, 26);
-  bodyGrad.addColorStop(0, isAmber ? '#df3526' : '#bd1e24');
+  bodyGrad.addColorStop(0, isAmber ? '#489ba3' : '#f29b7e');
   bodyGrad.addColorStop(1, bodyFill);
   ctx.fillStyle = bodyGrad;
   ctx.fill();
-  ctx.strokeStyle = '#e4a832';
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = '#f5cfab';
+  ctx.lineWidth = 1.4;
   ctx.stroke();
 
   // Procedural ribs
@@ -147,8 +147,8 @@ function drawLanternCanvas(
   // Top & bottom caps
   drawCap(7, 26, 5.5);
   if (shape === 'round') {
-    ctx.fillStyle = '#2a1b1c';
-    ctx.strokeStyle = '#e4a832';
+    ctx.fillStyle = '#0d1b24';
+    ctx.strokeStyle = '#f5cfab';
     ctx.lineWidth = 1.1;
     ctx.beginPath();
     ctx.roundRect(17, 11.5, 30, 4.5, 2);
@@ -164,7 +164,7 @@ function drawLanternCanvas(
 
   // Swaying bottom tassel cord & bead
   const tasselTop = shape === 'round' ? 66.5 : 67;
-  ctx.strokeStyle = isAmber ? '#ff9e2c' : '#ff405e';
+  ctx.strokeStyle = isAmber ? '#6ec7cf' : '#dcd0ee';
   ctx.lineWidth = 1.9;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -172,7 +172,7 @@ function drawLanternCanvas(
   ctx.quadraticCurveTo(32 + tasselSway * 0.45, tasselTop + 13, 32 + tasselSway, tasselTop + 26);
   ctx.stroke();
 
-  ctx.fillStyle = '#fce18b';
+  ctx.fillStyle = '#f5cfab';
   ctx.beginPath();
   ctx.arc(32 + tasselSway * 0.2, tasselTop + 4, 2.3, 0, Math.PI * 2);
   ctx.fill();

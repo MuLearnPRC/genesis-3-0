@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Flame } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { ProceduralCanvas } from './ProceduralCanvas';
 import './FirstLoadIntro.css';
@@ -98,7 +97,7 @@ const DEFAULT_DELTAS: FlyDeltas = {
   es: 1,
 };
 
-const EMBER_COLORS = ['#f5c451', '#ff334b', '#2dd4bf', '#ff9f2e', '#f8fafc'] as const;
+const EMBER_COLORS = ['#f5cfab', '#f29b7e', '#6ec7cf', '#dcd0ee', '#f6f1fa'] as const;
 const TAU = Math.PI * 2;
 
 function drawIntroLantern(
@@ -121,8 +120,8 @@ function drawIntroLantern(
   aura.addColorStop(
     0,
     isAmber
-      ? `rgba(255, 168, 52, ${0.42 * flicker})`
-      : `rgba(255, 46, 76, ${0.42 * flicker})`
+      ? `rgba(242, 155, 126, ${0.44 * flicker})`
+      : `rgba(110, 199, 207, ${0.44 * flicker})`
   );
   aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = aura;
@@ -137,15 +136,15 @@ function drawIntroLantern(
   ctx.closePath();
 
   const bodyGrad = ctx.createRadialGradient(28, 35, 2, 28, 35, 22);
-  bodyGrad.addColorStop(0, isAmber ? '#ff334b' : '#c81e34');
-  bodyGrad.addColorStop(1, isAmber ? '#8f1224' : '#5e0a16');
+  bodyGrad.addColorStop(0, isAmber ? '#f29b7e' : '#6ec7cf');
+  bodyGrad.addColorStop(1, isAmber ? '#dc7b63' : '#255e67');
   ctx.fillStyle = bodyGrad;
   ctx.fill();
-  ctx.strokeStyle = '#e6b340';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 1.4;
   ctx.stroke();
 
-  ctx.strokeStyle = 'rgba(20, 10, 10, 0.5)';
+  ctx.strokeStyle = 'rgba(13, 27, 36, 0.48)';
   ctx.lineWidth = 1.1;
   [-1, 0, 1].forEach((dir) => {
     ctx.beginPath();
@@ -155,16 +154,16 @@ function drawIntroLantern(
   });
 
   const core = ctx.createRadialGradient(28, 35, 1, 28, 35, 13 * flicker);
-  core.addColorStop(0, isAmber ? '#ffe8a3' : '#ff9eb0');
-  core.addColorStop(0.55, isAmber ? 'rgba(255, 190, 92, 0.85)' : 'rgba(255, 59, 87, 0.88)');
+  core.addColorStop(0, isAmber ? '#fff0db' : '#eefdff');
+  core.addColorStop(0.55, isAmber ? 'rgba(245, 207, 171, 0.88)' : 'rgba(110, 199, 207, 0.88)');
   core.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = core;
   ctx.beginPath();
   ctx.ellipse(28, 35, 9 * flicker, 13 * flicker, 0, 0, TAU);
   ctx.fill();
 
-  ctx.fillStyle = '#d9a74a';
-  ctx.strokeStyle = '#fce18b';
+  ctx.fillStyle = '#172e3d';
+  ctx.strokeStyle = '#f5cfab';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.roundRect(17, 9, 22, 5, 2);
@@ -172,7 +171,7 @@ function drawIntroLantern(
   ctx.fill();
   ctx.stroke();
 
-  ctx.strokeStyle = isAmber ? '#ff9e2c' : '#ff3d5c';
+  ctx.strokeStyle = isAmber ? '#f29b7e' : '#dcd0ee';
   ctx.lineWidth = 1.8;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -180,7 +179,7 @@ function drawIntroLantern(
   ctx.quadraticCurveTo(28 + tasselSway * 0.4, 72, 28 + tasselSway, 83);
   ctx.stroke();
 
-  ctx.fillStyle = '#fce18b';
+  ctx.fillStyle = '#f5cfab';
   ctx.beginPath();
   ctx.arc(28 + tasselSway * 0.2, 64.5, 2, 0, TAU);
   ctx.fill();
@@ -357,7 +356,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
           x: cx,
           y: cy,
           maxR: diag * 0.46,
-          color: '#f8fafc',
+          color: '#f6f1fa',
           age: 0,
           maxAge: 0.62,
           lineWidth: 3.4,
@@ -366,7 +365,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
           x: cx,
           y: cy,
           maxR: diag * 0.64,
-          color: '#f5c451',
+          color: '#6ec7cf',
           age: 0,
           maxAge: 0.86,
           lineWidth: 2.8,
@@ -375,7 +374,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
           x: cx,
           y: cy,
           maxR: diag * 0.84,
-          color: '#ff334b',
+          color: '#f29b7e',
           age: 0,
           maxAge: 1.05,
           lineWidth: 2.4,
@@ -416,7 +415,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
             x: rect.width / 2,
             y: rect.height / 2,
             maxR: minDim * 0.56,
-            color: '#f5c451',
+            color: '#dcd0ee',
             age: 0,
             maxAge: 0.48,
             reverse: true,
@@ -426,7 +425,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
             x: rect.width / 2,
             y: rect.height / 2,
             maxR: minDim * 0.4,
-            color: '#ff334b',
+            color: '#6ec7cf',
             age: 0,
             maxAge: 0.42,
             reverse: true,
@@ -510,18 +509,18 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const emberSprites = EMBER_COLORS.map((c) => createGlowSprite(c));
     const chargeAuraSprite = createRadialSprite([
-      [0, 'rgba(245, 196, 81, 0.56)'],
-      [0.42, 'rgba(255, 51, 75, 0.32)'],
+      [0, 'rgba(110, 199, 207, 0.56)'],
+      [0.42, 'rgba(242, 155, 126, 0.34)'],
       [1, 'rgba(0, 0, 0, 0)'],
     ]);
     const climaxAuraSprite = createRadialSprite([
-      [0, 'rgba(255, 250, 232, 0.94)'],
-      [0.42, 'rgba(245, 196, 81, 0.58)'],
+      [0, 'rgba(246, 241, 250, 0.94)'],
+      [0.42, 'rgba(245, 207, 171, 0.62)'],
       [1, 'rgba(0, 0, 0, 0)'],
     ]);
     const spotSprite = createRadialSprite([
-      [0, 'rgba(245, 196, 81, 0.14)'],
-      [0.5, 'rgba(255, 51, 75, 0.08)'],
+      [0, 'rgba(220, 208, 238, 0.16)'],
+      [0.5, 'rgba(72, 155, 163, 0.1)'],
       [1, 'rgba(0, 0, 0, 0)'],
     ]);
 
@@ -668,8 +667,23 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
         ctx.drawImage(spotSprite, px - 220, py - 220, 440, 440);
       }
 
-      // Procedural orbiting Chuanghua octagonal calibration rings behind title
+      // Subtle horizon Mt. Fuji silhouette
       const sealRadius = Math.min(width, height) * (width < 640 ? 0.34 : 0.27);
+      if (!prefersReduced) {
+        const horizonY = cy + sealRadius * 0.78;
+        ctx.save();
+        ctx.fillStyle = 'rgba(23, 46, 61, 0.44)';
+        ctx.beginPath();
+        ctx.moveTo(cx - sealRadius * 1.45, horizonY);
+        ctx.quadraticCurveTo(cx - sealRadius * 0.55, horizonY - sealRadius * 0.24, cx - sealRadius * 0.18, horizonY - sealRadius * 0.62);
+        ctx.lineTo(cx + sealRadius * 0.18, horizonY - sealRadius * 0.62);
+        ctx.quadraticCurveTo(cx + sealRadius * 0.55, horizonY - sealRadius * 0.24, cx + sealRadius * 1.45, horizonY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Procedural orbiting Japanese City Pop calibration rings behind title
       const progAngle = (loadPctRef.current / 100) * TAU;
       const spinBoost = 1 + igniteLevel * 9.5;
       const contraction = ig.mode === 'climax' ? 0.52 : 1 - igniteLevel * 0.44;
@@ -679,7 +693,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
 
       ctx.save();
       ctx.rotate(t * 0.12 * spinBoost);
-      ctx.strokeStyle = `rgba(230, 179, 64, ${(0.18 + igniteLevel * 0.44).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(110, 199, 207, ${(0.22 + igniteLevel * 0.44).toFixed(3)})`;
       ctx.lineWidth = 1 + igniteLevel * 1.1;
       ctx.setLineDash([4, 8]);
       ctx.beginPath();
@@ -691,8 +705,8 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       ctx.rotate(-t * 0.09 * spinBoost + (pointerRef.current.x - 0.5) * 0.35);
       ctx.strokeStyle =
         ig.mode === 'climax'
-          ? 'rgba(248, 250, 252, 0.92)'
-          : `rgba(245, 196, 81, ${(0.22 + igniteLevel * 0.56).toFixed(3)})`;
+          ? 'rgba(246, 241, 250, 0.94)'
+          : `rgba(245, 207, 171, ${(0.24 + igniteLevel * 0.56).toFixed(3)})`;
       ctx.lineWidth = 1.25 + igniteLevel * 1.5;
       ctx.beginPath();
       const octR = sealRadius * contraction;
@@ -707,7 +721,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       ctx.stroke();
       ctx.restore();
 
-      ctx.strokeStyle = `rgba(245, 196, 81, ${(0.55 + igniteLevel * 0.42).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(242, 155, 126, ${(0.58 + igniteLevel * 0.4).toFixed(3)})`;
       ctx.lineWidth = 2 + igniteLevel * 2.4;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -803,7 +817,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
         if (allowPointerLines && !p.fadingOut) {
           const d = Math.hypot(px - p.x, py - p.y);
           if (d < 130) {
-            ctx.strokeStyle = `rgba(245, 196, 81, ${((1 - d / 130) * 0.28).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(110, 199, 207, ${((1 - d / 130) * 0.3).toFixed(3)})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -999,7 +1013,6 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     >
       <div className="intro-backdrop" />
       <canvas ref={canvasRef} className="intro-stage-canvas" aria-hidden="true" />
-      <div className="intro-grid-lines" />
 
       {/* Interactive Flanking Hanging Lanterns */}
       <div className="intro-lantern-layer">
@@ -1114,7 +1127,9 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
           >
             <span ref={chargeGlowRef} className="intro-enter-glow" aria-hidden="true" />
             <span ref={chargeBarRef} className="intro-enter-charge" aria-hidden="true" />
-            <Flame size={17} aria-hidden="true" />
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 5c6 1.5 12 1.5 18 0l-.8 2.4C14.8 8.6 9.2 8.6 3.8 7.4L3 5zm2.5 4.8h13v2h-2.2V20h-2.3v-8.2H10V20H7.7v-8.2H5.5v-2z" />
+            </svg>
             <span>
               {igniteStage === 'climax'
                 ? 'Ignited'
@@ -1125,7 +1140,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
           </button>
 
           <p className="intro-tap-hint mono-data">
-            Click or hold to enter · Click backdrop for fireworks
+            Click or hold to enter · Click sky for fireworks
           </p>
         </div>
       </div>
@@ -1133,7 +1148,6 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       {/* Bottom Interactive Telemetry Bar */}
       <div className="intro-bottombar mono-data" onClick={(e) => e.stopPropagation()}>
         <span className="intro-bottom-org">{EVENT_CONFIG.organizers}</span>
-        <span className="intro-bottom-sparks">Move cursor to part embers</span>
       </div>
     </div>
   );

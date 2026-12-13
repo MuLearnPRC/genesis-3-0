@@ -1,12 +1,7 @@
 import React from 'react';
 import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
-import {
-  AuspiciousCloudMotif,
-  EndlessKnotMotif,
-  PlumRosetteMotif,
-  SumiBrushStrokeMotif,
-} from './Motifs';
+import { EndlessKnotMotif } from './Motifs';
 import './FooterSection.css';
 
 const InstagramIcon: React.FC = () => (
@@ -30,10 +25,6 @@ const InstagramIcon: React.FC = () => (
 export const FooterSection: React.FC = () => {
   return (
     <footer id="contact" className="footer-section">
-      <div className="footer-ornaments-bg" aria-hidden="true">
-        <PlumRosetteMotif size={76} className="footer-rosette-left" />
-        <AuspiciousCloudMotif size={120} className="footer-cloud-right" />
-      </div>
       <div className="container scroll-3d-reveal">
         <div className="footer-columns">
           {/* Column 1: GENESIS 3.0 Brand */}
@@ -94,10 +85,6 @@ export const FooterSection: React.FC = () => {
               ))}
             </div>
           </div>
-        </div>
-
-        <div className="footer-brush-rule" aria-hidden="true">
-          <SumiBrushStrokeMotif size={240} />
         </div>
 
         <div className="footer-bottom">

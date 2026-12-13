@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type ReactNode } from 'react';
-import { PlumRosetteMotif, StarburstMotif } from '../Motifs';
 import './interactive-selector.css';
 
 export interface EnvelopeTrackOption {
@@ -49,18 +48,10 @@ export default function InteractiveSelector({
               className={`track-folio-card ornate-frame ${isSelected ? 'is-selected' : ''}`}
               onClick={() => setSelectedId((prev) => (prev === opt.id ? null : opt.id))}
             >
-              <span className="track-folio-flap" aria-hidden="true" />
-              <span className="track-folio-watermark" aria-hidden="true">
-                <StarburstMotif size={96} />
-              </span>
-
               <div className="track-folio-head">
                 <span className="track-folio-num tabular-nums">{num}</span>
                 <h3 className="track-folio-title">{opt.title}</h3>
-                <span className="track-folio-head-tail" aria-hidden="true">
-                  <span className="track-folio-icon">{opt.icon}</span>
-                  <PlumRosetteMotif size={20} className="track-folio-rosette" />
-                </span>
+                <span className="track-folio-icon" aria-hidden="true">{opt.icon}</span>
               </div>
 
               <div className="track-folio-body">

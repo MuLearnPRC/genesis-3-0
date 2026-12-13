@@ -2,12 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Users } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { HangingLanterns } from './HangingLanterns';
-import {
-  EnsoMotif,
-  LuckyCoinsMotif,
-  StarburstMotif,
-  SumiBrushStrokeMotif,
-} from './Motifs';
+import { EnsoMotif } from './Motifs';
 import { PagodaScenery } from './PagodaScenery';
 import './HeroSection.css';
 
@@ -61,19 +56,11 @@ export const HeroSection: React.FC = () => {
         <HangingLanterns />
       </div>
 
-      {/* Centered Courtyard Composition between the Twin Pagodas */}
+      {/* Centered Tokyo City Pop Composition */}
       <div className="container hero-courtyard-center">
-        {/* Vertical Seal Stamp inspired by Reference Image 2 */}
-        <div className="hero-vertical-seal" aria-hidden="true">
-          <span>μLearn PRC &amp; HYVE present</span>
-        </div>
-
         <div className="hero-editorial-lockup">
           <div className="hero-enso-halo" aria-hidden="true">
-            <EnsoMotif size={210} />
-          </div>
-          <div className="hero-starburst-left" aria-hidden="true">
-            <StarburstMotif size={74} />
+            <EnsoMotif size={220} />
           </div>
           <h1
             className={`hero-title-serif${isHoldingTitle ? ' is-sketching' : ''}`}
@@ -115,12 +102,6 @@ export const HeroSection: React.FC = () => {
           <p className="hero-hackathon-subtitle">
             {EVENT_CONFIG.subtitle}
           </p>
-          <div className="hero-brush-sweep" aria-hidden="true">
-            <SumiBrushStrokeMotif size={210} />
-          </div>
-          <div className="hero-starburst-right" aria-hidden="true">
-            <StarburstMotif size={64} />
-          </div>
         </div>
 
         <div className="hero-national-row">
@@ -130,11 +111,7 @@ export const HeroSection: React.FC = () => {
           </span>
         </div>
 
-        <div className="hero-coins-accent" aria-hidden="true">
-          <LuckyCoinsMotif size={96} />
-        </div>
-
-        {/* Lacquer Status Card with Countdown */}
+        {/* City Pop Twilight Deck with Countdown */}
         <div className="hero-terminal-window ornate-frame">
           <div className="terminal-body">
             <div className="terminal-status-col">

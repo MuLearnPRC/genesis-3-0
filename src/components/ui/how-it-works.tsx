@@ -42,22 +42,22 @@ const THEME_CLASS_MAP: Record<PinCardTheme, 'vermilion' | 'gold' | 'jade'> = {
 };
 
 const JOURNEY_KANJI_BASE = [
-  '創',
-  '新',
-  '火',
-  '燈',
+  'ジェ',
+  'ネ',
+  'シ',
+  'ス',
+  '東',
+  '京',
+  '富',
+  '士',
+  '桜',
+  '鳥',
+  '居',
   '夢',
-  '想',
-  '道',
-  '途',
-  '勇',
-  '氣',
+  '音',
+  '波',
   '光',
-  '明',
-  '智',
-  '慧',
-  '起',
-  '點',
+  '星',
 ] as const;
 
 const STREAM_COUNT = 72;
@@ -68,6 +68,7 @@ const JOURNEY_STREAM = Array.from(
 
 const PATH_DURATION_SEC = 20;
 
+/* Authentic 5-Petal Notched Japanese Sakura Kamon Pin (桜ピン) */
 const Pin = ({ className }: { className?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -78,8 +79,17 @@ const Pin = ({ className }: { className?: string }) => (
     className={className}
     aria-hidden="true"
   >
-    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-    <path d="M16 3a1 1 0 0 1 .117 1.993l-.117 .007v4.764l1.894 3.789a1 1 0 0 1 .1 .331l.006 .116v2a1 1 0 0 1 -.883 .993l-.117 .007h-4v4a1 1 0 0 1 -1.993 .117l-.007 -.117v-4h-4a1 1 0 0 1 -.993 -.883l-.007 -.117v-2a1 1 0 0 1 .06 -.34l.046 -.107l1.894 -3.791v-4.762a1 1 0 0 1 -.117 -1.993l.117 -.007h8z" />
+    <g transform="translate(12,12)">
+      {[0, 72, 144, 216, 288].map((deg) => (
+        <path
+          key={deg}
+          transform={`rotate(${deg})`}
+          d="M 0 -1.8 C -4 -4.5 -4.2 -9.5 -1.4 -10.8 L 0 -9.1 L 1.4 -10.8 C 4.2 -9.5 4 -4.5 0 -1.8 Z"
+        />
+      ))}
+      <circle cx="0" cy="0" r="2.2" fill="#0d1b24" />
+      <circle cx="0" cy="0" r="1.1" fill="#f5cfab" />
+    </g>
   </svg>
 );
 

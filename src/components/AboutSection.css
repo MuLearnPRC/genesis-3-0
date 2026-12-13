@@ -34,7 +34,7 @@
   right: -46px;
   top: -36px;
   color: var(--metallic-gold);
-  opacity: 0.08;
+  opacity: 0.14;
   pointer-events: none;
   line-height: 0;
 }
@@ -42,6 +42,10 @@
 .about-fan-header {
   position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   color: var(--metallic-gold);
   line-height: 0;
 }
@@ -91,8 +95,12 @@
 .about-cloud-seal {
   margin-top: auto;
   padding-top: var(--space-4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 12px;
   color: var(--metallic-gold);
-  opacity: 0.55;
+  opacity: 0.72;
   align-self: flex-end;
   line-height: 0;
 }
@@ -119,34 +127,43 @@
   position: absolute;
   top: 12px;
   right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--blossom-coral);
-  opacity: 0.55;
+  opacity: 0.78;
   line-height: 0;
+}
+
+.pillar-jp-stamp {
+  padding: 2px 5px;
+  border: 1px solid rgba(242, 155, 126, 0.52);
+  border-radius: 3px;
+  color: var(--city-peach);
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
 }
 
 .pillar-icon-wrap {
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.pillar-octagon {
-  position: absolute;
-  inset: 0;
-  color: var(--metallic-gold);
-}
-
 .pillar-icon {
   position: relative;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: var(--vermilion);
-  color: var(--ink-on-vermilion);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: rgba(242, 155, 126, 0.16);
+  border: 1px solid rgba(242, 155, 126, 0.42);
+  color: var(--city-peach);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -157,7 +174,6 @@
   font-weight: 700;
   color: var(--ink-primary);
   margin-bottom: 6px;
-  padding-right: 24px;
 }
 
 .pillar-item p {
