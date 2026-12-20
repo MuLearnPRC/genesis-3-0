@@ -5,6 +5,20 @@
   background-color: var(--g-cream);
 }
 
+.tracks-head {
+  position: relative;
+}
+
+.tracks-spark-l {
+  left: -46px;
+  top: 6px;
+}
+
+.tracks-spark-r {
+  right: -46px;
+  top: 12px;
+}
+
 .tracks-bento-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));

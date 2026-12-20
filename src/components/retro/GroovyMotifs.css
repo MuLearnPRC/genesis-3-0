@@ -1,0 +1,251 @@
+/* ==========================================================================
+   GENESIS 3.0 — 1970s Retro-Groovy Motifs, Marquee, Stamp & Vinyl Styles
+   ========================================================================== */
+
+.groovy-flower,
+.groovy-sparkle,
+.groovy-rainbow-arc {
+  display: block;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .groovy-flower.is-spinning {
+    animation: stampSpin 22s linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes stampSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+/* Rotating circular festival seal stamp */
+.groovy-stamp {
+  position: relative;
+  pointer-events: none;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.groovy-stamp-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.groovy-stamp-ring-spin {
+  transform-origin: 70px 70px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .groovy-stamp-ring-spin {
+    animation: stampSpin 18s linear infinite;
+    will-change: transform;
+  }
+}
+
+/* Interactive Vinyl LP Disc */
+.groovy-vinyl {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 50%;
+  transition: transform 200ms var(--ease-pop);
+}
+
+.groovy-vinyl:hover {
+  transform: scale(1.08);
+}
+
+.groovy-vinyl:active {
+  transform: scale(0.95);
+}
+
+.groovy-vinyl-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .groovy-vinyl-svg {
+    animation: stampSpin 9s linear infinite;
+    will-change: transform;
+  }
+
+  .groovy-vinyl.is-turbo .groovy-vinyl-svg {
+    animation-duration: 2.2s;
+  }
+}
+
+/* Vintage Checkered Tape Ribbon */
+.groovy-check-tape {
+  width: 100%;
+  height: 22px;
+  border-top: 3px solid var(--g-ink);
+  border-bottom: 3px solid var(--g-ink);
+  background-color: var(--g-cream);
+  background-image:
+    linear-gradient(45deg, var(--g-ink) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--g-ink) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--g-ink) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--g-ink) 75%);
+  background-size: 22px 22px;
+  background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+}
+
+.groovy-check-tape.is-yellow {
+  background-color: var(--g-yellow);
+}
+
+.groovy-check-tape.is-pink {
+  background-color: var(--g-pink);
+}
+
+/* Infinite Seamless Kinetic Marquee Ribbon */
+.groovy-marquee-wrap {
+  position: relative;
+  width: calc(100% + 24px);
+  margin-left: -12px;
+  overflow: hidden;
+  border-top: 3.5px solid var(--g-ink);
+  border-bottom: 3.5px solid var(--g-ink);
+  box-shadow: 0 4px 0 rgba(9, 9, 9, 0.25);
+  padding-block: 0.72rem;
+  transform: rotate(var(--marquee-tilt, 0deg));
+  z-index: 6;
+  user-select: none;
+}
+
+.groovy-marquee-wrap.is-yellow { background: var(--g-yellow); color: var(--g-ink); }
+.groovy-marquee-wrap.is-pink { background: var(--g-pink); color: var(--g-ink); }
+.groovy-marquee-wrap.is-sky { background: var(--g-sky); color: var(--g-ink); }
+.groovy-marquee-wrap.is-orange { background: var(--g-orange); color: var(--g-ink); }
+
+.groovy-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 1.8rem;
+  will-change: transform;
+}
+
+.groovy-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8rem;
+  flex-shrink: 0;
+}
+
+.groovy-marquee-text {
+  font-family: var(--font-poster);
+  font-size: clamp(1.05rem, 0.85rem + 0.9vw, 1.5rem);
+  letter-spacing: 0.05em;
+  color: var(--g-ink);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .groovy-marquee-track {
+    animation: groovyMarquee 28s linear infinite;
+  }
+
+  .groovy-marquee-wrap.is-reverse .groovy-marquee-track {
+    animation-direction: reverse;
+    animation-duration: 32s;
+  }
+
+  .groovy-marquee-wrap:hover .groovy-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes groovyMarquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-33.3333%, 0, 0); }
+  }
+}
+
+/* Back-to-Top Retro Sticker Button */
+.groovy-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--g-sky);
+  color: var(--g-ink);
+  border: 3px solid var(--g-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  padding: 0.52rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-pop), box-shadow 140ms var(--ease-groovy), background-color 180ms ease;
+}
+
+.groovy-top-btn:hover {
+  background: var(--g-yellow);
+  transform: translate(-2px, -3px);
+  box-shadow: 5px 6px 0 var(--g-ink);
+}
+
+.groovy-top-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--g-ink);
+}
+
+/* Multi-colour Scroll Progress Ribbon tucked under top edge */
+.groovy-scroll-ribbon {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: rgba(9, 9, 9, 0.14);
+  z-index: 200;
+  pointer-events: none;
+}
+
+.groovy-scroll-ribbon-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--g-yellow) 0%,
+    var(--g-orange-red) 28%,
+    var(--g-pink) 55%,
+    var(--g-sky) 80%,
+    var(--g-periwinkle) 100%
+  );
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Floating sticker utility slots (kept clear of headlines & mobile width) */
+.groovy-sticker-pos {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.groovy-sticker-interactive {
+  position: absolute;
+  z-index: 5;
+}
+
+@media (max-width: 900px) {
+  .groovy-sticker-pos.hide-mobile {
+    display: none;
+  }
+}

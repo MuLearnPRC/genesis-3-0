@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BrainCircuit, Check, Code2, Cpu, Lightbulb, ShieldCheck } from 'lucide-react';
+import { SparkleStar4 } from './retro/GroovyMotifs';
 import './TracksSection.css';
 
 interface TrackItem {
@@ -98,7 +99,13 @@ export const TracksSection: React.FC = () => {
   return (
     <section id="tracks" className="section-band section-band-cream tracks-retro-section">
       <div className="container groovy-reveal">
-        <div className="retro-section-head">
+        <div className="retro-section-head tracks-head">
+          <div className="groovy-sticker-pos hide-mobile tracks-spark-l gsap-parallax-sticker">
+            <SparkleStar4 tone="sky" size={44} />
+          </div>
+          <div className="groovy-sticker-pos hide-mobile tracks-spark-r gsap-parallax-sticker">
+            <SparkleStar4 tone="yellow" size={42} />
+          </div>
           <h2 className="retro-section-title is-orange">Technology Areas</h2>
           <p className="retro-section-lead">
             Tentative challenge areas framed in consultation with our industry partner. Click any poster card to spotlight it.

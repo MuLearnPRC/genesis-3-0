@@ -6,6 +6,7 @@ import { GenesisWordmark } from './retro/GenesisWordmark';
 import { MuLearnMark } from './retro/MuLearnMark';
 import { RetroPanel } from './retro/RetroPanel';
 import { RetroButton } from './retro/RetroUI';
+import { GroovyFlower, SparkleStar4 } from './retro/GroovyMotifs';
 import './FirstLoadIntro.css';
 
 export type IntroPhase = 'hold' | 'transforming' | 'settling' | 'done';
@@ -135,6 +136,15 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
 
         {/* Center poster stack */}
         <div className="intro-stage">
+          <div className="groovy-sticker-pos hide-mobile intro-deco-flower">
+            <GroovyFlower petalTone="yellow" centerTone="pink" size={82} spin />
+          </div>
+          <div className="groovy-sticker-pos hide-mobile intro-deco-flower-r">
+            <GroovyFlower petalTone="sky" centerTone="yellow" size={68} />
+          </div>
+          <div className="groovy-sticker-pos hide-mobile intro-deco-spark">
+            <SparkleStar4 tone="cream" size={42} />
+          </div>
           <div className="intro-brand-stack">
             <GenesisWordmark showBurst showMeshInside />
             <p className="descriptor-type intro-descriptor">

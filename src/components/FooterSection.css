@@ -15,10 +15,32 @@
 }
 
 .footer-brand-hero {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
+}
+
+.footer-flower-l {
+  left: -18px;
+  bottom: 6px;
+}
+
+.footer-vinyl-r {
+  right: -14px;
+  bottom: 10px;
+}
+
+.footer-spark {
+  left: 10%;
+  top: 52px;
+}
+
+@media (max-width: 900px) {
+  .footer-vinyl-r {
+    display: none;
+  }
 }
 
 .footer-brand-top {
@@ -134,10 +156,21 @@
 .footer-bottom-bar {
   border-top: 2.5px dashed var(--g-ink);
   padding-top: 1rem;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--g-ink-soft);
+}
+
+@media (max-width: 640px) {
+  .footer-bottom-bar {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 @media (max-width: 860px) {

@@ -17,12 +17,65 @@
 }
 
 /* Editorial Statement Frame */
+.about-story-wrap {
+  position: relative;
+  padding-top: 46px;
+}
+
+.about-rainbow-peek {
+  position: absolute;
+  top: -12px;
+  left: 34px;
+  width: 196px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about-vinyl-badge {
+  right: -28px;
+  top: 8px;
+  transform: rotate(8deg);
+}
+
+.about-sparkle {
+  left: -24px;
+  bottom: 24px;
+}
+
+.about-pillars-wrap {
+  position: relative;
+}
+
+.about-flower {
+  right: -28px;
+  bottom: -30px;
+}
+
 .about-story-card {
+  position: relative;
+  z-index: 2;
   background: var(--g-cream-soft);
   border: var(--border-w) solid var(--g-ink);
   border-radius: var(--radius-panel);
   padding: 12px;
   box-shadow: 7px 7px 0 var(--g-periwinkle), 10px 10px 0 var(--g-ink);
+}
+
+@media (max-width: 640px) {
+  .about-vinyl-badge {
+    right: -6px;
+    top: -10px;
+    transform: scale(0.76) rotate(8deg);
+    transform-origin: top right;
+  }
+  .about-rainbow-peek {
+    width: 150px;
+    left: 16px;
+    top: 2px;
+  }
+  .about-story-wrap {
+    padding-top: 38px;
+  }
 }
 
 .about-story-inner {

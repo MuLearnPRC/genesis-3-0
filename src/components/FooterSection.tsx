@@ -5,6 +5,7 @@ import { GroovyBackground } from './retro/GroovyBackground';
 import { GenesisWordmark } from './retro/GenesisWordmark';
 import { MuLearnMark } from './retro/MuLearnMark';
 import { GroovyDivider } from './retro/RetroUI';
+import { BackToTopSticker, GroovyFlower, SparkleStar4, VinylDisc } from './retro/GroovyMotifs';
 import './FooterSection.css';
 
 export const FooterSection: React.FC = () => (
@@ -15,6 +16,15 @@ export const FooterSection: React.FC = () => (
       <div className="container footer-container">
         {/* Closing Monumental Brand Banner */}
         <div className="footer-brand-hero">
+          <div className="groovy-sticker-pos hide-mobile footer-flower-l gsap-parallax-sticker">
+            <GroovyFlower petalTone="yellow" centerTone="pink" size={78} spin />
+          </div>
+          <div className="groovy-sticker-interactive footer-vinyl-r">
+            <VinylDisc label="PRC" sublabel="HYVE • 3.0" labelTone="sky" size={88} />
+          </div>
+          <div className="groovy-sticker-pos hide-mobile footer-spark gsap-parallax-sticker">
+            <SparkleStar4 tone="cream" size={40} />
+          </div>
           <div className="footer-brand-top">
             <span className="descriptor-type footer-descriptor">
               {EVENT_CONFIG.posterSubtitle}
@@ -108,6 +118,7 @@ export const FooterSection: React.FC = () => (
                 <strong>{EVENT_CONFIG.organizers}</strong> · Submitted to{' '}
                 <strong>{EVENT_CONFIG.submittedTo}</strong>
               </p>
+              <BackToTopSticker />
             </div>
           </div>
         </div>

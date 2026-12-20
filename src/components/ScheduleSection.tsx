@@ -3,6 +3,7 @@ import { MapPin } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { GroovyDivider, RetroBadge } from './retro/RetroUI';
+import { GroovyFlower, RetroRainbowArc } from './retro/GroovyMotifs';
 import './ScheduleSection.css';
 
 interface JourneyMilestone {
@@ -78,7 +79,13 @@ export const ScheduleSection: React.FC = () => (
 
     <GroovyBackground variant="warm" className="schedule-groovy-bg">
       <div className="container schedule-container groovy-reveal">
-        <div className="retro-section-head">
+        <div className="retro-section-head timeline-head">
+          <div className="timeline-rainbow-crest" aria-hidden="true">
+            <RetroRainbowArc />
+          </div>
+          <div className="groovy-sticker-pos hide-mobile timeline-flower gsap-parallax-sticker">
+            <GroovyFlower petalTone="yellow" centerTone="pink" size={72} spin />
+          </div>
           <h2 className="retro-section-title is-cream">Proposed Timeline</h2>
           <p className="retro-section-lead on-bright">
             Two-phase execution roadmap from the Phase 1 online ideathon to the 24-hour campus finale.
@@ -86,8 +93,9 @@ export const ScheduleSection: React.FC = () => (
         </div>
 
         <div className="timeline-track">
-          {/* Thick winding dashed connector spine */}
+          {/* Thick winding dashed connector spine + live scroll-scrubbed progress bar */}
           <div className="timeline-dashed-spine" aria-hidden="true" />
+          <div className="timeline-spine-fill" aria-hidden="true" />
 
           {JOURNEY_STEPS.map((item, idx) => {
             const side = idx % 2 === 0 ? 'is-left' : 'is-right';

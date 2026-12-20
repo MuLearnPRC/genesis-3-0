@@ -2,6 +2,7 @@ import React from 'react';
 import { Lightbulb, Rocket, Trophy, Users } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { RetroBadge } from './retro/RetroUI';
+import { GroovyFlower, RetroRainbowArc, SparkleStar4, VinylDisc } from './retro/GroovyMotifs';
 import './AboutSection.css';
 
 interface PillarItem {
@@ -66,7 +67,17 @@ export const AboutSection: React.FC = () => {
       <div className="container groovy-reveal">
         <div className="about-editorial-grid">
           {/* Asymmetrical Editorial Poster Statement */}
-          <div className="about-story-card">
+          <div className="about-story-wrap">
+            <div className="about-rainbow-peek" aria-hidden="true">
+              <RetroRainbowArc />
+            </div>
+            <div className="groovy-sticker-interactive about-vinyl-badge">
+              <VinylDisc label="GENESIS" sublabel="33 / 45 RPM" labelTone="orange-red" size={102} />
+            </div>
+            <div className="groovy-sticker-pos hide-mobile about-sparkle gsap-parallax-sticker">
+              <SparkleStar4 tone="sky" size={40} />
+            </div>
+            <div className="about-story-card">
             <div className="about-story-inner">
               <div className="about-badge-row">
                 <RetroBadge tone="yellow" rotate={-2}>Edition {EVENT_CONFIG.edition}</RetroBadge>
@@ -108,10 +119,15 @@ export const AboutSection: React.FC = () => {
                 </div>
               </div>
             </div>
+            </div>
           </div>
 
           {/* Staggered Colour-Blocked Pillar Cards */}
-          <div className="about-pillars-grid">
+          <div className="about-pillars-wrap">
+            <div className="groovy-sticker-pos hide-mobile about-flower gsap-parallax-sticker">
+              <GroovyFlower petalTone="sky" centerTone="yellow" size={70} />
+            </div>
+            <div className="about-pillars-grid">
             {PILLARS.map((pillar) => (
               <article
                 key={pillar.title}
@@ -123,6 +139,7 @@ export const AboutSection: React.FC = () => {
                 <p>{pillar.description}</p>
               </article>
             ))}
+            </div>
           </div>
         </div>
       </div>

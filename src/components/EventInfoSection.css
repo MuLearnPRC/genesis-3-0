@@ -10,6 +10,20 @@
   padding-block: clamp(3.5rem, 6vw, 5.25rem);
 }
 
+.event-info-head {
+  position: relative;
+}
+
+.info-spark-l {
+  left: -48px;
+  top: 4px;
+}
+
+.info-spark-r {
+  right: -42px;
+  bottom: 2px;
+}
+
 .event-tickets-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

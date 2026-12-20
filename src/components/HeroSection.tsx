@@ -6,6 +6,7 @@ import { GenesisWordmark } from './retro/GenesisWordmark';
 import { MuLearnMark } from './retro/MuLearnMark';
 import { RetroPanel } from './retro/RetroPanel';
 import { GroovyDivider, RetroButton } from './retro/RetroUI';
+import { GroovyFlower, GroovyMarquee, SparkleStar4, SpinningStamp } from './retro/GroovyMotifs';
 import './HeroSection.css';
 
 interface CountdownParts {
@@ -48,6 +49,26 @@ export const HeroSection: React.FC = () => {
     <section id="home" className="hero-poster-section">
       <GroovyBackground variant="hero" className="hero-groovy-bg">
         <div className="container hero-container">
+          {/* Playful edge-anchored 1970s groovy stickers (clear of headline) */}
+          <div className="groovy-sticker-pos hide-mobile hero-sticker-flower gsap-parallax-sticker">
+            <GroovyFlower petalTone="pink" centerTone="yellow" size={88} spin />
+          </div>
+          <div className="groovy-sticker-pos hide-mobile hero-sticker-stamp gsap-parallax-sticker">
+            <SpinningStamp
+              idSuffix="hero"
+              tone="yellow"
+              size={122}
+              centerLabel="24H"
+              text="GENESIS 3.0 • 29–30 JAN 2027 • 24H HACK • "
+            />
+          </div>
+          <div className="groovy-sticker-pos hide-mobile hero-sticker-spark-l gsap-parallax-sticker">
+            <SparkleStar4 tone="yellow" size={46} />
+          </div>
+          <div className="groovy-sticker-pos hide-mobile hero-sticker-spark-r gsap-parallax-sticker">
+            <SparkleStar4 tone="cream" size={42} />
+          </div>
+
           {/* Top-right white μLearn PRC mark matching official portrait poster */}
           <div className="hero-top-meta">
             <span className="hero-top-venue">
@@ -131,6 +152,18 @@ export const HeroSection: React.FC = () => {
         </div>
       </GroovyBackground>
 
+      <GroovyMarquee
+        tone="yellow"
+        tilt={-1.1}
+        items={[
+          'GENESIS 3.0',
+          '29–30 JAN 2027',
+          '24-HR OFFLINE HACKATHON',
+          'μLearn PRC & HYVE',
+          'PROVIDENCE COLLEGE OF ENGINEERING',
+          'PHASE 1: 21 JAN 2027',
+        ]}
+      />
       <GroovyDivider topColor="#F0440D" bottomColor="#FFF0C5" />
     </section>
   );

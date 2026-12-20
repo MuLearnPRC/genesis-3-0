@@ -20,6 +20,20 @@
   padding-block: 0.5rem;
 }
 
+.timeline-head {
+  position: relative;
+}
+
+.timeline-rainbow-crest {
+  width: 170px;
+  margin-bottom: -14px;
+}
+
+.timeline-flower {
+  right: -76px;
+  top: 22px;
+}
+
 /* Central thick dashed connector spine on desktop */
 .timeline-dashed-spine {
   position: absolute;
@@ -31,6 +45,23 @@
   border-left: 5px dashed var(--g-ink);
   z-index: 0;
   pointer-events: none;
+}
+
+/* Live scroll-scrubbed golden progress fill over the spine */
+.timeline-spine-fill {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: 50% 0%;
+  width: 10px;
+  border-radius: 999px;
+  background: var(--g-yellow);
+  border: 2.5px solid var(--g-ink);
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
 }
 
 .timeline-row {
@@ -148,9 +179,13 @@
 }
 
 @media (max-width: 780px) {
-  .timeline-dashed-spine {
+  .timeline-dashed-spine,
+  .timeline-spine-fill {
     left: 24px;
     transform: none;
+  }
+  .timeline-spine-fill {
+    transform: translateX(-50%) scaleY(0);
   }
   .timeline-row {
     grid-template-columns: 48px minmax(0, 1fr);

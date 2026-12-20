@@ -14,6 +14,7 @@
 }
 
 .hero-container {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -21,6 +22,27 @@
   gap: clamp(1rem, 2.3vw, 1.85rem);
   padding-top: calc(var(--header-height) + clamp(0.75rem, 2vw, 1.75rem));
   padding-bottom: clamp(2.5rem, 5vw, 4.25rem);
+}
+
+/* Edge-anchored 1970s groovy sticker positions */
+.hero-sticker-flower {
+  left: max(12px, 1vw);
+  bottom: 130px;
+}
+
+.hero-sticker-stamp {
+  right: max(12px, 1.5vw);
+  bottom: 145px;
+}
+
+.hero-sticker-spark-l {
+  left: 6%;
+  top: 470px;
+}
+
+.hero-sticker-spark-r {
+  right: 7%;
+  top: 185px;
 }
 
 .sr-only {

@@ -87,6 +87,21 @@
   z-index: 4;
 }
 
+.intro-deco-flower {
+  left: max(12px, 3vw);
+  bottom: 8%;
+}
+
+.intro-deco-flower-r {
+  right: max(16px, 4vw);
+  top: 28%;
+}
+
+.intro-deco-spark {
+  left: 11%;
+  top: 18%;
+}
+
 .intro-brand-stack {
   display: flex;
   flex-direction: column;

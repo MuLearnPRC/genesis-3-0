@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PaperTexture } from './components/retro/PaperTexture';
 import { GroovyCursor } from './components/retro/GroovyCursor';
+import { ScrollProgressRibbon } from './components/retro/GroovyMotifs';
+import { useGroovyMotion } from './components/retro/useGroovyMotion';
 import { FirstLoadIntro, type IntroPhase } from './components/FirstLoadIntro';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -24,6 +26,9 @@ function getInitialIntroPhase(): IntroPhase {
 
 export function App() {
   const [introPhase, setIntroPhase] = useState<IntroPhase>(getInitialIntroPhase);
+
+  // Activate GSAP ScrollTrigger choreography once the site is interactive
+  useGroovyMotion(introPhase === 'done');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-intro', introPhase);
@@ -114,6 +119,7 @@ export function App() {
   return (
     <div className="app-shell">
       <PaperTexture opacity={0.11} />
+      <ScrollProgressRibbon />
       <GroovyCursor />
 
       {introPhase !== 'done' && (

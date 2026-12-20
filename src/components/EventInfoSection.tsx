@@ -3,6 +3,7 @@ import { CalendarDays, CreditCard, MapPin, Users } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { GroovyDivider, TicketCard } from './retro/RetroUI';
+import { CheckeredTape, GroovyMarquee, SparkleStar4 } from './retro/GroovyMotifs';
 import './EventInfoSection.css';
 
 export const EventInfoSection: React.FC = () => (
@@ -10,8 +11,15 @@ export const EventInfoSection: React.FC = () => (
     <GroovyDivider topColor="#FFF0C5" bottomColor="#8586B5" />
 
     <GroovyBackground variant="periwinkle" className="event-info-groovy-bg">
+      <CheckeredTape tone="yellow" />
       <div className="container event-info-container groovy-reveal">
-        <div className="retro-section-head">
+        <div className="retro-section-head event-info-head">
+          <div className="groovy-sticker-pos hide-mobile info-spark-l gsap-parallax-sticker">
+            <SparkleStar4 tone="yellow" size={44} />
+          </div>
+          <div className="groovy-sticker-pos hide-mobile info-spark-r gsap-parallax-sticker">
+            <SparkleStar4 tone="pink" size={40} />
+          </div>
           <h2 className="retro-section-title is-cream">Pass &amp; Event Details</h2>
           <p className="retro-section-lead on-bright">
             Everything verified for {EVENT_CONFIG.fullName} — from the online ideathon pass to the 24-hour campus finale.
@@ -59,6 +67,18 @@ export const EventInfoSection: React.FC = () => (
       </div>
     </GroovyBackground>
 
+    <GroovyMarquee
+      tone="pink"
+      reverse
+      tilt={1}
+      items={[
+        'AI & MACHINE LEARNING',
+        'CYBERSECURITY',
+        'WEB & MOBILE APPS',
+        'INTERNET OF THINGS',
+        'OPEN INNOVATION',
+      ]}
+    />
     <GroovyDivider topColor="#8586B5" bottomColor="#FFF0C5" />
   </section>
 );

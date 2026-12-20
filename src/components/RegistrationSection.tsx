@@ -12,6 +12,7 @@ import {
 import { EVENT_CONFIG } from '../config/event';
 import { RetroPanel } from './retro/RetroPanel';
 import { RetroButton } from './retro/RetroUI';
+import { CheckeredTape, GroovyFlower, SpinningStamp } from './retro/GroovyMotifs';
 import './RegistrationSection.css';
 
 interface RegRule {
@@ -124,6 +125,18 @@ export const RegistrationSection: React.FC = () => {
 
         {/* Flagship Conversion RetroPanel matching portrait poster */}
         <div className="reg-cta-wrap">
+          <div className="groovy-sticker-pos hide-mobile reg-cta-stamp gsap-parallax-sticker">
+            <SpinningStamp
+              idSuffix="reg"
+              tone="pink"
+              size={120}
+              centerLabel="21J"
+              text="APPLY NOW • MAX 4 • PHASE 1 IDEATHON • "
+            />
+          </div>
+          <div className="groovy-sticker-pos hide-mobile reg-cta-flower gsap-parallax-sticker">
+            <GroovyFlower petalTone="yellow" centerTone="sky" size={68} />
+          </div>
           <RetroPanel
             tabText="Register"
             showOrnaments
@@ -153,6 +166,7 @@ export const RegistrationSection: React.FC = () => {
 
         {/* Vintage Important Dates Stub Strip */}
         <div className="dates-stub-strip">
+          <CheckeredTape tone="cream" className="dates-stub-tape" />
           <h3 className="dates-stub-heading">Important Dates</h3>
           <div className="dates-stub-grid">
             <div className="dates-stub-cell is-yellow">
