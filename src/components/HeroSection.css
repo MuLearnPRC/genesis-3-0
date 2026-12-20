@@ -118,24 +118,9 @@
 }
 
 .hero-descriptor {
-  font-size: clamp(0.92rem, 0.68rem + 1.15vw, 1.45rem);
-  letter-spacing: 0.04em;
+  font-size: clamp(0.95rem, 0.7rem + 1.5vw, 1.65rem);
+  letter-spacing: 0.05em;
   margin-top: 0.1rem;
-  max-width: 44ch;
-}
-
-.hero-sub-banner {
-  background: rgba(255, 240, 197, 0.96);
-  color: var(--g-ink);
-  border: 2.5px solid var(--g-ink);
-  box-shadow: var(--shadow-sm);
-  border-radius: 18px;
-  padding: 0.5rem 1.25rem;
-  font-size: clamp(0.88rem, 0.82rem + 0.28vw, 1rem);
-  font-weight: 600;
-  max-width: 62ch;
-  line-height: 1.45;
-  margin-top: 0.15rem;
 }
 
 /* Signature Portrait Panel */
@@ -282,54 +267,70 @@
   }
 }
 
-/* Groovy Hero unveil synchronized with Intro iris-wipe exit */
+/* Groovy Hero emerge synchronized with Intro colour-conversion dissolve */
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-intro='hold'] .hero-announcement-panel {
-    transform: translateY(26px) scale(0.93);
+  :root[data-intro='hold'] .hero-brand-lockup,
+  :root[data-intro='transforming'] .hero-brand-lockup {
+    opacity: 0;
+    transform: scale(0.975);
   }
 
-  :root[data-intro='transforming'] .hero-announcement-panel,
+  :root[data-intro='settling'] .hero-brand-lockup,
+  :root[data-intro='done'] .hero-brand-lockup {
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) 40ms,
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+  }
+
+  :root[data-intro='hold'] .hero-announcement-panel,
+  :root[data-intro='transforming'] .hero-announcement-panel {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+
   :root[data-intro='settling'] .hero-announcement-panel,
   :root[data-intro='done'] .hero-announcement-panel {
-    transition: transform 560ms var(--ease-pop) 140ms;
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 90ms,
+      transform 540ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
   }
 
-  :root[data-intro='hold'] .hero-count-tile {
+  :root[data-intro='hold'] .hero-count-tile,
+  :root[data-intro='transforming'] .hero-count-tile {
     opacity: 0;
-    translate: 0 18px;
+    translate: 0 10px;
   }
 
-  :root[data-intro='transforming'] .hero-count-tile,
   :root[data-intro='settling'] .hero-count-tile,
   :root[data-intro='done'] .hero-count-tile {
+    opacity: 1;
+    translate: 0 0;
     transition:
-      opacity 360ms var(--ease-groovy),
-      translate 460ms var(--ease-pop);
+      opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  :root[data-intro='transforming'] .hero-count-tile:nth-child(1),
   :root[data-intro='settling'] .hero-count-tile:nth-child(1),
-  :root[data-intro='done'] .hero-count-tile:nth-child(1) { transition-delay: 220ms; }
-  :root[data-intro='transforming'] .hero-count-tile:nth-child(2),
+  :root[data-intro='done'] .hero-count-tile:nth-child(1) { transition-delay: 140ms; }
   :root[data-intro='settling'] .hero-count-tile:nth-child(2),
-  :root[data-intro='done'] .hero-count-tile:nth-child(2) { transition-delay: 280ms; }
-  :root[data-intro='transforming'] .hero-count-tile:nth-child(3),
+  :root[data-intro='done'] .hero-count-tile:nth-child(2) { transition-delay: 185ms; }
   :root[data-intro='settling'] .hero-count-tile:nth-child(3),
-  :root[data-intro='done'] .hero-count-tile:nth-child(3) { transition-delay: 340ms; }
-  :root[data-intro='transforming'] .hero-count-tile:nth-child(4),
+  :root[data-intro='done'] .hero-count-tile:nth-child(3) { transition-delay: 230ms; }
   :root[data-intro='settling'] .hero-count-tile:nth-child(4),
-  :root[data-intro='done'] .hero-count-tile:nth-child(4) { transition-delay: 400ms; }
+  :root[data-intro='done'] .hero-count-tile:nth-child(4) { transition-delay: 275ms; }
 
-  :root[data-intro='hold'] .hero-organizers-strip {
+  :root[data-intro='hold'] .hero-organizers-strip,
+  :root[data-intro='transforming'] .hero-organizers-strip {
     opacity: 0;
-    transform: translateY(14px);
   }
 
-  :root[data-intro='transforming'] .hero-organizers-strip,
   :root[data-intro='settling'] .hero-organizers-strip,
   :root[data-intro='done'] .hero-organizers-strip {
-    transition:
-      opacity 420ms var(--ease-groovy) 320ms,
-      transform 480ms var(--ease-pop) 320ms;
+    opacity: 1;
+    transition: opacity 440ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
   }
 }
