@@ -130,7 +130,8 @@ export const RegistrationSection: React.FC = () => {
               idSuffix="reg"
               tone="pink"
               size={120}
-              centerLabel="21J"
+              centerLabel="21"
+              centerSublabel="JAN"
               text="APPLY NOW • MAX 4 • PHASE 1 IDEATHON • "
             />
           </div>

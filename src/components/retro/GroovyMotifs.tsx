@@ -120,6 +120,7 @@ export const CheckeredTape: React.FC<{
 export const SpinningStamp: React.FC<{
   text?: string;
   centerLabel?: string;
+  centerSublabel?: string;
   tone?: MotifTone;
   size?: number;
   idSuffix: string;
@@ -127,6 +128,7 @@ export const SpinningStamp: React.FC<{
 }> = ({
   text = 'GENESIS 3.0 • 29–30 JAN 2027 • 24H HACK • ',
   centerLabel = '3.0',
+  centerSublabel,
   tone = 'yellow',
   size = 116,
   idSuffix,
@@ -162,20 +164,51 @@ export const SpinningStamp: React.FC<{
             </textPath>
           </text>
         </g>
-        <text
-          x="70"
-          y="78"
-          textAnchor="middle"
-          fontFamily="Fraunces, Georgia, serif"
-          fontWeight="900"
-          fontSize="26"
-          fill="#65BCEB"
-          stroke="#090909"
-          strokeWidth="3.2"
-          paintOrder="stroke fill"
-        >
-          {centerLabel}
-        </text>
+        {centerSublabel ? (
+          <>
+            <text
+              x="70"
+              y="68"
+              textAnchor="middle"
+              fontFamily="Fraunces, Georgia, serif"
+              fontWeight="900"
+              fontSize="27"
+              fill="#65BCEB"
+              stroke="#090909"
+              strokeWidth="3.2"
+              paintOrder="stroke fill"
+            >
+              {centerLabel}
+            </text>
+            <text
+              x="70"
+              y="88"
+              textAnchor="middle"
+              fontFamily="JetBrains Mono, monospace"
+              fontWeight="800"
+              fontSize="15"
+              letterSpacing="1.2"
+              fill="#090909"
+            >
+              {centerSublabel}
+            </text>
+          </>
+        ) : (
+          <text
+            x="70"
+            y="78"
+            textAnchor="middle"
+            fontFamily="Fraunces, Georgia, serif"
+            fontWeight="900"
+            fontSize="26"
+            fill="#65BCEB"
+            stroke="#090909"
+            strokeWidth="3.2"
+            paintOrder="stroke fill"
+          >
+            {centerLabel}
+          </text>
+        )}
       </svg>
     </div>
   );
