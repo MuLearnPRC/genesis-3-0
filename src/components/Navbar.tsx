@@ -1,140 +1,181 @@
 import React, { useEffect, useState } from 'react';
-import { ExternalLink, Menu, X } from 'lucide-react';
+import { ExternalLink, Menu, RotateCcw, X } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
-import { EndlessKnotMotif } from './Motifs';
+import { GenesisWordmark } from './retro/GenesisWordmark';
+import { EditionBurst } from './retro/EditionBurst';
+import { RetroButton } from './retro/RetroUI';
 import './Navbar.css';
 
 interface NavbarProps {
   onReplayIntro: () => void;
 }
 
-const NAV_LINKS = [
-  { href: '#home', id: 'home', label: 'Home' },
-  { href: '#about', id: 'about', label: 'About' },
-  { href: '#tracks', id: 'tracks', label: 'Tracks' },
-  { href: '#journey', id: 'journey', label: 'Journey' },
-  { href: '#registration', id: 'registration', label: 'Register' },
-  { href: '#contact', id: 'contact', label: 'Contact' },
+const NAV_LINKS: ReadonlyArray<{ href: string; label: string; color: string }> = [
+  { href: '#about', label: 'About', color: 'var(--g-yellow)' },
+  { href: '#info', label: 'Details', color: 'var(--g-pink)' },
+  { href: '#tracks', label: 'Tracks', color: 'var(--g-sky)' },
+  { href: '#journey', label: 'Timeline', color: 'var(--g-orange)' },
+  { href: '#registration', label: 'Guide', color: 'var(--g-periwinkle)' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeHash, setActiveHash] = useState<string>('#home');
 
   useEffect(() => {
-    const sections = NAV_LINKS.map((link) => document.getElementById(link.id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
-    if (sections.length === 0) return;
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
+  useEffect(() => {
+    const ids = ['home', 'about', 'info', 'tracks', 'journey', 'registration'];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
+            setActiveHash(`#${entry.target.id}`);
           }
         }
       },
-      {
-        rootMargin: '-38% 0px -48% 0px',
-        threshold: 0,
-      }
+      { rootMargin: '-38% 0px -50% 0px', threshold: 0 }
     );
-
-    for (const section of sections) {
-      observer.observe(section);
-    }
-
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
     return () => observer.disconnect();
   }, []);
 
-  const handleLinkClick = (id: string) => {
-    setActiveSection(id);
-    setMenuOpen(false);
-  };
-
   useEffect(() => {
     if (!menuOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-      }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
   return (
-    <header className="navbar">
-      <div className="container navbar-inner">
-        <div className="brand-group">
-          <a href="#home" className="brand-lockup" aria-label="GENESIS 3.0 Home">
-            <EndlessKnotMotif size={26} interactive={false} />
-            <span className="brand-title">{EVENT_CONFIG.name}</span>
+    <header className={`retro-nav-shell ${scrolled ? 'is-scrolled' : ''}`}>
+      <nav className="retro-nav-bar" aria-label="Primary navigation">
+        {/* Compact Brand Cluster */}
+        <div className="retro-nav-brand">
+          <a
+            href="#home"
+            className="retro-nav-wordmark-link"
+            aria-label="GENESIS 3.0 Home"
+            onClick={() => setMenuOpen(false)}
+          >
+            <GenesisWordmark compact showBurst={false} showMeshInside={false} fill="#F0440D" />
           </a>
           <button
             type="button"
-            className="brand-edition-badge"
+            className="retro-nav-burst-btn"
             onClick={onReplayIntro}
-            title="Replay GENESIS 3.0 opening reveal (第三回 · シティーポップ)"
-            aria-label="Replay GENESIS 3.0 opening reveal"
+            title="Replay poster intro"
+            aria-label="Replay GENESIS 3.0 opening poster"
           >
-            {EVENT_CONFIG.edition}
+            <EditionBurst size="sm" />
           </button>
         </div>
 
-        <nav className="nav-desktop" aria-label="Primary navigation">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`nav-link ${activeSection === link.id ? 'is-active' : ''}`}
-              aria-current={activeSection === link.id ? 'true' : undefined}
-              onClick={() => handleLinkClick(link.id)}
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        {/* Desktop Pill Links */}
+        <ul className="retro-nav-links">
+          {NAV_LINKS.map((link) => {
+            const active = activeHash === link.href;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className={`retro-nav-pill ${active ? 'is-active' : ''}`}
+                  style={{ ['--pill-bg' as string]: link.color }}
+                  aria-current={active ? 'location' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
 
-        <div className="nav-actions">
+        {/* Right Action + Mobile Toggle */}
+        <div className="retro-nav-actions">
+          <RetroButton
+            href={EVENT_CONFIG.makemypassUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            tone="orange"
+            size="sm"
+            className="retro-nav-cta"
+          >
+            <span>Register</span>
+            <ExternalLink size={14} strokeWidth={2.8} aria-hidden="true" />
+          </RetroButton>
+
           <button
             type="button"
-            className="mobile-menu-btn"
-            onClick={() => setMenuOpen((prev) => !prev)}
+            className="retro-nav-toggle"
             aria-expanded={menuOpen}
+            aria-controls="retro-mobile-drawer"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMenuOpen((o) => !o)}
           >
-            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+            {menuOpen ? <X size={20} strokeWidth={3} /> : <Menu size={20} strokeWidth={3} />}
           </button>
         </div>
-      </div>
+      </nav>
 
+      {/* Custom Retro Mobile Drawer */}
       {menuOpen && (
-        <div className="nav-mobile-drawer">
-          <nav className="container nav-mobile-links" aria-label="Mobile navigation">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`nav-mobile-link ${activeSection === link.id ? 'is-active' : ''}`}
-                aria-current={activeSection === link.id ? 'true' : undefined}
-                onClick={() => handleLinkClick(link.id)}
+        <div
+          id="retro-mobile-drawer"
+          className="retro-mobile-drawer"
+          role="dialog"
+          aria-label="Mobile menu"
+        >
+          <div className="retro-mobile-drawer-inner">
+            <ul className="retro-mobile-links">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className={`retro-mobile-pill ${activeHash === link.href ? 'is-active' : ''}`}
+                    style={{ ['--pill-bg' as string]: link.color }}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="retro-mobile-drawer-foot">
+              <RetroButton
+                href={EVENT_CONFIG.makemypassUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                tone="orange"
+                size="md"
+                onClick={() => setMenuOpen(false)}
               >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href={EVENT_CONFIG.makemypassUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-              onClick={() => setMenuOpen(false)}
-            >
-              <span>Register Now on MakeMyPass</span>
-              <ExternalLink size={16} aria-hidden="true" />
-            </a>
-          </nav>
+                <span>Register on MakeMyPass</span>
+                <ExternalLink size={15} strokeWidth={2.8} aria-hidden="true" />
+              </RetroButton>
+              <button
+                type="button"
+                className="retro-mobile-replay"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onReplayIntro();
+                }}
+              >
+                <RotateCcw size={14} strokeWidth={2.8} aria-hidden="true" />
+                <span>Replay Intro Poster</span>
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </header>

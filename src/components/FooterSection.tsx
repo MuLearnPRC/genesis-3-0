@@ -1,103 +1,117 @@
 import React from 'react';
 import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
-import { EndlessKnotMotif } from './Motifs';
+import { GroovyBackground } from './retro/GroovyBackground';
+import { GenesisWordmark } from './retro/GenesisWordmark';
+import { MuLearnMark } from './retro/MuLearnMark';
+import { GroovyDivider } from './retro/RetroUI';
 import './FooterSection.css';
 
-const InstagramIcon: React.FC = () => (
-  <svg
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-  </svg>
-);
+export const FooterSection: React.FC = () => (
+  <footer id="contact" className="footer-retro-section">
+    <GroovyDivider topColor="#FFF0C5" bottomColor="#F0440D" />
 
-export const FooterSection: React.FC = () => {
-  return (
-    <footer id="contact" className="footer-section">
-      <div className="container scroll-3d-reveal">
-        <div className="footer-columns">
-          {/* Column 1: GENESIS 3.0 Brand */}
-          <div className="footer-col">
-            <div className="footer-brand-row">
-              <h2 className="footer-brand-name">{EVENT_CONFIG.name}</h2>
-              <span className="footer-edition-badge">{EVENT_CONFIG.edition}</span>
-            </div>
-            <p className="footer-summary">
-              National-level innovation challenge and 24-hour offline hackathon hosted in Chengannur, Kerala.
-            </p>
+    <GroovyBackground variant="footer" className="footer-groovy-bg">
+      <div className="container footer-container">
+        {/* Closing Monumental Brand Banner */}
+        <div className="footer-brand-hero">
+          <div className="footer-brand-top">
+            <span className="descriptor-type footer-descriptor">
+              {EVENT_CONFIG.posterSubtitle}
+            </span>
+            <MuLearnMark tone="white" />
           </div>
-
-          {/* Column 2: Location */}
-          <div className="footer-col">
-            <h3 className="footer-col-heading">Location</h3>
-            <div className="footer-location-row">
-              <MapPin size={18} className="footer-icon" aria-hidden="true" />
-              <div>
-                <p className="footer-venue-name">{EVENT_CONFIG.venueName}</p>
-                <p className="footer-venue-city">{EVENT_CONFIG.venueCity}</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Column 3: Connect With Us */}
-          <div className="footer-col">
-            <h3 className="footer-col-heading">Connect with us</h3>
-            <div className="footer-links-list">
-              <a
-                href={EVENT_CONFIG.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-contact-link"
-              >
-                <InstagramIcon />
-                <span>{EVENT_CONFIG.instagramHandle}</span>
-                <ExternalLink size={14} aria-hidden="true" />
-              </a>
-              <a
-                href={`mailto:${EVENT_CONFIG.email}`}
-                className="footer-contact-link"
-              >
-                <Mail size={18} aria-hidden="true" />
-                <span>{EVENT_CONFIG.email}</span>
-              </a>
-              {EVENT_CONFIG.coordinators.map((coord) => (
-                <a
-                  key={coord.phone}
-                  href={coord.tel}
-                  className="footer-contact-link"
-                >
-                  <Phone size={18} aria-hidden="true" />
-                  <span>
-                    {coord.name}: {coord.phone}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
+          <GenesisWordmark showBurst showMeshInside className="footer-wordmark" />
         </div>
 
-        <div className="footer-bottom">
-          <p className="footer-copyright">
-            © 2027 {EVENT_CONFIG.fullName}. All rights reserved.
-          </p>
-          <div className="footer-organizers">
-            <span>HYVE</span>
-            <EndlessKnotMotif size={20} className="footer-bottom-knot" />
-            <span>μLearn PRC</span>
+        {/* Cream Poster Footer Info Panel */}
+        <div className="footer-info-panel">
+          <div className="footer-info-inner">
+            <div className="footer-grid">
+              <div className="footer-col">
+                <h3>About the Event</h3>
+                <p>
+                  A 24-hour national-level student hackathon organised by{' '}
+                  <strong>{EVENT_CONFIG.organizers}</strong> in Chengannur, Kerala.
+                </p>
+                <div className="footer-venue-chip">
+                  <MapPin size={16} strokeWidth={2.6} aria-hidden="true" />
+                  <span>
+                    <strong>{EVENT_CONFIG.venueName}</strong>, {EVENT_CONFIG.venueCity}
+                  </span>
+                </div>
+              </div>
+
+              <div className="footer-col">
+                <h3>Explore</h3>
+                <ul className="footer-link-list">
+                  <li><a href="#home">Home</a></li>
+                  <li><a href="#about">About</a></li>
+                  <li><a href="#info">Pass Details</a></li>
+                  <li><a href="#tracks">Technology Areas</a></li>
+                  <li><a href="#journey">Timeline</a></li>
+                  <li><a href="#registration">Registration Guide</a></li>
+                </ul>
+              </div>
+
+              <div className="footer-col">
+                <h3>Connect with Us</h3>
+                <ul className="footer-contact-list">
+                  <li>
+                    <a
+                      href={EVENT_CONFIG.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                        <circle cx="12" cy="12" r="4.2" />
+                        <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+                      </svg>
+                      <span>{EVENT_CONFIG.instagramHandle}</span>
+                      <ExternalLink size={13} strokeWidth={2.6} aria-hidden="true" />
+                    </a>
+                  </li>
+                  <li>
+                    <a href={`mailto:${EVENT_CONFIG.email}`}>
+                      <Mail size={16} strokeWidth={2.5} aria-hidden="true" />
+                      <span>{EVENT_CONFIG.email}</span>
+                    </a>
+                  </li>
+                  {EVENT_CONFIG.coordinators.map((coord) => (
+                    <li key={coord.name}>
+                      <a href={coord.tel}>
+                        <Phone size={16} strokeWidth={2.5} aria-hidden="true" />
+                        <span>
+                          {coord.name}: <strong className="mono-data">{coord.phone}</strong>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="footer-bottom-bar">
+              <p>
+                © 2027 <strong>{EVENT_CONFIG.fullName}</strong> · Organised by{' '}
+                <strong>{EVENT_CONFIG.organizers}</strong> · Submitted to{' '}
+                <strong>{EVENT_CONFIG.submittedTo}</strong>
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </footer>
-  );
-};
+    </GroovyBackground>
+  </footer>
+);

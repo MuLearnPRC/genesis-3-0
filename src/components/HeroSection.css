@@ -1,649 +1,212 @@
-.hero-section {
-  position: relative;
-  min-height: min(960px, calc(100vh - var(--header-height)));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: clamp(62px, 8.5vh, 98px);
-  padding-bottom: clamp(120px, 15vh, 150px);
-  background: transparent;
-  overflow: hidden;
-  transition: background-color 320ms var(--ease-out);
-}
-
-.hero-lantern-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 6;
-  pointer-events: none;
-}
-
-.hero-courtyard-center {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 10px;
-  margin-top: 0;
-  max-width: 740px;
-  pointer-events: none;
-}
-
-.hero-courtyard-center > * {
-  pointer-events: auto;
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-courtyard-center {
-      animation: hero-center-recede linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 680px;
-    }
-
-    @keyframes hero-center-recede {
-      from {
-        opacity: 1;
-        transform: perspective(1200px) translate3d(0, 0, 0) scale(1);
-      }
-      to {
-        opacity: 0.4;
-        transform: perspective(1200px) translate3d(0, -24px, -70px) scale(0.96);
-      }
-    }
-  }
-}
-
-.hero-vertical-seal {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  text-align: center;
-  max-width: 100%;
-  gap: var(--space-2);
-  padding: 5px 14px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, rgba(23, 46, 61, 0.94), rgba(35, 37, 68, 0.94));
-  border: 1.5px solid var(--city-peach);
-  color: var(--city-apricot);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  transform: rotate(-1deg);
-  box-shadow:
-    inset 0 0 0 1.5px rgba(220, 208, 238, 0.22),
-    0 6px 16px rgba(7, 16, 24, 0.48);
-}
-
-.hero-editorial-lockup {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-inline: 52px;
-}
-
-.hero-enso-halo {
-  position: absolute;
-  top: 44%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-8deg);
-  color: var(--metallic-gold);
-  opacity: 0.24;
-  pointer-events: none;
-  z-index: 0;
-  line-height: 0;
-}
-
-.hero-title-serif,
-.hero-hackathon-subtitle,
-.hero-brush-sweep {
-  position: relative;
-  z-index: 1;
-}
-
-.hero-brush-sweep {
-  color: var(--gold-bright);
-  opacity: 0.62;
-  line-height: 0;
-  margin-top: 2px;
-  pointer-events: none;
-}
-
-.hero-starburst-left,
-.hero-starburst-right {
-  position: absolute;
-  top: 46%;
-  transform: translateY(-50%);
-  color: var(--metallic-gold);
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-.hero-starburst-left {
-  left: -18px;
-}
-
-.hero-starburst-right {
-  right: -18px;
-}
-
-.hero-tanzaku-left,
-.hero-tanzaku-right {
-  position: absolute;
-  top: 46%;
-  transform: translateY(-50%);
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  padding: 8px 5px;
-  border-radius: 5px;
-  border: 1px solid rgba(110, 199, 207, 0.36);
-  background: rgba(13, 27, 36, 0.78);
-  color: var(--city-apricot);
-  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  pointer-events: none;
-  box-shadow: 0 6px 16px rgba(7, 16, 24, 0.45);
-}
-
-.hero-tanzaku-left {
-  left: -58px;
-  border-color: rgba(242, 155, 126, 0.48);
-  color: var(--city-peach);
-}
-
-.hero-tanzaku-right {
-  right: -58px;
-  border-color: rgba(110, 199, 207, 0.48);
-  color: var(--city-teal-bright);
-}
-
-@media (max-width: 820px) {
-  .hero-tanzaku-left,
-  .hero-tanzaku-right {
-    display: none;
-  }
-}
-
-.hero-title-serif {
-  font-family: var(--font-display);
-  font-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.95rem);
-  font-weight: 700;
-  color: var(--ink-primary);
-  letter-spacing: -0.02em;
-  line-height: 1.04;
-  font-variant-numeric: lining-nums;
-  font-feature-settings: 'lnum' 1;
-  cursor: pointer;
-  user-select: none;
-}
-
-.hero-title-word {
-  position: relative;
-  display: inline-block;
-}
-
-.hero-title-numeral {
-  color: var(--gold-bright);
-}
-
-.hero-title-rest {
-  display: inline-block;
-  transition: opacity 140ms var(--ease-out);
-}
-
-.hero-title-serif.is-sketching .hero-title-rest {
-  opacity: 0;
-}
-
-.hero-title-fx {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.hero-title-outline,
-.hero-title-fill {
-  position: absolute;
-  inset: 0;
-  display: inline-block;
-  clip-path: inset(-18% 100% -22% -10%);
-}
-
-.hero-title-outline {
-  color: #0d1b24;
-  paint-order: stroke fill;
-  -webkit-text-stroke: 2.4px #f29b7e;
-  animation: hero-glyph-wipe 460ms cubic-bezier(0.25, 0.9, 0.35, 1) 15ms forwards;
-}
-
-.hero-title-numeral .hero-title-outline {
-  -webkit-text-stroke: 2.4px #6ec7cf;
-  animation-delay: 95ms;
-}
-
-.hero-title-fill {
-  color: #f29b7e;
-  animation:
-    hero-glyph-wipe 520ms cubic-bezier(0.77, 0, 0.175, 1) 380ms forwards,
-    hero-glyph-settle 380ms var(--ease-out) 820ms forwards;
-}
-
-.hero-title-numeral .hero-title-fill {
-  color: #f5cfab;
-  animation: hero-glyph-wipe 500ms cubic-bezier(0.77, 0, 0.175, 1) 470ms forwards;
-}
-
-@keyframes hero-glyph-wipe {
-  from {
-    clip-path: inset(-18% 100% -22% -10%);
-  }
-  to {
-    clip-path: inset(-18% -10% -22% -10%);
-  }
-}
-
-@keyframes hero-glyph-settle {
-  from {
-    color: #f29b7e;
-  }
-  to {
-    color: #f6f1fa;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-title-serif.is-sketching .hero-title-rest {
-    opacity: 1;
-  }
-
-  .hero-title-fx {
-    display: none;
-  }
-}
-
-.hero-hackathon-subtitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.18rem, 0.9rem + 1.25vw, 1.68rem);
-  font-weight: 600;
-  font-style: italic;
-  color: var(--gold-bright);
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  max-width: min(540px, 92vw);
-  margin-inline: auto;
-  text-wrap: balance;
-  margin-top: 6px;
-  padding-inline: 8px;
-  text-shadow: 0 2px 14px rgba(13, 27, 36, 0.85);
-}
-
-.hero-national-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.prize-medallion {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  background: linear-gradient(135deg, rgba(23, 46, 61, 0.94), rgba(18, 36, 48, 0.98));
-  border: 1.5px solid var(--gold-bright);
-  color: var(--gold-bright);
-  font-weight: 700;
-  font-size: var(--text-sm);
-  padding: 6px var(--space-4);
-  border-radius: var(--radius-control);
-  box-shadow: inset 0 0 0 1.5px rgba(242, 155, 126, 0.22);
-}
-
-.hero-coins-accent {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: var(--metallic-gold);
-  opacity: 0.92;
-  line-height: 0;
-}
-
-/* City Pop Twilight Deck Card */
-.hero-terminal-window {
+/* ==========================================================================
+   GENESIS 3.0 — Retro-Groovy Poster Hero Section
+   ========================================================================== */
+.hero-poster-section {
   position: relative;
   width: 100%;
-  max-width: 460px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(155deg, rgba(23, 46, 61, 0.96) 0%, rgba(16, 30, 46, 0.98) 55%, rgba(35, 37, 68, 0.96) 100%);
-  border: 1.5px solid var(--city-peach);
-  box-shadow:
-    0 20px 44px rgba(7, 16, 24, 0.55),
-    0 0 28px rgba(72, 155, 163, 0.16);
-  overflow: hidden;
-  text-align: center;
-  color: var(--ink-on-dark);
+  background: var(--g-orange-red);
 }
 
-.hero-terminal-hanko {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  padding: 2px 5px;
-  border: 1.5px solid rgba(242, 155, 126, 0.65);
-  border-radius: 3px;
-  color: var(--city-peach);
-  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0.08em;
-  opacity: 0.78;
-  pointer-events: none;
-}
-
-.hero-terminal-waves {
-  display: flex;
-  justify-content: center;
-  opacity: 0.72;
-  line-height: 0;
-  margin-block: -4px -6px;
-}
-
-.terminal-body {
-  position: relative;
-  padding: var(--space-4) var(--space-6);
-}
-
-.terminal-status-col {
-  min-width: 0;
+.hero-groovy-bg {
+  min-height: min(100svh, 980px);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
 }
 
-.status-headline-block {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.status-live-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2.05rem);
-  font-weight: 700;
-  color: var(--gold-bright);
-  line-height: 1.08;
-}
-
-.countdown-target {
-  font-size: var(--text-sm);
-  color: var(--ink-on-dark-muted);
-  letter-spacing: 0.04em;
-}
-
-.countdown-stack {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding-top: var(--space-3);
-}
-
-.countdown-stack::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 72%;
-  height: 1.5px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(110, 199, 207, 0.55) 28%,
-    rgba(242, 155, 126, 0.75) 50%,
-    rgba(110, 199, 207, 0.55) 72%,
-    transparent 100%
-  );
-  border-radius: 999px;
-}
-
-.countdown-digits {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px;
-}
-
-.countdown-cell {
+.hero-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 0;
-  flex: 1;
+  text-align: center;
+  gap: clamp(1rem, 2.3vw, 1.85rem);
+  padding-top: calc(var(--header-height) + clamp(0.75rem, 2vw, 1.75rem));
+  padding-bottom: clamp(2.5rem, 5vw, 4.25rem);
 }
 
-.countdown-num {
-  font-size: clamp(1.22rem, 5vw, 1.563rem);
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Top bar: venue chip left + μLearn PRC white mark right */
+.hero-top-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero-top-venue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--g-cream);
+  color: var(--g-ink);
+  border: 2.5px solid var(--g-ink);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-pill);
+  padding: 0.34rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Monumental Wordmark Lockup */
+.hero-brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.35rem, 1vw, 0.7rem);
+  width: 100%;
+  max-width: 960px;
+}
+
+.hero-h1-lockup {
+  margin: 0;
+  line-height: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-brand-lockup .genesis-wordmark-wrap {
+  width: min(92vw, 920px);
+}
+
+.hero-descriptor {
+  font-size: clamp(0.95rem, 0.68rem + 1.55vw, 1.85rem);
+  letter-spacing: 0.05em;
+  margin-top: 0.25rem;
+}
+
+/* Signature Portrait Panel */
+.hero-announcement-panel {
+  max-width: 780px;
+}
+
+.hero-announcement-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.35rem);
+}
+
+.hero-panel-headline {
+  font-size: clamp(2.2rem, 1.5rem + 3.4vw, 4.1rem);
+}
+
+/* Retro Chunky Countdown Tiles */
+.hero-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  width: 100%;
+  max-width: 560px;
+}
+
+.hero-count-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.65rem, 1.6vw, 0.95rem) 0.4rem;
+  border-radius: var(--radius-md);
+  border: var(--border-w) solid var(--g-ink);
+  box-shadow: var(--shadow-sm);
+  color: var(--g-ink);
+}
+
+.hero-count-tile.is-yellow { background: var(--g-yellow); transform: rotate(-1.5deg); }
+.hero-count-tile.is-pink { background: var(--g-pink); transform: rotate(1.2deg); }
+.hero-count-tile.is-sky { background: var(--g-sky); transform: rotate(-1deg); }
+.hero-count-tile.is-periwinkle { background: var(--g-periwinkle); transform: rotate(1.4deg); }
+
+.hero-count-val {
+  font-size: clamp(1.55rem, 1.1rem + 2.1vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--g-ink);
+}
+
+.hero-count-lbl {
+  font-family: var(--font-mono);
+  font-size: clamp(0.66rem, 0.6rem + 0.2vw, 0.78rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.25rem;
+}
+
+.hero-dates-line {
+  font-size: clamp(0.92rem, 0.85rem + 0.35vw, 1.08rem);
   font-weight: 600;
-  color: var(--ink-on-dark);
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
+  color: var(--g-ink);
 }
 
-.countdown-unit {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  color: var(--ink-on-dark-muted);
-}
-
-.countdown-sep {
-  font-size: var(--text-lg);
-  color: var(--metallic-gold);
-  align-self: flex-start;
-  padding-top: 2px;
-}
-
-.hero-actions {
+.hero-cta-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: var(--space-4);
-  margin-top: var(--space-1);
+  gap: 0.85rem;
+  margin-top: 0.15rem;
 }
 
-.hero-organizer-line {
-  font-size: var(--text-sm);
-  color: var(--ink-secondary);
+/* Attribution Pill */
+.hero-organizers-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  background: var(--g-cream);
+  color: var(--g-ink);
+  border: 2.5px solid var(--g-ink);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 1.25rem;
+  font-size: clamp(0.84rem, 0.8rem + 0.2vw, 0.96rem);
+  font-weight: 600;
+  margin-top: 0.25rem;
 }
 
-.hero-organizer-line span {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--text-base);
-}
-
-.hero-organizer-line strong {
-  color: var(--ink-primary);
-}
-
-@media (max-width: 720px) {
-  .hero-section {
-    min-height: calc(100svh - var(--header-height));
-    padding-top: var(--space-8);
-    padding-bottom: 96px;
+@media (max-width: 540px) {
+  .hero-countdown {
+    gap: 0.45rem;
   }
-
-  .hero-courtyard-center {
-    margin-top: 22px;
-    gap: 10px;
+  .hero-count-tile {
+    transform: none !important;
+    border-radius: 14px;
+    padding: 0.6rem 0.2rem;
   }
-
-  .hero-editorial-lockup {
-    padding-inline: 0;
-    max-width: 100%;
+  .hero-cta-row {
+    width: 100%;
+    flex-direction: column;
   }
-
-  .hero-enso-halo svg {
-    width: min(176px, 50vw);
-    height: auto;
+  .hero-cta-row .retro-btn {
+    width: 100%;
   }
-
-  .hero-brush-sweep svg {
-    width: min(176px, 54vw);
-    height: auto;
+  .hero-top-venue {
+    font-size: 0.7rem;
+    padding: 0.28rem 0.7rem;
   }
-
-  .hero-starburst-left,
-  .hero-starburst-right {
+  .hero-organizers-strip {
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.5rem 1.05rem;
+    border-radius: 20px;
+  }
+  .hero-org-sep {
     display: none;
   }
-
-  .hero-terminal-window {
-    max-width: min(100%, 420px);
-  }
-
-  .terminal-body {
-    padding: var(--space-4);
-  }
-
-  .hero-actions {
-    width: 100%;
-    max-width: 340px;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
-  }
-}
-
-/* First-load reveal choreography: GENESIS 3.0 lands first, surrounding elements settle smoothly */
-:root[data-intro='hold'] .hero-title-serif,
-:root[data-intro='transforming'] .hero-title-serif {
-  opacity: 0;
-}
-
-:root[data-intro='settling'] .hero-title-serif {
-  opacity: 1;
-  transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-:root[data-intro='hold'] .hero-vertical-seal {
-  opacity: 0;
-  translate: 0 14px;
-}
-
-:root[data-intro='hold'] .hero-hackathon-subtitle {
-  opacity: 0;
-  translate: 0 12px;
-}
-
-:root[data-intro='hold'] .hero-starburst-left {
-  opacity: 0;
-  translate: -18px 0;
-}
-
-:root[data-intro='hold'] .hero-starburst-right {
-  opacity: 0;
-  translate: 18px 0;
-}
-
-:root[data-intro='hold'] .hero-enso-halo,
-:root[data-intro='hold'] .hero-brush-sweep {
-  opacity: 0;
-}
-
-:root[data-intro='hold'] .hero-national-row {
-  opacity: 0;
-  translate: 0 16px;
-}
-
-:root[data-intro='hold'] .hero-coins-accent {
-  opacity: 0;
-  translate: 0 14px;
-}
-
-:root[data-intro='hold'] .hero-terminal-window {
-  opacity: 0;
-  translate: 0 26px;
-  scale: 0.97;
-}
-
-:root[data-intro='hold'] .hero-actions {
-  opacity: 0;
-  translate: 0 18px;
-}
-
-:root[data-intro='hold'] .hero-organizer-line {
-  opacity: 0;
-  translate: 0 12px;
-}
-
-:root[data-intro='transforming'] .hero-vertical-seal,
-:root[data-intro='settling'] .hero-vertical-seal {
-  transition:
-    opacity 460ms cubic-bezier(0.23, 1, 0.32, 1) 80ms,
-    translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
-}
-
-:root[data-intro='transforming'] .hero-hackathon-subtitle,
-:root[data-intro='settling'] .hero-hackathon-subtitle {
-  transition:
-    opacity 480ms cubic-bezier(0.23, 1, 0.32, 1) 240ms,
-    translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
-}
-
-:root[data-intro='transforming'] .hero-starburst-left,
-:root[data-intro='transforming'] .hero-starburst-right,
-:root[data-intro='settling'] .hero-starburst-left,
-:root[data-intro='settling'] .hero-starburst-right {
-  transition:
-    opacity 480ms cubic-bezier(0.23, 1, 0.32, 1) 240ms,
-    translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
-}
-
-:root[data-intro='transforming'] .hero-national-row,
-:root[data-intro='settling'] .hero-national-row {
-  transition:
-    opacity 480ms cubic-bezier(0.23, 1, 0.32, 1) 280ms,
-    translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 280ms;
-}
-
-:root[data-intro='transforming'] .hero-coins-accent,
-:root[data-intro='settling'] .hero-coins-accent {
-  transition:
-    opacity 460ms cubic-bezier(0.23, 1, 0.32, 1) 300ms,
-    translate 500ms cubic-bezier(0.22, 1, 0.36, 1) 300ms;
-}
-
-:root[data-intro='transforming'] .hero-terminal-window,
-:root[data-intro='settling'] .hero-terminal-window {
-  transition:
-    opacity 540ms cubic-bezier(0.23, 1, 0.32, 1) 320ms,
-    translate 580ms cubic-bezier(0.22, 1, 0.36, 1) 320ms,
-    scale 580ms cubic-bezier(0.22, 1, 0.36, 1) 320ms;
-}
-
-:root[data-intro='transforming'] .hero-actions,
-:root[data-intro='settling'] .hero-actions {
-  transition:
-    opacity 460ms cubic-bezier(0.23, 1, 0.32, 1) 360ms,
-    translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 360ms;
-}
-
-:root[data-intro='transforming'] .hero-organizer-line,
-:root[data-intro='settling'] .hero-organizer-line {
-  transition:
-    opacity 460ms cubic-bezier(0.23, 1, 0.32, 1) 400ms,
-    translate 500ms cubic-bezier(0.22, 1, 0.36, 1) 400ms;
 }

@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CustomKoiCursor } from './components/CustomKoiCursor';
-import { Navbar } from './components/Navbar';
-import { GlobalScrollStage3D } from './components/GlobalScrollStage3D';
+import { PaperTexture } from './components/retro/PaperTexture';
+import { GroovyCursor } from './components/retro/GroovyCursor';
 import { FirstLoadIntro, type IntroPhase } from './components/FirstLoadIntro';
+import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
+import { EventInfoSection } from './components/EventInfoSection';
 import { TracksSection } from './components/TracksSection';
 import { ScheduleSection } from './components/ScheduleSection';
 import { RegistrationSection } from './components/RegistrationSection';
@@ -55,6 +56,35 @@ export function App() {
     };
   }, [introPhase]);
 
+  // Lightweight scroll-triggered reveal for .groovy-reveal blocks
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.groovy-reveal'));
+    if (els.length === 0) return;
+
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
+      els.forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }
+    );
+
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   const handleStartTransform = useCallback(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     setIntroPhase('transforming');
@@ -83,7 +113,8 @@ export function App() {
 
   return (
     <div className="app-shell">
-      <CustomKoiCursor />
+      <PaperTexture opacity={0.11} />
+      <GroovyCursor />
 
       {introPhase !== 'done' && (
         <FirstLoadIntro
@@ -95,13 +126,12 @@ export function App() {
         />
       )}
 
-      <GlobalScrollStage3D />
-
       <Navbar onReplayIntro={handleReplayIntro} />
 
       <main>
         <HeroSection />
         <AboutSection />
+        <EventInfoSection />
         <TracksSection />
         <ScheduleSection />
         <RegistrationSection />

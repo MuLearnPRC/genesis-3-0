@@ -10,31 +10,33 @@ import {
   Users,
 } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
-import {
-  FoldingFanMotif,
-  LuckyCoinsMotif,
-} from './Motifs';
+import { RetroPanel } from './retro/RetroPanel';
+import { RetroButton } from './retro/RetroUI';
 import './RegistrationSection.css';
 
 interface RegRule {
   title: string;
   body: React.ReactNode;
   icon: 'cap' | 'users' | 'layers' | 'pay' | 'clock' | 'infra' | 'safety';
+  tone: 'yellow' | 'sky' | 'pink' | 'periwinkle' | 'orange' | 'cream';
 }
 
 const REG_RULES: RegRule[] = [
   {
     icon: 'cap',
+    tone: 'yellow',
     title: 'Eligibility',
     body: 'Open to eligible student teams from colleges and universities across India.',
   },
   {
     icon: 'users',
+    tone: 'sky',
     title: 'Team size',
     body: 'Maximum of 4 members per team. Interdisciplinary team collaboration encouraged.',
   },
   {
     icon: 'layers',
+    tone: 'pink',
     title: 'Two-phase selection',
     body: (
       <>
@@ -47,6 +49,7 @@ const REG_RULES: RegRule[] = [
   },
   {
     icon: 'pay',
+    tone: 'periwinkle',
     title: 'Finalist participation fee',
     body: (
       <>
@@ -59,16 +62,19 @@ const REG_RULES: RegRule[] = [
   },
   {
     icon: 'clock',
+    tone: 'orange',
     title: '24-hour offline finale',
     body: 'Hosted 29–30 Jan 2027 with challenge briefing, mentor check-ins, progress reviews, and live project demos.',
   },
   {
     icon: 'infra',
+    tone: 'cream',
     title: 'Infrastructure & hospitality',
     body: 'Seminar hall seating, power outlets, high-speed internet, audio/projection, meals, refreshments, and overnight rest areas.',
   },
   {
     icon: 'safety',
+    tone: 'yellow',
     title: 'Safety & campus support',
     body: 'Controlled entry and exit, faculty monitoring, security coordination, help desk signage, and first-aid support.',
   },
@@ -78,42 +84,37 @@ export const RegistrationSection: React.FC = () => {
   const renderIcon = (icon: RegRule['icon']) => {
     switch (icon) {
       case 'cap':
-        return <GraduationCap size={20} aria-hidden="true" />;
+        return <GraduationCap size={20} strokeWidth={2.6} aria-hidden="true" />;
       case 'users':
-        return <Users size={20} aria-hidden="true" />;
+        return <Users size={20} strokeWidth={2.6} aria-hidden="true" />;
       case 'layers':
-        return <Layers size={20} aria-hidden="true" />;
+        return <Layers size={20} strokeWidth={2.6} aria-hidden="true" />;
       case 'pay':
-        return <CreditCard size={20} aria-hidden="true" />;
+        return <CreditCard size={20} strokeWidth={2.6} aria-hidden="true" />;
       case 'clock':
-        return <Clock size={20} aria-hidden="true" />;
+        return <Clock size={20} strokeWidth={2.6} aria-hidden="true" />;
       case 'infra':
-        return <Building2 size={20} aria-hidden="true" />;
+        return <Building2 size={20} strokeWidth={2.6} aria-hidden="true" />;
       case 'safety':
-        return <ShieldCheck size={20} aria-hidden="true" />;
+        return <ShieldCheck size={20} strokeWidth={2.6} aria-hidden="true" />;
     }
   };
 
   return (
-    <section id="registration" className="section-block registration-section">
-      <div className="container scroll-3d-reveal">
-        <div className="section-header section-header-ornate">
-          <div className="header-fan-crest" aria-hidden="true">
-            <FoldingFanMotif size={76} />
-          </div>
-          <h2>Event &amp; registration guide</h2>
-          <p className="section-lead">
-            Format, finalist selection, campus infrastructure, and participation guidelines for GENESIS 3.0.
+    <section id="registration" className="section-band section-band-cream reg-retro-section">
+      <div className="container groovy-reveal">
+        <div className="retro-section-head">
+          <h2 className="retro-section-title is-orange">Event &amp; Registration Guide</h2>
+          <p className="retro-section-lead">
+            Format, finalist selection, campus infrastructure, and participation guidelines for {EVENT_CONFIG.fullName}.
           </p>
         </div>
 
-        <div className="reg-rules-grid">
+        <div className="reg-stickers-grid">
           {REG_RULES.map((rule) => (
-            <article key={rule.title} className="reg-rule-card ornate-frame">
-              <div className="reg-rule-icon-wrap">
-                <span className="reg-rule-icon">{renderIcon(rule.icon)}</span>
-              </div>
-              <div className="reg-rule-copy">
+            <article key={rule.title} className={`reg-sticker-card is-${rule.tone}`}>
+              <div className="reg-sticker-icon">{renderIcon(rule.icon)}</div>
+              <div className="reg-sticker-copy">
                 <h3>{rule.title}</h3>
                 <p>{rule.body}</p>
               </div>
@@ -121,47 +122,54 @@ export const RegistrationSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Direct MakeMyPass Redirect Banner */}
-        <div className="makemypass-cta-box ornate-frame">
-          <div className="makemypass-copy">
-            <div className="makemypass-ingot-row" aria-hidden="true">
-              <LuckyCoinsMotif size={96} />
-            </div>
-            <h3>Ready for Phase 1?</h3>
-            <p>
-              Register your team (up to 4 members) for the 4-hour online ideathon on 21 Jan 2027. Shortlisted finalists (25–30 teams) pay ₹2,500 per team for the 24-hour offline finale.
-            </p>
-          </div>
-          <a
-            href={EVENT_CONFIG.makemypassUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary makemypass-btn"
+        {/* Flagship Conversion RetroPanel matching portrait poster */}
+        <div className="reg-cta-wrap">
+          <RetroPanel
+            tabText="Register"
+            showOrnaments
+            className="reg-flagship-panel"
+            innerClassName="reg-flagship-inner"
           >
-            <span>Register Now on MakeMyPass</span>
-            <ExternalLink size={18} aria-hidden="true" />
-          </a>
+            <h3 className="poster-headline-blue reg-flagship-title">
+              Ready for Phase 1?
+            </h3>
+            <p className="reg-flagship-copy">
+              Register your team (up to 4 members) for the 4-hour online ideathon on{' '}
+              <strong>21 Jan 2027</strong>. Shortlisted finalists (25–30 teams) pay{' '}
+              <strong>₹2,500 per team</strong> for the 24-hour offline finale.
+            </p>
+            <RetroButton
+              href={EVENT_CONFIG.makemypassUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              tone="orange"
+              size="lg"
+            >
+              <span>Register Now on MakeMyPass</span>
+              <ExternalLink size={18} strokeWidth={2.8} aria-hidden="true" />
+            </RetroButton>
+          </RetroPanel>
         </div>
 
-        {/* Important Dates Bar */}
-        <div className="important-dates-bar ornate-frame">
-          <h3>Important dates</h3>
-          <div className="dates-grid">
-            <div className="date-cell">
-              <span className="date-label">Phase 1: Online Ideathon</span>
-              <span className="date-val mono-data">
+        {/* Vintage Important Dates Stub Strip */}
+        <div className="dates-stub-strip">
+          <h3 className="dates-stub-heading">Important Dates</h3>
+          <div className="dates-stub-grid">
+            <div className="dates-stub-cell is-yellow">
+              <span className="dates-stub-lbl">Phase 1: Online Ideathon</span>
+              <span className="dates-stub-val mono-data">
                 {EVENT_CONFIG.importantDates.phase1}
               </span>
             </div>
-            <div className="date-cell">
-              <span className="date-label">Shortlist Announcement</span>
-              <span className="date-val mono-data">
+            <div className="dates-stub-cell is-pink">
+              <span className="dates-stub-lbl">Shortlist Announcement</span>
+              <span className="dates-stub-val mono-data">
                 {EVENT_CONFIG.importantDates.shortlist}
               </span>
             </div>
-            <div className="date-cell">
-              <span className="date-label">Phase 2: Offline Hackathon</span>
-              <span className="date-val mono-data">
+            <div className="dates-stub-cell is-sky">
+              <span className="dates-stub-lbl">Phase 2: Offline Hackathon</span>
+              <span className="dates-stub-val mono-data">
                 {EVENT_CONFIG.importantDates.hackathon}
               </span>
             </div>

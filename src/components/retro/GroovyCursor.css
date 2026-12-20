@@ -1,0 +1,45 @@
+.groovy-cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.groovy-cursor-ring,
+.groovy-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 150ms ease;
+}
+
+.groovy-cursor-ring {
+  filter: drop-shadow(1.5px 1.5px 0 rgba(9, 9, 9, 0.45));
+}
+
+/* Keep button labels 100% readable when hovering interactive controls */
+.groovy-cursor-ring.is-hover {
+  opacity: 0.16 !important;
+}
+
+.groovy-cursor-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--g-orange-red);
+  border: 1.5px solid var(--g-ink);
+  transition: background-color 120ms ease, opacity 140ms ease;
+}
+
+.groovy-cursor-dot.is-hover {
+  opacity: 0 !important;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .groovy-cursor-layer {
+    display: none;
+  }
+}

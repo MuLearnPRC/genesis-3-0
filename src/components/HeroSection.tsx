@@ -1,172 +1,137 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Users } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowDown, ExternalLink, MapPin } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
-import { HangingLanterns } from './HangingLanterns';
-import { EnsoMotif } from './Motifs';
-import { PagodaScenery } from './PagodaScenery';
+import { GroovyBackground } from './retro/GroovyBackground';
+import { GenesisWordmark } from './retro/GenesisWordmark';
+import { MuLearnMark } from './retro/MuLearnMark';
+import { RetroPanel } from './retro/RetroPanel';
+import { GroovyDivider, RetroButton } from './retro/RetroUI';
 import './HeroSection.css';
 
-const EVENT_TARGET = new Date(EVENT_CONFIG.kickoffIso).getTime();
+interface CountdownParts {
+  days: string;
+  hours: string;
+  minutes: string;
+  seconds: string;
+  started: boolean;
+}
 
-function getCountdownParts() {
-  const now = Date.now();
-  const diff = Math.max(0, EVENT_TARGET - now);
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-  return { days, hours, minutes, seconds };
+function getCountdown(): CountdownParts {
+  const target = new Date(EVENT_CONFIG.kickoffIso).getTime();
+  const diff = Math.max(0, target - Date.now());
+  if (diff <= 0) {
+    return { days: '00', hours: '00', minutes: '00', seconds: '00', started: true };
+  }
+  const totalSec = Math.floor(diff / 1000);
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const minutes = Math.floor((totalSec % 3600) / 60);
+  const seconds = totalSec % 60;
+  return {
+    days: String(days).padStart(2, '0'),
+    hours: String(hours).padStart(2, '0'),
+    minutes: String(minutes).padStart(2, '0'),
+    seconds: String(seconds).padStart(2, '0'),
+    started: false,
+  };
 }
 
 export const HeroSection: React.FC = () => {
-  const [countdown, setCountdown] = useState(getCountdownParts);
-  const [titleSketchKey, setTitleSketchKey] = useState(0);
-  const [isHoldingTitle, setIsHoldingTitle] = useState(false);
-  const holdTimerRef = useRef<number | null>(null);
+  const [countdown, setCountdown] = useState<CountdownParts>(getCountdown);
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setCountdown(getCountdownParts());
-    }, 1000);
-    return () => {
-      window.clearInterval(timer);
-      if (holdTimerRef.current !== null) {
-        window.clearTimeout(holdTimerRef.current);
-      }
-    };
+    const id = window.setInterval(() => setCountdown(getCountdown()), 1000);
+    return () => window.clearInterval(id);
   }, []);
 
-  const clearHold = () => {
-    if (holdTimerRef.current !== null) {
-      window.clearTimeout(holdTimerRef.current);
-      holdTimerRef.current = null;
-    }
-    setIsHoldingTitle(false);
-  };
-
-  const pad = (val: number) => String(val).padStart(2, '0');
-
   return (
-    <section id="home" className="hero-section">
-      {/* 3D Scroll-Driven Pagoda, Blossom Canopy & Moon Bridge Diorama */}
-      <PagodaScenery />
-
-      {/* Interactive Hanging Lanterns (Cylindrical, Ribbed Oval & Accordion) */}
-      <div className="hero-lantern-layer">
-        <HangingLanterns />
-      </div>
-
-      {/* Centered Tokyo City Pop Composition */}
-      <div className="container hero-courtyard-center">
-        <div className="hero-editorial-lockup">
-          <div className="hero-enso-halo" aria-hidden="true">
-            <EnsoMotif size={220} />
-          </div>
-          <h1
-            className={`hero-title-serif${isHoldingTitle ? ' is-sketching' : ''}`}
-            onPointerDown={(e) => {
-              if (e.button !== 0 && e.pointerType === 'mouse') return;
-              clearHold();
-              holdTimerRef.current = window.setTimeout(() => {
-                holdTimerRef.current = null;
-                setTitleSketchKey((k) => k + 1);
-                setIsHoldingTitle(true);
-              }, 1000);
-            }}
-            onPointerUp={clearHold}
-            onPointerLeave={clearHold}
-            onPointerCancel={clearHold}
-          >
-            <span className="hero-title-word" data-intro-target="genesis">
-              <span className="hero-title-rest">{EVENT_CONFIG.name}</span>
-              {isHoldingTitle && (
-                <span key={`g-${titleSketchKey}`} className="hero-title-fx" aria-hidden="true">
-                  <span className="hero-title-outline">{EVENT_CONFIG.name}</span>
-                  <span className="hero-title-fill">{EVENT_CONFIG.name}</span>
-                </span>
-              )}
-            </span>{' '}
-            <span
-              className="hero-title-numeral hero-title-word"
-              data-intro-target="edition"
-            >
-              <span className="hero-title-rest">{EVENT_CONFIG.edition}</span>
-              {isHoldingTitle && (
-                <span key={`e-${titleSketchKey}`} className="hero-title-fx" aria-hidden="true">
-                  <span className="hero-title-outline">{EVENT_CONFIG.edition}</span>
-                  <span className="hero-title-fill">{EVENT_CONFIG.edition}</span>
-                </span>
-              )}
+    <section id="home" className="hero-poster-section">
+      <GroovyBackground variant="hero" className="hero-groovy-bg">
+        <div className="container hero-container">
+          {/* Top-right white μLearn PRC mark matching official portrait poster */}
+          <div className="hero-top-meta">
+            <span className="hero-top-venue">
+              <MapPin size={14} strokeWidth={2.8} aria-hidden="true" />
+              <span>{EVENT_CONFIG.venueCity}</span>
             </span>
-          </h1>
-          <p className="hero-hackathon-subtitle">
-            {EVENT_CONFIG.subtitle}
-          </p>
-        </div>
+            <MuLearnMark tone="white" />
+          </div>
 
-        <div className="hero-national-row">
-          <span className="prize-medallion">
-            <Users size={17} aria-hidden="true" />
-            <span>{EVENT_CONFIG.highlightBadge}</span>
-          </span>
-        </div>
+          {/* Monumental GENESIS + 3.0 Starburst + yellow descriptor */}
+          <div className="hero-brand-lockup">
+            <h1 className="hero-h1-lockup">
+              <span className="sr-only">GENESIS 3.0 — A National Level Hackathon</span>
+              <GenesisWordmark showBurst showMeshInside />
+            </h1>
+            <p className="descriptor-type hero-descriptor">
+              {EVENT_CONFIG.posterSubtitle}
+            </p>
+          </div>
 
-        {/* City Pop Twilight Deck with Countdown */}
-        <div className="hero-terminal-window ornate-frame">
-          <div className="terminal-body">
-            <div className="terminal-status-col">
-              <div className="status-headline-block">
-                <h2 className="status-live-title">PHASE 2 KICKOFF</h2>
-                <p className="countdown-target mono-data">
-                  {EVENT_CONFIG.kickoffLabel}
-                </p>
+          {/* Iconic portrait-poster RetroPanel */}
+          <RetroPanel
+            tabText="Heads Up!"
+            showOrnaments
+            className="hero-announcement-panel"
+            innerClassName="hero-announcement-inner"
+          >
+            <h2 className="poster-headline-blue hero-panel-headline">
+              {countdown.started ? 'Hackathon Live!' : 'Phase 2 Kickoff'}
+            </h2>
+
+            <div className="hero-countdown" role="timer" aria-live="off" aria-label="Countdown to Phase 2 Hackathon">
+              <div className="hero-count-tile is-yellow">
+                <span className="hero-count-val mono-data">{countdown.days}</span>
+                <span className="hero-count-lbl">Days</span>
               </div>
-
-              <div className="countdown-stack">
-                <div className="countdown-digits mono-data">
-                  <div className="countdown-cell">
-                    <span className="countdown-num">
-                      {pad(countdown.days)}
-                    </span>
-                    <span className="countdown-unit">Days</span>
-                  </div>
-                  <span className="countdown-sep" aria-hidden="true">:</span>
-                  <div className="countdown-cell">
-                    <span className="countdown-num">
-                      {pad(countdown.hours)}
-                    </span>
-                    <span className="countdown-unit">Hrs</span>
-                  </div>
-                  <span className="countdown-sep" aria-hidden="true">:</span>
-                  <div className="countdown-cell">
-                    <span className="countdown-num">
-                      {pad(countdown.minutes)}
-                    </span>
-                    <span className="countdown-unit">Min</span>
-                  </div>
-                  <span className="countdown-sep" aria-hidden="true">:</span>
-                  <div className="countdown-cell">
-                    <span className="countdown-num">
-                      {pad(countdown.seconds)}
-                    </span>
-                    <span className="countdown-unit">Sec</span>
-                  </div>
-                </div>
+              <div className="hero-count-tile is-pink">
+                <span className="hero-count-val mono-data">{countdown.hours}</span>
+                <span className="hero-count-lbl">Hrs</span>
+              </div>
+              <div className="hero-count-tile is-sky">
+                <span className="hero-count-val mono-data">{countdown.minutes}</span>
+                <span className="hero-count-lbl">Min</span>
+              </div>
+              <div className="hero-count-tile is-periwinkle">
+                <span className="hero-count-val mono-data">{countdown.seconds}</span>
+                <span className="hero-count-lbl">Sec</span>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div className="hero-actions">
-          <a href="#registration" className="btn btn-primary">
-            <span>Register Now</span>
-          </a>
-        </div>
+            <p className="hero-dates-line">
+              Phase 1: <strong>21 Jan 2027</strong> · Phase 2: <strong>29–30 Jan 2027</strong>
+            </p>
 
-        <p className="hero-organizer-line">
-          <span>Organised by:</span> <strong>{EVENT_CONFIG.organizers}</strong>
-        </p>
-      </div>
+            <div className="hero-cta-row">
+              <RetroButton
+                href={EVENT_CONFIG.makemypassUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                tone="orange"
+                size="lg"
+              >
+                <span>Register Now</span>
+                <ExternalLink size={18} strokeWidth={2.8} aria-hidden="true" />
+              </RetroButton>
+              <RetroButton href="#tracks" tone="yellow" size="lg">
+                <span>Explore Tracks</span>
+                <ArrowDown size={18} strokeWidth={2.8} aria-hidden="true" />
+              </RetroButton>
+            </div>
+          </RetroPanel>
+
+          {/* Verified Organiser Attribution Strip */}
+          <p className="hero-organizers-strip">
+            <span>
+              Organised by <strong>{EVENT_CONFIG.organizers}</strong>
+            </span>
+            <span className="hero-org-sep" aria-hidden="true">·</span>
+            <span>{EVENT_CONFIG.venueName}</span>
+          </p>
+        </div>
+      </GroovyBackground>
+
+      <GroovyDivider topColor="#F0440D" bottomColor="#FFF0C5" />
     </section>
   );
 };

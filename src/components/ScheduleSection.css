@@ -1,11 +1,174 @@
-.schedule-section {
-  background-color: transparent;
+/* ==========================================================================
+   GENESIS 3.0 — Retro Winding Timeline Section
+   ========================================================================== */
+.schedule-retro-band {
+  position: relative;
+  background: var(--g-orange);
 }
 
-@media (min-width: 900px) {
-  .schedule-section {
-    min-height: calc(100vh - var(--header-height));
-    display: flex;
-    align-items: center;
+.schedule-container {
+  padding-block: clamp(3.75rem, 6.5vw, 5.75rem);
+}
+
+.timeline-track {
+  position: relative;
+  max-width: 960px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.8vw, 2rem);
+  padding-block: 0.5rem;
+}
+
+/* Central thick dashed connector spine on desktop */
+.timeline-dashed-spine {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  border-left: 5px dashed var(--g-ink);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.timeline-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  align-items: center;
+  z-index: 1;
+}
+
+.timeline-node {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: var(--border-w) solid var(--g-ink);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--g-ink);
+  z-index: 2;
+}
+
+.timeline-node.is-yellow { background: var(--g-yellow); }
+.timeline-node.is-sky { background: var(--g-sky); }
+.timeline-node.is-pink { background: var(--g-pink); }
+.timeline-node.is-periwinkle { background: var(--g-periwinkle); }
+.timeline-node.is-cream { background: var(--g-cream); }
+.timeline-node.is-orange { background: var(--g-orange); }
+
+.timeline-ticket {
+  grid-row: 1;
+  border: var(--border-w) solid var(--g-ink);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.35rem 1.25rem;
+  box-shadow: var(--shadow-md);
+  color: var(--g-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: transform var(--duration-ui) var(--ease-pop), box-shadow var(--duration-ui) var(--ease-groovy);
+}
+
+.timeline-row.is-left .timeline-ticket {
+  grid-column: 1;
+  margin-right: 0.75rem;
+  transform: rotate(-1deg);
+}
+
+.timeline-row.is-right .timeline-ticket {
+  grid-column: 3;
+  margin-left: 0.75rem;
+  transform: rotate(1deg);
+}
+
+.timeline-ticket:hover {
+  transform: rotate(0deg) translate(-2px, -3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.timeline-ticket.is-yellow { background: var(--g-yellow); }
+.timeline-ticket.is-sky { background: var(--g-sky); }
+.timeline-ticket.is-pink { background: var(--g-pink); }
+.timeline-ticket.is-periwinkle { background: var(--g-periwinkle); }
+.timeline-ticket.is-cream { background: var(--g-cream); }
+.timeline-ticket.is-orange { background: var(--g-orange); }
+
+.timeline-ticket-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.timeline-status-chip {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--g-ink);
+  background: var(--g-ink);
+  color: var(--g-cream);
+}
+
+.timeline-ticket-title {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 900;
+  color: var(--g-ink);
+  line-height: 1.12;
+  margin-top: 0.15rem;
+}
+
+.timeline-ticket-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--g-ink);
+}
+
+.timeline-ticket-note {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--g-ink);
+}
+
+@media (max-width: 780px) {
+  .timeline-dashed-spine {
+    left: 24px;
+    transform: none;
+  }
+  .timeline-row {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+  .timeline-node {
+    grid-column: 1;
+    width: 44px;
+    height: 44px;
+    font-size: 0.92rem;
+  }
+  .timeline-row.is-left .timeline-ticket,
+  .timeline-row.is-right .timeline-ticket {
+    grid-column: 2;
+    margin: 0;
+    transform: rotate(0deg);
+  }
+  .timeline-ticket {
+    padding: 1rem 1.05rem 1.1rem;
   }
 }

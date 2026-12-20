@@ -1,109 +1,127 @@
 import React from 'react';
+import { MapPin } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
-import { FoldingFanMotif } from './Motifs';
-import HowItWorks, { type HowItWorksStep, type PinCardTheme } from './ui/how-it-works';
+import { GroovyBackground } from './retro/GroovyBackground';
+import { GroovyDivider, RetroBadge } from './retro/RetroUI';
 import './ScheduleSection.css';
 
 interface JourneyMilestone {
   step: string;
-  phase: 'registration' | 'hackathon';
   time: string;
   title: string;
   location: string;
   note: string;
   status: 'live' | 'upcoming';
-  theme: PinCardTheme;
+  tone: 'yellow' | 'sky' | 'pink' | 'periwinkle' | 'cream' | 'orange';
 }
 
 const JOURNEY_STEPS: JourneyMilestone[] = [
   {
     step: '01',
-    phase: 'registration',
     time: 'Dec 2026 – Early Jan 2027',
     title: 'Planning & Industry Outreach',
     location: 'μLearn PRC & HYVE',
     note: 'Institutional coordination, industry partner onboarding, and sponsorship discussions.',
     status: 'live',
-    theme: 'vermilion',
+    tone: 'yellow',
   },
   {
     step: '02',
-    phase: 'registration',
     time: 'Before 21 Jan 2027',
     title: 'Challenge & Registrations',
     location: 'All-India Online Portal',
     note: 'Challenge finalisation with industry partner, publicity, and student team registrations.',
     status: 'live',
-    theme: 'jade',
+    tone: 'sky',
   },
   {
     step: '03',
-    phase: 'registration',
     time: '21 Jan 2027',
     title: 'Phase 1: 4-Hr Online Ideathon',
     location: 'Online · Common Challenge',
     note: 'Teams analyse the common problem statement and submit concept, technical approach, and presentation.',
     status: 'upcoming',
-    theme: 'gold',
+    tone: 'pink',
   },
   {
     step: '04',
-    phase: 'registration',
     time: '22–23 Jan 2027',
     title: 'Shortlist Announcement',
     location: '25–30 Finalist Teams',
     note: 'Submissions evaluated on problem understanding, innovation, feasibility, impact, and presentation.',
     status: 'upcoming',
-    theme: 'vermilion',
+    tone: 'periwinkle',
   },
   {
     step: '05',
-    phase: 'registration',
     time: '23–28 Jan 2027',
     title: 'Finalist Confirmations & Prep',
     location: '₹2,500 Fee · Campus Readiness',
     note: 'Finalists confirm Phase 2 seats while venue, high-speed network, power, and logistics are arranged.',
     status: 'upcoming',
-    theme: 'jade',
+    tone: 'cream',
   },
   {
     step: '06',
-    phase: 'hackathon',
     time: '29–30 Jan 2027',
     title: 'Phase 2: 24-Hr Offline Hackathon',
-    location: `${EVENT_CONFIG.venueName}`,
+    location: EVENT_CONFIG.venueName,
     note: 'Inauguration, 24-hour development, mentor reviews, working prototype demos, and results.',
     status: 'upcoming',
-    theme: 'gold',
+    tone: 'yellow',
   },
 ];
 
-export const ScheduleSection: React.FC = () => {
-  const pinnedSteps: HowItWorksStep[] = JOURNEY_STEPS.map((item) => ({
-    number: item.step,
-    date: item.time,
-    title: item.title,
-    location: item.location,
-    description: item.note,
-    status: item.status,
-    colorTheme: item.theme,
-  }));
+export const ScheduleSection: React.FC = () => (
+  <section id="journey" className="schedule-retro-band">
+    <GroovyDivider topColor="#FFF0C5" bottomColor="#F36A0B" />
 
-  return (
-    <section id="journey" className="section-block schedule-section">
-      <div className="container scroll-3d-reveal">
-        <div className="section-header section-header-ornate">
-          <div className="header-fan-crest" aria-hidden="true">
-            <FoldingFanMotif size={76} />
-          </div>
-          <h2>Proposed timeline</h2>
-          <p className="section-lead">
+    <GroovyBackground variant="warm" className="schedule-groovy-bg">
+      <div className="container schedule-container groovy-reveal">
+        <div className="retro-section-head">
+          <h2 className="retro-section-title is-cream">Proposed Timeline</h2>
+          <p className="retro-section-lead on-bright">
             Two-phase execution roadmap from the Phase 1 online ideathon to the 24-hour campus finale.
           </p>
         </div>
 
-        <HowItWorks features={pinnedSteps} />
+        <div className="timeline-track">
+          {/* Thick winding dashed connector spine */}
+          <div className="timeline-dashed-spine" aria-hidden="true" />
+
+          {JOURNEY_STEPS.map((item, idx) => {
+            const side = idx % 2 === 0 ? 'is-left' : 'is-right';
+            return (
+              <div key={item.step} className={`timeline-row ${side}`}>
+                {/* Circular numbered badge centered on spine */}
+                <div className={`timeline-node is-${item.tone}`} aria-hidden="true">
+                  <span className="mono-data">{item.step}</span>
+                </div>
+
+                {/* Alternating retro ticket card */}
+                <article className={`timeline-ticket is-${item.tone}`}>
+                  <div className="timeline-ticket-top">
+                    <RetroBadge tone={item.status === 'live' ? 'orange' : 'cream'}>
+                      {item.time}
+                    </RetroBadge>
+                    <span className="timeline-status-chip mono-data">
+                      {item.status === 'live' ? 'Now Live' : 'Upcoming'}
+                    </span>
+                  </div>
+                  <h3 className="timeline-ticket-title">{item.title}</h3>
+                  <p className="timeline-ticket-loc">
+                    <MapPin size={14} strokeWidth={2.8} aria-hidden="true" />
+                    <span>{item.location}</span>
+                  </p>
+                  <p className="timeline-ticket-note">{item.note}</p>
+                </article>
+              </div>
+            );
+          })}
+        </div>
       </div>
-    </section>
-  );
-};
+    </GroovyBackground>
+
+    <GroovyDivider topColor="#F36A0B" bottomColor="#FFF0C5" />
+  </section>
+);

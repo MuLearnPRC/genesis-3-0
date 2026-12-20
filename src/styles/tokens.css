@@ -1,72 +1,49 @@
 /* ==========================================================================
-   GENESIS 3.0 — Japanese City Pop (Teal · Peach · Apricot · Pastel Lavender)
+   GENESIS 3.0 — Official Retro Groovy Brand Tokens (from design.md)
+   Palette: Orange Red · Bright Orange · Coral Pink · Butter Yellow ·
+            Muted Periwinkle · Warm Cream · Sky Blue · Near Black · White
    ========================================================================== */
 
 :root {
-  /* Deep Twilight Abyssal Teal Canvas & Stepped Surfaces */
-  --bg-canvas: #0d1b24;
-  --peach-wave: rgba(242, 155, 126, 0.16);
-  --surface-card: #122430;
-  --surface-elevated: #172e3d;
-  --surface-tint: #232544;
-  --surface-paper: #f6f1fa;
+  /* Official Poster Brand Palette */
+  --g-orange-red: #F0440D;
+  --g-orange: #F36A0B;
+  --g-pink: #F47C91;
+  --g-yellow: #F7D77A;
+  --g-periwinkle: #8586B5;
+  --g-cream: #FFF0C5;
+  --g-cream-soft: #FFF5D8;
+  --g-sky: #65BCEB;
+  --g-ink: #090909;
+  --g-ink-soft: #261E1C;
+  --g-white: #FFFFFF;
 
-  /* Core City Pop Palette: Ocean Teal, Sunset Peach, Warm Apricot & Pastel Lavender */
-  --vermilion: #f29b7e;
-  --vermilion-fill: #f29b7e;
-  --vermilion-deep: #dc7b63;
-  --vermilion-hover: #f7b199;
-  --vermilion-soft: rgba(242, 155, 126, 0.16);
-  --neon-crimson: #dcd0ee;
-  --crimson-glow: rgba(242, 155, 126, 0.42);
+  /* Grid Line Tint (semi-transparent dark plum-red matching poster mesh) */
+  --g-mesh-line: rgba(68, 22, 54, 0.24);
+  --g-mesh-line-soft: rgba(68, 22, 54, 0.14);
 
-  --metallic-gold: #e9b990;
-  --gold-bright: #f5cfab;
-  --gold-deep: #489ba3;
-  --amber-led: #f29b7e;
-  --amber-glow: rgba(245, 207, 171, 0.36);
+  /* Semantic Mappings */
+  --bg-canvas: var(--g-cream);
+  --surface-panel: var(--g-cream);
+  --surface-card: var(--g-cream-soft);
+  --ink-primary: var(--g-ink);
+  --ink-secondary: var(--g-ink-soft);
 
-  --jade-signal: #6ec7cf;
-  --jade-soft: rgba(72, 155, 163, 0.18);
-  --blossom-coral: #dcd0ee;
-
-  /* Explicit City Pop Swatch Tokens */
-  --city-teal: #489ba3;
-  --city-teal-bright: #6ec7cf;
-  --city-peach: #f29b7e;
-  --city-apricot: #f5cfab;
-  --city-lavender: #dcd0ee;
-  --city-lavender-deep: #9d8cc2;
-
-  /* High-Contrast Ink Tokens */
-  --ink-primary: #f6f1fa;
-  --ink-secondary: #ced9e2;
-  --ink-dim: #95b1bf;
-  --ink-on-vermilion: #0d1b24;
-  --ink-on-dark: #f6f1fa;
-  --ink-on-dark-muted: #ced9e2;
-
-  --ink-obsidian: #0d1b24;
-  --ink-obsidian-muted: #243e4f;
-
-  /* Borders & Retro Trim Rules */
-  --border-hairline: rgba(110, 199, 207, 0.24);
-  --border-strong: rgba(242, 155, 126, 0.5);
-  --border-gold: rgba(245, 207, 171, 0.52);
-  --border-subtle: rgba(220, 208, 238, 0.14);
-
-  /* Typography Families (Display Serif, Body Sans, Mono) */
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  /* Typography Families */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-poster: 'Spicy Rice', 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Modular Type Scale (Base 16px, Ratio 1.25; strict 14px minimum) */
-  --text-sm: 0.875rem;   /* 14px */
-  --text-base: 1rem;     /* 16px */
-  --text-lg: 1.25rem;    /* 20px */
-  --text-xl: 1.563rem;   /* 25px */
-  --text-2xl: 1.938rem;  /* 31px */
-  --text-h2: clamp(2.125rem, 1.65rem + 2vw, 2.85rem);
+  /* Type Scale */
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.18rem;
+  --text-xl: 1.45rem;
+  --text-2xl: 1.85rem;
+  --text-h2: clamp(2.15rem, 1.45rem + 2.8vw, 3.6rem);
+  --text-h3: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
 
   /* Spacing Scale */
   --space-1: 0.25rem;
@@ -78,23 +55,29 @@
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
-  --space-16: 4rem;
+  --space-16: 4.5rem;
 
   /* Radii */
-  --radius-control: 8px;
-  --radius-card: 12px;
-  --radius-xs: var(--radius-control);
-  --radius-sm: var(--radius-control);
-  --radius-md: var(--radius-card);
-  --radius-pill: var(--radius-control);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-panel: 34px;
+  --radius-pill: 999px;
 
-  /* Easing & Durations */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --duration-press: 140ms;
-  --duration-ui: 200ms;
+  /* Borders & Offset Poster Shadows */
+  --border-w: 3px;
+  --border-w-sm: 2.5px;
+  --shadow-sm: 3px 3px 0px var(--g-ink);
+  --shadow-md: 5px 5px 0px var(--g-ink);
+  --shadow-lg: 8px 8px 0px var(--g-ink);
+
+  /* Motion */
+  --ease-groovy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-press: 130ms;
+  --duration-ui: 220ms;
 
   /* Layout */
-  --container-max: 1200px;
-  --header-height: 72px;
+  --container-max: 1180px;
+  --header-height: 82px;
 }

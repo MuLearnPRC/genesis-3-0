@@ -1,78 +1,79 @@
-.registration-section {
-  background-color: transparent;
+/* ==========================================================================
+   GENESIS 3.0 — Registration Guide, Flagship RetroPanel & Date Stubs
+   ========================================================================== */
+.reg-retro-section {
+  background-color: var(--g-cream);
+  background-image:
+    radial-gradient(rgba(9, 9, 9, 0.055) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
 }
 
-@media (min-width: 1021px) {
-  .registration-section {
-    min-height: calc(100vh - var(--header-height));
-    display: flex;
-    align-items: center;
-  }
-}
-
-.reg-rules-grid {
+.reg-stickers-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin-bottom: var(--space-5);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-bottom: clamp(3rem, 5.5vw, 4.5rem);
 }
 
-.reg-rule-card {
-  min-width: 0;
-  background-color: var(--surface-elevated);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  padding: var(--space-4);
+.reg-sticker-card {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-3);
+  gap: 0.9rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--radius-lg);
+  border: var(--border-w) solid var(--g-ink);
+  box-shadow: var(--shadow-md);
+  color: var(--g-ink);
+  transition: transform var(--duration-ui) var(--ease-pop), box-shadow var(--duration-ui) var(--ease-groovy);
 }
 
-.reg-rule-card:nth-child(-n + 4) {
+.reg-sticker-card:last-child {
   grid-column: span 3;
 }
 
-.reg-rule-card:nth-child(n + 5) {
-  grid-column: span 4;
+.reg-sticker-card:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: var(--shadow-lg);
 }
 
-.reg-rule-icon-wrap {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background-color: rgba(110, 199, 207, 0.14);
-  border: 1px solid rgba(110, 199, 207, 0.34);
+.reg-sticker-card.is-yellow { background: var(--g-yellow); }
+.reg-sticker-card.is-sky { background: var(--g-sky); }
+.reg-sticker-card.is-pink { background: var(--g-pink); }
+.reg-sticker-card.is-periwinkle { background: var(--g-periwinkle); }
+.reg-sticker-card.is-orange { background: var(--g-orange); }
+.reg-sticker-card.is-cream { background: var(--g-cream-soft); }
+
+.reg-sticker-icon {
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--g-cream);
+  border: 2.5px solid var(--g-ink);
+  box-shadow: 2px 2px 0 var(--g-ink);
+  color: var(--g-ink);
 }
 
-.reg-rule-icon {
-  color: var(--city-teal-bright);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.reg-rule-copy {
-  min-width: 0;
+.reg-sticker-copy {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.35rem;
 }
 
-.reg-rule-copy h3 {
-  font-size: var(--text-lg);
-  font-weight: 700;
-  color: var(--ink-primary);
+.reg-sticker-copy h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: var(--g-ink);
 }
 
-.reg-rule-copy p {
-  font-size: var(--text-sm);
-  color: var(--ink-secondary);
+.reg-sticker-copy p {
+  font-size: 0.9rem;
+  font-weight: 500;
   line-height: 1.48;
+  color: var(--g-ink);
 }
 
 .reg-line {
@@ -80,194 +81,113 @@
 }
 
 .reg-line + .reg-line {
-  margin-top: 4px;
+  margin-top: 0.25rem;
 }
 
-/* MakeMyPass Direct CTA Banner */
-.makemypass-cta-box {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #172e3d 0%, #1c2440 55%, #122430 100%);
-  border-radius: var(--radius-md);
-  padding: var(--space-5) var(--space-6);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-  flex-wrap: wrap;
-  color: var(--ink-on-vermilion);
-  margin-bottom: var(--space-4);
+/* Flagship Conversion RetroPanel */
+.reg-cta-wrap {
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  padding-top: 1.25rem;
 }
 
-.makemypass-starburst {
-  position: absolute;
-  right: -20px;
-  top: -20px;
-  color: var(--gold-bright);
-  opacity: 0.2;
-  pointer-events: none;
+.reg-flagship-panel {
+  max-width: 800px;
 }
 
-.makemypass-ingot-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: var(--gold-bright);
-  margin-bottom: var(--space-2);
-}
-
-.makemypass-copy,
-.makemypass-btn {
-  position: relative;
-  z-index: 2;
-}
-
-.makemypass-copy h3 {
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  color: var(--gold-bright);
-}
-
-.makemypass-copy p {
-  margin-top: 6px;
-  font-size: var(--text-base);
-  color: var(--ink-secondary);
-}
-
-.makemypass-perks {
-  margin-top: var(--space-3);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.makemypass-perk-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: var(--radius-control);
-  background-color: rgba(13, 27, 36, 0.72);
-  border: 1px solid rgba(110, 199, 207, 0.45);
-  color: var(--gold-bright);
-  font-size: var(--text-sm);
-  font-weight: 600;
-}
-
-.makemypass-btn {
-  min-height: 50px;
-  padding-inline: var(--space-8);
-  background-color: var(--gold-bright);
-  color: var(--ink-obsidian);
-  border-color: var(--ink-primary);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .makemypass-btn:hover {
-    background-color: #fae1c7;
-    color: var(--ink-obsidian);
-    border-color: var(--ink-primary);
-  }
-}
-
-/* Important Dates Bar */
-.important-dates-bar {
-  background-color: var(--surface-card);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  padding: var(--space-4) var(--space-6);
+.reg-flagship-inner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
 }
 
-.important-dates-bar h3 {
-  font-size: var(--text-xl);
-  font-weight: 700;
-  color: var(--ink-primary);
+.reg-flagship-title {
+  font-size: clamp(2.1rem, 1.45rem + 3vw, 3.55rem);
+}
+
+.reg-flagship-copy {
+  max-width: 56ch;
+  font-size: clamp(0.98rem, 0.92rem + 0.3vw, 1.1rem);
+  font-weight: 600;
+  color: var(--g-ink);
+  line-height: 1.55;
+}
+
+/* Vintage Important Dates Stub Strip */
+.dates-stub-strip {
+  max-width: 960px;
+  margin-inline: auto;
+  background: var(--g-cream-soft);
+  border: var(--border-w) solid var(--g-ink);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  box-shadow: var(--shadow-md);
   text-align: center;
 }
 
-.dates-brush-divider {
-  display: flex;
-  justify-content: center;
-  color: var(--metallic-gold);
-  opacity: 0.65;
-  line-height: 0;
-  margin-top: -6px;
+.dates-stub-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.15rem + 1vw, 1.9rem);
+  font-weight: 900;
+  color: var(--g-ink);
+  margin-bottom: 1.1rem;
 }
 
-.dates-grid {
+.dates-stub-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
-  text-align: center;
+  gap: 0.9rem;
 }
 
-.date-cell {
+.dates-stub-cell {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 2.5px dashed var(--g-ink);
+  color: var(--g-ink);
 }
 
-.date-label {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--ink-secondary);
+.dates-stub-cell.is-yellow { background: var(--g-yellow); }
+.dates-stub-cell.is-pink { background: var(--g-pink); }
+.dates-stub-cell.is-sky { background: var(--g-sky); }
+
+.dates-stub-lbl {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--g-ink);
 }
 
-.date-val {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  color: var(--gold-bright);
+.dates-stub-val {
+  font-size: clamp(1.02rem, 0.92rem + 0.5vw, 1.25rem);
+  font-weight: 800;
+  color: var(--g-ink);
+  letter-spacing: 0.03em;
 }
 
-@media (max-width: 1020px) {
-  .reg-rules-grid {
+@media (max-width: 960px) {
+  .reg-stickers-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .reg-rule-card:nth-child(-n + 4),
-  .reg-rule-card:nth-child(n + 5) {
-    grid-column: auto;
-  }
-
-  .reg-rule-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  .reg-sticker-card:last-child {
+    grid-column: span 2;
   }
 }
 
 @media (max-width: 640px) {
-  .reg-rules-grid {
+  .reg-stickers-grid,
+  .dates-stub-grid {
     grid-template-columns: 1fr;
   }
-
-  .reg-rule-card:last-child:nth-child(odd) {
-    grid-column: auto;
+  .reg-sticker-card:last-child {
+    grid-column: span 1;
   }
-
-  .dates-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .makemypass-cta-box,
-  .important-dates-bar,
-  .reg-rule-card {
-    padding: var(--space-4);
-  }
-
-  .makemypass-perk-chip {
-    font-size: 0.8125rem;
-    line-height: 1.35;
-    padding: 5px 10px;
-  }
-
-  .makemypass-btn {
+  .reg-flagship-inner .retro-btn {
     width: 100%;
-    padding-inline: var(--space-4);
-    font-size: clamp(0.88rem, 3.6vw, 0.98rem);
-    justify-content: center;
-    text-align: center;
+    white-space: normal;
   }
 }
