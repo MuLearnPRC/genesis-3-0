@@ -85,9 +85,9 @@
 
 .genesis-wordmark-wrap .genesis-wordmark-burst {
   position: absolute;
-  right: -2.2%;
-  bottom: -14%;
-  width: clamp(64px, 11.5vw, 134px);
+  right: -1.4%;
+  bottom: -18%;
+  width: clamp(68px, 11.8vw, 138px);
   z-index: 3;
 }
 
@@ -137,14 +137,14 @@
   font-family: var(--font-display);
   font-weight: 900;
   font-variation-settings: 'SOFT' 100, 'WONK' 1;
-  font-size: clamp(1rem, 2.35vw, 2.05rem);
+  font-size: clamp(0.96rem, 2.15vw, 1.88rem);
   color: var(--g-cream);
   -webkit-text-stroke: 2px var(--g-ink);
   paint-order: stroke fill;
   text-shadow: 2px 2px 0 var(--g-ink);
   letter-spacing: -0.04em;
   line-height: 1;
-  transform: rotate(4deg);
+  transform: rotate(-4deg);
 }
 
 .edition-burst.is-sm .edition-burst-text {
@@ -212,9 +212,9 @@
 /* Fix slight right overflow risk from starburst peeking right of wordmark on 390px mobile */
 @media (max-width: 640px) {
   .genesis-wordmark-wrap .genesis-wordmark-burst {
-    right: -1%;
-    bottom: -12%;
-    width: clamp(54px, 14vw, 72px);
+    right: -0.8%;
+    bottom: -17%;
+    width: clamp(56px, 14.5vw, 76px);
   }
 }
 
