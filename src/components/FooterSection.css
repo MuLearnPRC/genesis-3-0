@@ -148,7 +148,7 @@
 }
 
 .footer-contact-list a:hover {
-  color: var(--g-orange-red);
+  color: #B52F06;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

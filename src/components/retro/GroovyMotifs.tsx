@@ -21,7 +21,7 @@ export const GroovyFlower: React.FC<{
   size?: number;
   className?: string;
   spin?: boolean;
-}> = ({ petalTone = 'pink', centerTone = 'yellow', size = 76, className = '', spin = false }) => (
+}> = ({ petalTone = 'pink', centerTone = 'yellow', size = 76, className = '', spin = true }) => (
   <svg
     className={`groovy-flower ${spin ? 'is-spinning' : ''} ${className}`.trim()}
     width={size}
@@ -30,34 +30,38 @@ export const GroovyFlower: React.FC<{
     aria-hidden="true"
   >
     <g transform="translate(3, 3)" fill="#090909" opacity="0.9">
-      <circle cx="50" cy="23" r="19" />
-      <circle cx="73.4" cy="36.5" r="19" />
-      <circle cx="73.4" cy="63.5" r="19" />
-      <circle cx="50" cy="77" r="19" />
-      <circle cx="26.6" cy="63.5" r="19" />
-      <circle cx="26.6" cy="36.5" r="19" />
+      <g className="groovy-flower-rotor">
+        <circle cx="50" cy="23" r="19" />
+        <circle cx="73.4" cy="36.5" r="19" />
+        <circle cx="73.4" cy="63.5" r="19" />
+        <circle cx="50" cy="77" r="19" />
+        <circle cx="26.6" cy="63.5" r="19" />
+        <circle cx="26.6" cy="36.5" r="19" />
+      </g>
     </g>
-    <g fill={TONE_HEX[petalTone]} stroke="#090909" strokeWidth="3.5">
-      <circle cx="50" cy="23" r="19" />
-      <circle cx="73.4" cy="36.5" r="19" />
-      <circle cx="73.4" cy="63.5" r="19" />
-      <circle cx="50" cy="77" r="19" />
-      <circle cx="26.6" cy="63.5" r="19" />
-      <circle cx="26.6" cy="36.5" r="19" />
+    <g className="groovy-flower-rotor">
+      <g fill={TONE_HEX[petalTone]} stroke="#090909" strokeWidth="3.5">
+        <circle cx="50" cy="23" r="19" />
+        <circle cx="73.4" cy="36.5" r="19" />
+        <circle cx="73.4" cy="63.5" r="19" />
+        <circle cx="50" cy="77" r="19" />
+        <circle cx="26.6" cy="63.5" r="19" />
+        <circle cx="26.6" cy="36.5" r="19" />
+      </g>
+      {/* Seamless interior petal fill */}
+      <circle cx="50" cy="50" r="24" fill={TONE_HEX[petalTone]} />
+      {/* Smiling stitched retro center */}
+      <circle cx="50" cy="50" r="18" fill={TONE_HEX[centerTone]} stroke="#090909" strokeWidth="3.5" />
+      <circle cx="44" cy="46.5" r="2.2" fill="#090909" />
+      <circle cx="56" cy="46.5" r="2.2" fill="#090909" />
+      <path
+        d="M 42.5 53.5 Q 50 61 57.5 53.5"
+        fill="none"
+        stroke="#090909"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
     </g>
-    {/* Seamless interior petal fill */}
-    <circle cx="50" cy="50" r="24" fill={TONE_HEX[petalTone]} />
-    {/* Smiling stitched retro center */}
-    <circle cx="50" cy="50" r="18" fill={TONE_HEX[centerTone]} stroke="#090909" strokeWidth="3.5" />
-    <circle cx="44" cy="46.5" r="2.2" fill="#090909" />
-    <circle cx="56" cy="46.5" r="2.2" fill="#090909" />
-    <path
-      d="M 42.5 53.5 Q 50 61 57.5 53.5"
-      fill="none"
-      stroke="#090909"
-      strokeWidth="3"
-      strokeLinecap="round"
-    />
   </svg>
 );
 

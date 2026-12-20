@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <clipPath id="c-default">
+      <path d="M5.5 4.5 L21.5 16.2 L14.6 17.8 L17.8 24.4 L13.8 26.2 L10.7 19.6 L5.6 23.8 Z" />
+    </clipPath>
+  </defs>
+  <!-- Die-cut sticker shadow -->
+  <path d="M5.5 4.5 L21.5 16.2 L14.6 17.8 L17.8 24.4 L13.8 26.2 L10.7 19.6 L5.6 23.8 Z" transform="translate(1.2 1.6)" fill="#090909" stroke="#090909" stroke-width="4.2" stroke-linejoin="round" opacity="0.28" />
+  <!-- Warm cream sticker rim -->
+  <path d="M5.5 4.5 L21.5 16.2 L14.6 17.8 L17.8 24.4 L13.8 26.2 L10.7 19.6 L5.6 23.8 Z" fill="#FFF0C5" stroke="#FFF0C5" stroke-width="4.2" stroke-linejoin="round" />
+  <!-- Ink contour base -->
+  <path d="M5.5 4.5 L21.5 16.2 L14.6 17.8 L17.8 24.4 L13.8 26.2 L10.7 19.6 L5.6 23.8 Z" fill="#FFF0C5" stroke="#090909" stroke-width="2.4" stroke-linejoin="round" />
+  <!-- Wavy retro stripes clipped to arrow -->
+  <g clip-path="url(#c-default)">
+    <rect x="2" y="2" width="24" height="28" fill="#F7D77A" />
+    <path d="M2 12 C7 8, 12 14, 24 9 L24 28 L2 28 Z" fill="#F36A0B" />
+    <path d="M2 15.5 C8 11.5, 13 17, 24 12.5 L24 28 L2 28 Z" fill="#F0440D" />
+    <path d="M2 19 C8.5 15.5, 14 20, 24 16 L24 28 L2 28 Z" fill="#F47C91" />
+    <path d="M2 22.5 C9 19, 14.5 23, 24 19.5 L24 28 L2 28 Z" fill="#8586B5" />
+    <path d="M10 21 L20 27 L10 28 Z" fill="#4A2B4C" opacity="0.65" />
+  </g>
+  <!-- Crisp outer ink stroke over stripes -->
+  <path d="M5.5 4.5 L21.5 16.2 L14.6 17.8 L17.8 24.4 L13.8 26.2 L10.7 19.6 L5.6 23.8 Z" stroke="#090909" stroke-width="1.65" stroke-linejoin="round" fill="none" />
+  <!-- Playful click accent rays -->
+  <path d="M19.8 6.5 L22.2 4.1 M22.6 10.2 L26 9 M23.2 13.8 L26.2 14.2" stroke="#F36A0B" stroke-width="1.8" stroke-linecap="round" />
+</svg>

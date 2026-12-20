@@ -29,6 +29,9 @@
 
 .reg-sticker-card:last-child {
   grid-column: span 3;
+  background: var(--g-cream-soft);
+  border-style: dashed;
+  box-shadow: var(--shadow-sm);
 }
 
 .reg-sticker-card:hover {

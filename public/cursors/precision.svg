@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <!-- Shadow -->
+  <circle cx="16" cy="16" r="10.2" transform="translate(0.9 1.2)" fill="#090909" opacity="0.24" />
+  <!-- Cream rim -->
+  <circle cx="16" cy="16" r="10.5" fill="#FFF0C5" stroke="#FFF0C5" stroke-width="2.6" />
+  <!-- Concentric retro rings -->
+  <circle cx="16" cy="16" r="9.6" fill="#F47C91" stroke="#090909" stroke-width="1.6" />
+  <circle cx="16" cy="16" r="6.8" fill="#F7D77A" stroke="#090909" stroke-width="1.4" />
+  <circle cx="16" cy="16" r="4" fill="#8586B5" stroke="#090909" stroke-width="1.3" />
+  <circle cx="16" cy="16" r="1.7" fill="#F0440D" />
+  <!-- Precision cross hairs -->
+  <path d="M16 2.5 V8 M16 24 V29.5 M2.5 16 H8 M24 16 H29.5" stroke="#090909" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M16 2.5 V8 M16 24 V29.5 M2.5 16 H8 M24 16 H29.5" stroke="#F7D77A" stroke-width="1.3" stroke-linecap="round" />
+</svg>

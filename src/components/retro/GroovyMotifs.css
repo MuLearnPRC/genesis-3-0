@@ -10,15 +10,31 @@
   flex-shrink: 0;
 }
 
+.groovy-flower-rotor {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .groovy-flower.is-spinning {
-    animation: stampSpin 22s linear infinite;
+  .groovy-flower.is-spinning .groovy-flower-rotor {
+    animation: stampSpin 18s linear infinite;
+    will-change: transform;
+  }
+
+  .groovy-sparkle {
+    transform-origin: center;
+    animation: sparklePulse 2.4s ease-in-out infinite;
     will-change: transform;
   }
 
   @keyframes stampSpin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
+  }
+
+  @keyframes sparklePulse {
+    0%, 100% { transform: scale(0.8); }
+    50% { transform: scale(1.22); }
   }
 }
 

@@ -58,7 +58,7 @@ export const GenesisWordmark: React.FC<GenesisWordmarkProps> = ({
         </defs>
 
         {/* Thick near-black offset extrusion shadow */}
-        <g transform={`translate(${shadowOffset}, ${shadowOffset})`} fill="#090909">
+        <g className="genesis-wordmark-shadow" transform={`translate(${shadowOffset}, ${shadowOffset})`} fill="#090909">
           {WORDMARK_GLYPHS.map((g) => (
             <path key={`s-${g.id}`} d={g.d} fillRule="evenodd" />
           ))}
@@ -66,6 +66,7 @@ export const GenesisWordmark: React.FC<GenesisWordmarkProps> = ({
 
         {/* Official traced lettering fill with crisp dark contour */}
         <g
+          className="genesis-wordmark-face"
           fill={fill}
           stroke="#090909"
           strokeWidth={compact ? 8 : 5.5}
@@ -79,6 +80,7 @@ export const GenesisWordmark: React.FC<GenesisWordmarkProps> = ({
         {/* Subtle warped mesh lines printed inside the cream letters */}
         {showMeshInside && (
           <rect
+            className="genesis-wordmark-mesh"
             x="0"
             y="0"
             width="1605"

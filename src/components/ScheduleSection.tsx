@@ -20,18 +20,18 @@ const JOURNEY_STEPS: JourneyMilestone[] = [
   {
     step: '01',
     time: 'Dec 2026 – Early Jan 2027',
-    title: 'Planning & Industry Outreach',
+    title: 'Launch & Team Formation',
     location: 'μLearn PRC & HYVE',
-    note: 'Institutional coordination, industry partner onboarding, and sponsorship discussions.',
+    note: 'Event kickoff, mentor lineup announcements, and time to assemble your squad of up to 4.',
     status: 'live',
     tone: 'yellow',
   },
   {
     step: '02',
     time: 'Before 21 Jan 2027',
-    title: 'Challenge & Registrations',
+    title: 'Registrations Open',
     location: 'All-India Online Portal',
-    note: 'Challenge finalisation with industry partner, publicity, and student team registrations.',
+    note: 'Register your team online before Phase 1 kicks off and receive challenge briefing details.',
     status: 'live',
     tone: 'sky',
   },
@@ -92,9 +92,9 @@ export const ScheduleSection: React.FC = () => (
           <div className="groovy-sticker-pos hide-mobile timeline-flower gsap-parallax-sticker">
             <GroovyFlower petalTone="yellow" centerTone="pink" size={72} spin />
           </div>
-          <h2 className="retro-section-title is-cream">Proposed Timeline</h2>
+          <h2 className="retro-section-title is-cream">Event Timeline</h2>
           <p className="retro-section-lead on-bright">
-            Two-phase execution roadmap from the Phase 1 online ideathon to the 24-hour campus finale.
+            Your two-phase roadmap from the Phase 1 online ideathon to the 24-hour campus finale.
           </p>
         </div>
 

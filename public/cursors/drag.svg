@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <!-- Colorful stacked motion-echo trails behind waving hand -->
+  <ellipse cx="21.5" cy="18.2" rx="7.2" ry="8.2" fill="#8586B5" stroke="#090909" stroke-width="1.2" />
+  <ellipse cx="19.3" cy="17.8" rx="7.2" ry="8.2" fill="#F47C91" stroke="#090909" stroke-width="1.2" />
+  <ellipse cx="17.1" cy="17.4" rx="7.2" ry="8.2" fill="#F36A0B" stroke="#090909" stroke-width="1.2" />
+  <!-- Cream rim for main hand -->
+  <path d="M10.4 6.2 C11.6 5.8 12.8 6.4 13.1 7.6 L14.1 12.2 L14.8 7.5 C15 6.3 16.2 5.7 17.3 6.1 C18.4 6.5 18.8 7.7 18.5 8.9 L17.3 13.7 L19.4 9.7 C20 8.6 21.3 8.4 22.2 9.1 C23 9.8 23.1 11.1 22.4 12.2 L19.4 18.4 L21.8 17.8 C23 17.6 24 18.5 24 19.7 C24 20.8 23.2 21.6 22.1 21.9 L17.4 23.7 C15.1 24.6 12.5 24.3 10.6 22.9 C8.1 21 6.8 17.8 7.3 14.3 L8.3 8.2 C8.5 7 9.4 6.5 10.4 6.2 Z" fill="#FFF0C5" stroke="#FFF0C5" stroke-width="3.2" stroke-linejoin="round" />
+  <!-- Main waving hand body -->
+  <path d="M10.4 6.2 C11.6 5.8 12.8 6.4 13.1 7.6 L14.1 12.2 L14.8 7.5 C15 6.3 16.2 5.7 17.3 6.1 C18.4 6.5 18.8 7.7 18.5 8.9 L17.3 13.7 L19.4 9.7 C20 8.6 21.3 8.4 22.2 9.1 C23 9.8 23.1 11.1 22.4 12.2 L19.4 18.4 L21.8 17.8 C23 17.6 24 18.5 24 19.7 C24 20.8 23.2 21.6 22.1 21.9 L17.4 23.7 C15.1 24.6 12.5 24.3 10.6 22.9 C8.1 21 6.8 17.8 7.3 14.3 L8.3 8.2 C8.5 7 9.4 6.5 10.4 6.2 Z" fill="#FFF0C5" stroke="#090909" stroke-width="1.7" stroke-linejoin="round" />
+  <!-- Retro thumb & index stripes -->
+  <path d="M10.2 8.2 C11.4 7.8 12.2 8.2 12.5 9.2" stroke="#8586B5" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M14.2 12.5 L14.8 15.6 M17.3 13.7 L16.8 16.2 M19.4 18.4 L17.9 19.1" stroke="#090909" stroke-width="1.2" stroke-linecap="round" />
+</svg>

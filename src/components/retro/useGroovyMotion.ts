@@ -50,17 +50,8 @@ export function useGroovyMotion(ready: boolean) {
           );
         }
 
-        // 2. Hero orchestrated pop-in (skip on hash-jump / scrolled loads so mobile hero never clips)
-        const heroBrand = document.querySelector('.hero-brand-lockup');
-        if (heroBrand && window.scrollY < 40 && window.innerWidth >= 769) {
-          gsap.from('.hero-brand-lockup .genesis-wordmark-wrap', {
-            y: 18,
-            scale: 0.97,
-            duration: 0.55,
-            ease: 'back.out(1.4)',
-            clearProps: 'transform',
-          });
-        }
+        // 2. Skip hero jump-in here so the intro -> hero handoff stays seamless
+        // without snapping the wordmark after the overlay fades out.
 
         // 3. Scroll-scrubbed playful rotation & drift on decorative stickers
         gsap.utils.toArray<HTMLElement>('.gsap-parallax-sticker').forEach((el, idx) => {

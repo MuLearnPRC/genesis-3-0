@@ -13,11 +13,12 @@ export const CornerOrnament: React.FC<{ className?: string }> = ({ className = '
     aria-hidden="true"
   >
     {/* Dark drop offset */}
-    <circle cx="46" cy="46" r="36" fill="#090909" opacity="0.92" />
+    <circle className="retro-corner-shadow" cx="46" cy="46" r="36" fill="#090909" opacity="0.92" />
     {/* Outer periwinkle body */}
-    <circle cx="44" cy="44" r="36" fill="#8586B5" stroke="#090909" strokeWidth="3.5" />
+    <circle className="retro-corner-outer" cx="44" cy="44" r="36" fill="#8586B5" stroke="#090909" strokeWidth="3.5" />
     {/* Short curved stitching dashes around outer ring */}
     <circle
+      className="retro-corner-stitches"
       cx="44"
       cy="44"
       r="29"
@@ -28,9 +29,9 @@ export const CornerOrnament: React.FC<{ className?: string }> = ({ className = '
       strokeLinecap="round"
     />
     {/* Inner orange-red ring */}
-    <circle cx="44" cy="44" r="21" fill="#F0440D" stroke="#090909" strokeWidth="3.2" />
+    <circle className="retro-corner-inner" cx="44" cy="44" r="21" fill="#F0440D" stroke="#090909" strokeWidth="3.2" />
     {/* Pale cream center disc */}
-    <circle cx="44" cy="44" r="9.5" fill="#FFF0C5" stroke="#090909" strokeWidth="3" />
+    <circle className="retro-corner-center" cx="44" cy="44" r="9.5" fill="#FFF0C5" stroke="#090909" strokeWidth="3" />
   </svg>
 );
 
@@ -39,9 +40,20 @@ interface DashedFrameProps {
   children: React.ReactNode;
 }
 
-/** Thick rounded near-black dashed inner frame */
+/** Thick rounded near-black dashed inner frame with clockwise marching dashes */
 export const DashedFrame: React.FC<DashedFrameProps> = ({ className = '', children }) => (
-  <div className={`retro-dashed-frame ${className}`.trim()}>{children}</div>
+  <div className={`retro-dashed-frame ${className}`.trim()}>
+    <svg className="retro-dashed-svg" aria-hidden="true">
+      <rect
+        className="retro-dashed-rect"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeDasharray="10 8"
+      />
+    </svg>
+    {children}
+  </div>
 );
 
 interface RetroPanelProps {

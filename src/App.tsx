@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PaperTexture } from './components/retro/PaperTexture';
-import { GroovyCursor } from './components/retro/GroovyCursor';
 import { ScrollProgressRibbon } from './components/retro/GroovyMotifs';
 import { useGroovyMotion } from './components/retro/useGroovyMotion';
 import { FirstLoadIntro, type IntroPhase } from './components/FirstLoadIntro';
@@ -120,7 +119,6 @@ export function App() {
     <div className="app-shell">
       <PaperTexture opacity={0.045} />
       <ScrollProgressRibbon />
-      <GroovyCursor />
 
       {introPhase !== 'done' && (
         <FirstLoadIntro
@@ -132,18 +130,20 @@ export function App() {
         />
       )}
 
-      <Navbar onReplayIntro={handleReplayIntro} />
+      <div inert={introPhase !== 'done' || undefined}>
+        <Navbar onReplayIntro={handleReplayIntro} />
 
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <EventInfoSection />
-        <TracksSection />
-        <ScheduleSection />
-        <RegistrationSection />
-      </main>
+        <main>
+          <HeroSection />
+          <AboutSection />
+          <EventInfoSection />
+          <TracksSection />
+          <ScheduleSection />
+          <RegistrationSection />
+        </main>
 
-      <FooterSection />
+        <FooterSection />
+      </div>
     </div>
   );
 }

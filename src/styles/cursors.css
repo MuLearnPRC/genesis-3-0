@@ -1,0 +1,110 @@
+/* ==========================================================================
+   GENESIS 3.0 — Retro-Groovy Code-Based SVG Cursor Pack
+   All cursor graphics live as crisp vector SVGs in /public/cursors/*.svg
+   with hardware-native responsiveness on fine-pointer devices.
+   ========================================================================== */
+
+@media (pointer: fine) {
+  /* Default arrow (hotspot at top-left tip) */
+  html,
+  body {
+    cursor: url('/cursors/default.svg') 5 4, auto;
+  }
+
+  /* Clickable elements / Pointer hand (hotspot at index fingertip) */
+  a,
+  button,
+  [role='button'],
+  select,
+  label[for],
+  summary,
+  .cursor-pointer,
+  .retro-btn,
+  .retro-nav-pill,
+  .retro-nav-burst-btn,
+  .retro-nav-toggle,
+  .retro-mobile-pill,
+  .retro-mobile-replay,
+  .track-poster-card,
+  .groovy-top-btn {
+    cursor: url('/cursors/pointer.svg') 11 5, pointer;
+  }
+
+  /* Text selection I-beam (hotspot centered) */
+  input[type='text'],
+  input[type='email'],
+  input[type='search'],
+  input[type='password'],
+  textarea,
+  [contenteditable='true'],
+  .cursor-text {
+    cursor: url('/cursors/text.svg') 16 16, text;
+  }
+
+  /* Busy / Loading hourglass (hotspot centered) */
+  .cursor-wait,
+  [aria-busy='true'] {
+    cursor: url('/cursors/busy.svg') 16 16, wait;
+  }
+
+  /* Crosshair / Groovy sparkle star (hotspot centered) */
+  .cursor-crosshair {
+    cursor: url('/cursors/crosshair.svg') 16 16, crosshair;
+  }
+
+  /* Move / 4-way reposition (hotspot centered) */
+  .cursor-move {
+    cursor: url('/cursors/move.svg') 16 16, move;
+  }
+
+  /* Dragging hand with retro motion echoes (hotspot centered) */
+  .cursor-grab {
+    cursor: url('/cursors/drag.svg') 16 16, grab;
+  }
+
+  .cursor-grab:active {
+    cursor: url('/cursors/drag.svg') 16 16, grabbing;
+  }
+
+  /* Resize (diagonal double arrow) */
+  .cursor-resize {
+    cursor: url('/cursors/resize.svg') 16 16, nwse-resize;
+  }
+
+  /* Help question mark */
+  .cursor-help {
+    cursor: url('/cursors/help.svg') 16 16, help;
+  }
+
+  /* Disabled / Not allowed */
+  button:disabled,
+  input:disabled,
+  [aria-disabled='true'],
+  .cursor-not-allowed {
+    cursor: url('/cursors/not-allowed.svg') 16 16, not-allowed;
+  }
+
+  /* Bonus cursors from the GENESIS 3.0 cursor pack concept */
+  .cursor-link {
+    cursor: url('/cursors/link.svg') 16 16, pointer;
+  }
+
+  .cursor-precision {
+    cursor: url('/cursors/precision.svg') 16 16, crosshair;
+  }
+
+  .cursor-select {
+    cursor: url('/cursors/select.svg') 5 4, cell;
+  }
+
+  .cursor-alternate {
+    cursor: url('/cursors/alternate.svg') 5 4, auto;
+  }
+
+  /* Fun Accent orbit-ring cursor strictly on genuinely interactive playful elements */
+  .groovy-vinyl:hover,
+  .groovy-sticker-interactive:hover,
+  .cursor-fun {
+    cursor: url('/cursors/fun-accent.svg') 6 4, pointer;
+  }
+}

@@ -92,7 +92,10 @@ export const FooterSection: React.FC = () => (
                         <circle cx="12" cy="12" r="4.2" />
                         <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
                       </svg>
-                      <span>{EVENT_CONFIG.instagramHandle}</span>
+                      <span>
+                        {EVENT_CONFIG.instagramHandle}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </span>
                       <ExternalLink size={13} strokeWidth={2.6} aria-hidden="true" />
                     </a>
                   </li>
@@ -119,8 +122,7 @@ export const FooterSection: React.FC = () => (
             <div className="footer-bottom-bar">
               <p>
                 © 2027 <strong>{EVENT_CONFIG.fullName}</strong> · Organised by{' '}
-                <strong>{EVENT_CONFIG.organizers}</strong> · Submitted to{' '}
-                <strong>{EVENT_CONFIG.submittedTo}</strong>
+                <strong>{EVENT_CONFIG.organizers}</strong> · {EVENT_CONFIG.venueCity}
               </p>
               <BackToTopSticker />
             </div>

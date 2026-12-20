@@ -1,15 +1,72 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { GenesisWordmark } from './retro/GenesisWordmark';
 import { MuLearnMark } from './retro/MuLearnMark';
 import { RetroPanel } from './retro/RetroPanel';
 import { RetroButton } from './retro/RetroUI';
-import { GroovyFlower, SparkleStar4 } from './retro/GroovyMotifs';
+import { GroovyFlower, SparkleStar4, type MotifTone } from './retro/GroovyMotifs';
 import './FirstLoadIntro.css';
 
 export type IntroPhase = 'hold' | 'transforming' | 'settling' | 'done';
+export type IntroTheme = 'midnight' | 'vintage-paper' | 'pastel-sorbet';
+
+const INTRO_THEMES: readonly IntroTheme[] = ['midnight', 'vintage-paper', 'pastel-sorbet'];
+const INTRO_THEME_KEY = 'genesis-intro-theme-idx';
+
+interface ThemeAssets {
+  muLearnTone: 'white' | 'ink';
+  leftFlower: [MotifTone, MotifTone];
+  rightFlower: [MotifTone, MotifTone];
+  sparkTone: MotifTone;
+  popColors: string[];
+}
+
+const THEME_ASSETS: Record<IntroTheme, ThemeAssets> = {
+  midnight: {
+    muLearnTone: 'white',
+    leftFlower: ['yellow', 'pink'],
+    rightFlower: ['sky', 'yellow'],
+    sparkTone: 'cream',
+    popColors: ['#73B9EE', '#F6D87B', '#F25C05', '#FDF3D1', '#F47C91'],
+  },
+  'vintage-paper': {
+    muLearnTone: 'ink',
+    leftFlower: ['orange', 'yellow'],
+    rightFlower: ['sky', 'yellow'],
+    sparkTone: 'yellow',
+    popColors: ['#F25C05', '#F6D87B', '#73B9EE', '#FAF0D7', '#181512'],
+  },
+  'pastel-sorbet': {
+    muLearnTone: 'white',
+    leftFlower: ['yellow', 'pink'],
+    rightFlower: ['sky', 'yellow'],
+    sparkTone: 'cream',
+    popColors: ['#B8A3D8', '#F79D7E', '#F9E49B', '#A4CBB4', '#8FB8F0'],
+  },
+};
+
+function pickNextIntroTheme(): IntroTheme {
+  if (typeof window === 'undefined') return INTRO_THEMES[0];
+  try {
+    const raw = window.localStorage.getItem(INTRO_THEME_KEY);
+    const prevIdx = raw === null ? -1 : Number.parseInt(raw, 10);
+    const nextIdx = Number.isNaN(prevIdx) ? 0 : (prevIdx + 1) % INTRO_THEMES.length;
+    window.localStorage.setItem(INTRO_THEME_KEY, String(nextIdx));
+    return INTRO_THEMES[nextIdx];
+  } catch {
+    try {
+      const raw = window.sessionStorage.getItem(INTRO_THEME_KEY);
+      const prevIdx = raw === null ? -1 : Number.parseInt(raw, 10);
+      const nextIdx = Number.isNaN(prevIdx) ? 0 : (prevIdx + 1) % INTRO_THEMES.length;
+      window.sessionStorage.setItem(INTRO_THEME_KEY, String(nextIdx));
+      return INTRO_THEMES[nextIdx];
+    } catch {
+      return INTRO_THEMES[0];
+    }
+  }
+}
 
 interface FirstLoadIntroProps {
   phase: IntroPhase;
@@ -28,8 +85,6 @@ interface BurstPop {
   rot: number;
 }
 
-const POP_COLORS = ['#65BCEB', '#F7D77A', '#F47C91', '#FFF0C5', '#F36A0B', '#8586B5'];
-
 export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
   phase,
   onStartTransform,
@@ -37,6 +92,8 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
   onComplete,
   onSkip,
 }) => {
+  const [theme] = useState<IntroTheme>(() => pickNextIntroTheme());
+  const assets = THEME_ASSETS[theme];
   const [pops, setPops] = useState<BurstPop[]>([]);
   const popTimersRef = useRef<number[]>([]);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -61,11 +118,11 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
 
   useEffect(() => {
     if (phase === 'transforming') {
-      const t = window.setTimeout(onStartSettle, 380);
+      const t = window.setTimeout(onStartSettle, 160);
       return () => window.clearTimeout(t);
     }
     if (phase === 'settling') {
-      const t = window.setTimeout(onComplete, 340);
+      const t = window.setTimeout(onComplete, 260);
       return () => window.clearTimeout(t);
     }
   }, [phase, onStartSettle, onComplete]);
@@ -98,7 +155,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
       id,
       x: e.clientX,
       y: e.clientY,
-      color: POP_COLORS[Math.floor(Math.random() * POP_COLORS.length)],
+      color: assets.popColors[Math.floor(Math.random() * assets.popColors.length)],
       size: 46 + Math.random() * 34,
       rot: Math.floor(Math.random() * 60) - 30,
     };
@@ -113,37 +170,39 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
     <div
       ref={dialogRef}
       tabIndex={-1}
-      className={`intro-overlay is-${phase}`}
+      data-theme={theme}
+      className={`intro-overlay intro-screen is-${phase}`}
       role="dialog"
       aria-modal="true"
       aria-label="GENESIS 3.0 Poster Opening"
       onClick={handleBackdropClick}
     >
       <GroovyBackground variant="hero" className="intro-bg">
-        {/* Top bar matching reference poster μLearn PRC + Skip */}
+        {/* Top bar matching reference poster μLearn PRC */}
         <div className="intro-topbar">
-          <button
-            type="button"
-            className="intro-skip-btn"
-            onClick={onSkip}
-            aria-label="Skip intro"
-          >
-            <span>Skip</span>
-            <X size={15} strokeWidth={3} aria-hidden="true" />
-          </button>
-          <MuLearnMark tone="white" />
+          <MuLearnMark tone={assets.muLearnTone} />
         </div>
 
         {/* Center poster stack */}
         <div className="intro-stage">
           <div className="groovy-sticker-pos hide-mobile intro-deco-flower">
-            <GroovyFlower petalTone="yellow" centerTone="pink" size={82} spin />
+            <GroovyFlower
+              petalTone={assets.leftFlower[0]}
+              centerTone={assets.leftFlower[1]}
+              size={82}
+              spin
+            />
           </div>
           <div className="groovy-sticker-pos hide-mobile intro-deco-flower-r">
-            <GroovyFlower petalTone="sky" centerTone="yellow" size={68} />
+            <GroovyFlower
+              petalTone={assets.rightFlower[0]}
+              centerTone={assets.rightFlower[1]}
+              size={68}
+              spin
+            />
           </div>
           <div className="groovy-sticker-pos hide-mobile intro-deco-spark">
-            <SparkleStar4 tone="cream" size={42} />
+            <SparkleStar4 tone={assets.sparkTone} size={42} />
           </div>
           <div className="intro-brand-stack">
             <GenesisWordmark showBurst showMeshInside />

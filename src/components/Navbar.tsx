@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { ExternalLink, Menu, RotateCcw, X } from 'lucide-react';
-import { EVENT_CONFIG } from '../config/event';
+import { Menu, RotateCcw, X } from 'lucide-react';
 import { GenesisWordmark } from './retro/GenesisWordmark';
 import { EditionBurst } from './retro/EditionBurst';
-import { RetroButton } from './retro/RetroUI';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -31,7 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
   }, []);
 
   useEffect(() => {
-    const ids = ['home', 'about', 'info', 'tracks', 'journey', 'registration'];
+    const ids = ['home', 'about', 'info', 'tracks', 'journey', 'registration', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -75,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
             type="button"
             className="retro-nav-burst-btn"
             onClick={onReplayIntro}
-            title="Replay poster intro"
+            title="Replay opening poster (cycles themes 1 → 2 → 3)"
             aria-label="Replay GENESIS 3.0 opening poster"
           >
             <EditionBurst size="sm" />
@@ -101,20 +99,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
           })}
         </ul>
 
-        {/* Right Action + Mobile Toggle */}
+        {/* Mobile Toggle (Register button removed per user direction) */}
         <div className="retro-nav-actions">
-          <RetroButton
-            href={EVENT_CONFIG.makemypassUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            tone="orange"
-            size="sm"
-            className="retro-nav-cta"
-          >
-            <span>Register</span>
-            <ExternalLink size={14} strokeWidth={2.8} aria-hidden="true" />
-          </RetroButton>
-
           <button
             type="button"
             className="retro-nav-toggle"
@@ -128,55 +114,52 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
         </div>
       </nav>
 
-      {/* Custom Retro Mobile Drawer */}
+      {/* Custom Retro Mobile Drawer + Backdrop tap-to-close */}
       {menuOpen && (
-        <div
-          id="retro-mobile-drawer"
-          className="retro-mobile-drawer"
-          role="dialog"
-          aria-label="Mobile menu"
-        >
-          <div className="retro-mobile-drawer-inner">
-            <ul className="retro-mobile-links">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className={`retro-mobile-pill ${activeHash === link.href ? 'is-active' : ''}`}
-                    style={{ ['--pill-bg' as string]: link.color }}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="retro-mobile-drawer-foot">
-              <RetroButton
-                href={EVENT_CONFIG.makemypassUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                tone="orange"
-                size="md"
-                onClick={() => setMenuOpen(false)}
-              >
-                <span>Register on MakeMyPass</span>
-                <ExternalLink size={15} strokeWidth={2.8} aria-hidden="true" />
-              </RetroButton>
-              <button
-                type="button"
-                className="retro-mobile-replay"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onReplayIntro();
-                }}
-              >
-                <RotateCcw size={14} strokeWidth={2.8} aria-hidden="true" />
-                <span>Replay Intro Poster</span>
-              </button>
+        <>
+          <div
+            className="retro-mobile-backdrop"
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+          />
+          <div
+            id="retro-mobile-drawer"
+            className="retro-mobile-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile menu"
+          >
+            <div className="retro-mobile-drawer-inner">
+              <ul className="retro-mobile-links">
+                {NAV_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      className={`retro-mobile-pill ${activeHash === link.href ? 'is-active' : ''}`}
+                      style={{ ['--pill-bg' as string]: link.color }}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="retro-mobile-drawer-foot">
+                <button
+                  type="button"
+                  className="retro-mobile-replay"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onReplayIntro();
+                  }}
+                >
+                  <RotateCcw size={14} strokeWidth={2.8} aria-hidden="true" />
+                  <span>Replay Intro Poster</span>
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

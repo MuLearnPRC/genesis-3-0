@@ -23,7 +23,7 @@ const TRACKS: TrackItem[] = [
     tagline: 'Intelligent systems for real-world challenges',
     description:
       'Applied artificial intelligence and machine learning models built around practical problem statements.',
-    domainNote: 'Tentative Technology Area · 01',
+    domainNote: 'Technology Area · 01',
     icon: 'ai',
     tone: 'orange-red',
     tilt: '-1.2deg',
@@ -35,7 +35,7 @@ const TRACKS: TrackItem[] = [
     tagline: 'Practical defense and system resilience',
     description:
       'Security engineering focused on threat analysis, safer infrastructure, and trustworthy digital systems.',
-    domainNote: 'Tentative Technology Area · 02',
+    domainNote: 'Technology Area · 02',
     icon: 'shield',
     tone: 'periwinkle',
     tilt: '1deg',
@@ -47,7 +47,7 @@ const TRACKS: TrackItem[] = [
     tagline: 'End-to-end applications built to ship',
     description:
       'Full-stack web and mobile application development turning clear user needs into reliable working products.',
-    domainNote: 'Tentative Technology Area · 03',
+    domainNote: 'Technology Area · 03',
     icon: 'code',
     tone: 'sky',
     tilt: '-0.8deg',
@@ -59,7 +59,7 @@ const TRACKS: TrackItem[] = [
     tagline: 'Connected hardware and real-time telemetry',
     description:
       'Sensor-driven embedded prototypes and connected IoT workflows designed for physical-world impact.',
-    domainNote: 'Tentative Technology Area · 04',
+    domainNote: 'Technology Area · 04',
     icon: 'iot',
     tone: 'yellow',
     tilt: '1.1deg',
@@ -71,7 +71,7 @@ const TRACKS: TrackItem[] = [
     tagline: 'Interdisciplinary engineering without boundaries',
     description:
       'Open-ended technical concepts and collaborative solutions addressing real community or industry problems.',
-    domainNote: 'Tentative Technology Area · 05',
+    domainNote: 'Technology Area · 05',
     icon: 'open',
     tone: 'pink',
     tilt: '-1deg',
@@ -108,7 +108,7 @@ export const TracksSection: React.FC = () => {
           </div>
           <h2 className="retro-section-title is-orange">Technology Areas</h2>
           <p className="retro-section-lead">
-            Tentative challenge areas framed in consultation with our industry partner. Click any poster card to spotlight it.
+            Explore the five technology areas shaping the common challenge across Phase 1 and Phase 2. Click any poster card to spotlight it.
           </p>
         </div>
 

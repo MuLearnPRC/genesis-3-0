@@ -17,9 +17,10 @@ export const MuLearnMark: React.FC<MuLearnMarkProps> = ({
 }) => (
   <span
     className={`mulearn-mark is-${tone} ${className}`.trim()}
+    role="img"
     aria-label="μLearn PRC"
   >
-    <span className="mulearn-mark-main">μLearn</span>
-    <span className="mulearn-mark-sub">PRC</span>
+    <span className="mulearn-mark-main" aria-hidden="true">μLearn</span>
+    <span className="mulearn-mark-sub" aria-hidden="true">PRC</span>
   </span>
 );

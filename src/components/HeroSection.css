@@ -172,7 +172,7 @@
 
 .hero-count-lbl {
   font-family: var(--font-mono);
-  font-size: clamp(0.66rem, 0.6rem + 0.2vw, 0.78rem);
+  font-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.82rem);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -229,7 +229,7 @@
     width: 100%;
   }
   .hero-top-venue {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     padding: 0.28rem 0.7rem;
   }
   .hero-organizers-strip {

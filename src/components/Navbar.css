@@ -132,8 +132,17 @@
   box-shadow: 0 0 0 var(--g-ink);
 }
 
-/* Mobile Poster Drawer */
+/* Mobile Poster Drawer + Backdrop */
+.retro-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(9, 9, 9, 0.25);
+  pointer-events: auto;
+}
+
 .retro-mobile-drawer {
+  position: relative;
   pointer-events: auto;
   margin: 0.65rem auto 0;
   max-width: 460px;
@@ -142,7 +151,12 @@
   border-radius: 26px;
   padding: 9px;
   box-shadow: 6px 6px 0 var(--g-orange-red), 9px 9px 0 var(--g-ink);
-  animation: popIn 220ms var(--ease-pop) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .retro-mobile-drawer {
+    animation: popIn 220ms var(--ease-pop) both;
+  }
 }
 
 .retro-mobile-drawer-inner {

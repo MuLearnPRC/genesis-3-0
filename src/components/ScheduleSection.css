@@ -143,7 +143,7 @@
 }
 
 .timeline-status-chip {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -183,7 +183,7 @@
   .timeline-dashed-spine,
   .timeline-spine-fill {
     left: 24px;
-    transform: none;
+    transform: translateX(-50%);
   }
   .timeline-spine-fill {
     transform: translateX(-50%) scaleY(0);

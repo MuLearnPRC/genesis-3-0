@@ -27,7 +27,7 @@ export const EventInfoSection: React.FC = () => (
           </div>
           <h2 className="retro-section-title is-cream">Pass &amp; Event Details</h2>
           <p className="retro-section-lead on-bright">
-            Everything verified for {EVENT_CONFIG.fullName} — from the online ideathon pass to the 24-hour campus finale.
+            Everything you need to know for {EVENT_CONFIG.fullName} — from the online ideathon pass to the 24-hour campus finale.
           </p>
         </div>
 
@@ -63,8 +63,8 @@ export const EventInfoSection: React.FC = () => (
             tone="orange"
             stubLabel="Fee"
             title="₹2,500 per Team"
-            subtitle="SHORTLISTED FINALISTS ONLY"
-            detail="Collected after the shortlist announcement (22–23 Jan 2027) along with Phase 2 confirmation instructions."
+            subtitle="NO EXTRA PHASE 1 OR 2 COST"
+            detail="One-time registration fee of ₹2,500 per team — no additional cost for either Phase 1 or Phase 2."
             icon={<CreditCard size={20} strokeWidth={2.5} />}
             tilt={-1.1}
           />

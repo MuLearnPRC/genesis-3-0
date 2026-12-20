@@ -15,10 +15,9 @@ export const EVENT_CONFIG = {
   eventDatesLabel: '29–30 January 2027 · 24-Hour Offline Hackathon',
   teamSizeLabel: 'Maximum 4 members per team',
   finalistFee: '₹2,500 per finalist team',
-  estimatedBudget: '₹2,40,000',
-  makemypassUrl: 'https://makemypass.com/event/genesis-3-0',
+  makemypassUrl: 'https://makemypass.com/event/genesis3-0',
   instagramUrl: 'https://www.instagram.com/mulearn.prc',
-  instagramHandle: '@mulearn_prc',
+  instagramHandle: '@mulearn.prc',
   email: 'prc.mulearn@providence.edu.in',
   coordinators: [
     { name: 'George Benoy', phone: '90745 63391', tel: 'tel:+919074563391' },

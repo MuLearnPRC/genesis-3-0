@@ -268,17 +268,18 @@ export const GroovyBackground: React.FC<GroovyBackgroundProps> = ({
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
       >
-        <rect x="-120" y="-120" width="1680" height="1400" fill={cfg.base} />
+        <rect className="groovy-bg-base" x="-120" y="-120" width="1680" height="1400" fill={cfg.base} />
         {cfg.blobs.map((blob, idx) => (
           <path
             key={idx}
             d={blob.d}
             fill={blob.fill}
-            className={animated && blob.anim ? blob.anim : undefined}
+            className={`groovy-blob groovy-blob-${(idx % 4) + 1}${animated && blob.anim ? ` ${blob.anim}` : ''}`}
           />
         ))}
         {/* Warped curved mesh grid overlay */}
         <g
+          className="groovy-bg-mesh"
           fill="none"
           stroke="rgba(68, 22, 54, 0.24)"
           strokeWidth="1.5"

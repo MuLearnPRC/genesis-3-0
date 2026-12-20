@@ -24,9 +24,10 @@ export const EditionBurst: React.FC<EditionBurstProps> = ({
   >
     <svg viewBox={OFFICIAL_BURST_VIEWBOX} className="edition-burst-svg" aria-hidden="true">
       {/* Dark comic offset shadow */}
-      <path transform="translate(5, 5)" fill="#090909" d={OFFICIAL_BURST_PATH} />
+      <path className="edition-burst-shadow" transform="translate(5, 5)" fill="#090909" d={OFFICIAL_BURST_PATH} />
       {/* Sky blue jagged starburst */}
       <path
+        className="edition-burst-fill"
         fill="#65BCEB"
         stroke="#090909"
         strokeWidth="4.2"

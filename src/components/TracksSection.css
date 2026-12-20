@@ -120,7 +120,7 @@
 }
 
 .track-domain-tag {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -166,7 +166,7 @@
   border: 2px solid var(--g-ink);
   background: var(--g-cream);
   color: var(--g-ink);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;

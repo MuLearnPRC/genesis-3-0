@@ -51,12 +51,12 @@ const REG_RULES: RegRule[] = [
   {
     icon: 'pay',
     tone: 'periwinkle',
-    title: 'Finalist participation fee',
+    title: 'Registration fee',
     body: (
       <>
-        <span className="reg-line">₹2,500 per shortlisted finalist team.</span>
+        <span className="reg-line">₹2,500 per team (one-time fee).</span>
         <span className="reg-line">
-          Collected after the shortlist announcement along with confirmation instructions.
+          No additional cost for Phase 1 or Phase 2.
         </span>
       </>
     ),
@@ -139,6 +139,7 @@ export const RegistrationSection: React.FC = () => {
             <GroovyFlower petalTone="yellow" centerTone="sky" size={68} />
           </div>
           <RetroPanel
+            id="register-cta"
             tabText="Register"
             showOrnaments
             className="reg-flagship-panel"
@@ -149,8 +150,8 @@ export const RegistrationSection: React.FC = () => {
             </h3>
             <p className="reg-flagship-copy">
               Register your team (up to 4 members) for the 4-hour online ideathon on{' '}
-              <strong>21 Jan 2027</strong>. Shortlisted finalists (25–30 teams) pay{' '}
-              <strong>₹2,500 per team</strong> for the 24-hour offline finale.
+              <strong>21 Jan 2027</strong>. Registration is{' '}
+              <strong>₹2,500 per team</strong> — no additional cost for Phase 1 or Phase 2.
             </p>
             <RetroButton
               href={EVENT_CONFIG.makemypassUrl}
@@ -159,7 +160,10 @@ export const RegistrationSection: React.FC = () => {
               tone="orange"
               size="lg"
             >
-              <span>Register Now on MakeMyPass</span>
+              <span>
+                Register Now on MakeMyPass
+                <span className="sr-only"> (opens in a new tab)</span>
+              </span>
               <ExternalLink size={18} strokeWidth={2.8} aria-hidden="true" />
             </RetroButton>
           </RetroPanel>

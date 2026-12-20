@@ -82,9 +82,7 @@ export const AboutSection: React.FC = () => {
               <div className="about-badge-row">
                 <RetroBadge tone="yellow" rotate={-2}>Edition {EVENT_CONFIG.edition}</RetroBadge>
                 <RetroBadge tone="pink" rotate={2}>
-                  <span>
-                    Submitted to <span className="preserve-case">{EVENT_CONFIG.submittedTo}</span>
-                  </span>
+                  <span>National Innovation Challenge</span>
                 </RetroBadge>
               </div>
               <h2 className="retro-section-title is-orange about-heading">

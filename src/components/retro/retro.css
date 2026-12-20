@@ -196,7 +196,11 @@
 
 .mulearn-mark.is-white {
   color: var(--g-white);
-  filter: drop-shadow(0 2px 0 rgba(9, 9, 9, 0.35));
+  text-shadow:
+    1.5px 1.5px 0 var(--g-ink),
+    -1px -1px 0 var(--g-ink),
+    1px -1px 0 var(--g-ink),
+    -1px 1px 0 var(--g-ink);
 }
 
 .mulearn-mark.is-ink {
@@ -211,7 +215,7 @@
 
 .mulearn-mark-sub {
   font-weight: 700;
-  font-size: clamp(0.68rem, 0.85vw, 0.82rem);
+  font-size: clamp(0.75rem, 0.85vw, 0.84rem);
   letter-spacing: 0.08em;
   margin-top: 2px;
   opacity: 0.96;
@@ -310,13 +314,42 @@
   padding: clamp(10px, 1.6vw, 16px);
 }
 
-/* Thick dashed inner border */
+/* Thick dashed inner border (animated clockwise via SVG stroke-dashoffset) */
 .retro-dashed-frame {
   position: relative;
-  border: 3px dashed var(--g-ink);
+  border: none;
   border-radius: calc(var(--radius-panel) - 10px);
   padding: clamp(1.35rem, 3.2vw, 2.5rem) clamp(1.2rem, 3vw, 2.6rem);
   background: transparent;
+}
+
+.retro-dashed-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--g-ink);
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+
+.retro-dashed-rect {
+  x: 1.5px;
+  y: 1.5px;
+  width: calc(100% - 3px);
+  height: calc(100% - 3px);
+  rx: calc(var(--radius-panel) - 11px);
+  ry: calc(var(--radius-panel) - 11px);
+}
+
+.retro-dashed-frame > :not(.retro-dashed-svg) {
+  position: relative;
+  z-index: 1;
+}
+
+#register-cta {
+  scroll-margin-top: calc(var(--header-height) + 48px);
 }
 
 /* Stitched circular corner ornaments (upper-right & lower-left) */
@@ -326,6 +359,39 @@
   height: clamp(50px, 6.8vw, 76px);
   z-index: 5;
   pointer-events: none;
+}
+
+.retro-corner-stitches {
+  transform-box: view-box;
+  transform-origin: 44px 44px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .retro-dashed-rect {
+    animation: retroDashMarch 1.4s linear infinite;
+  }
+
+  .retro-corner-stitches {
+    animation: retroStitchSpin 12s linear infinite;
+  }
+}
+
+@keyframes retroDashMarch {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes retroStitchSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .retro-corner-ornament.is-top-right {
@@ -365,7 +431,6 @@
   }
   .retro-dashed-frame {
     border-radius: 18px;
-    border-width: 2.5px;
     padding: 1.2rem 1rem;
   }
   .retro-corner-ornament {
@@ -435,6 +500,14 @@
   transform: rotate(var(--ticket-tilt, 0deg));
   transition: transform var(--duration-ui) var(--ease-pop), box-shadow var(--duration-ui) var(--ease-groovy);
   overflow: hidden;
+  -webkit-mask-image:
+    radial-gradient(circle 7.5px at 118px 0, transparent 98%, #000 100%),
+    radial-gradient(circle 7.5px at 118px 100%, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 7.5px at 118px 0, transparent 98%, #000 100%),
+    radial-gradient(circle 7.5px at 118px 100%, transparent 98%, #000 100%);
+  mask-composite: intersect;
 }
 
 .retro-ticket:hover {
@@ -473,8 +546,8 @@
 }
 
 .retro-ticket-stub-label {
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.2;
 }
@@ -507,7 +580,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--g-periwinkle);
+  background: transparent;
   border: 3px solid var(--g-ink);
   transform: translateX(-50%);
   z-index: 3;
@@ -515,11 +588,11 @@
 }
 
 .retro-ticket::before {
-  top: -11px;
+  top: -10px;
 }
 
 .retro-ticket::after {
-  bottom: -11px;
+  bottom: -10px;
 }
 
 .retro-ticket-body {
@@ -542,7 +615,7 @@
 .retro-ticket-sub {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--g-orange-red);
+  color: #B52F06;
   letter-spacing: 0.02em;
 }
 
@@ -556,6 +629,8 @@
   .retro-ticket {
     grid-template-columns: 1fr;
     transform: rotate(0deg);
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .retro-ticket::before,
   .retro-ticket::after {

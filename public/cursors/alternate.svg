@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <clipPath id="c-alt">
+      <path d="M5.5 4.5 L20.5 15.6 L14 17.2 L17 23.6 L13.2 25.3 L10.2 18.9 L5.5 22.8 Z" />
+    </clipPath>
+  </defs>
+  <!-- Starburst pop behind arrow -->
+  <path d="M21 5 L22.5 9.2 L26.9 7.8 L24.6 11.7 L28.5 13.9 L24.2 15.2 L25.6 19.6 L21.7 17.2 L19.2 21 L18.2 16.5 L14 17.1 L17.3 13.7 L14.8 9.9 L19.2 10.6 Z" fill="#F36A0B" stroke="#FFF0C5" stroke-width="1.2" stroke-linejoin="round" />
+  <!-- Cream rim -->
+  <path d="M5.5 4.5 L20.5 15.6 L14 17.2 L17 23.6 L13.2 25.3 L10.2 18.9 L5.5 22.8 Z" fill="#FFF0C5" stroke="#FFF0C5" stroke-width="3.6" stroke-linejoin="round" />
+  <!-- Retro stripes -->
+  <g clip-path="url(#c-alt)">
+    <rect x="2" y="2" width="22" height="26" fill="#F7D77A" />
+    <path d="M2 12 C7 8.5, 13 13.5, 22 9.5 L22 27 H2 Z" fill="#F36A0B" />
+    <path d="M2 16 C7 12.5, 13 17.5, 22 13.5 L22 27 H2 Z" fill="#F47C91" />
+    <path d="M2 20 C7 17, 13 21.5, 22 18 L22 27 H2 Z" fill="#8586B5" />
+  </g>
+  <path d="M5.5 4.5 L20.5 15.6 L14 17.2 L17 23.6 L13.2 25.3 L10.2 18.9 L5.5 22.8 Z" stroke="#090909" stroke-width="1.65" stroke-linejoin="round" fill="none" />
+</svg>
