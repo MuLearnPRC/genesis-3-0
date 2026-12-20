@@ -2,16 +2,21 @@ import React from 'react';
 import { CalendarDays, CreditCard, MapPin, Users } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
-import { GroovyDivider, TicketCard } from './retro/RetroUI';
-import { CheckeredTape, GroovyMarquee, SparkleStar4 } from './retro/GroovyMotifs';
+import { TicketCard } from './retro/RetroUI';
+import { GroovyMarquee, SparkleStar4 } from './retro/GroovyMotifs';
 import './EventInfoSection.css';
 
 export const EventInfoSection: React.FC = () => (
   <section id="info" className="event-info-band">
-    <GroovyDivider topColor="#FFF0C5" bottomColor="#8586B5" />
-
-    <GroovyBackground variant="periwinkle" className="event-info-groovy-bg">
-      <CheckeredTape tone="yellow" />
+    <GroovyBackground
+      variant="periwinkle"
+      className="event-info-groovy-bg"
+      topWave
+      bottomWave
+      waveColor="#FFF0C5"
+      waveAccent="#F47C91"
+      waveSeed={1}
+    >
       <div className="container event-info-container groovy-reveal">
         <div className="retro-section-head event-info-head">
           <div className="groovy-sticker-pos hide-mobile info-spark-l gsap-parallax-sticker">
@@ -67,18 +72,19 @@ export const EventInfoSection: React.FC = () => (
       </div>
     </GroovyBackground>
 
-    <GroovyMarquee
-      tone="pink"
-      reverse
-      tilt={1}
-      items={[
-        'AI & MACHINE LEARNING',
-        'CYBERSECURITY',
-        'WEB & MOBILE APPS',
-        'INTERNET OF THINGS',
-        'OPEN INNOVATION',
-      ]}
-    />
-    <GroovyDivider topColor="#8586B5" bottomColor="#FFF0C5" />
+    <div className="info-marquee-bridge">
+      <GroovyMarquee
+        tone="pink"
+        reverse
+        tilt={0.65}
+        items={[
+          'AI & MACHINE LEARNING',
+          'CYBERSECURITY',
+          'WEB & MOBILE APPS',
+          'INTERNET OF THINGS',
+          'OPEN INNOVATION',
+        ]}
+      />
+    </div>
   </section>
 );

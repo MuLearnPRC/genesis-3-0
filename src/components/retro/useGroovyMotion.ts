@@ -50,16 +50,15 @@ export function useGroovyMotion(ready: boolean) {
           );
         }
 
-        // 2. Hero orchestrated pop-in (subtle & snappy)
+        // 2. Hero orchestrated pop-in (skip on hash-jump / scrolled loads so mobile hero never clips)
         const heroBrand = document.querySelector('.hero-brand-lockup');
-        if (heroBrand) {
+        if (heroBrand && window.scrollY < 40 && window.innerWidth >= 769) {
           gsap.from('.hero-brand-lockup .genesis-wordmark-wrap', {
-            y: 20,
-            scale: 0.96,
-            opacity: 0.9,
-            duration: 0.65,
+            y: 18,
+            scale: 0.97,
+            duration: 0.55,
             ease: 'back.out(1.4)',
-            clearProps: 'transform,opacity',
+            clearProps: 'transform',
           });
         }
 

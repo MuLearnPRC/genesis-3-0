@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import './retro.css';
 
 export type GroovyVariant = 'hero' | 'periwinkle' | 'warm' | 'footer';
@@ -8,6 +8,18 @@ interface GroovyBackgroundProps {
   className?: string;
   children?: React.ReactNode;
   animated?: boolean;
+  /** Seamless organic cream wave slicing OVER the top of blobs & mesh (eliminates flat horizontal cuts) */
+  topWave?: boolean;
+  /** Seamless organic cream wave slicing OVER the bottom of blobs & mesh */
+  bottomWave?: boolean;
+  /** Color of the neighboring band that the wave seamlessly blends into */
+  waveColor?: string;
+  /** Subtle matching halftone dot pattern inside the wave lip so cream sections fuse invisibly */
+  waveDots?: boolean;
+  /** Accent echo ribbon hugging the wave contour for tactile 70s screenprint depth */
+  waveAccent?: string;
+  /** Distinct wave shape seed so adjacent sections never look copy-pasted */
+  waveSeed?: number;
 }
 
 /**
@@ -19,7 +31,6 @@ function buildWarpedMeshPaths(w: number, h: number, cols: number, rows: number, 
   const freq1 = 0.0042 + seed * 0.0004;
   const freq2 = 0.0068 + seed * 0.0005;
 
-  // Vertical-ish wavy curved lines
   for (let c = 0; c <= cols; c += 1) {
     const baseX = (c / cols) * w;
     let d = '';
@@ -35,7 +46,6 @@ function buildWarpedMeshPaths(w: number, h: number, cols: number, rows: number, 
     paths.push(d);
   }
 
-  // Horizontal-ish wavy curved lines
   for (let r = 0; r <= rows; r += 1) {
     const baseY = (r / rows) * h;
     let d = '';
@@ -55,10 +65,10 @@ function buildWarpedMeshPaths(w: number, h: number, cols: number, rows: number, 
 }
 
 const MESH_CACHE: Record<GroovyVariant, string[]> = {
-  hero: buildWarpedMeshPaths(1440, 900, 26, 16, 1),
-  periwinkle: buildWarpedMeshPaths(1440, 700, 24, 12, 2),
-  warm: buildWarpedMeshPaths(1440, 960, 24, 16, 3),
-  footer: buildWarpedMeshPaths(1440, 560, 24, 10, 4),
+  hero: buildWarpedMeshPaths(1440, 960, 26, 17, 1),
+  periwinkle: buildWarpedMeshPaths(1440, 780, 24, 14, 2),
+  warm: buildWarpedMeshPaths(1440, 1080, 24, 18, 3),
+  footer: buildWarpedMeshPaths(1440, 640, 24, 12, 4),
 };
 
 const BG_LAYERS: Record<
@@ -67,178 +77,198 @@ const BG_LAYERS: Record<
 > = {
   hero: {
     base: '#F0440D',
-    viewBox: '0 0 1440 900',
+    viewBox: '0 0 1440 960',
     blobs: [
-      // Left diagonal sweeping pink-coral lobe
       {
-        d: 'M -80 540 C 120 420, 280 580, 390 760 C 460 880, 320 960, -80 960 Z',
+        d: 'M -80 540 C 120 420, 280 580, 390 760 C 460 880, 320 1020, -80 1020 Z',
         fill: '#F47C91',
         anim: 'blob-drift-a',
       },
-      // Upper-left butter yellow wave dipping around title
       {
         d: 'M -60 -60 L 420 -60 C 370 160, 210 280, 60 360 C -40 410, -80 280, -60 -60 Z',
         fill: '#F7D77A',
         anim: 'blob-drift-b',
       },
-      // Upper-left-center huge periwinkle oval sweeping behind GENESIS
       {
         d: 'M 220 -80 C 560 -90, 700 80, 620 340 C 550 560, 260 610, 170 430 C 90 270, 100 20, 220 -80 Z',
         fill: '#8586B5',
         anim: 'blob-drift-a',
       },
-      // Dramatic center orange-red ribbon swoop carving across the periwinkle
       {
-        d: 'M 420 -80 C 530 160, 720 120, 820 330 C 910 530, 730 780, 480 960 L 210 960 C 430 780, 610 590, 560 390 C 510 200, 330 220, 290 -80 Z',
+        d: 'M 420 -80 C 530 160, 720 120, 820 330 C 910 530, 730 820, 480 1040 L 210 1040 C 430 820, 610 590, 560 390 C 510 200, 330 220, 290 -80 Z',
         fill: '#F36A0B',
       },
-      // Right sweeping coral pink ocean
       {
         d: 'M 860 -60 L 1520 -60 L 1520 560 C 1280 580, 1060 690, 880 590 C 710 495, 720 140, 860 -60 Z',
         fill: '#F47C91',
         anim: 'blob-drift-b',
       },
-      // Inner right periwinkle swirled ribbon
       {
         d: 'M 980 40 C 1180 -10, 1310 150, 1230 330 C 1150 490, 930 470, 900 310 C 875 180, 895 65, 980 40 Z',
         fill: '#8586B5',
         anim: 'blob-drift-a',
       },
-      // Inner right bright orange curl
       {
         d: 'M 970 -40 C 1090 -40, 1140 160, 1010 340 C 910 480, 820 420, 850 250 C 870 130, 900 -40, 970 -40 Z',
         fill: '#F0440D',
       },
-      // Lower-right diagonal butter yellow sunshine ribbon
       {
-        d: 'M 1520 260 C 1300 340, 1080 520, 860 720 C 730 840, 640 940, 560 960 L 1220 960 C 1350 780, 1460 560, 1520 460 Z',
+        d: 'M 1520 260 C 1300 340, 1080 520, 860 720 C 730 840, 640 1000, 560 1040 L 1220 1040 C 1350 820, 1460 560, 1520 460 Z',
         fill: '#F7D77A',
         anim: 'blob-drift-b',
       },
-      // Lower-right corner muted periwinkle wave
       {
-        d: 'M 1520 560 C 1340 620, 1170 760, 1060 960 L 1520 960 Z',
+        d: 'M 1520 560 C 1340 620, 1170 760, 1060 1040 L 1520 1040 Z',
         fill: '#8586B5',
       },
-      // Lower-left butter yellow crest accent
       {
-        d: 'M 220 700 C 370 670, 490 790, 560 960 L 120 960 C 120 820, 150 715, 220 700 Z',
+        d: 'M 220 700 C 370 670, 490 830, 560 1040 L 120 1040 C 120 840, 150 715, 220 700 Z',
         fill: '#F7D77A',
       },
     ],
   },
   periwinkle: {
     base: '#8586B5',
-    viewBox: '0 0 1440 700',
+    viewBox: '0 0 1440 780',
     blobs: [
       {
-        d: 'M -80 -60 L 480 -60 C 440 160, 260 280, -80 340 Z',
+        d: 'M -80 -80 L 480 -80 C 440 180, 260 320, -80 390 Z',
         fill: '#F47C91',
         anim: 'blob-drift-a',
       },
       {
-        d: 'M -60 440 C 180 350, 390 460, 520 740 L -60 740 Z',
+        d: 'M -60 470 C 180 370, 390 480, 520 840 L -60 840 Z',
         fill: '#F0440D',
       },
       {
-        d: 'M 860 -60 L 1520 -60 L 1520 340 C 1260 410, 1040 280, 860 -60 Z',
+        d: 'M 860 -80 L 1520 -80 L 1520 390 C 1260 460, 1040 310, 860 -80 Z',
         fill: '#F7D77A',
         anim: 'blob-drift-b',
       },
       {
-        d: 'M 1020 380 C 1210 290, 1380 360, 1520 480 L 1520 760 L 820 760 C 860 580, 910 430, 1020 380 Z',
+        d: 'M 1020 420 C 1210 320, 1380 400, 1520 520 L 1520 840 L 820 840 C 860 640, 910 470, 1020 420 Z',
         fill: '#F36A0B',
         anim: 'blob-drift-a',
       },
       {
-        d: 'M 440 60 C 660 -30, 820 120, 740 310 C 660 490, 420 500, 340 330 C 280 200, 310 110, 440 60 Z',
+        d: 'M 440 70 C 660 -30, 820 140, 740 350 C 660 540, 420 550, 340 370 C 280 220, 310 120, 440 70 Z',
         fill: '#F7D77A',
       },
     ],
   },
   warm: {
     base: '#F36A0B',
-    viewBox: '0 0 1440 960',
+    viewBox: '0 0 1440 1080',
     blobs: [
       {
-        d: 'M -60 -60 L 540 -60 C 460 240, 260 440, -60 500 Z',
+        d: 'M -60 -80 L 560 -80 C 480 260, 270 470, -60 540 Z',
         fill: '#F7D77A',
         anim: 'blob-drift-a',
       },
       {
-        d: 'M 940 -60 L 1520 -60 L 1520 460 C 1280 510, 1080 380, 980 210 C 900 70, 910 -20, 940 -60 Z',
+        d: 'M 920 -80 L 1520 -80 L 1520 520 C 1280 570, 1080 420, 980 240 C 900 80, 910 -20, 920 -80 Z',
         fill: '#F47C91',
         anim: 'blob-drift-b',
       },
       {
-        d: 'M 420 260 C 680 180, 920 300, 880 560 C 840 800, 560 920, 360 760 C 180 615, 220 325, 420 260 Z',
+        d: 'M 420 300 C 680 210, 920 330, 880 610 C 840 880, 560 1020, 360 840 C 180 680, 220 365, 420 300 Z',
         fill: '#8586B5',
         anim: 'blob-drift-a',
       },
       {
-        d: 'M -60 660 C 200 580, 360 740, 460 1000 L -60 1000 Z',
+        d: 'M -60 720 C 200 630, 360 820, 460 1160 L -60 1160 Z',
         fill: '#F47C91',
       },
       {
-        d: 'M 1520 560 C 1280 600, 1040 720, 880 1000 L 1520 1000 Z',
+        d: 'M 1520 620 C 1280 670, 1040 800, 880 1160 L 1520 1160 Z',
         fill: '#F7D77A',
         anim: 'blob-drift-b',
       },
       {
-        d: 'M 1040 80 C 1210 10, 1380 110, 1340 280 C 1300 430, 1080 420, 1000 260 C 950 160, 960 115, 1040 80 Z',
+        d: 'M 1040 110 C 1210 30, 1380 130, 1340 310 C 1300 470, 1080 460, 1000 290 C 950 180, 960 140, 1040 110 Z',
         fill: '#F0440D',
       },
     ],
   },
   footer: {
     base: '#F0440D',
-    viewBox: '0 0 1440 560',
+    viewBox: '0 0 1440 640',
     blobs: [
       {
-        d: 'M -80 -40 L 420 -40 C 370 190, 210 310, -80 390 Z',
+        d: 'M -80 -80 L 440 -80 C 390 210, 210 340, -80 430 Z',
         fill: '#F7D77A',
         anim: 'blob-drift-a',
       },
       {
-        d: 'M 420 -40 C 660 -40, 760 150, 620 340 C 500 500, 260 470, 200 310 C 150 180, 260 -40, 420 -40 Z',
+        d: 'M 420 -80 C 660 -80, 760 170, 620 370 C 500 540, 260 510, 200 340 C 150 190, 260 -80, 420 -80 Z',
         fill: '#8586B5',
         anim: 'blob-drift-b',
       },
       {
-        d: 'M 860 -40 L 1520 -40 L 1520 340 C 1280 430, 1020 350, 900 180 C 830 80, 840 -10, 860 -40 Z',
+        d: 'M 860 -80 L 1520 -80 L 1520 370 C 1280 470, 1020 390, 900 200 C 830 90, 840 -10, 860 -80 Z',
         fill: '#F47C91',
         anim: 'blob-drift-a',
       },
       {
-        d: 'M 1520 260 C 1280 280, 1040 390, 860 600 L 1520 600 Z',
+        d: 'M 1520 290 C 1280 310, 1040 430, 860 700 L 1520 700 Z',
         fill: '#F7D77A',
       },
     ],
   },
 };
 
+/** Varied liquid S-curve wave contours so adjacent section edges feel hand-drawn & organic */
+function buildWaveLine(seed: number, baseY: number): string {
+  const s = seed % 4;
+  if (s === 0) {
+    return `M -10 ${baseY + 12} C 220 ${baseY - 38}, 420 ${baseY + 46}, 720 ${baseY + 6} C 1020 ${baseY - 34}, 1240 ${baseY + 34}, 1450 ${baseY - 8}`;
+  }
+  if (s === 1) {
+    return `M -10 ${baseY - 10} C 260 ${baseY + 44}, 520 ${baseY - 36}, 820 ${baseY + 18} C 1080 ${baseY + 58}, 1260 ${baseY - 22}, 1450 ${baseY + 16}`;
+  }
+  if (s === 2) {
+    return `M -10 ${baseY + 18} C 200 ${baseY + 52}, 440 ${baseY - 34}, 760 ${baseY - 10} C 1060 ${baseY + 14}, 1240 ${baseY + 46}, 1450 ${baseY - 12}`;
+  }
+  return `M -10 ${baseY - 14} C 240 ${baseY + 26}, 480 ${baseY + 44}, 740 ${baseY - 22} C 980 ${baseY - 52}, 1220 ${baseY + 30}, 1450 ${baseY + 4}`;
+}
+
 /**
  * Reusable organic flowing background system with warped curved mesh grid
  * faithful to the official GENESIS 3.0 poster artwork.
+ *
+ * When topWave / bottomWave are enabled, the neighboring cream surface curves
+ * seamlessly OVER the live multi-colour blobs & warped mesh — eliminating flat
+ * horizontal guillotine seams completely.
  */
 export const GroovyBackground: React.FC<GroovyBackgroundProps> = ({
   variant = 'hero',
   className = '',
   animated = true,
+  topWave = false,
+  bottomWave = false,
+  waveColor = '#FFF0C5',
+  waveDots = true,
+  waveAccent,
+  waveSeed = 0,
   children,
 }) => {
+  const uid = useId().replace(/:/g, '');
   const cfg = BG_LAYERS[variant];
   const meshPaths = MESH_CACHE[variant];
+  const topLine = buildWaveLine(waveSeed, 54);
+  const bottomLine = buildWaveLine(waveSeed + 2, 56);
 
   return (
-    <div className={`groovy-bg-wrap groovy-bg-${variant} ${className}`.trim()}>
+    <div
+      className={`groovy-bg-wrap groovy-bg-${variant} ${topWave ? 'has-top-wave' : ''} ${bottomWave ? 'has-bottom-wave' : ''} ${className}`.trim()}
+    >
       <svg
         className="groovy-bg-svg"
         viewBox={cfg.viewBox}
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
       >
-        <rect x="-100" y="-100" width="1640" height="1200" fill={cfg.base} />
+        <rect x="-120" y="-120" width="1680" height="1400" fill={cfg.base} />
         {cfg.blobs.map((blob, idx) => (
           <path
             key={idx}
@@ -250,7 +280,7 @@ export const GroovyBackground: React.FC<GroovyBackgroundProps> = ({
         {/* Warped curved mesh grid overlay */}
         <g
           fill="none"
-          stroke="rgba(68, 22, 54, 0.25)"
+          stroke="rgba(68, 22, 54, 0.24)"
           strokeWidth="1.5"
           strokeLinecap="round"
         >
@@ -259,6 +289,95 @@ export const GroovyBackground: React.FC<GroovyBackgroundProps> = ({
           ))}
         </g>
       </svg>
+
+      {/* Seamless organic top wave slicing directly over blobs & mesh */}
+      {topWave && (
+        <svg
+          className="groovy-seam-wave is-top"
+          viewBox="0 0 1440 112"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            {waveDots && (
+              <pattern
+                id={`wave-dots-top-${uid}`}
+                width="26"
+                height="26"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="13" cy="13" r="1.4" fill="rgba(9, 9, 9, 0.055)" />
+              </pattern>
+            )}
+          </defs>
+          {waveAccent && (
+            <path
+              d={`${topLine} L 1450 -10 L -10 -10 Z`}
+              transform="translate(0, 14)"
+              fill={waveAccent}
+              stroke="#090909"
+              strokeWidth="3.5"
+              vectorEffect="non-scaling-stroke"
+            />
+          )}
+          <path d={`${topLine} L 1450 -10 L -10 -10 Z`} fill={waveColor} />
+          {waveDots && (
+            <path d={`${topLine} L 1450 -10 L -10 -10 Z`} fill={`url(#wave-dots-top-${uid})`} />
+          )}
+          <path
+            d={topLine}
+            fill="none"
+            stroke="#090909"
+            strokeWidth="4"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+      )}
+
+      {/* Seamless organic bottom wave slicing directly over blobs & mesh */}
+      {bottomWave && (
+        <svg
+          className="groovy-seam-wave is-bottom"
+          viewBox="0 0 1440 112"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            {waveDots && (
+              <pattern
+                id={`wave-dots-bot-${uid}`}
+                width="26"
+                height="26"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="13" cy="13" r="1.4" fill="rgba(9, 9, 9, 0.055)" />
+              </pattern>
+            )}
+          </defs>
+          {waveAccent && (
+            <path
+              d={`${bottomLine} L 1450 124 L -10 124 Z`}
+              transform="translate(0, -14)"
+              fill={waveAccent}
+              stroke="#090909"
+              strokeWidth="3.5"
+              vectorEffect="non-scaling-stroke"
+            />
+          )}
+          <path d={`${bottomLine} L 1450 124 L -10 124 Z`} fill={waveColor} />
+          {waveDots && (
+            <path d={`${bottomLine} L 1450 124 L -10 124 Z`} fill={`url(#wave-dots-bot-${uid})`} />
+          )}
+          <path
+            d={bottomLine}
+            fill="none"
+            stroke="#090909"
+            strokeWidth="4"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+      )}
+
       <div className="groovy-bg-content">{children}</div>
     </div>
   );

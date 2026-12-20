@@ -4,8 +4,8 @@
 .reg-retro-section {
   background-color: var(--g-cream);
   background-image:
-    radial-gradient(rgba(9, 9, 9, 0.055) 1.5px, transparent 1.5px);
-  background-size: 28px 28px;
+    radial-gradient(rgba(9, 9, 9, 0.055) 1.4px, transparent 1.4px);
+  background-size: 26px 26px;
 }
 
 .reg-stickers-grid {

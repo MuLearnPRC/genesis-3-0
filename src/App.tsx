@@ -118,7 +118,7 @@ export function App() {
 
   return (
     <div className="app-shell">
-      <PaperTexture opacity={0.11} />
+      <PaperTexture opacity={0.045} />
       <ScrollProgressRibbon />
       <GroovyCursor />
 

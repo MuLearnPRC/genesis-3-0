@@ -1,6 +1,6 @@
 import React, { useId } from 'react';
 import { EditionBurst } from './EditionBurst';
-import { WORDMARK_GLYPHS, WORDMARK_VIEWBOX } from './wordmarkPaths';
+import { WORDMARK_GLYPHS } from './wordmarkPaths';
 import './retro.css';
 
 interface GenesisWordmarkProps {
@@ -14,8 +14,8 @@ interface GenesisWordmarkProps {
 /**
  * Official GENESIS 3.0 wordmark rendered from pure vector cubic-Bezier paths
  * traced directly from the supplied high-resolution official brand PNG.
- * Uses warm cream (#FFF0C5) fill (or custom compact navbar fill), subtle
- * internal warped mesh lines, and a crisp near-black (#090909) offset shadow.
+ * Uses a padded viewBox so the offset shadow & dark contour stay 100% inside
+ * SVG bounds — preventing mobile Chromium/Brave GPU tile clipping.
  */
 export const GenesisWordmark: React.FC<GenesisWordmarkProps> = ({
   className = '',
@@ -31,7 +31,7 @@ export const GenesisWordmark: React.FC<GenesisWordmarkProps> = ({
     <span className={`genesis-wordmark-wrap ${compact ? 'is-compact' : ''} ${className}`.trim()}>
       <svg
         className="genesis-wordmark-svg"
-        viewBox={WORDMARK_VIEWBOX}
+        viewBox="-8 -8 1632 414"
         role="img"
         aria-label="GENESIS"
         fill="none"

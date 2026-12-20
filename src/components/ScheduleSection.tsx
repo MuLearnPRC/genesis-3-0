@@ -2,7 +2,7 @@ import React from 'react';
 import { MapPin } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
-import { GroovyDivider, RetroBadge } from './retro/RetroUI';
+import { RetroBadge } from './retro/RetroUI';
 import { GroovyFlower, RetroRainbowArc } from './retro/GroovyMotifs';
 import './ScheduleSection.css';
 
@@ -75,9 +75,15 @@ const JOURNEY_STEPS: JourneyMilestone[] = [
 
 export const ScheduleSection: React.FC = () => (
   <section id="journey" className="schedule-retro-band">
-    <GroovyDivider topColor="#FFF0C5" bottomColor="#F36A0B" />
-
-    <GroovyBackground variant="warm" className="schedule-groovy-bg">
+    <GroovyBackground
+      variant="warm"
+      className="schedule-groovy-bg"
+      topWave
+      bottomWave
+      waveColor="#FFF0C5"
+      waveAccent="#F7D77A"
+      waveSeed={2}
+    >
       <div className="container schedule-container groovy-reveal">
         <div className="retro-section-head timeline-head">
           <div className="timeline-rainbow-crest" aria-hidden="true">
@@ -129,7 +135,5 @@ export const ScheduleSection: React.FC = () => (
         </div>
       </div>
     </GroovyBackground>
-
-    <GroovyDivider topColor="#F36A0B" bottomColor="#FFF0C5" />
   </section>
 );

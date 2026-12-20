@@ -5,7 +5,7 @@ import { GroovyBackground } from './retro/GroovyBackground';
 import { GenesisWordmark } from './retro/GenesisWordmark';
 import { MuLearnMark } from './retro/MuLearnMark';
 import { RetroPanel } from './retro/RetroPanel';
-import { GroovyDivider, RetroButton } from './retro/RetroUI';
+import { RetroButton } from './retro/RetroUI';
 import { GroovyFlower, GroovyMarquee, SparkleStar4, SpinningStamp } from './retro/GroovyMotifs';
 import './HeroSection.css';
 
@@ -47,7 +47,14 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section id="home" className="hero-poster-section">
-      <GroovyBackground variant="hero" className="hero-groovy-bg">
+      <GroovyBackground
+        variant="hero"
+        className="hero-groovy-bg"
+        bottomWave
+        waveColor="#FFF0C5"
+        waveAccent="#F7D77A"
+        waveSeed={0}
+      >
         <div className="container hero-container">
           {/* Playful edge-anchored 1970s groovy stickers (clear of headline) */}
           <div className="groovy-sticker-pos hide-mobile hero-sticker-flower gsap-parallax-sticker">
@@ -152,19 +159,20 @@ export const HeroSection: React.FC = () => {
         </div>
       </GroovyBackground>
 
-      <GroovyMarquee
-        tone="yellow"
-        tilt={-1.1}
-        items={[
-          'GENESIS 3.0',
-          '29–30 JAN 2027',
-          '24-HR OFFLINE HACKATHON',
-          'μLearn PRC & HYVE',
-          'PROVIDENCE COLLEGE OF ENGINEERING',
-          'PHASE 1: 21 JAN 2027',
-        ]}
-      />
-      <GroovyDivider topColor="#F0440D" bottomColor="#FFF0C5" />
+      <div className="hero-marquee-bridge">
+        <GroovyMarquee
+          tone="yellow"
+          tilt={-0.75}
+          items={[
+            'GENESIS 3.0',
+            '29–30 JAN 2027',
+            '24-HR OFFLINE HACKATHON',
+            'μLearn PRC & HYVE',
+            'PROVIDENCE COLLEGE OF ENGINEERING',
+            'PHASE 1: 21 JAN 2027',
+          ]}
+        />
+      </div>
     </section>
   );
 };

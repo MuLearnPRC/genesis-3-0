@@ -4,15 +4,19 @@ import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { GenesisWordmark } from './retro/GenesisWordmark';
 import { MuLearnMark } from './retro/MuLearnMark';
-import { GroovyDivider } from './retro/RetroUI';
 import { BackToTopSticker, GroovyFlower, SparkleStar4, VinylDisc } from './retro/GroovyMotifs';
 import './FooterSection.css';
 
 export const FooterSection: React.FC = () => (
   <footer id="contact" className="footer-retro-section">
-    <GroovyDivider topColor="#FFF0C5" bottomColor="#F0440D" />
-
-    <GroovyBackground variant="footer" className="footer-groovy-bg">
+    <GroovyBackground
+      variant="footer"
+      className="footer-groovy-bg"
+      topWave
+      waveColor="#FFF0C5"
+      waveAccent="#65BCEB"
+      waveSeed={3}
+    >
       <div className="container footer-container">
         {/* Closing Monumental Brand Banner */}
         <div className="footer-brand-hero">

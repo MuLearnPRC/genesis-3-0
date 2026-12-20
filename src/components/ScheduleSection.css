@@ -3,11 +3,12 @@
    ========================================================================== */
 .schedule-retro-band {
   position: relative;
-  background: var(--g-orange);
+  background: var(--g-cream);
 }
 
 .schedule-container {
-  padding-block: clamp(3.75rem, 6.5vw, 5.75rem);
+  padding-top: clamp(6.25rem, 10vw, 9rem);
+  padding-bottom: clamp(6.25rem, 10vw, 9rem);
 }
 
 .timeline-track {

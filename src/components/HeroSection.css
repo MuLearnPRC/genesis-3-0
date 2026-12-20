@@ -4,7 +4,17 @@
 .hero-poster-section {
   position: relative;
   width: 100%;
-  background: var(--g-orange-red);
+  background-color: var(--g-cream);
+  background-image:
+    radial-gradient(rgba(9, 9, 9, 0.055) 1.4px, transparent 1.4px);
+  background-size: 26px 26px;
+}
+
+.hero-marquee-bridge {
+  position: relative;
+  z-index: 8;
+  margin-top: -34px;
+  padding-bottom: 10px;
 }
 
 .hero-groovy-bg {
@@ -21,7 +31,7 @@
   text-align: center;
   gap: clamp(1rem, 2.3vw, 1.85rem);
   padding-top: calc(var(--header-height) + clamp(0.75rem, 2vw, 1.75rem));
-  padding-bottom: clamp(2.5rem, 5vw, 4.25rem);
+  padding-bottom: clamp(5.5rem, 9vw, 8.25rem);
 }
 
 /* Edge-anchored 1970s groovy sticker positions */
@@ -95,7 +105,7 @@
 
 .hero-h1-lockup {
   margin: 0;
-  line-height: 0;
+  line-height: 1;
   width: 100%;
   display: flex;
   justify-content: center;

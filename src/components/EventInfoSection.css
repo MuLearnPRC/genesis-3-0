@@ -3,11 +3,22 @@
    ========================================================================== */
 .event-info-band {
   position: relative;
-  background: var(--g-periwinkle);
+  background-color: var(--g-cream);
+  background-image:
+    radial-gradient(rgba(9, 9, 9, 0.055) 1.4px, transparent 1.4px);
+  background-size: 26px 26px;
 }
 
 .event-info-container {
-  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  padding-top: clamp(6rem, 9.5vw, 8.5rem);
+  padding-bottom: clamp(6rem, 9.5vw, 8.5rem);
+}
+
+.info-marquee-bridge {
+  position: relative;
+  z-index: 8;
+  margin-top: -34px;
+  padding-bottom: 10px;
 }
 
 .event-info-head {
