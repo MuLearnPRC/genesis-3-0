@@ -93,7 +93,12 @@
     box-shadow var(--duration-press) var(--ease-groovy);
 }
 
-.retro-nav-pill:hover,
+.retro-nav-pill:hover:not(.is-active) {
+  border-color: var(--g-ink);
+  border-style: dashed;
+  background: rgba(255, 240, 197, 0.85);
+}
+
 .retro-nav-pill.is-active {
   background: var(--pill-bg, var(--g-yellow));
   border-color: var(--g-ink);

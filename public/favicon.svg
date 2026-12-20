@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#F0440D" stroke="#090909" stroke-width="6"/>
-  <circle cx="24" cy="24" r="36" fill="#F7D77A" opacity="0.9"/>
-  <circle cx="114" cy="112" r="46" fill="#F47C91"/>
+  <defs>
+    <clipPath id="fav-clip">
+      <rect x="3" y="3" width="122" height="122" rx="25"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#fav-clip)">
+    <rect width="128" height="128" fill="#F0440D"/>
+    <circle cx="24" cy="24" r="36" fill="#F7D77A" opacity="0.92"/>
+    <circle cx="114" cy="112" r="46" fill="#F47C91"/>
+  </g>
+  <rect x="3" y="3" width="122" height="122" rx="25" fill="none" stroke="#090909" stroke-width="6"/>
   <g transform="translate(64,64) rotate(-8)">
     <path transform="translate(4,4)" fill="#090909"
       d="M0-50 L10-24 L32-40 L24-12 L52-20 L32 2 L54 14 L28 20 L42 42 L18 32 L14 54 L0 36 L-16 54 L-18 32 L-42 42 L-28 18 L-52 12 L-30 0 L-48-22 L-22-14 L-26-42 L-6-22 Z"/>
