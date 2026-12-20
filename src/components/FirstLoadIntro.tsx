@@ -118,11 +118,11 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
 
   useEffect(() => {
     if (phase === 'transforming') {
-      const t = window.setTimeout(onStartSettle, 160);
+      const t = window.setTimeout(onStartSettle, 200);
       return () => window.clearTimeout(t);
     }
     if (phase === 'settling') {
-      const t = window.setTimeout(onComplete, 260);
+      const t = window.setTimeout(onComplete, 560);
       return () => window.clearTimeout(t);
     }
   }, [phase, onStartSettle, onComplete]);
@@ -219,7 +219,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
           >
             <h2 className="poster-headline-blue intro-headline">Let&apos;s Groove!</h2>
             <p className="intro-sub">
-              {EVENT_CONFIG.eventDatesLabel} · {EVENT_CONFIG.venueName}
+              {EVENT_CONFIG.tagline} · {EVENT_CONFIG.phase1Short} &amp; {EVENT_CONFIG.phase2Short} · {EVENT_CONFIG.venueName}
             </p>
             <div className="intro-actions">
               <RetroButton
@@ -267,6 +267,33 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
           ))}
         </div>
       </GroovyBackground>
+
+      {/* Bold organic curved apron trailing the upward stage-curtain peel */}
+      <svg
+        className="intro-curtain-edge"
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M -10 -10 L 1450 -10 L 1450 42 C 1220 112, 980 6, 720 56 C 460 106, 220 18, -10 64 Z"
+          fill="var(--bg-base, var(--g-orange-red))"
+        />
+        <path
+          d="M -10 64 C 220 18, 460 106, 720 56 C 980 6, 1220 112, 1450 42"
+          fill="none"
+          stroke="var(--card-accent-rim, #090909)"
+          strokeWidth="12"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M -10 64 C 220 18, 460 106, 720 56 C 980 6, 1220 112, 1450 42"
+          fill="none"
+          stroke="#090909"
+          strokeWidth="5"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
     </div>
   );
 };

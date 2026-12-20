@@ -1,139 +1,86 @@
 import React from 'react';
-import { MapPin } from 'lucide-react';
+import { CalendarDays, CheckCircle2, MapPin } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
-import { GroovyBackground } from './retro/GroovyBackground';
+import { EVENT_TIMELINE, PLANNED_FACILITIES } from '../data/content';
 import { RetroBadge } from './retro/RetroUI';
-import { GroovyFlower, RetroRainbowArc } from './retro/GroovyMotifs';
+import { RetroRainbowArc } from './retro/GroovyMotifs';
 import './ScheduleSection.css';
 
-interface JourneyMilestone {
-  step: string;
-  time: string;
-  title: string;
-  location: string;
-  note: string;
-  status: 'live' | 'upcoming';
-  tone: 'yellow' | 'sky' | 'pink' | 'periwinkle' | 'cream' | 'orange';
-}
-
-const JOURNEY_STEPS: JourneyMilestone[] = [
-  {
-    step: '01',
-    time: 'Dec 2026 – Early Jan 2027',
-    title: 'Launch & Team Formation',
-    location: 'μLearn PRC & HYVE',
-    note: 'Event kickoff, mentor lineup announcements, and time to assemble your squad of up to 4.',
-    status: 'live',
-    tone: 'yellow',
-  },
-  {
-    step: '02',
-    time: 'Before 21 Jan 2027',
-    title: 'Registrations Open',
-    location: 'All-India Online Portal',
-    note: 'Register your team online before Phase 1 kicks off and receive challenge briefing details.',
-    status: 'live',
-    tone: 'sky',
-  },
-  {
-    step: '03',
-    time: '21 Jan 2027',
-    title: 'Phase 1: 4-Hr Online Ideathon',
-    location: 'Online · Common Challenge',
-    note: 'Teams analyse the common problem statement and submit concept, technical approach, and presentation.',
-    status: 'upcoming',
-    tone: 'pink',
-  },
-  {
-    step: '04',
-    time: '22–23 Jan 2027',
-    title: 'Shortlist Announcement',
-    location: '25–30 Finalist Teams',
-    note: 'Submissions evaluated on problem understanding, innovation, feasibility, impact, and presentation.',
-    status: 'upcoming',
-    tone: 'periwinkle',
-  },
-  {
-    step: '05',
-    time: '23–28 Jan 2027',
-    title: 'Finalist Confirmations & Prep',
-    location: '₹2,500 Fee · Campus Readiness',
-    note: 'Finalists confirm Phase 2 seats while venue, high-speed network, power, and logistics are arranged.',
-    status: 'upcoming',
-    tone: 'cream',
-  },
-  {
-    step: '06',
-    time: '29–30 Jan 2027',
-    title: 'Phase 2: 24-Hr Offline Hackathon',
-    location: EVENT_CONFIG.venueName,
-    note: 'Inauguration, 24-hour development, mentor reviews, working prototype demos, and results.',
-    status: 'upcoming',
-    tone: 'yellow',
-  },
-];
-
 export const ScheduleSection: React.FC = () => (
-  <section id="journey" className="schedule-retro-band">
-    <GroovyBackground
-      variant="warm"
-      className="schedule-groovy-bg"
-      topWave
-      bottomWave
-      waveColor="#FFF0C5"
-      waveAccent="#F7D77A"
-      waveSeed={2}
-    >
-      <div className="container schedule-container groovy-reveal">
-        <div className="retro-section-head timeline-head">
-          <div className="timeline-rainbow-crest" aria-hidden="true">
-            <RetroRainbowArc />
-          </div>
-          <div className="groovy-sticker-pos hide-mobile timeline-flower gsap-parallax-sticker">
-            <GroovyFlower petalTone="yellow" centerTone="pink" size={72} spin />
-          </div>
-          <h2 className="retro-section-title is-cream">Event Timeline</h2>
-          <p className="retro-section-lead on-bright">
-            Your two-phase roadmap from the Phase 1 online ideathon to the 24-hour campus finale.
-          </p>
+  <section id="schedule" className="section-band section-band-cream schedule-retro-band">
+    <div className="container schedule-container groovy-reveal">
+      <div className="retro-section-head timeline-head">
+        <div className="timeline-rainbow-crest" aria-hidden="true">
+          <RetroRainbowArc />
         </div>
-
-        <div className="timeline-track">
-          {/* Thick winding dashed connector spine + live scroll-scrubbed progress bar */}
-          <div className="timeline-dashed-spine" aria-hidden="true" />
-          <div className="timeline-spine-fill" aria-hidden="true" />
-
-          {JOURNEY_STEPS.map((item, idx) => {
-            const side = idx % 2 === 0 ? 'is-left' : 'is-right';
-            return (
-              <div key={item.step} className={`timeline-row ${side}`}>
-                {/* Circular numbered badge centered on spine */}
-                <div className={`timeline-node is-${item.tone}`} aria-hidden="true">
-                  <span className="mono-data">{item.step}</span>
-                </div>
-
-                {/* Alternating retro ticket card */}
-                <article className={`timeline-ticket is-${item.tone}`}>
-                  <div className="timeline-ticket-top">
-                    <RetroBadge tone={item.status === 'live' ? 'orange' : 'cream'}>
-                      {item.time}
-                    </RetroBadge>
-                    <span className="timeline-status-chip mono-data">
-                      {item.status === 'live' ? 'Now Live' : 'Upcoming'}
-                    </span>
-                  </div>
-                  <h3 className="timeline-ticket-title">{item.title}</h3>
-                  <p className="timeline-ticket-loc">
-                    <MapPin size={14} strokeWidth={2.8} aria-hidden="true" />
-                    <span>{item.location}</span>
-                  </p>
-                  <p className="timeline-ticket-note">{item.note}</p>
-                </article>
-              </div>
-            );
-          })}
-        </div>
+        <h2 className="retro-section-title is-orange">Event Timeline</h2>
+        <p className="retro-section-lead">
+          From December 2026 planning through the Phase 1 online ideathon and the 24-hour offline hackathon finale.
+        </p>
       </div>
-    </GroovyBackground>
+
+      <div className="timeline-track">
+        <div className="timeline-dashed-spine" aria-hidden="true" />
+        <div className="timeline-spine-fill" aria-hidden="true" />
+
+        {EVENT_TIMELINE.map((day, idx) => {
+          const side = idx % 2 === 0 ? 'is-left' : 'is-right';
+          return (
+            <div key={day.step} className={`timeline-row ${side}`}>
+              <div className={`timeline-node is-${day.tone}`} aria-hidden="true">
+                <span className="mono-data">{day.step}</span>
+              </div>
+
+              <article className={`timeline-ticket is-${day.tone}`}>
+                <div className="timeline-ticket-top">
+                  <RetroBadge tone="cream">
+                    <CalendarDays size={13} strokeWidth={2.6} aria-hidden="true" />
+                    <span>{day.date}</span>
+                  </RetroBadge>
+                  <span className="timeline-status-chip mono-data">{day.status}</span>
+                </div>
+                <h3 className="timeline-ticket-title">{day.title}</h3>
+                <ul className="timeline-bullets">
+                  {day.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+          );
+        })}
+      </div>
+
+      <p className="schedule-note">
+        All operational details, schedules, partnerships and participant policies remain subject to official confirmation by the organising committee. Post-event reporting and closure take place within 7 days after the event.
+      </p>
+
+      {/* 08. VENUE & PARTICIPANT EXPERIENCE (§11) */}
+      <div className="venue-poster-card">
+        <div className="venue-top-row">
+          <div className="venue-icon-badge" aria-hidden="true">
+            <MapPin size={28} strokeWidth={2.6} />
+          </div>
+          <div className="venue-copy">
+            <RetroBadge tone="yellow">Venue &amp; Participant Experience</RetroBadge>
+            <h3>{EVENT_CONFIG.venueFull}</h3>
+            <p className="venue-desc">
+              Planned facilities — subject to institutional approval:
+            </p>
+          </div>
+        </div>
+        <ul className="venue-facilities-grid">
+          {PLANNED_FACILITIES.map((facility) => (
+            <li key={facility}>
+              <CheckCircle2 size={16} strokeWidth={2.6} aria-hidden="true" />
+              <span>{facility}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="venue-disclaimer">
+          Final arrangements, including overnight access and rest facilities, will be communicated to confirmed finalists and will be subject to institutional approval.
+        </p>
+      </div>
+    </div>
   </section>
 );

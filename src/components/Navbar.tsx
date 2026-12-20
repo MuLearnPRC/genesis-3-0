@@ -10,10 +10,11 @@ interface NavbarProps {
 
 const NAV_LINKS: ReadonlyArray<{ href: string; label: string; color: string }> = [
   { href: '#about', label: 'About', color: 'var(--g-yellow)' },
-  { href: '#info', label: 'Details', color: 'var(--g-pink)' },
-  { href: '#tracks', label: 'Tracks', color: 'var(--g-sky)' },
-  { href: '#journey', label: 'Timeline', color: 'var(--g-orange)' },
-  { href: '#registration', label: 'Guide', color: 'var(--g-periwinkle)' },
+  { href: '#challenge', label: 'Format', color: 'var(--g-pink)' },
+  { href: '#evaluation', label: 'Evaluation', color: 'var(--g-sky)' },
+  { href: '#prizes', label: 'Prizes', color: 'var(--g-orange)' },
+  { href: '#editions', label: 'Editions', color: 'var(--g-periwinkle)' },
+  { href: '#faq', label: 'FAQs', color: 'var(--g-yellow)' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
@@ -29,7 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
   }, []);
 
   useEffect(() => {
-    const ids = ['home', 'about', 'info', 'tracks', 'journey', 'registration', 'contact'];
+    const ids = ['home', 'about', 'challenge', 'evaluation', 'prizes', 'schedule', 'editions', 'faq', 'register', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -52,8 +53,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
+    const onResize = () => {
+      if (window.innerWidth > 900) setMenuOpen(false);
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
   }, [menuOpen]);
 
   return (

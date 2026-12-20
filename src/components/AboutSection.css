@@ -111,6 +111,79 @@
   line-height: 1.62;
 }
 
+.about-vision-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--g-sky);
+  border: 2.5px solid var(--g-ink);
+  border-radius: var(--radius-md);
+  box-shadow: 3px 3px 0 var(--g-ink);
+  padding: 0.85rem 1rem;
+  margin-top: 0.25rem;
+}
+
+.about-vision-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--g-cream);
+  border: 2.5px solid var(--g-ink);
+  color: var(--g-ink);
+}
+
+.about-vision-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--g-ink);
+  margin-bottom: 0.15rem;
+}
+
+.about-vision-callout p {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--g-ink);
+}
+
+.about-mission-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.about-mission-head h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+  font-weight: 900;
+  color: var(--g-ink);
+}
+
+.about-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.about-mission-num {
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: var(--g-cream);
+  border: 2px solid var(--g-ink);
+  border-radius: var(--radius-pill);
+  padding: 0.16rem 0.58rem;
+  color: var(--g-ink);
+}
+
 .about-fact-stickers {
   display: flex;
   flex-wrap: wrap;
@@ -224,5 +297,9 @@
   .about-badge-row,
   .about-fact-stickers {
     justify-content: center;
+  }
+  .about-mission-head {
+    align-items: center;
+    text-align: center;
   }
 }

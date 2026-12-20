@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown, MapPin } from 'lucide-react';
+import { ArrowDown, ExternalLink, MapPin } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { GenesisWordmark } from './retro/GenesisWordmark';
@@ -56,7 +56,6 @@ export const HeroSection: React.FC = () => {
         waveSeed={0}
       >
         <div className="container hero-container">
-          {/* Playful edge-anchored 1970s groovy stickers (clear of headline) */}
           <div className="groovy-sticker-pos hide-mobile hero-sticker-flower gsap-parallax-sticker">
             <GroovyFlower petalTone="pink" centerTone="yellow" size={88} spin />
           </div>
@@ -76,7 +75,6 @@ export const HeroSection: React.FC = () => {
             <SparkleStar4 tone="cream" size={42} />
           </div>
 
-          {/* Top-right white μLearn PRC mark matching official portrait poster */}
           <div className="hero-top-meta">
             <span className="hero-top-venue">
               <MapPin size={14} strokeWidth={2.8} aria-hidden="true" />
@@ -85,18 +83,17 @@ export const HeroSection: React.FC = () => {
             <MuLearnMark tone="white" />
           </div>
 
-          {/* Monumental GENESIS + 3.0 Starburst + yellow descriptor */}
           <div className="hero-brand-lockup">
             <h1 className="hero-h1-lockup">
-              <span className="sr-only">GENESIS 3.0 — A National Level Hackathon</span>
+              <span className="sr-only">GENESIS 3.0 — {EVENT_CONFIG.heroHeadline}</span>
               <GenesisWordmark showBurst showMeshInside />
             </h1>
-            <p className="descriptor-type hero-descriptor">
-              {EVENT_CONFIG.posterSubtitle}
+            <p className="descriptor-type hero-descriptor">{EVENT_CONFIG.heroHeadline}</p>
+            <p className="hero-sub-banner">
+              A national-level innovation challenge bringing together student innovators to think beyond boundaries, tackle unexpected problems and build solutions that matter.
             </p>
           </div>
 
-          {/* Iconic portrait-poster RetroPanel */}
           <RetroPanel
             tabText="Heads Up!"
             showOrnaments
@@ -127,32 +124,38 @@ export const HeroSection: React.FC = () => {
             </div>
 
             <p className="hero-dates-line">
-              Phase 1: <strong>21 Jan 2027</strong> · Phase 2: <strong>29–30 Jan 2027</strong>
+              <strong>4–6 Hour Online Ideathon</strong> ({EVENT_CONFIG.phase1Date}) ·{' '}
+              <strong>24-Hour Offline Hackathon</strong> ({EVENT_CONFIG.phase2Date}) ·{' '}
+              <strong>{EVENT_CONFIG.prizePool} Planned Prize Pool</strong>
+            </p>
+            <p className="hero-diff-badge mono-data">
+              <strong>Phase 1 ≠ Phase 2</strong> · Independent challenges · {EVENT_CONFIG.expectedFinalists} advance
             </p>
 
             <div className="hero-cta-row">
               <RetroButton
-                href="#register-cta"
+                href={EVENT_CONFIG.makemypassUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 tone="orange"
                 size="lg"
               >
-                <span>{countdown.started ? 'Event Details' : 'Register Now'}</span>
-                <ArrowDown size={18} strokeWidth={2.8} aria-hidden="true" />
+                <span>Register Now</span>
+                <ExternalLink size={18} strokeWidth={2.8} aria-hidden="true" />
               </RetroButton>
-              <RetroButton href="#tracks" tone="yellow" size="lg">
-                <span>Explore Tracks</span>
+              <RetroButton href="#challenge" tone="yellow" size="lg">
+                <span>Explore the Challenge</span>
                 <ArrowDown size={18} strokeWidth={2.8} aria-hidden="true" />
               </RetroButton>
             </div>
           </RetroPanel>
 
-          {/* Verified Organiser Attribution Strip */}
           <p className="hero-organizers-strip">
             <span>
               Organised by <strong>{EVENT_CONFIG.organizers}</strong>
             </span>
             <span className="hero-org-sep" aria-hidden="true">·</span>
-            <span>{EVENT_CONFIG.venueName}</span>
+            <span>{EVENT_CONFIG.venueName}, {EVENT_CONFIG.venueCity}</span>
           </p>
         </div>
       </GroovyBackground>
@@ -162,12 +165,12 @@ export const HeroSection: React.FC = () => {
           tone="yellow"
           tilt={-0.75}
           items={[
-            'GENESIS 3.0',
-            '29–30 JAN 2027',
-            '24-HR OFFLINE HACKATHON',
-            'μLearn PRC & HYVE',
-            'PROVIDENCE COLLEGE OF ENGINEERING',
-            'PHASE 1: 21 JAN 2027',
+            'TWO CHALLENGES · TWO PHASES',
+            '₹1,00,000 PLANNED PRIZE POOL',
+            '4–6 HOUR ONLINE IDEATHON',
+            '24-HOUR OFFLINE HACKATHON',
+            '21 JAN & 29–30 JAN 2027',
+            'μLearn PRC',
           ]}
         />
       </div>

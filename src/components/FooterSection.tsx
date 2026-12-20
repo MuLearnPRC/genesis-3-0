@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { CalendarDays, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { GenesisWordmark } from './retro/GenesisWordmark';
@@ -18,53 +18,63 @@ export const FooterSection: React.FC = () => (
       waveSeed={3}
     >
       <div className="container footer-container">
-        {/* Closing Monumental Brand Banner */}
         <div className="footer-brand-hero">
           <div className="groovy-sticker-pos hide-mobile footer-flower-l gsap-parallax-sticker">
             <GroovyFlower petalTone="yellow" centerTone="pink" size={78} spin />
           </div>
           <div className="groovy-sticker-interactive footer-vinyl-r">
-            <VinylDisc label="PRC" sublabel="HYVE • 3.0" labelTone="sky" size={88} />
+            <VinylDisc label="GENESIS" sublabel="μLearn PRC" labelTone="sky" size={88} />
           </div>
           <div className="groovy-sticker-pos hide-mobile footer-spark gsap-parallax-sticker">
             <SparkleStar4 tone="cream" size={40} />
           </div>
           <div className="footer-brand-top">
             <span className="descriptor-type footer-descriptor">
-              {EVENT_CONFIG.posterSubtitle}
+              {EVENT_CONFIG.tagline}
             </span>
             <MuLearnMark tone="white" />
           </div>
           <GenesisWordmark showBurst showMeshInside className="footer-wordmark" />
         </div>
 
-        {/* Cream Poster Footer Info Panel */}
         <div className="footer-info-panel">
           <div className="footer-info-inner">
             <div className="footer-grid">
               <div className="footer-col">
-                <h3>About the Event</h3>
+                <h3>{EVENT_CONFIG.fullName}</h3>
                 <p>
-                  A 24-hour national-level student hackathon organised by{' '}
-                  <strong>{EVENT_CONFIG.organizers}</strong> in Chengannur, Kerala.
+                  <strong>{EVENT_CONFIG.tagline}</strong> {EVENT_CONFIG.subtitle}. Organised by{' '}
+                  <strong>{EVENT_CONFIG.organizersFull}</strong>.
                 </p>
                 <div className="footer-venue-chip">
                   <MapPin size={16} strokeWidth={2.6} aria-hidden="true" />
                   <span>
-                    <strong>{EVENT_CONFIG.venueName}</strong>, {EVENT_CONFIG.venueCity}
+                    <strong>{EVENT_CONFIG.venueName}</strong>, {EVENT_CONFIG.venueCity}.
+                  </span>
+                </div>
+                <div className="footer-venue-chip" style={{ background: 'var(--g-sky)' }}>
+                  <CalendarDays size={16} strokeWidth={2.6} aria-hidden="true" />
+                  <span>
+                    <strong>{EVENT_CONFIG.phase1Date}</strong> — 4–6 Hour Online Ideathon
+                    <br />
+                    <strong>{EVENT_CONFIG.phase2Date}</strong> — 24-Hour Offline Hackathon
+                    <br />
+                    <strong>{EVENT_CONFIG.prizePool}</strong> — Planned Prize &amp; Reward Pool
                   </span>
                 </div>
               </div>
 
               <div className="footer-col">
-                <h3>Explore</h3>
+                <h3>Quick Links</h3>
                 <ul className="footer-link-list">
                   <li><a href="#home">Home</a></li>
                   <li><a href="#about">About</a></li>
-                  <li><a href="#info">Pass Details</a></li>
-                  <li><a href="#tracks">Technology Areas</a></li>
-                  <li><a href="#journey">Timeline</a></li>
-                  <li><a href="#registration">Registration Guide</a></li>
+                  <li><a href="#challenge">Competition Format</a></li>
+                  <li><a href="#evaluation">Evaluation</a></li>
+                  <li><a href="#prizes">Prizes</a></li>
+                  <li><a href="#editions">Previous Editions</a></li>
+                  <li><a href="#faq">FAQs</a></li>
+                  <li><a href="#register">Register</a></li>
                 </ul>
               </div>
 
@@ -92,10 +102,7 @@ export const FooterSection: React.FC = () => (
                         <circle cx="12" cy="12" r="4.2" />
                         <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
                       </svg>
-                      <span>
-                        {EVENT_CONFIG.instagramHandle}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </span>
+                      <span>{EVENT_CONFIG.instagramHandle}</span>
                       <ExternalLink size={13} strokeWidth={2.6} aria-hidden="true" />
                     </a>
                   </li>
@@ -120,10 +127,7 @@ export const FooterSection: React.FC = () => (
             </div>
 
             <div className="footer-bottom-bar">
-              <p>
-                © 2027 <strong>{EVENT_CONFIG.fullName}</strong> · Organised by{' '}
-                <strong>{EVENT_CONFIG.organizers}</strong> · {EVENT_CONFIG.venueCity}
-              </p>
+              <p>© 2027 GENESIS 3.0. All Rights Reserved.</p>
               <BackToTopSticker />
             </div>
           </div>

@@ -1,14 +1,25 @@
 /* ==========================================================================
-   GENESIS 3.0 — Retro Winding Timeline Section
+   GENESIS 3.0 — 07. Event Schedule & 08. Venue Section
    ========================================================================== */
 .schedule-retro-band {
   position: relative;
-  background: var(--g-cream);
+  background-color: var(--g-cream);
+  background-image:
+    radial-gradient(rgba(9, 9, 9, 0.055) 1.4px, transparent 1.4px);
+  background-size: 26px 26px;
 }
 
 .schedule-container {
-  padding-top: clamp(6.25rem, 10vw, 9rem);
-  padding-bottom: clamp(6.25rem, 10vw, 9rem);
+  padding-block: clamp(1rem, 2.5vw, 2rem);
+}
+
+.timeline-head {
+  position: relative;
+}
+
+.timeline-rainbow-crest {
+  width: 170px;
+  margin-bottom: -14px;
 }
 
 .timeline-track {
@@ -21,21 +32,6 @@
   padding-block: 0.5rem;
 }
 
-.timeline-head {
-  position: relative;
-}
-
-.timeline-rainbow-crest {
-  width: 170px;
-  margin-bottom: -14px;
-}
-
-.timeline-flower {
-  right: -76px;
-  top: 22px;
-}
-
-/* Central thick dashed connector spine on desktop */
 .timeline-dashed-spine {
   position: absolute;
   top: 24px;
@@ -48,7 +44,6 @@
   pointer-events: none;
 }
 
-/* Live scroll-scrubbed golden progress fill over the spine */
 .timeline-spine-fill {
   position: absolute;
   top: 24px;
@@ -58,7 +53,7 @@
   transform-origin: 50% 0%;
   width: 10px;
   border-radius: 999px;
-  background: var(--g-yellow);
+  background: var(--g-orange-red);
   border: 2.5px solid var(--g-ink);
   z-index: 1;
   pointer-events: none;
@@ -70,7 +65,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
   align-items: center;
-  z-index: 1;
+  z-index: 2;
 }
 
 .timeline-node {
@@ -87,39 +82,36 @@
   font-weight: 800;
   font-size: 1.05rem;
   color: var(--g-ink);
-  z-index: 2;
+  z-index: 3;
 }
 
 .timeline-node.is-yellow { background: var(--g-yellow); }
 .timeline-node.is-sky { background: var(--g-sky); }
 .timeline-node.is-pink { background: var(--g-pink); }
-.timeline-node.is-periwinkle { background: var(--g-periwinkle); }
-.timeline-node.is-cream { background: var(--g-cream); }
-.timeline-node.is-orange { background: var(--g-orange); }
 
 .timeline-ticket {
   grid-row: 1;
   border: var(--border-w) solid var(--g-ink);
   border-radius: var(--radius-lg);
-  padding: 1.15rem 1.35rem 1.25rem;
+  padding: 1.25rem 1.4rem 1.35rem;
   box-shadow: var(--shadow-md);
   color: var(--g-ink);
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  transition: transform var(--duration-ui) var(--ease-pop), box-shadow var(--duration-ui) var(--ease-groovy);
+  gap: 0.55rem;
+  transition: transform 180ms var(--ease-pop), box-shadow 180ms var(--ease-groovy);
 }
 
 .timeline-row.is-left .timeline-ticket {
   grid-column: 1;
   margin-right: 0.75rem;
-  transform: rotate(-1deg);
+  transform: rotate(-0.8deg);
 }
 
 .timeline-row.is-right .timeline-ticket {
   grid-column: 3;
   margin-left: 0.75rem;
-  transform: rotate(1deg);
+  transform: rotate(0.8deg);
 }
 
 .timeline-ticket:hover {
@@ -130,9 +122,6 @@
 .timeline-ticket.is-yellow { background: var(--g-yellow); }
 .timeline-ticket.is-sky { background: var(--g-sky); }
 .timeline-ticket.is-pink { background: var(--g-pink); }
-.timeline-ticket.is-periwinkle { background: var(--g-periwinkle); }
-.timeline-ticket.is-cream { background: var(--g-cream); }
-.timeline-ticket.is-orange { background: var(--g-orange); }
 
 .timeline-ticket-top {
   display: flex;
@@ -143,11 +132,11 @@
 }
 
 .timeline-status-chip {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.2rem 0.6rem;
+  letter-spacing: 0.05em;
+  padding: 0.22rem 0.62rem;
   border-radius: var(--radius-pill);
   border: 2px solid var(--g-ink);
   background: var(--g-ink);
@@ -156,26 +145,120 @@
 
 .timeline-ticket-title {
   font-family: var(--font-display);
-  font-size: 1.28rem;
+  font-size: 1.32rem;
   font-weight: 900;
   color: var(--g-ink);
   line-height: 1.12;
-  margin-top: 0.15rem;
 }
 
-.timeline-ticket-loc {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.84rem;
-  font-weight: 800;
+.timeline-bullets {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.44;
   color: var(--g-ink);
 }
 
-.timeline-ticket-note {
+.schedule-note {
+  text-align: center;
+  max-width: 60ch;
+  margin: 1.75rem auto 2.75rem;
   font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.48;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--g-ink-soft);
+}
+
+/* 08. Venue & Participant Experience Card */
+.venue-poster-card {
+  max-width: 920px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  background: var(--g-orange);
+  border: var(--border-w) solid var(--g-ink);
+  border-radius: var(--radius-panel);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  box-shadow: 7px 7px 0 var(--g-ink);
+  color: var(--g-ink);
+}
+
+.venue-top-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.venue-icon-badge {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--g-cream);
+  border: 3px solid var(--g-ink);
+  box-shadow: 3px 3px 0 var(--g-ink);
+}
+
+.venue-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.venue-copy h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.9rem);
+  font-weight: 900;
+  color: var(--g-ink);
+}
+
+.venue-desc {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--g-ink);
+}
+
+.venue-facilities-grid {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 1.15rem;
+  background: var(--g-cream);
+  border: 2.5px solid var(--g-ink);
+  border-radius: var(--radius-md);
+  box-shadow: 3px 3px 0 var(--g-ink);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.25rem;
+}
+
+.venue-facilities-grid li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.89rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.venue-facilities-grid li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--g-orange-red);
+}
+
+.venue-disclaimer {
+  font-size: 0.84rem;
+  font-style: italic;
+  font-weight: 700;
   color: var(--g-ink);
 }
 
@@ -183,7 +266,7 @@
   .timeline-dashed-spine,
   .timeline-spine-fill {
     left: 24px;
-    transform: translateX(-50%);
+    transform: none;
   }
   .timeline-spine-fill {
     transform: translateX(-50%) scaleY(0);
@@ -204,7 +287,14 @@
     margin: 0;
     transform: rotate(0deg);
   }
-  .timeline-ticket {
-    padding: 1rem 1.05rem 1.1rem;
+  .venue-top-row {
+    flex-direction: column;
+    text-align: center;
+  }
+  .venue-copy {
+    align-items: center;
+  }
+  .venue-facilities-grid {
+    grid-template-columns: 1fr;
   }
 }

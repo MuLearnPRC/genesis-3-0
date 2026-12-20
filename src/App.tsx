@@ -6,10 +6,12 @@ import { FirstLoadIntro, type IntroPhase } from './components/FirstLoadIntro';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
-import { EventInfoSection } from './components/EventInfoSection';
-import { TracksSection } from './components/TracksSection';
+import { ChallengeSection } from './components/ChallengeSection';
+import { EvaluationSection } from './components/EvaluationSection';
+import { PrizesSection } from './components/PrizesSection';
 import { ScheduleSection } from './components/ScheduleSection';
-import { RegistrationSection } from './components/RegistrationSection';
+import { EditionsSection } from './components/EditionsSection';
+import { FaqSection } from './components/FaqSection';
 import { FooterSection } from './components/FooterSection';
 
 function getInitialIntroPhase(): IntroPhase {
@@ -26,7 +28,6 @@ function getInitialIntroPhase(): IntroPhase {
 export function App() {
   const [introPhase, setIntroPhase] = useState<IntroPhase>(getInitialIntroPhase);
 
-  // Activate GSAP ScrollTrigger choreography once the site is interactive
   useGroovyMotion(introPhase === 'done');
 
   useEffect(() => {
@@ -60,7 +61,6 @@ export function App() {
     };
   }, [introPhase]);
 
-  // Lightweight scroll-triggered reveal for .groovy-reveal blocks
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>('.groovy-reveal'));
     if (els.length === 0) return;
@@ -136,10 +136,12 @@ export function App() {
         <main>
           <HeroSection />
           <AboutSection />
-          <EventInfoSection />
-          <TracksSection />
+          <ChallengeSection />
+          <EvaluationSection />
+          <PrizesSection />
           <ScheduleSection />
-          <RegistrationSection />
+          <EditionsSection />
+          <FaqSection />
         </main>
 
         <FooterSection />

@@ -89,8 +89,25 @@ export function useGroovyMotion(ready: boolean) {
           );
         }
 
-        // 5. Staggered ticket card entrance in Event Info
-        const tickets = gsap.utils.toArray<HTMLElement>('.event-tickets-grid .retro-ticket');
+        // 5. Staggered evaluation & participation card entrances
+        const evalCards = gsap.utils.toArray<HTMLElement>('.eval-cards-grid .eval-card');
+        if (evalCards.length > 0) {
+          gsap.from(evalCards, {
+            y: 26,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: 'back.out(1.4)',
+            clearProps: 'opacity,transform',
+            scrollTrigger: {
+              trigger: '.eval-cards-grid',
+              start: 'top 84%',
+              once: true,
+            },
+          });
+        }
+
+        const tickets = gsap.utils.toArray<HTMLElement>('.participation-tickets-grid .retro-ticket');
         if (tickets.length > 0) {
           gsap.from(tickets, {
             y: 28,
@@ -100,25 +117,25 @@ export function useGroovyMotion(ready: boolean) {
             ease: 'back.out(1.4)',
             clearProps: 'opacity,transform',
             scrollTrigger: {
-              trigger: '.event-tickets-grid',
+              trigger: '.participation-tickets-grid',
               start: 'top 84%',
               once: true,
             },
           });
         }
 
-        // 6. Staggered track poster card entrance
-        const trackCards = gsap.utils.toArray<HTMLElement>('.tracks-bento-grid .track-poster-card');
-        if (trackCards.length > 0) {
-          gsap.from(trackCards, {
+        // 6. Staggered previous edition card entrance
+        const editionCards = gsap.utils.toArray<HTMLElement>('.editions-grid .edition-card');
+        if (editionCards.length > 0) {
+          gsap.from(editionCards, {
             y: 26,
             opacity: 0,
             duration: 0.5,
-            stagger: 0.065,
+            stagger: 0.08,
             ease: 'back.out(1.35)',
             clearProps: 'opacity,transform',
             scrollTrigger: {
-              trigger: '.tracks-bento-grid',
+              trigger: '.editions-grid',
               start: 'top 84%',
               once: true,
             },

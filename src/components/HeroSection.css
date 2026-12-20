@@ -116,9 +116,23 @@
 }
 
 .hero-descriptor {
-  font-size: clamp(0.95rem, 0.68rem + 1.55vw, 1.85rem);
+  font-size: clamp(1rem, 0.72rem + 1.65vw, 1.95rem);
   letter-spacing: 0.05em;
   margin-top: 0.25rem;
+}
+
+.hero-sub-banner {
+  background: rgba(255, 240, 197, 0.96);
+  color: var(--g-ink);
+  border: 2.5px solid var(--g-ink);
+  box-shadow: var(--shadow-sm);
+  border-radius: 18px;
+  padding: 0.5rem 1.25rem;
+  font-size: clamp(0.88rem, 0.82rem + 0.28vw, 1rem);
+  font-weight: 600;
+  max-width: 62ch;
+  line-height: 1.45;
+  margin-top: 0.15rem;
 }
 
 /* Signature Portrait Panel */
@@ -183,6 +197,23 @@
   font-size: clamp(0.92rem, 0.85rem + 0.35vw, 1.08rem);
   font-weight: 600;
   color: var(--g-ink);
+}
+
+.hero-diff-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  background: var(--g-pink);
+  color: var(--g-ink);
+  border: 2.5px solid var(--g-ink);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
 .hero-cta-row {
