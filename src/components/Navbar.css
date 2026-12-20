@@ -9,7 +9,13 @@
   z-index: 120;
   padding: 0.75rem clamp(0.75rem, 2.5vw, 1.5rem) 0;
   pointer-events: none;
-  transition: transform var(--duration-ui) var(--ease-groovy);
+  transform: translateY(0);
+  transition: transform 520ms var(--ease-pop) 180ms;
+}
+
+:root[data-intro='hold'] .retro-nav-shell {
+  transform: translateY(-120%);
+  transition: none;
 }
 
 .retro-nav-bar {
