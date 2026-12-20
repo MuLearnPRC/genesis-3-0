@@ -118,11 +118,11 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
 
   useEffect(() => {
     if (phase === 'transforming') {
-      const t = window.setTimeout(onStartSettle, 160);
+      const t = window.setTimeout(onStartSettle, 260);
       return () => window.clearTimeout(t);
     }
     if (phase === 'settling') {
-      const t = window.setTimeout(onComplete, 260);
+      const t = window.setTimeout(onComplete, 320);
       return () => window.clearTimeout(t);
     }
   }, [phase, onStartSettle, onComplete]);
