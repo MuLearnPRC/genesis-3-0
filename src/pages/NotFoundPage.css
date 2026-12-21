@@ -19,21 +19,27 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: clamp(1.5rem, 3vw, 2.25rem);
-  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  padding-top: clamp(1.25rem, 2.5vw, 1.85rem);
   padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
 }
 
 .notfound-topbar {
-  position: absolute;
-  top: clamp(1rem, 2.5vw, 1.75rem);
-  left: var(--container-pad);
-  right: var(--container-pad);
+  width: 100%;
+  position: relative;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.notfound-stage {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding-top: 3.5rem;
 }
 
 .notfound-home-wordmark {
@@ -69,7 +75,6 @@
 
 .notfound-panel {
   max-width: 660px;
-  margin-top: 3.5rem;
 }
 
 .notfound-panel-inner {
@@ -139,8 +144,8 @@
 }
 
 @media (max-width: 540px) {
-  .notfound-panel {
-    margin-top: 4.5rem;
+  .notfound-stage {
+    padding-top: 3rem;
   }
   .notfound-actions {
     width: 100%;

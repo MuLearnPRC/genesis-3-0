@@ -54,53 +54,55 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ pathname, onNavigate
             <MuLearnMark tone="white" />
           </header>
 
-          <RetroPanel
-            tabText="Oops!"
-            showOrnaments
-            className="notfound-panel"
-            innerClassName="notfound-panel-inner"
-          >
-            <div className="notfound-code" aria-hidden="true">404</div>
-            <h1 className="poster-headline-blue notfound-title">
-              Off the Track!
-            </h1>
-            <p className="notfound-copy">
-              Looks like this route took a detour before the briefing. We couldn&apos;t find{' '}
-              <code className="notfound-path mono-data">{pathname}</code> on{' '}
-              <strong>{EVENT_CONFIG.fullName}</strong>.
-            </p>
+          <div className="notfound-stage">
+            <RetroPanel
+              tabText="Oops!"
+              showOrnaments
+              className="notfound-panel"
+              innerClassName="notfound-panel-inner"
+            >
+              <div className="notfound-code" aria-hidden="true">404</div>
+              <h1 className="poster-headline-blue notfound-title">
+                Off the Track!
+              </h1>
+              <p className="notfound-copy">
+                Looks like this route took a detour before the briefing. We couldn&apos;t find{' '}
+                <code className="notfound-path mono-data">{pathname}</code> on{' '}
+                <strong>{EVENT_CONFIG.fullName}</strong>.
+              </p>
 
-            <div className="notfound-actions">
-              <RetroButton
-                href="/"
-                tone="orange"
-                size="lg"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigateHome();
-                }}
-              >
-                <ArrowLeft size={18} strokeWidth={2.8} aria-hidden="true" />
-                <span>Back to Home</span>
-              </RetroButton>
-              <RetroButton
-                href={EVENT_CONFIG.makemypassUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                tone="yellow"
-                size="lg"
-              >
-                <Compass size={18} strokeWidth={2.8} aria-hidden="true" />
-                <span>Register Now</span>
-                <ExternalLink size={16} strokeWidth={2.8} aria-hidden="true" />
-              </RetroButton>
-            </div>
+              <div className="notfound-actions">
+                <RetroButton
+                  href="/"
+                  tone="orange"
+                  size="lg"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateHome();
+                  }}
+                >
+                  <ArrowLeft size={18} strokeWidth={2.8} aria-hidden="true" />
+                  <span>Back to Home</span>
+                </RetroButton>
+                <RetroButton
+                  href={EVENT_CONFIG.makemypassUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tone="yellow"
+                  size="lg"
+                >
+                  <Compass size={18} strokeWidth={2.8} aria-hidden="true" />
+                  <span>Register Now</span>
+                  <ExternalLink size={16} strokeWidth={2.8} aria-hidden="true" />
+                </RetroButton>
+              </div>
 
-            <p className="notfound-help mono-data">
-              Need help? Email{' '}
-              <a href={`mailto:${EVENT_CONFIG.email}`}>{EVENT_CONFIG.email}</a>
-            </p>
-          </RetroPanel>
+              <p className="notfound-help mono-data">
+                Need help? Email{' '}
+                <a href={`mailto:${EVENT_CONFIG.email}`}>{EVENT_CONFIG.email}</a>
+              </p>
+            </RetroPanel>
+          </div>
         </div>
       </GroovyBackground>
     </main>
