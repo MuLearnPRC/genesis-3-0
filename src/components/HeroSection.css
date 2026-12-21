@@ -13,14 +13,18 @@
 .hero-marquee-bridge {
   position: relative;
   z-index: 8;
-  margin-top: -34px;
-  padding-bottom: 10px;
+  margin-top: -16px;
+  padding-bottom: 0;
 }
 
 .hero-groovy-bg {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
+}
+
+.hero-groovy-bg .groovy-seam-wave.is-bottom {
+  height: clamp(36px, 4.2vw, 58px);
 }
 
 .hero-container {
@@ -31,9 +35,9 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: clamp(0.55rem, 1.35vh, 1.1rem);
-  padding-top: calc(var(--header-height) + clamp(0.2rem, 0.9vh, 0.65rem));
-  padding-bottom: clamp(4.15rem, 6.8vh, 5.25rem);
+  gap: clamp(0.5rem, 1.2vh, 0.95rem);
+  padding-top: calc(var(--header-height) + clamp(0.2rem, 0.85vh, 0.6rem));
+  padding-bottom: clamp(2.65rem, 4.6vh, 3.6rem);
 }
 
 /* Edge-anchored 1970s groovy sticker positions */
@@ -103,7 +107,7 @@
 }
 
 .hero-announcement-panel.has-tab {
-  margin-top: 22px;
+  margin-top: clamp(48px, 5.8vh, 62px);
 }
 
 .hero-announcement-inner {
@@ -262,6 +266,9 @@
 }
 
 @media (max-width: 540px) {
+  .hero-announcement-panel.has-tab {
+    margin-top: 38px;
+  }
   .hero-countdown {
     gap: 0.45rem;
   }

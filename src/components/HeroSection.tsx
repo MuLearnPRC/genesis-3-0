@@ -59,7 +59,7 @@ export const HeroSection: React.FC = () => {
         className="hero-groovy-bg"
         bottomWave
         waveColor="#FFF0C5"
-        waveAccent="#F7D77A"
+        waveAccent="#F47C91"
         waveSeed={0}
       >
         <div className="container hero-container">
@@ -171,7 +171,7 @@ export const HeroSection: React.FC = () => {
 
       <div className="hero-marquee-bridge">
         <GroovyMarquee
-          tone="yellow"
+          tone="sky"
           tilt={-0.75}
           items={[
             'TWO CHALLENGES · TWO PHASES',
