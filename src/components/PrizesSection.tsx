@@ -92,7 +92,7 @@ export const PrizesSection: React.FC = () => (
               stubLabel="Finalists"
               title="25–30 Teams"
               subtitle="PHASE 2 OFFLINE FINALE"
-              detail="Approximately 25–30 teams are shortlisted from Phase 1 (online ideathon) to compete at Providence College of Engineering."
+              detail="25–30 teams are shortlisted from Phase 1 (online ideathon) to compete at Providence College of Engineering."
               icon={<Layers size={20} strokeWidth={2.5} />}
               tilt={0.8}
             />

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown, ExternalLink } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { GenesisWordmark } from './retro/GenesisWordmark';
@@ -120,15 +120,10 @@ export const HeroSection: React.FC = () => {
             </p>
 
             <div className="hero-cta-row">
-              <RetroButton
-                href={EVENT_CONFIG.makemypassUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                tone="orange"
-                size="lg"
-              >
+              {/* Intentional: scroll to #register so visitors read the site before MakeMyPass */}
+              <RetroButton href="#register" tone="orange" size="lg">
                 <span>Register Now</span>
-                <ExternalLink size={18} strokeWidth={2.8} aria-hidden="true" />
+                <ArrowDown size={18} strokeWidth={2.8} aria-hidden="true" />
               </RetroButton>
               <RetroButton href="#challenge" tone="yellow" size="lg">
                 <span>Explore the Challenge</span>
