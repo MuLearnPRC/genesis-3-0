@@ -13,9 +13,27 @@ import { ScheduleSection } from './components/ScheduleSection';
 import { EditionsSection } from './components/EditionsSection';
 import { FaqSection } from './components/FaqSection';
 import { FooterSection } from './components/FooterSection';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { LegalPage, type LegalSlug } from './pages/LegalPage';
+
+const LEGAL_SLUGS = new Set<string>(['code-of-conduct', 'terms', 'refund-policy']);
+
+function normalizePathname(raw: string): string {
+  const trimmed = raw.replace(/\/+$/, '');
+  return trimmed === '' ? '/' : trimmed;
+}
+
+function getRouteState(pathname: string): { kind: 'home' } | { kind: 'legal'; slug: LegalSlug } | { kind: 'notfound' } {
+  const clean = normalizePathname(pathname);
+  if (clean === '/' || clean === '/index.html') return { kind: 'home' };
+  const slug = clean.slice(1);
+  if (LEGAL_SLUGS.has(slug)) return { kind: 'legal', slug: slug as LegalSlug };
+  return { kind: 'notfound' };
+}
 
 function getInitialIntroPhase(): IntroPhase {
   if (typeof window === 'undefined') return 'done';
+  if (getRouteState(window.location.pathname).kind !== 'home') return 'done';
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return 'done';
   }
@@ -25,10 +43,38 @@ function getInitialIntroPhase(): IntroPhase {
   return 'hold';
 }
 
+const HOME_TITLE = 'GENESIS 3.0 | Two Challenges. Two Phases. One Stage to Innovate.';
+
 export function App() {
+  const [pathname, setPathname] = useState<string>(() =>
+    typeof window === 'undefined' ? '/' : window.location.pathname
+  );
+  const route = getRouteState(pathname);
   const [introPhase, setIntroPhase] = useState<IntroPhase>(getInitialIntroPhase);
 
-  useGroovyMotion(introPhase === 'done');
+  useGroovyMotion(route.kind === 'home' && introPhase === 'done');
+
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (route.kind === 'home') {
+      document.title = HOME_TITLE;
+    }
+  }, [route.kind]);
+
+  const navigate = useCallback((nextPath: string) => {
+    if (typeof window === 'undefined') return;
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    setPathname(nextPath);
+    setIntroPhase('done');
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-intro', introPhase);
@@ -115,6 +161,24 @@ export function App() {
     setIntroPhase('hold');
   }, []);
 
+  if (route.kind === 'legal') {
+    return (
+      <div className="app-shell">
+        <PaperTexture opacity={0.045} />
+        <LegalPage slug={route.slug} onNavigate={navigate} />
+      </div>
+    );
+  }
+
+  if (route.kind === 'notfound') {
+    return (
+      <div className="app-shell">
+        <PaperTexture opacity={0.045} />
+        <NotFoundPage pathname={pathname} onNavigateHome={() => navigate('/')} />
+      </div>
+    );
+  }
+
   return (
     <div className="app-shell">
       <PaperTexture opacity={0.045} />
@@ -144,7 +208,7 @@ export function App() {
           <FaqSection />
         </main>
 
-        <FooterSection />
+        <FooterSection onNavigate={navigate} />
       </div>
     </div>
   );

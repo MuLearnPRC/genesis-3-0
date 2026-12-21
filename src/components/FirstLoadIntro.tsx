@@ -219,7 +219,7 @@ export const FirstLoadIntro: React.FC<FirstLoadIntroProps> = ({
           >
             <h2 className="poster-headline-blue intro-headline">Let&apos;s Groove!</h2>
             <p className="intro-sub">
-              {EVENT_CONFIG.tagline} · {EVENT_CONFIG.phase1Short} &amp; {EVENT_CONFIG.phase2Short} · {EVENT_CONFIG.venueName}
+              {EVENT_CONFIG.tagline} · {EVENT_CONFIG.venueName}
             </p>
             <div className="intro-actions">
               <RetroButton

@@ -17,46 +17,9 @@
 .challenge-phases-grid {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: clamp(1rem, 2.2vw, 1.5rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 1.85rem);
   align-items: stretch;
-}
-
-/* Bold ≠ visual bridge sitting right between Phase 01 & Phase 02 cards */
-.challenge-card-bridge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 4;
-}
-
-.challenge-bridge-chip {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  transform: rotate(180deg);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  background: var(--g-orange-red);
-  color: var(--g-ink);
-  border: 3px solid var(--g-ink);
-  box-shadow: -4px -4px 0 var(--g-ink);
-  border-radius: var(--radius-pill);
-  padding: 1.05rem 0.55rem;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-
-.challenge-bridge-chip strong {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  line-height: 1;
-  color: var(--g-cream);
-  -webkit-text-stroke: 1.5px var(--g-ink);
-  paint-order: stroke fill;
-  transform: rotate(90deg);
 }
 
 /* Centerpiece Phase 1 ≠ Phase 2 Spotlight Banner */
@@ -422,15 +385,6 @@
 @media (max-width: 920px) {
   .challenge-phases-grid {
     grid-template-columns: 1fr;
-  }
-  .challenge-bridge-chip {
-    writing-mode: horizontal-tb;
-    transform: none;
-    box-shadow: 4px 4px 0 var(--g-ink);
-    padding: 0.5rem 1.25rem;
-  }
-  .challenge-bridge-chip strong {
-    transform: none;
   }
   .diff-visual-flow {
     grid-template-columns: 1fr;
