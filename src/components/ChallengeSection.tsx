@@ -115,13 +115,6 @@ export const ChallengeSection: React.FC = () => (
             </div>
           </article>
 
-          {/* Bold physical ≠ bridge between Phase 01 and Phase 02 cards */}
-          <div className="challenge-card-bridge" aria-hidden="true">
-            <span className="challenge-bridge-chip mono-data">
-              <strong>≠</strong> NEW CHALLENGE
-            </span>
-          </div>
-
           {/* PHASE 02 */}
           <article className="phase-poster-card is-sky">
             <div className="phase-poster-inner">

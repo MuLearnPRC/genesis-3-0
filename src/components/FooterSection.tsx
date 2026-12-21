@@ -7,7 +7,18 @@ import { MuLearnMark } from './retro/MuLearnMark';
 import { BackToTopSticker, GroovyFlower, SparkleStar4, VinylDisc } from './retro/GroovyMotifs';
 import './FooterSection.css';
 
-export const FooterSection: React.FC = () => (
+interface FooterSectionProps {
+  onNavigate?: (path: string) => void;
+}
+
+export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
+  const handleLegalClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate(path);
+  };
+
+  return (
   <footer id="contact" className="footer-retro-section">
     <GroovyBackground
       variant="footer"
@@ -127,7 +138,22 @@ export const FooterSection: React.FC = () => (
             </div>
 
             <div className="footer-bottom-bar">
-              <p>© 2027 GENESIS 3.0. All Rights Reserved.</p>
+              <div className="footer-bottom-meta">
+                <p>© 2027 GENESIS 3.0. All Rights Reserved.</p>
+                <nav className="footer-legal-links" aria-label="Legal">
+                  <a href="/code-of-conduct" onClick={(e) => handleLegalClick(e, '/code-of-conduct')}>
+                    Code of Conduct
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a href="/terms" onClick={(e) => handleLegalClick(e, '/terms')}>
+                    Terms &amp; Conditions
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a href="/refund-policy" onClick={(e) => handleLegalClick(e, '/refund-policy')}>
+                    Refund Policy
+                  </a>
+                </nav>
+              </div>
               <BackToTopSticker />
             </div>
           </div>
@@ -135,4 +161,5 @@ export const FooterSection: React.FC = () => (
       </div>
     </GroovyBackground>
   </footer>
-);
+  );
+};

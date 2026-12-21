@@ -1,0 +1,186 @@
+/* ==========================================================================
+   GENESIS 3.0: Legal / Policy Pages (Code of Conduct, Terms, Refund Policy)
+   ========================================================================== */
+.legal-page {
+  min-height: 100svh;
+  width: 100%;
+  background: var(--g-cream);
+}
+
+.legal-groovy-bg {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.legal-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  padding-top: clamp(1.25rem, 2.5vw, 1.85rem);
+  padding-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.legal-topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.legal-home-wordmark {
+  display: inline-flex;
+  align-items: center;
+  background: var(--g-cream);
+  border: var(--border-w) solid var(--g-ink);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 0.95rem;
+  box-shadow: var(--shadow-sm);
+  line-height: 0;
+}
+
+.legal-home-wordmark .genesis-wordmark-wrap.is-compact {
+  width: 120px;
+  pointer-events: none;
+}
+
+.legal-panel {
+  max-width: 820px;
+  margin-top: 1rem;
+}
+
+.legal-panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3.5vw, 2.6rem);
+}
+
+.legal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.legal-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--g-yellow);
+  color: var(--g-ink);
+  border: 2px solid var(--g-ink);
+  border-radius: var(--radius-pill);
+  padding: 0.25rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.legal-title {
+  font-size: clamp(1.95rem, 1.4rem + 2vw, 2.8rem);
+  text-align: left;
+}
+
+.legal-summary {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--g-ink-soft);
+}
+
+.legal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.legal-section {
+  background: var(--g-cream-soft);
+  border: 2.5px solid var(--g-ink);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #B52F06;
+  margin-bottom: 0.35rem;
+}
+
+.legal-section p {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.58;
+  color: var(--g-ink);
+}
+
+.legal-cross-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 2.5px dashed var(--g-ink);
+}
+
+.legal-cross-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--g-ink);
+  background: var(--g-cream-soft);
+  color: var(--g-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: background-color var(--duration-ui) var(--ease-groovy), transform var(--duration-press) var(--ease-groovy);
+}
+
+.legal-cross-pill:hover {
+  background: var(--g-yellow);
+  transform: translate(-1px, -1px);
+}
+
+.legal-cross-pill.is-active {
+  background: var(--g-pink);
+  box-shadow: 2px 2px 0 var(--g-ink);
+}
+
+.legal-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.legal-email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #B52F06;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+  .legal-footer-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .legal-footer-actions .retro-btn {
+    width: 100%;
+  }
+  .legal-email-link {
+    justify-content: center;
+  }
+}

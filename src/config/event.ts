@@ -20,7 +20,7 @@ export const EVENT_CONFIG = {
   phase2Window: '29 January 2027, 2:00 PM to 30 January 2027, 2:00 PM',
   prizePool: '₹1,00,000',
   phase2Fee: '₹2,500 per team (not per person)',
-  expectedFinalists: 'Approximately 25–30 teams',
+  expectedFinalists: '25–30 teams',
   teamSizeLabel: 'Maximum 4 members per team',
   makemypassUrl: 'https://makemypass.com/event/genesis3-0',
   instagramUrl: 'https://www.instagram.com/mulearn.prc',

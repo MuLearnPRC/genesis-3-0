@@ -166,10 +166,41 @@
   color: var(--g-ink-soft);
 }
 
+.footer-bottom-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+}
+
+.footer-legal-links a {
+  color: var(--g-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-legal-links a:hover {
+  color: #B52F06;
+}
+
 @media (max-width: 640px) {
   .footer-bottom-bar {
     flex-direction: column;
     text-align: center;
+  }
+  .footer-bottom-meta {
+    align-items: center;
+  }
+  .footer-legal-links {
+    justify-content: center;
   }
 }
 

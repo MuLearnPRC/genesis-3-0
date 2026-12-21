@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown, ExternalLink, MapPin } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { GenesisWordmark } from './retro/GenesisWordmark';
-import { MuLearnMark } from './retro/MuLearnMark';
 import { RetroPanel } from './retro/RetroPanel';
 import { RetroButton } from './retro/RetroUI';
 import { GroovyFlower, GroovyMarquee, SparkleStar4, SpinningStamp } from './retro/GroovyMotifs';
@@ -75,14 +74,6 @@ export const HeroSection: React.FC = () => {
             <SparkleStar4 tone="cream" size={42} />
           </div>
 
-          <div className="hero-top-meta">
-            <span className="hero-top-venue">
-              <MapPin size={14} strokeWidth={2.8} aria-hidden="true" />
-              <span>{EVENT_CONFIG.venueCity}</span>
-            </span>
-            <MuLearnMark tone="white" />
-          </div>
-
           <div className="hero-brand-lockup">
             <h1 className="hero-h1-lockup">
               <span className="sr-only">GENESIS 3.0: A National Level 24hr Hackathon</span>
@@ -120,25 +111,19 @@ export const HeroSection: React.FC = () => {
               </div>
             </div>
 
-            <p className="hero-dates-line">
-              <strong>4–6 Hour Online Ideathon</strong> ({EVENT_CONFIG.phase1Date}) ·{' '}
-              <strong>24-Hour Offline Hackathon</strong> ({EVENT_CONFIG.phase2Date}) ·{' '}
-              <strong>{EVENT_CONFIG.prizePool} Planned Prize Pool</strong>
-            </p>
-            <p className="hero-diff-badge mono-data">
-              <strong>Phase 1 ≠ Phase 2</strong> · Independent challenges · {EVENT_CONFIG.expectedFinalists} advance
+            <p className="hero-diff-badge">
+              <span><strong>4–6 Hour Online Ideathon</strong> ({EVENT_CONFIG.phase1Date})</span>
+              <span aria-hidden="true">·</span>
+              <span><strong>24-Hour Offline Hackathon</strong> ({EVENT_CONFIG.phase2Date})</span>
+              <span aria-hidden="true">·</span>
+              <span><strong>{EVENT_CONFIG.prizePool} Planned Prize Pool</strong></span>
             </p>
 
             <div className="hero-cta-row">
-              <RetroButton
-                href={EVENT_CONFIG.makemypassUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                tone="orange"
-                size="lg"
-              >
+              {/* Intentional: scroll to #register so visitors read the site before MakeMyPass */}
+              <RetroButton href="#register" tone="orange" size="lg">
                 <span>Register Now</span>
-                <ExternalLink size={18} strokeWidth={2.8} aria-hidden="true" />
+                <ArrowDown size={18} strokeWidth={2.8} aria-hidden="true" />
               </RetroButton>
               <RetroButton href="#challenge" tone="yellow" size="lg">
                 <span>Explore the Challenge</span>
