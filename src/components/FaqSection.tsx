@@ -86,8 +86,20 @@ export const FaqSection: React.FC = () => {
               GENESIS 3.0 is designed to challenge more than technical knowledge. It is about adaptability, creativity, collaboration and the ability to approach unfamiliar problems with confidence. With two independent challenges, a national-level participant pool, a 24-hour offline hackathon and an exciting reward ecosystem, GENESIS 3.0 aims to deliver an innovation experience that goes beyond conventional hackathons.
             </p>
             <p className="final-cta-question">
-              GENESIS 3.0: Where Innovation Begins.
+              Start for Free. Qualify for the Challenge.
             </p>
+            <div className="final-cta-fees" aria-label="Phase 1 and Phase 2 participation fees">
+              <div className="final-cta-fee-card is-sky">
+                <span className="final-cta-fee-tag mono-data">Phase 1 · Online Ideathon</span>
+                <strong>₹0: FREE</strong>
+                <p>Free registration + free participation certificate (supports duty leave applications; approval is subject to your institution&apos;s policies).</p>
+              </div>
+              <div className="final-cta-fee-card is-pink">
+                <span className="final-cta-fee-tag mono-data">Phase 2 · Offline Hackathon</span>
+                <strong>₹2,500 / Team</strong>
+                <p>Shortlisted teams only (not per person, max 4 members). Free team ticket for eligible μLearn Level 5+ teams.</p>
+              </div>
+            </div>
             <RetroButton
               href={EVENT_CONFIG.makemypassUrl}
               target="_blank"

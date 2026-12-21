@@ -263,6 +263,95 @@
   color: var(--g-ink);
 }
 
+/* Phase 2 Perks: More Than 24 Hours of Coding */
+.venue-perks-block {
+  background: var(--g-cream);
+  border: 3px dashed var(--g-ink);
+  border-radius: var(--radius-lg);
+  padding: clamp(1rem, 2.4vw, 1.35rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.venue-perks-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.venue-perks-head h4 {
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 1.05rem + 0.55vw, 1.5rem);
+  font-weight: 900;
+  color: var(--g-orange-red);
+  line-height: 1.15;
+}
+
+.venue-perks-head p {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--g-ink);
+}
+
+.venue-perks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.venue-perk-card {
+  border: 2.5px solid var(--g-ink);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1rem;
+  box-shadow: 3px 3px 0 var(--g-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  color: var(--g-ink);
+}
+
+.venue-perk-card.is-yellow { background: var(--g-yellow); }
+.venue-perk-card.is-pink { background: var(--g-pink); }
+.venue-perk-card.is-sky { background: var(--g-sky); }
+
+.venue-perk-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--g-cream);
+  border: 2.5px solid var(--g-ink);
+  box-shadow: 2px 2px 0 var(--g-ink);
+}
+
+.venue-perk-card h5 {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--g-ink);
+}
+
+.venue-perk-card p {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--g-ink);
+}
+
+.venue-perks-tagline {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 900;
+  text-align: center;
+  color: var(--g-ink);
+}
+
 @media (max-width: 780px) {
   .timeline-dashed-spine,
   .timeline-spine-fill {
@@ -297,5 +386,12 @@
   }
   .venue-facilities-grid {
     grid-template-columns: 1fr;
+  }
+  .venue-perks-grid {
+    grid-template-columns: 1fr;
+  }
+  .venue-perks-head {
+    align-items: center;
+    text-align: center;
   }
 }

@@ -19,6 +19,7 @@ Official event website for **GENESIS 3.0**, a two-phase national-level innovatio
 | **μLearn Benefit** | Two eligible μLearn Level 5+ members = one free Phase 2 team ticket (subject to verification; covers fee only) |
 | **Planned Prize & Reward Pool** | `₹1,00,000` (main competition prizes, mystery gifts, and in-event rewards; allocation TBA) |
 | **Certificates** | Participation certificates for all Phase 1 and Phase 2 participants (Phase 1 certificates can support duty leave applications; approval is subject to each college's policies) |
+| **Phase 2 Perks** | Food arrangements, refreshments throughout the event, and GENESIS 3.0 swags, goodies and event merchandise |
 
 ## Two-Phase Format
 

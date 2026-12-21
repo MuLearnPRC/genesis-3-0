@@ -1,7 +1,7 @@
 import React from 'react';
-import { CalendarDays, CheckCircle2, MapPin } from 'lucide-react';
+import { CalendarDays, CheckCircle2, Coffee, Gift, MapPin, UtensilsCrossed } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
-import { EVENT_TIMELINE, PLANNED_FACILITIES } from '../data/content';
+import { EVENT_TIMELINE, PHASE2_PERKS, PLANNED_FACILITIES } from '../data/content';
 import { RetroBadge } from './retro/RetroUI';
 import { RetroRainbowArc } from './retro/GroovyMotifs';
 import './ScheduleSection.css';
@@ -65,7 +65,7 @@ export const ScheduleSection: React.FC = () => (
             <RetroBadge tone="yellow">Venue &amp; Participant Experience</RetroBadge>
             <h3>{EVENT_CONFIG.venueFull}</h3>
             <p className="venue-desc">
-              Planned facilities (subject to institutional approval):
+              Venue facilities (subject to institutional approval):
             </p>
           </div>
         </div>
@@ -77,8 +77,39 @@ export const ScheduleSection: React.FC = () => (
             </li>
           ))}
         </ul>
+
+        <div className="venue-perks-block" aria-label="Phase 2 Food, Refreshments and Swags">
+          <div className="venue-perks-head">
+            <RetroBadge tone="yellow">Phase 2 Perks</RetroBadge>
+            <h4>More Than 24 Hours of Coding</h4>
+            <p>
+              We&apos;ve got more than just challenges planned for you. Participants attending the Phase 2 offline hackathon will be provided with:
+            </p>
+          </div>
+          <div className="venue-perks-grid">
+            {PHASE2_PERKS.map((perk) => (
+              <article key={perk.id} className={`venue-perk-card is-${perk.tone}`}>
+                <span className="venue-perk-icon" aria-hidden="true">
+                  {perk.id === 'food' ? (
+                    <UtensilsCrossed size={20} strokeWidth={2.6} />
+                  ) : perk.id === 'refreshments' ? (
+                    <Coffee size={20} strokeWidth={2.6} />
+                  ) : (
+                    <Gift size={20} strokeWidth={2.6} />
+                  )}
+                </span>
+                <h5>{perk.title}</h5>
+                <p>{perk.desc}</p>
+              </article>
+            ))}
+          </div>
+          <p className="venue-perks-tagline">
+            Come for the challenge, stay for the experience, and take home more than just memories.
+          </p>
+        </div>
+
         <p className="venue-disclaimer">
-          Final arrangements, including overnight access and rest facilities, will be communicated to confirmed finalists and will be subject to institutional approval.
+          Final campus arrangements, including overnight access and rest facilities, will be communicated to confirmed finalists and will be subject to institutional approval.
         </p>
       </div>
     </div>

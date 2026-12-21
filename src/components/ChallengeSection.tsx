@@ -62,9 +62,12 @@ export const ChallengeSection: React.FC = () => (
             </div>
 
             <div className="diff-spotlight-copy">
-              <h3>Different Challenges. Intended to Prevent Prebuilt Products.</h3>
+              <h3>Different Challenges. Intended to Discourage Prebuilt Products.</h3>
               <p>
                 The problem statement and technology tracks of Phase 1 do <strong>not</strong> determine the problem statement or tracks of Phase 2. On <strong>29 January 2027 at 2:00 PM</strong>, a completely different and independent problem statement is announced, giving shortlisted teams ({EVENT_CONFIG.expectedFinalists}) a fresh challenge to solve during the offline hackathon.
+              </p>
+              <p className="diff-spotlight-punch">
+                Come prepared with your skills, not a prebuilt solution.
               </p>
             </div>
           </div>

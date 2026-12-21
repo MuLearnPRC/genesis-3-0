@@ -143,6 +143,54 @@
   color: var(--g-orange-red);
 }
 
+.final-cta-fees {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  text-align: left;
+}
+
+.final-cta-fee-card {
+  border: 2.5px solid var(--g-ink);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  box-shadow: 3px 3px 0 var(--g-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  color: var(--g-ink);
+}
+
+.final-cta-fee-card.is-sky { background: var(--g-sky); }
+.final-cta-fee-card.is-pink { background: var(--g-pink); }
+
+.final-cta-fee-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--g-cream);
+  border: 2px solid var(--g-ink);
+  border-radius: 10px;
+  padding: 0.18rem 0.56rem;
+  max-width: 100%;
+}
+
+.final-cta-fee-card strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.final-cta-fee-card p {
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .final-cta-org {
   font-size: 0.86rem;
   font-weight: 600;
@@ -151,6 +199,9 @@
 
 @media (max-width: 880px) {
   .faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .final-cta-fees {
     grid-template-columns: 1fr;
   }
 }

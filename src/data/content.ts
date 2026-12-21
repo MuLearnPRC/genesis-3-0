@@ -24,7 +24,7 @@ export const PHASE1_POINTS: readonly string[] = [
 
 export const PHASE2_POINTS: readonly string[] = [
   'Phase 2 will have its own problem statement.',
-  'The Phase 2 challenge does not need to be related to Phase 1.',
+  'The Phase 2 challenge will not be a continuation of Phase 1.',
   'Tracks or challenge categories will be announced during the Phase 2 briefing.',
   'Teams will receive the necessary challenge details before development begins.',
   'Judging criteria and submission requirements will be communicated officially.',
@@ -109,6 +109,27 @@ export const PLANNED_FACILITIES: readonly string[] = [
   'Operational and volunteer support.',
 ];
 
+export const PHASE2_PERKS = [
+  {
+    id: 'food',
+    title: 'Food',
+    desc: 'Food arrangements during the hackathon.',
+    tone: 'yellow' as const,
+  },
+  {
+    id: 'refreshments',
+    title: 'Refreshments',
+    desc: 'Refreshments to keep participants energised throughout the event.',
+    tone: 'pink' as const,
+  },
+  {
+    id: 'swags',
+    title: 'Swags',
+    desc: 'GENESIS 3.0 goodies and event merchandise for participants.',
+    tone: 'sky' as const,
+  },
+] as const;
+
 export const EVENT_TIMELINE = [
   {
     step: '01',
@@ -173,7 +194,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'Are the two phases based on the same problem statement?',
-    a: 'No. Phase 2 will have a completely different and independent problem statement. This is intended to prevent reliance on prebuilt products.',
+    a: 'No. Phase 2 will have a completely different and independent problem statement. This is intended to discourage reliance on prebuilt products.',
   },
   {
     q: 'Will tracks be announced before the event?',
@@ -234,6 +255,10 @@ export const FAQS: readonly FaqItem[] = [
   {
     q: "Will I receive a certificate even if my team doesn't qualify for Phase 2?",
     a: 'Yes. All participants who take part in Phase 1 will receive a participation certificate, regardless of whether their team qualifies for Phase 2.',
+  },
+  {
+    q: 'Will food, refreshments and swags be provided in Phase 2?',
+    a: 'Yes. Participants attending the Phase 2 offline hackathon will be provided with food arrangements during the event, refreshments to keep participants energised, and GENESIS 3.0 swags, goodies and event merchandise.',
   },
   {
     q: 'How do I register?',
