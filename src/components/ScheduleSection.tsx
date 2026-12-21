@@ -15,7 +15,7 @@ export const ScheduleSection: React.FC = () => (
         </div>
         <h2 className="retro-section-title is-orange">Event Timeline</h2>
         <p className="retro-section-lead">
-          From December 2026 planning through the Phase 1 online ideathon and the 24-hour offline hackathon finale.
+          Key dates for participants — from registration through the Phase 1 online ideathon and the 24-hour offline hackathon finale.
         </p>
       </div>
 
@@ -52,7 +52,7 @@ export const ScheduleSection: React.FC = () => (
       </div>
 
       <p className="schedule-note">
-        All operational details, schedules, partnerships and participant policies remain subject to official confirmation by the organising committee. Post-event reporting and closure take place within 7 days after the event.
+        The detailed schedule, including reporting instructions and final presentation timings, will be communicated to confirmed finalists. All timings remain subject to official confirmation by the organising committee.
       </p>
 
       {/* 08. VENUE & PARTICIPANT EXPERIENCE (§11) */}

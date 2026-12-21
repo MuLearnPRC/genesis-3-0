@@ -8,13 +8,14 @@ interface NavbarProps {
   onReplayIntro: () => void;
 }
 
-const NAV_LINKS: ReadonlyArray<{ href: string; label: string; color: string }> = [
-  { href: '#about', label: 'About', color: 'var(--g-yellow)' },
-  { href: '#challenge', label: 'Format', color: 'var(--g-pink)' },
-  { href: '#evaluation', label: 'Evaluation', color: 'var(--g-sky)' },
-  { href: '#prizes', label: 'Prizes', color: 'var(--g-orange)' },
-  { href: '#editions', label: 'Editions', color: 'var(--g-periwinkle)' },
-  { href: '#faq', label: 'FAQs', color: 'var(--g-yellow)' },
+const NAV_LINKS: ReadonlyArray<{ href: string; id: string; label: string; color: string }> = [
+  { href: '#about', id: 'about', label: 'About', color: 'var(--g-yellow)' },
+  { href: '#challenge', id: 'challenge', label: 'Format', color: 'var(--g-pink)' },
+  { href: '#evaluation', id: 'evaluation', label: 'Evaluation', color: 'var(--g-sky)' },
+  { href: '#prizes', id: 'prizes', label: 'Prizes', color: 'var(--g-orange)' },
+  { href: '#schedule', id: 'schedule', label: 'Timeline', color: 'var(--g-yellow)' },
+  { href: '#editions', id: 'editions', label: 'Editions', color: 'var(--g-periwinkle)' },
+  { href: '#faq', id: 'faq', label: 'FAQs', color: 'var(--g-pink)' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
@@ -23,29 +24,57 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
   const [activeHash, setActiveHash] = useState<string>('#home');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    let rafId = 0;
 
-  useEffect(() => {
-    const ids = ['home', 'about', 'challenge', 'evaluation', 'prizes', 'schedule', 'editions', 'faq', 'register', 'contact'];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveHash(`#${entry.target.id}`);
-          }
+    const updateNavState = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 36);
+
+      // Keep top hero free of active pill
+      if (scrollY < 160) {
+        setActiveHash('#home');
+        return;
+      }
+
+      // Deterministic scroll-spy against a single focal line below the fixed navbar
+      const probe = Math.max(120, Math.min(220, window.innerHeight * 0.28));
+      let nextHash = '#home';
+
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= probe) {
+          nextHash = link.href;
         }
-      },
-      { rootMargin: '-38% 0px -50% 0px', threshold: 0 }
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+      }
+
+      // At the bottom of the document, always highlight the final tab (FAQs)
+      const nearBottom =
+        window.innerHeight + scrollY >= document.documentElement.scrollHeight - 24;
+      if (nearBottom) {
+        nextHash = NAV_LINKS[NAV_LINKS.length - 1].href;
+      }
+
+      setActiveHash(nextHash);
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateNavState);
+      }
+    };
+
+    updateNavState();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    window.addEventListener('hashchange', scheduleUpdate);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('hashchange', scheduleUpdate);
+    };
   }, []);
 
   useEffect(() => {
@@ -73,7 +102,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
             href="#home"
             className="retro-nav-wordmark-link"
             aria-label="GENESIS 3.0 Home"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => {
+              setActiveHash('#home');
+              setMenuOpen(false);
+            }}
           >
             <GenesisWordmark compact showBurst={false} showMeshInside={false} fill="#F0440D" />
           </a>
@@ -99,6 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
                   className={`retro-nav-pill ${active ? 'is-active' : ''}`}
                   style={{ ['--pill-bg' as string]: link.color }}
                   aria-current={active ? 'location' : undefined}
+                  onClick={() => setActiveHash(link.href)}
                 >
                   {link.label}
                 </a>
@@ -107,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
           })}
         </ul>
 
-        {/* Mobile Toggle (Register button removed per user direction) */}
+        {/* Mobile Toggle (hidden on desktop so pills align cleanly without an empty right gap) */}
         <div className="retro-nav-actions">
           <button
             type="button"
@@ -139,18 +172,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
           >
             <div className="retro-mobile-drawer-inner">
               <ul className="retro-mobile-links">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className={`retro-mobile-pill ${activeHash === link.href ? 'is-active' : ''}`}
-                      style={{ ['--pill-bg' as string]: link.color }}
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
+                {NAV_LINKS.map((link) => {
+                  const active = activeHash === link.href;
+                  return (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        className={`retro-mobile-pill ${active ? 'is-active' : ''}`}
+                        style={{ ['--pill-bg' as string]: link.color }}
+                        aria-current={active ? 'location' : undefined}
+                        onClick={() => {
+                          setActiveHash(link.href);
+                          setMenuOpen(false);
+                        }}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
               <div className="retro-mobile-drawer-foot">
                 <button
