@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown, ExternalLink, MapPin } from 'lucide-react';
+import { ArrowDown, ExternalLink } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { GenesisWordmark } from './retro/GenesisWordmark';
-import { MuLearnMark } from './retro/MuLearnMark';
 import { RetroPanel } from './retro/RetroPanel';
 import { RetroButton } from './retro/RetroUI';
 import { GroovyFlower, GroovyMarquee, SparkleStar4, SpinningStamp } from './retro/GroovyMotifs';
@@ -73,14 +72,6 @@ export const HeroSection: React.FC = () => {
           </div>
           <div className="groovy-sticker-pos hide-mobile hero-sticker-spark-r gsap-parallax-sticker">
             <SparkleStar4 tone="cream" size={42} />
-          </div>
-
-          <div className="hero-top-meta">
-            <span className="hero-top-venue">
-              <MapPin size={14} strokeWidth={2.8} aria-hidden="true" />
-              <span>{EVENT_CONFIG.venueCity}</span>
-            </span>
-            <MuLearnMark tone="white" />
           </div>
 
           <div className="hero-brand-lockup">

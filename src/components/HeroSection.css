@@ -69,32 +69,6 @@
   border: 0;
 }
 
-/* Top bar: venue chip left + μLearn PRC white mark right */
-.hero-top-meta {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.hero-top-venue {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: var(--g-cream);
-  color: var(--g-ink);
-  border: 2.5px solid var(--g-ink);
-  box-shadow: var(--shadow-sm);
-  border-radius: var(--radius-pill);
-  padding: 0.34rem 0.9rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
 /* Monumental Wordmark Lockup (matched to Intro page size) */
 .hero-brand-lockup {
   display: flex;
@@ -251,10 +225,6 @@
   }
   .hero-cta-row .retro-btn {
     width: 100%;
-  }
-  .hero-top-venue {
-    font-size: 0.75rem;
-    padding: 0.28rem 0.7rem;
   }
   .hero-organizers-strip {
     flex-direction: column;

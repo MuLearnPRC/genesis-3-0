@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Menu, RotateCcw, X } from 'lucide-react';
 import { GenesisWordmark } from './retro/GenesisWordmark';
 import { EditionBurst } from './retro/EditionBurst';
+import { MuLearnMark } from './retro/MuLearnMark';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -140,8 +141,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
           })}
         </ul>
 
-        {/* Mobile Toggle (hidden on desktop so pills align cleanly without an empty right gap) */}
+        {/* Right Brand Mark & Mobile Toggle */}
         <div className="retro-nav-actions">
+          <MuLearnMark tone="ink" className="retro-nav-mulearn" />
           <button
             type="button"
             className="retro-nav-toggle"

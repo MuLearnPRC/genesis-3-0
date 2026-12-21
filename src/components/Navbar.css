@@ -128,16 +128,29 @@
   transform: translate(-1px, -1px);
 }
 
-/* Right Actions: mobile toggle container only (hidden on desktop) */
+/* Right Actions: μLearn PRC mark (all viewports) + mobile toggle (≤900px) */
 .retro-nav-actions {
-  display: none;
+  display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.65rem;
   flex-shrink: 0;
 }
 
+.retro-nav-mulearn {
+  padding-right: 0.45rem;
+}
+
+.retro-nav-mulearn .mulearn-mark-main {
+  font-size: 1.08rem;
+}
+
+.retro-nav-mulearn .mulearn-mark-sub {
+  font-size: 0.72rem;
+  margin-top: 1px;
+}
+
 .retro-nav-toggle {
-  display: inline-flex;
+  display: none;
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -262,12 +275,21 @@
   .retro-nav-links {
     display: none;
   }
-  .retro-nav-actions {
-    display: flex;
+  .retro-nav-mulearn {
+    padding-right: 0;
+  }
+  .retro-nav-toggle {
+    display: inline-flex;
   }
 }
 
 @media (max-width: 480px) {
+  .retro-nav-mulearn .mulearn-mark-main {
+    font-size: 0.96rem;
+  }
+  .retro-nav-mulearn .mulearn-mark-sub {
+    font-size: 0.68rem;
+  }
   .retro-nav-wordmark-link .genesis-wordmark-wrap.is-compact {
     width: 112px;
   }
