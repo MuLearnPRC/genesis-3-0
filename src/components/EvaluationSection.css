@@ -2,6 +2,7 @@
    GENESIS 3.0: 03. Evaluation Process Section
    ========================================================================== */
 .eval-section {
+  padding-top: clamp(2rem, 3.5vw, 3rem);
   background-color: var(--g-cream);
   background-image:
     radial-gradient(rgba(9, 9, 9, 0.055) 1.4px, transparent 1.4px);

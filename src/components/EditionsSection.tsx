@@ -1,13 +1,9 @@
 import React from 'react';
-import { Flame, Globe, Handshake, Layers, Lightbulb, Rocket, Trophy, Users } from 'lucide-react';
-import { EVENT_OBJECTIVES } from '../data/content';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { RetroBadge } from './retro/RetroUI';
 import { GroovyFlower, SparkleStar4 } from './retro/GroovyMotifs';
 import { EditionGallery } from './EditionGallery';
 import './EditionsSection.css';
-
-const OBJECTIVE_ICONS = [Lightbulb, Rocket, Globe, Users, Layers, Flame, Handshake, Trophy] as const;
 
 export const EditionsSection: React.FC = () => (
   <section id="editions" className="editions-band">
@@ -21,29 +17,6 @@ export const EditionsSection: React.FC = () => (
       waveSeed={1}
     >
       <div className="container editions-container groovy-reveal">
-        {/* 02. EVENT OBJECTIVES (Master Document §2) */}
-        <div className="retro-section-head">
-          <h2 className="retro-section-title is-cream">Event Objectives</h2>
-          <p className="retro-section-lead on-bright">
-            What GENESIS 3.0 is built to foster for student developers, designers and innovators across India.
-          </p>
-        </div>
-
-        <div className="why-grid">
-          {EVENT_OBJECTIVES.map((item, idx) => {
-            const Icon = OBJECTIVE_ICONS[idx % OBJECTIVE_ICONS.length];
-            return (
-              <article key={item.title} className={`why-card is-${item.tone}`}>
-                <span className="why-icon" aria-hidden="true">
-                  <Icon size={20} strokeWidth={2.6} />
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </article>
-            );
-          })}
-        </div>
-
         {/* 09. PREVIOUS EDITIONS: THE GENESIS JOURNEY */}
         <div className="editions-history-block">
           <div className="retro-section-head editions-head">

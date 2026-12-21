@@ -12,9 +12,9 @@ interface NavbarProps {
 const NAV_LINKS: ReadonlyArray<{ href: string; id: string; label: string; color: string }> = [
   { href: '#about', id: 'about', label: 'About', color: 'var(--g-yellow)' },
   { href: '#challenge', id: 'challenge', label: 'Format', color: 'var(--g-pink)' },
-  { href: '#evaluation', id: 'evaluation', label: 'Evaluation', color: 'var(--g-sky)' },
   { href: '#prizes', id: 'prizes', label: 'Prizes', color: 'var(--g-orange)' },
   { href: '#schedule', id: 'schedule', label: 'Timeline', color: 'var(--g-yellow)' },
+  { href: '#evaluation', id: 'evaluation', label: 'Evaluation', color: 'var(--g-sky)' },
   { href: '#editions', id: 'editions', label: 'Editions', color: 'var(--g-periwinkle)' },
   { href: '#faq', id: 'faq', label: 'FAQs', color: 'var(--g-pink)' },
 ];

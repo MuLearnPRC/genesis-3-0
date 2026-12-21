@@ -3,6 +3,7 @@
    ========================================================================== */
 .schedule-retro-band {
   position: relative;
+  padding-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
   background-color: var(--g-cream);
   background-image:
     radial-gradient(rgba(9, 9, 9, 0.055) 1.4px, transparent 1.4px);

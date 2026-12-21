@@ -3,17 +3,6 @@ export interface FaqItem {
   a: string;
 }
 
-export const EVENT_OBJECTIVES = [
-  { title: 'Promote Innovation', desc: 'Promote innovation and entrepreneurship among students.', tone: 'yellow' as const },
-  { title: 'Practical Application', desc: 'Encourage students to apply technical knowledge to practical problems.', tone: 'sky' as const },
-  { title: 'National Platform', desc: 'Provide a national platform for student developers and innovators.', tone: 'pink' as const },
-  { title: 'Interdisciplinary Teamwork', desc: 'Promote interdisciplinary teamwork and creative thinking.', tone: 'cream' as const },
-  { title: 'Independent Phases', desc: 'Challenge participants with different problem statements across multiple phases.', tone: 'orange' as const },
-  { title: 'Rapid Prototyping', desc: 'Encourage rapid prototyping and practical implementation.', tone: 'yellow' as const },
-  { title: 'Mentorship & Networking', desc: 'Provide opportunities for mentorship and networking.', tone: 'sky' as const },
-  { title: 'Recognise Excellence', desc: 'Recognise outstanding ideas, technical execution and innovation.', tone: 'pink' as const },
-] as const;
-
 export const PHASE1_POINTS: readonly string[] = [
   'No predefined tracks will be published before the competition.',
   'Technology tracks will be announced during Phase 1.',

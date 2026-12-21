@@ -201,9 +201,9 @@ export function App() {
           <HeroSection />
           <AboutSection />
           <ChallengeSection />
-          <EvaluationSection />
           <PrizesSection />
           <ScheduleSection />
+          <EvaluationSection />
           <EditionsSection />
           <FaqSection />
         </main>

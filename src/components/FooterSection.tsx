@@ -81,8 +81,9 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
                   <li><a href="#home">Home</a></li>
                   <li><a href="#about">About</a></li>
                   <li><a href="#challenge">Competition Format</a></li>
-                  <li><a href="#evaluation">Evaluation</a></li>
                   <li><a href="#prizes">Prizes</a></li>
+                  <li><a href="#schedule">Timeline</a></li>
+                  <li><a href="#evaluation">Evaluation</a></li>
                   <li><a href="#editions">Previous Editions</a></li>
                   <li><a href="#faq">FAQs</a></li>
                   <li><a href="#register">Register</a></li>

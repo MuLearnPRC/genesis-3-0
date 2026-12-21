@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GENESIS 3.0: 09. Why Participate & 10. Previous Editions
+   GENESIS 3.0: 10. Previous Editions & Gallery
    ========================================================================== */
 .editions-band {
   position: relative;
@@ -15,58 +15,6 @@
   display: flex;
   flex-direction: column;
   gap: clamp(3rem, 6vw, 4.5rem);
-}
-
-.why-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.05rem;
-}
-
-.why-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  padding: 1.25rem 1.2rem;
-  border-radius: var(--radius-lg);
-  border: var(--border-w) solid var(--g-ink);
-  box-shadow: var(--shadow-md);
-  color: var(--g-ink);
-  transition: transform 180ms var(--ease-pop), box-shadow 180ms var(--ease-groovy);
-}
-
-.why-card:hover {
-  transform: translate(-2px, -3px);
-  box-shadow: var(--shadow-lg);
-}
-
-.why-card.is-yellow { background: var(--g-yellow); }
-.why-card.is-pink { background: var(--g-pink); }
-.why-card.is-sky { background: var(--g-sky); }
-.why-card.is-cream { background: var(--g-cream); }
-.why-card.is-orange { background: var(--g-orange); }
-
-.why-icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--g-cream);
-  border: 2.5px solid var(--g-ink);
-  box-shadow: 2px 2px 0 var(--g-ink);
-}
-
-.why-card h3 {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 900;
-}
-
-.why-card p {
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.48;
 }
 
 /* Previous Editions */
@@ -129,14 +77,12 @@
 }
 
 @media (max-width: 960px) {
-  .why-grid,
   .editions-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
-  .why-grid,
   .editions-grid {
     grid-template-columns: 1fr;
   }
