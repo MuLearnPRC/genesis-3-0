@@ -82,11 +82,11 @@ body {
   box-shadow: 0 0 0 6px var(--g-cream);
 }
 
-h1, h2, h3, h4, p, ul, ol, dd, dt, figure, blockquote {
+h1, h2, h3, h4, h5, h6, p, ul, ol, dd, dt, figure, blockquote {
   margin: 0;
 }
 
-h1, h2, h3, h4 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-variation-settings: 'SOFT' 100, 'WONK' 1;
   line-height: 1.06;

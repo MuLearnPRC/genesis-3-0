@@ -202,7 +202,7 @@ export const ChallengeSection: React.FC = () => (
 
     <div className="challenge-marquee-bridge">
       <GroovyMarquee
-        tone="pink"
+        tone="sky"
         reverse
         tilt={0.65}
         items={[

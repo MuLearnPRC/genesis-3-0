@@ -331,6 +331,7 @@
 }
 
 .venue-perk-card h5 {
+  margin: 0.1rem 0 0;
   font-family: var(--font-display);
   font-size: 1.06rem;
   font-weight: 900;
@@ -339,6 +340,7 @@
 }
 
 .venue-perk-card p {
+  margin: 0;
   font-size: 0.84rem;
   font-weight: 600;
   line-height: 1.4;
