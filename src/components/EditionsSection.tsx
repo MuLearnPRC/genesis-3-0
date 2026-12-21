@@ -43,7 +43,7 @@ export const EditionsSection: React.FC = () => (
           })}
         </div>
 
-        {/* 09. PREVIOUS EDITIONS – THE GENESIS JOURNEY */}
+        {/* 09. PREVIOUS EDITIONS: THE GENESIS JOURNEY */}
         <div className="editions-history-block">
           <div className="retro-section-head editions-head">
             <div className="groovy-sticker-pos hide-mobile editions-flower gsap-parallax-sticker">

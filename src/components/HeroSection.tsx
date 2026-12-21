@@ -85,7 +85,7 @@ export const HeroSection: React.FC = () => {
 
           <div className="hero-brand-lockup">
             <h1 className="hero-h1-lockup">
-              <span className="sr-only">GENESIS 3.0 — A National Level 24hr Hackathon</span>
+              <span className="sr-only">GENESIS 3.0: A National Level 24hr Hackathon</span>
               <GenesisWordmark showBurst showMeshInside />
             </h1>
             <p className="descriptor-type hero-descriptor">A NATIONAL LEVEL 24HR HACKATHON</p>

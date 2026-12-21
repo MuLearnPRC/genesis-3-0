@@ -1,88 +1,58 @@
-# GENESIS 3.0 — National-Level Innovation Challenge and 24-Hour Hackathon
+# GENESIS 3.0: National-Level Innovation Challenge and 24-Hour Hackathon
 
-Official event portal for **GENESIS 3.0**, a national-level innovation challenge culminating in a 24-hour offline hackathon organised in collaboration by **μLearn PRC** and **HYVE** at **Providence College of Engineering, Chengannur, Kerala** (proposal submitted to **μLearn Foundation**).
-
-## Introduction & Objectives
-
-**GENESIS 3.0** brings together student innovators from colleges and universities across India to identify real-world problems, collaborate with mentors and industry professionals, and build working solutions.
-
-- Encourage students to apply technical knowledge to practical problems.
-- Promote innovation, teamwork, and interdisciplinary collaboration.
-- Provide national-level exposure to student innovators.
-- Connect students with industry professionals, mentors, and potential collaborators.
-- Strengthen the innovation ecosystem of **μLearn** and **Providence College of Engineering**.
+Official event website for **GENESIS 3.0**, a two-phase national-level innovation challenge organised by **μLearn PRC, Providence College of Engineering, Chengannur, Kerala**.
 
 ## Event Overview
 
 | Parameter | Details |
 | --- | --- |
-| **Event** | GENESIS 3.0 – National-Level Innovation Challenge and 24-Hour Hackathon |
-| **Organiser** | μLearn PRC & HYVE, Providence College of Engineering |
-| **Submitted To** | μLearn Foundation |
-| **Phase 1** | 4-hour Online Ideathon — `21 January 2027` |
-| **Phase 2** | 24-hour Offline Hackathon — `29–30 January 2027` |
-| **Venue** | Providence College of Engineering, Chengannur, Kerala |
-| **Team Size** | Maximum of 4 members per team |
-| **Expected Finalists** | Approximately 25–30 teams |
-| **Finalist Participation Fee** | `₹2,500` per shortlisted finalist team |
-| **Total Estimated Budget** | `₹2,40,000` (Rupees Two Lakh Forty Thousand Only) |
+| **Event** | GENESIS 3.0 |
+| **Category** | National-Level Innovation Challenge & 24-Hour Hackathon |
+| **Organiser** | μLearn PRC, Providence College of Engineering |
+| **Phase 1** | Online Ideathon (21 January 2027, 4 to 6 hours; exact schedule TBA) |
+| **Phase 2** | 24-Hour Offline Hackathon (29 January 2027, 2:00 PM to 30 January 2027, 2:00 PM) |
+| **Venue** | Providence College of Engineering, Chengannur, Kerala, India |
+| **Team Size** | Maximum 4 members per team |
+| **Expected Finalists** | Approximately 25 to 30 teams |
+| **Standard Phase 2 Fee** | `₹2,500` per team (not per person) |
+| **μLearn Benefit** | Two eligible μLearn Level 5+ members = one free Phase 2 team ticket (subject to verification; covers fee only) |
+| **Planned Prize & Reward Pool** | `₹1,00,000` (main competition prizes, mystery gifts, and in-event rewards; allocation TBA) |
 
-## Two-Phase Structure & Execution Plan
+## Two-Phase Format
 
-1. **Phase 1 – Online Ideathon (`21 January 2027 · 4 Hours · Online`)**
-   - Open to eligible student teams from colleges and universities across India.
-   - Common challenge framed in consultation with an industry partner.
-   - Teams submit a structured solution concept covering problem analysis, proposed solution, technical approach, expected impact, and presentation.
-   - Evaluated on problem understanding, innovation, feasibility, potential impact, and presentation; approximately **25–30 finalist teams** advance.
-2. **Phase 2 – Offline 24-Hour Hackathon (`29–30 January 2027 · Providence College of Engineering, Chengannur`)**
-   - Selected finalist teams confirm participation with a **`₹2,500` per team** participation fee.
-   - Includes registration, inauguration, challenge briefing, 24-hour development period, mentor interactions, progress reviews, final submission, live prototype demonstrations, evaluation, and results.
+Phase 1 and Phase 2 have completely separate, independent problem statements. No predefined competition tracks are published before the official briefings.
 
-## Tentative Technology Areas
+1. **Phase 1: Online Ideathon (21 January 2027, 4 to 6 hours, Online)**
+   - Tracks and problem statements are revealed at the start of the ideathon.
+   - Teams analyse the announced challenge and submit their proposed solution.
+   - Approximately 25 to 30 teams are shortlisted for Phase 2.
+2. **Phase 2: Offline 24-Hour Hackathon (29 Jan, 2:00 PM to 30 Jan, 2:00 PM, Offline)**
+   - A new, independent problem statement is announced at the start of Phase 2.
+   - Designed to discourage prebuilt products and test real problem-solving and implementation during the event.
+   - Preliminary Evaluation 01: `29 January 2027, 10:00 PM`.
+   - Preliminary Evaluation 02: `30 January 2027, 9:00 AM`.
+   - Final Evaluation: `30 January 2027` after shortlisting (top 8 to 10 teams).
 
-1. **Artificial Intelligence and Machine Learning**
-2. **Cybersecurity**
-3. **Web and Mobile Application Development**
-4. **Internet of Things**
-5. **Open Innovation**
+## Participant Timeline
 
-## Proposed Timeline
-
-| Period | Activity |
+| Period | Milestone |
 | --- | --- |
-| `Dec 2026 – Early Jan 2027` | Planning, institutional coordination, industry outreach, and sponsorship discussions |
-| `Before 21 Jan 2027` | Finalisation of challenge, publicity, registrations, and participant communication |
-| `21 Jan 2027` | Conduct of the 4-hour online ideathon (Phase 1) |
-| `22–23 Jan 2027` | Evaluation and announcement of shortlisted teams (25–30 finalists) |
-| `23–25 Jan 2027` | Finalist confirmations and participation fee collection (`₹2,500` per team) |
-| `26–28 Jan 2027` | Final venue, infrastructure, volunteer, and logistics arrangements |
-| `29–30 Jan 2027` | Conduct of the 24-hour offline hackathon (Phase 2) |
-| `After the event` | Feedback collection, documentation, sponsor acknowledgements, and financial closure |
+| `Early January 2027` | Registrations open; participant onboarding before 21 January |
+| `21 January 2027` | Phase 1: Online Ideathon (4 to 6 hours) |
+| `22 to 25 January 2027` | Finalist announcement (~25 to 30 teams), confirmation, and fee verification |
+| `29 January 2027` | Phase 2 begins at 2:00 PM; Preliminary Evaluation 01 at 10:00 PM |
+| `30 January 2027` | Preliminary Evaluation 02 at 9:00 AM; Final Evaluation (top 8 to 10 teams); Phase 2 concludes at 2:00 PM |
 
-## Organisation, Logistics & Safety
-
-- **Organising Teams**: Core organising, Industry & sponsorship, Technical, Outreach & registration, Operations, Design & media, and Finance & documentation teams under μLearn PRC & HYVE.
-- **Infrastructure & Logistics**: Seminar hall workspace, adequate tables/seating/power outlets for all teams, high-speed internet, projector/audio facilities, meals & refreshments, designated overnight rest areas, and volunteer help desk.
-- **Safety & Security**: Controlled entry/exit procedures, faculty/staff monitoring, security coordination, emergency contacts, and first-aid access aligned with institutional safety rules.
-- **Budget & Partnerships**: Total estimated budget of `₹2,40,000` funded primarily through industry sponsorships, ecosystem partners, and institutional/in-kind support, with outreach and network facilitation requested from **μLearn Foundation**.
-
-## Expected Outcomes
-
-- Participation from student teams representing institutions across India.
-- Selection of approximately 25–30 finalist teams through the Phase 1 online ideathon.
-- Working prototypes demonstrated during the 24-hour offline hackathon.
-- Stronger collaboration between students, mentors, industry professionals, and the μLearn ecosystem, documented in a post-event report.
-
----
+All operational details, schedules, partnerships, and participant policies remain subject to official confirmation by the organising committee.
 
 ## Tech Stack & Local Development
 
 - **Framework**: React `19.3.1` + TypeScript `5.9.3`
 - **Build Tool**: Vite `8.4.x` (`@vitejs/plugin-react`)
+- **Motion**: GSAP (`gsap` + ScrollTrigger) + CSS transitions
 - **Linter**: Oxlint (`oxlint`)
 - **Icons**: `lucide-react`
-- **Visuals**: Procedural HiDPI HTML5 Canvas components (`ProceduralCanvas.tsx`) and CSS design tokens (`src/styles/tokens.css`)
-- **Node.js**: `^20.19.0` or `>=22.12.0` (`22.x` configured in `package.json`)
+- **Design System**: CSS tokens (`src/styles/tokens.css`), vector SVG wordmark & starburst, and modular retro components (`src/components/retro/`)
 
 ```bash
 npm ci
@@ -91,18 +61,16 @@ npm run dev
 
 | Script | Command | Description |
 | --- | --- | --- |
-| `dev` | `vite` | Start the local dev server (default: `http://localhost:5173/`) |
+| `dev` | `vite` | Start the local dev server (`http://localhost:5173/`) |
 | `lint` | `oxlint` | Run Oxlint across `src/` |
 | `build` | `tsc -b && vite build` | Type-check and build production assets to `dist/` |
-| `preview` | `vite preview` | Preview the production `dist/` build locally |
+| `preview` | `vite preview` | Preview the production build locally |
 
-## Configuration & Structure
-
-Event config, countdown target, URLs, and coordinator contacts live in [`src/config/event.ts`](src/config/event.ts). Vercel deployment (`Vite`, `npm run build` -> `dist`, Node `22.x`) is configured in [`vercel.json`](vercel.json) and [`package.json`](package.json).
+Event config and links live in [`src/config/event.ts`](src/config/event.ts), and website copy lives in [`src/data/content.ts`](src/data/content.ts). Vercel deployment is configured in [`vercel.json`](vercel.json) and [`package.json`](package.json).
 
 ## Contact
 
-- **Organiser**: μLearn PRC & HYVE, Providence College of Engineering, Chengannur, Kerala
+- **Organiser**: μLearn PRC, Providence College of Engineering, Chengannur, Kerala
 - **Email**: `prc.mulearn@providence.edu.in`
-- **Instagram**: [@mulearn_prc](https://www.instagram.com/mulearn.prc)
+- **Instagram**: [@mulearn.prc](https://www.instagram.com/mulearn.prc)
 - **Coordinators**: George Benoy (`90745 63391`), Jesty Jose (`85904 93677`)

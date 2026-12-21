@@ -218,7 +218,7 @@ export const SpinningStamp: React.FC<{
   );
 };
 
-/** Interactive 1970s Vinyl LP Disc (click toggles turbo spin — silent, zero audio!) */
+/** Interactive 1970s Vinyl LP Disc (click toggles turbo spin: silent, zero audio!) */
 export const VinylDisc: React.FC<{
   label?: string;
   sublabel?: string;

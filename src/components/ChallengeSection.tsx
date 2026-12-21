@@ -64,7 +64,7 @@ export const ChallengeSection: React.FC = () => (
             <div className="diff-spotlight-copy">
               <h3>Different Challenges. Intended to Prevent Prebuilt Products.</h3>
               <p>
-                The problem statement and technology tracks of Phase 1 do <strong>not</strong> determine the problem statement or tracks of Phase 2. On <strong>29 January 2027 at 2:00 PM</strong>, a completely different and independent problem statement is announced — giving shortlisted teams ({EVENT_CONFIG.expectedFinalists}) a fresh challenge to solve during the offline hackathon.
+                The problem statement and technology tracks of Phase 1 do <strong>not</strong> determine the problem statement or tracks of Phase 2. On <strong>29 January 2027 at 2:00 PM</strong>, a completely different and independent problem statement is announced, giving shortlisted teams ({EVENT_CONFIG.expectedFinalists}) a fresh challenge to solve during the offline hackathon.
               </p>
             </div>
           </div>
@@ -75,7 +75,7 @@ export const ChallengeSection: React.FC = () => (
           <article className="phase-poster-card is-yellow">
             <div className="phase-poster-inner">
               <div className="phase-head-row">
-                <RetroBadge tone="dark">Phase 01 – Ideate</RetroBadge>
+                <RetroBadge tone="dark">Phase 01: Ideate</RetroBadge>
                 <span className="phase-mode-chip mono-data">
                   <Globe size={14} strokeWidth={2.6} aria-hidden="true" />
                   <span>Online · 4–6 Hours</span>
@@ -126,7 +126,7 @@ export const ChallengeSection: React.FC = () => (
           <article className="phase-poster-card is-sky">
             <div className="phase-poster-inner">
               <div className="phase-head-row">
-                <RetroBadge tone="dark">Phase 02 – Build</RetroBadge>
+                <RetroBadge tone="dark">Phase 02: Build</RetroBadge>
                 <span className="phase-mode-chip mono-data">
                   <MapPin size={14} strokeWidth={2.6} aria-hidden="true" />
                   <span>Offline · 24 Hours</span>
@@ -136,7 +136,7 @@ export const ChallengeSection: React.FC = () => (
               <h3 className="phase-title">The 24-Hour Offline Hackathon</h3>
               <p className="phase-meta mono-data">
                 <Clock size={14} strokeWidth={2.6} aria-hidden="true" />
-                <span>29 JAN, 2:00 PM – 30 JAN, 2:00 PM</span>
+                <span>29 JAN, 2:00 PM to 30 JAN, 2:00 PM</span>
               </p>
               <p className="phase-venue-line">
                 OFFLINE | {EVENT_CONFIG.venueName}, {EVENT_CONFIG.venueCity}
@@ -170,7 +170,7 @@ export const ChallengeSection: React.FC = () => (
           </article>
         </div>
 
-        {/* Illustrative Technology Areas (§6.2) — clearly NOT confirmed tracks */}
+        {/* Illustrative Technology Areas (§6.2): clearly NOT confirmed tracks */}
         <div className="domains-note-panel">
           <div className="domains-note-inner">
             <div className="domains-head">

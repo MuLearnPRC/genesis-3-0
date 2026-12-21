@@ -101,7 +101,7 @@ export const PrizesSection: React.FC = () => (
               stubLabel="Fee"
               title="₹2,500 per Team"
               subtitle="NOT PER PERSON"
-              detail="Standard Phase 2 participation fee — subject to the free μLearn Level 5+ team ticket waiver. Phase 1 fee to be confirmed."
+              detail="Standard Phase 2 participation fee, subject to the free μLearn Level 5+ team ticket waiver. Phase 1 fee to be confirmed."
               icon={<CreditCard size={20} strokeWidth={2.5} />}
               tilt={-0.8}
             />

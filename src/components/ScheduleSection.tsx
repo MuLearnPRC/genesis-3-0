@@ -15,7 +15,7 @@ export const ScheduleSection: React.FC = () => (
         </div>
         <h2 className="retro-section-title is-orange">Event Timeline</h2>
         <p className="retro-section-lead">
-          Key dates for participants — from registration through the Phase 1 online ideathon and the 24-hour offline hackathon finale.
+          Key dates for participants, from registration through the Phase 1 online ideathon and the 24-hour offline hackathon finale.
         </p>
       </div>
 
@@ -65,7 +65,7 @@ export const ScheduleSection: React.FC = () => (
             <RetroBadge tone="yellow">Venue &amp; Participant Experience</RetroBadge>
             <h3>{EVENT_CONFIG.venueFull}</h3>
             <p className="venue-desc">
-              Planned facilities — subject to institutional approval:
+              Planned facilities (subject to institutional approval):
             </p>
           </div>
         </div>

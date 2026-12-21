@@ -1,10 +1,10 @@
 /* ==========================================================================
-   GENESIS 3.0 — Official Retro-Groovy Signature Component Styles
+   GENESIS 3.0: Official Retro-Groovy Signature Component Styles
    Faithful to design.md and both reference posters (landscape + portrait)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. PaperTexture — lightweight static printed grain tile (mobile GPU safe)
+   1. PaperTexture: lightweight static printed grain tile (mobile GPU safe)
    -------------------------------------------------------------------------- */
 .retro-paper-grain {
   position: fixed;
@@ -21,7 +21,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. GroovyBackground — organic flowing shapes + warped curved mesh grid
+   2. GroovyBackground: organic flowing shapes + warped curved mesh grid
    -------------------------------------------------------------------------- */
 .groovy-bg-wrap {
   position: relative;
@@ -83,7 +83,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. GenesisWordmark — custom psychedelic cream lettering + hard shadow
+   3. GenesisWordmark: custom psychedelic cream lettering + hard shadow
    -------------------------------------------------------------------------- */
 .genesis-wordmark-wrap {
   position: relative;
@@ -120,7 +120,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. EditionBurst — Sky Blue comic starburst carrying "3.0"
+   4. EditionBurst: Sky Blue comic starburst carrying "3.0"
    -------------------------------------------------------------------------- */
 .edition-burst {
   position: relative;
@@ -183,7 +183,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   5. MuLearnMark — minimal clean white/ink mark (no badge)
+   5. MuLearnMark: minimal clean white/ink mark (no badge)
    -------------------------------------------------------------------------- */
 .mulearn-mark {
   display: inline-flex;
@@ -222,7 +222,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. RetroPanel — Portrait Poster Announcement Box
+   6. RetroPanel: Portrait Poster Announcement Box
       Stacked #F0440D / #F47C91 / #8586B5 offset frames + cream surface +
       thick dashed inner frame + raised "Heads Up!" tab + corner ornaments
    -------------------------------------------------------------------------- */
@@ -448,7 +448,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   7. RetroBadge — playful pill/sticker label
+   7. RetroBadge: playful pill/sticker label
    -------------------------------------------------------------------------- */
 .retro-badge {
   display: inline-flex;
@@ -486,7 +486,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   8. TicketCard — vintage perforated festival pass
+   8. TicketCard: vintage perforated festival pass
    -------------------------------------------------------------------------- */
 .retro-ticket {
   position: relative;
@@ -656,7 +656,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   9. GroovyDivider — wavy cut-paper transition between bands
+   9. GroovyDivider: wavy cut-paper transition between bands
    -------------------------------------------------------------------------- */
 .groovy-divider {
   position: relative;
@@ -680,7 +680,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   10. RetroButton — thick dark border + hard offset shadow + press feedback
+   10. RetroButton: thick dark border + hard offset shadow + press feedback
    -------------------------------------------------------------------------- */
 .retro-btn {
   display: inline-flex;

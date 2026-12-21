@@ -126,7 +126,7 @@ export const PRIZE_CATEGORIES = [
   },
   {
     title: 'In-Event Prizes',
-    desc: 'Additional prizes and rewards introduced through selected activities and challenges during the event — mini-challenges, surprise competitions, interactive activities, participation-based rewards and special recognitions.',
+    desc: 'Additional prizes and rewards introduced through selected activities and challenges during the event, including mini-challenges, surprise competitions, interactive activities, participation-based rewards and special recognitions.',
     tone: 'sky' as const,
   },
 ] as const;
@@ -163,7 +163,7 @@ export const EVENT_TIMELINE = [
   {
     step: '02',
     date: '21 JANUARY 2027',
-    title: 'Phase 1 – Online Ideathon',
+    title: 'Phase 1: Online Ideathon',
     tone: 'sky' as const,
     status: '4–6 Hours',
     bullets: ['4–6 hours; exact schedule to be announced.', 'Tracks and problem statements revealed at the start.'],
@@ -182,7 +182,7 @@ export const EVENT_TIMELINE = [
   {
     step: '04',
     date: '29 JANUARY 2027',
-    title: 'Phase 2 – Offline Hackathon Begins',
+    title: 'Phase 2: Offline Hackathon Begins',
     tone: 'yellow' as const,
     status: 'Day 1',
     bullets: [

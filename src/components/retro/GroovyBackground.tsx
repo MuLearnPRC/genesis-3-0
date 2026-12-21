@@ -237,7 +237,7 @@ function buildWaveLine(seed: number, baseY: number): string {
  * faithful to the official GENESIS 3.0 poster artwork.
  *
  * When topWave / bottomWave are enabled, the neighboring cream surface curves
- * seamlessly OVER the live multi-colour blobs & warped mesh — eliminating flat
+ * seamlessly OVER the live multi-colour blobs & warped mesh: eliminating flat
  * horizontal guillotine seams completely.
  */
 export const GroovyBackground: React.FC<GroovyBackgroundProps> = ({

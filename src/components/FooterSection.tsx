@@ -55,11 +55,11 @@ export const FooterSection: React.FC = () => (
                 <div className="footer-venue-chip" style={{ background: 'var(--g-sky)' }}>
                   <CalendarDays size={16} strokeWidth={2.6} aria-hidden="true" />
                   <span>
-                    <strong>{EVENT_CONFIG.phase1Date}</strong> — 4–6 Hour Online Ideathon
+                    <strong>{EVENT_CONFIG.phase1Date}</strong>: 4–6 Hour Online Ideathon
                     <br />
-                    <strong>{EVENT_CONFIG.phase2Date}</strong> — 24-Hour Offline Hackathon
+                    <strong>{EVENT_CONFIG.phase2Date}</strong>: 24-Hour Offline Hackathon
                     <br />
-                    <strong>{EVENT_CONFIG.prizePool}</strong> — Planned Prize &amp; Reward Pool
+                    <strong>{EVENT_CONFIG.prizePool}</strong> Planned Prize &amp; Reward Pool
                   </span>
                 </div>
               </div>

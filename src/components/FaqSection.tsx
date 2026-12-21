@@ -86,7 +86,7 @@ export const FaqSection: React.FC = () => {
               GENESIS 3.0 is designed to challenge more than technical knowledge. It is about adaptability, creativity, collaboration and the ability to approach unfamiliar problems with confidence. With two independent challenges, a national-level participant pool, a 24-hour offline hackathon and an exciting reward ecosystem, GENESIS 3.0 aims to deliver an innovation experience that goes beyond conventional hackathons.
             </p>
             <p className="final-cta-question">
-              GENESIS 3.0 – Where Innovation Begins.
+              GENESIS 3.0: Where Innovation Begins.
             </p>
             <RetroButton
               href={EVENT_CONFIG.makemypassUrl}

@@ -1,6 +1,6 @@
 /**
  * Official GENESIS 3.0 wordmark vector paths traced directly from the supplied
- * high-resolution brand PNG (2000×817 RGBA). Pure mathematical SVG contours —
+ * high-resolution brand PNG (2000×817 RGBA). Pure mathematical SVG contours -
  * zero embedded raster data.
  */
 export const WORDMARK_VIEWBOX = '0 0 1605 388';

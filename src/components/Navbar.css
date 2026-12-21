@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GENESIS 3.0 — Retro Poster Navigation Bar & Mobile Drawer
+   GENESIS 3.0: Retro Poster Navigation Bar & Mobile Drawer
    ========================================================================== */
 .retro-nav-shell {
   position: fixed;
@@ -128,7 +128,7 @@
   transform: translate(-1px, -1px);
 }
 
-/* Right Actions — mobile toggle container only (hidden on desktop) */
+/* Right Actions: mobile toggle container only (hidden on desktop) */
 .retro-nav-actions {
   display: none;
   align-items: center;

@@ -15,7 +15,7 @@ interface GenesisWordmarkProps {
  * Official GENESIS 3.0 wordmark rendered from pure vector cubic-Bezier paths
  * traced directly from the supplied high-resolution official brand PNG.
  * Uses a padded viewBox so the offset shadow & dark contour stay 100% inside
- * SVG bounds — preventing mobile Chromium/Brave GPU tile clipping.
+ * SVG bounds: preventing mobile Chromium/Brave GPU tile clipping.
  */
 export const GenesisWordmark: React.FC<GenesisWordmarkProps> = ({
   className = '',
