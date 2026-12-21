@@ -9,7 +9,7 @@
   flex-direction: column;
   overflow: hidden;
   opacity: 1;
-  background: var(--bg-base, var(--g-orange-red));
+  background: var(--bg-base, var(--g-cream));
   transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity;
 }

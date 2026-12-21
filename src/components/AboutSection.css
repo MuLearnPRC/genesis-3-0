@@ -144,49 +144,56 @@
 }
 
 .about-fact-stickers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.35rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin-top: 0.45rem;
 }
 
 .about-fact-sticker {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 96px;
-  padding: 0.55rem 0.95rem;
+  justify-content: center;
+  text-align: center;
+  padding: 0.85rem 1rem;
   border-radius: var(--radius-md);
   border: var(--border-w-sm) solid var(--g-ink);
   box-shadow: var(--shadow-sm);
   color: var(--g-ink);
 }
 
-.about-fact-sticker.is-sky { background: var(--g-sky); transform: rotate(-2deg); }
-.about-fact-sticker.is-yellow { background: var(--g-yellow); transform: rotate(1.5deg); }
-.about-fact-sticker.is-pink { background: var(--g-pink); transform: rotate(-1.2deg); }
+.about-fact-sticker.is-sky { background: var(--g-sky); transform: rotate(-1.4deg); }
+.about-fact-sticker.is-yellow { background: var(--g-yellow); transform: rotate(1deg); }
+.about-fact-sticker.is-pink { background: var(--g-pink); transform: rotate(-1deg); }
 
 .about-fact-num {
-  font-size: 1.38rem;
+  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.85rem);
   font-weight: 800;
   line-height: 1.05;
 }
 
 .about-fact-lbl {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
 }
 
 @media (max-width: 560px) {
   .about-heading {
     text-align: center;
   }
-  .about-badge-row,
-  .about-fact-stickers {
+  .about-badge-row {
     justify-content: center;
+  }
+  .about-fact-stickers {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .about-fact-sticker {
+    transform: none !important;
   }
 }
