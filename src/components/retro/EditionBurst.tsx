@@ -2,8 +2,9 @@ import React from 'react';
 import {
   OFFICIAL_BURST_PATH,
   OFFICIAL_BURST_VIEWBOX,
+  OFFICIAL_EDITION_DOT,
   OFFICIAL_EDITION_FACE_PATH,
-  OFFICIAL_EDITION_SHADOW_PATH,
+  OFFICIAL_EDITION_SHADOW_TRANSFORM,
   OFFICIAL_EDITION_VIEWBOX,
 } from './wordmarkPaths';
 import './retro.css';
@@ -16,7 +17,7 @@ interface EditionBurstProps {
 
 /**
  * Official irregular comic-style Sky Blue (#65BCEB) starburst traced directly
- * from the GENESIS 3.0 brand PNG, carrying the traced vector "3.0" mark.
+ * from the GENESIS 3.0 brand PNG, carrying the separated vector "3 . 0" mark.
  */
 export const EditionBurst: React.FC<EditionBurstProps> = ({
   edition = '3.0',
@@ -47,18 +48,18 @@ export const EditionBurst: React.FC<EditionBurstProps> = ({
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
     >
-      <path
+      <g
         className="edition-burst-mark-shadow"
+        transform={OFFICIAL_EDITION_SHADOW_TRANSFORM}
         fill="#090909"
-        fillRule="evenodd"
-        d={OFFICIAL_EDITION_SHADOW_PATH}
-      />
-      <path
-        className="edition-burst-mark-face"
-        fill="#FFF0C5"
-        fillRule="evenodd"
-        d={OFFICIAL_EDITION_FACE_PATH}
-      />
+      >
+        <path fillRule="evenodd" d={OFFICIAL_EDITION_FACE_PATH} />
+        <circle cx={OFFICIAL_EDITION_DOT.cx} cy={OFFICIAL_EDITION_DOT.cy} r={OFFICIAL_EDITION_DOT.r} />
+      </g>
+      <g className="edition-burst-mark-face" fill="#FFF0C5">
+        <path fillRule="evenodd" d={OFFICIAL_EDITION_FACE_PATH} />
+        <circle cx={OFFICIAL_EDITION_DOT.cx} cy={OFFICIAL_EDITION_DOT.cy} r={OFFICIAL_EDITION_DOT.r} />
+      </g>
     </svg>
   </span>
 );

@@ -17,6 +17,7 @@ Official event website for **GENESIS 3.0**, a two-phase national-level innovatio
 | **Standard Phase 2 Fee** | `₹2,500` per team (not per person) |
 | **μLearn Benefit** | Two eligible μLearn Level 5+ members = one free Phase 2 team ticket (subject to verification; covers fee only) |
 | **Planned Prize & Reward Pool** | `₹1,00,000` (main competition prizes, mystery gifts, and in-event rewards; allocation TBA) |
+| **Certificates** | Provided for all participants in Phase 1 and Phase 2 |
 
 ## Two-Phase Format
 

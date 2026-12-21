@@ -65,6 +65,10 @@ export const PrizesSection: React.FC = () => (
                 </article>
               ))}
             </div>
+            <p className="prizes-cert-badge">
+              <CheckCircle2 size={17} strokeWidth={2.6} aria-hidden="true" />
+              <span>Certificates will be provided for all participants in Phase 1 and Phase 2.</span>
+            </p>
             <p className="prizes-disclaimer">
               The {EVENT_CONFIG.prizePool} figure represents the planned overall prize and reward pool, including main competition awards, mystery gifts and in-event prizes. The individual allocation across these categories will be announced separately.
             </p>

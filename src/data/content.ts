@@ -267,7 +267,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'Will participants receive certificates?',
-    a: 'Certificate arrangements will be communicated through official event guidelines.',
+    a: 'Yes. Certificates will be provided for all participants in both Phase 1 and Phase 2.',
   },
   {
     q: 'How do I register?',

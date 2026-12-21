@@ -154,7 +154,7 @@
 .edition-burst-mark {
   position: absolute;
   inset: 0;
-  width: 62%;
+  width: 52%;
   height: auto;
   margin: auto;
   display: block;
@@ -163,7 +163,7 @@
 }
 
 .edition-burst.is-sm .edition-burst-mark {
-  width: 68%;
+  width: 54%;
 }
 
 @media (prefers-reduced-motion: no-preference) and (min-width: 769px) {
