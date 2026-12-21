@@ -50,7 +50,7 @@ const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     sections: [
       {
         heading: 'Event Structure & Teams',
-        body: 'GENESIS 3.0 consists of Phase 1 (4–6 hour online ideathon on 21 January 2027) and Phase 2 (24-hour offline hackathon on 29–30 January 2027). Teams may have up to 4 members. Approximately 25–30 shortlisted teams advance to Phase 2.',
+        body: 'GENESIS 3.0 consists of Phase 1 (4–6 hour online ideathon on 20 January 2027, 10:00 AM) and Phase 2 (24-hour offline hackathon on 29–30 January 2027, starting 2:00 PM). Teams may have up to 4 members. Approximately 25–30 shortlisted teams advance to Phase 2.',
       },
       {
         heading: 'Judging & Prizes',
@@ -74,7 +74,7 @@ const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     sections: [
       {
         heading: 'Phase 1 & Phase 2 Fees',
-        body: 'The standard Phase 2 participation fee for shortlisted teams is ₹2,500 per team (not per person). Any applicable Phase 1 fee and payment instructions will be confirmed directly on the official registration page prior to Phase 1.',
+        body: 'Phase 1 (Online Ideathon) registration is completely free and includes a free participation certificate for all participants. Only shortlisted teams entering Phase 2 (Offline Hackathon) pay the standard fee of ₹2,500 per team (not per person), unless waived through the verified μLearn Level 5+ team benefit.',
       },
       {
         heading: 'Cancellations & Refunds',

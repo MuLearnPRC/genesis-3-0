@@ -21,8 +21,8 @@
   position: relative;
 }
 
-.prizes-flower-l { left: max(0px, calc(50% - 470px)); top: 18px; z-index: 6; }
-.prizes-stamp-r { right: max(0px, calc(50% - 480px)); bottom: -22px; z-index: 6; }
+.prizes-flower-l { left: max(0px, calc(50% - 540px)); top: 14px; z-index: 6; }
+.prizes-stamp-r { right: max(0px, calc(50% - 548px)); bottom: -38px; z-index: 6; }
 
 .prizes-panel { max-width: 960px; }
 
@@ -168,6 +168,60 @@
 .participation-tickets-grid .retro-ticket::before,
 .participation-tickets-grid .retro-ticket::after {
   background: var(--g-orange);
+}
+
+.participation-benefits-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.05rem;
+  margin-top: 0.5rem;
+}
+
+.benefit-highlight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: var(--border-w) solid var(--g-ink);
+  box-shadow: var(--shadow-md);
+  color: var(--g-ink);
+}
+
+.benefit-highlight-card.is-yellow { background: var(--g-yellow); }
+.benefit-highlight-card.is-sky { background: var(--g-sky); }
+
+.benefit-highlight-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--g-cream);
+  border: 2.5px solid var(--g-ink);
+  box-shadow: 2px 2px 0 var(--g-ink);
+}
+
+.benefit-highlight-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 0.25rem;
+}
+
+.benefit-highlight-card p {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.46;
+}
+
+@media (max-width: 720px) {
+  .participation-benefits-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* 06. Special μLearn Benefit */

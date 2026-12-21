@@ -158,15 +158,15 @@ export const EVENT_TIMELINE = [
     title: 'Registrations & Onboarding',
     tone: 'yellow' as const,
     status: 'Registration',
-    bullets: ['Registrations open.', 'Before 21 January: Participant onboarding.'],
+    bullets: ['Registrations open.', 'Before 20 January: Participant onboarding.'],
   },
   {
     step: '02',
-    date: '21 JANUARY 2027',
+    date: '20 JANUARY 2027',
     title: 'Phase 1: Online Ideathon',
     tone: 'sky' as const,
     status: '4–6 Hours',
-    bullets: ['4–6 hours; exact schedule to be announced.', 'Tracks and problem statements revealed at the start.'],
+    bullets: ['10:00 AM start (4–6 hours).', 'Tracks and problem statements revealed at the start.'],
   },
   {
     step: '03',
@@ -211,7 +211,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'When is GENESIS 3.0 happening?',
-    a: 'Phase 1 takes place on 21 January 2027, and Phase 2 takes place on 29–30 January 2027.',
+    a: 'Phase 1 takes place on 20 January 2027 (starting at 10:00 AM), and Phase 2 takes place on 29–30 January 2027 (starting at 2:00 PM).',
   },
   {
     q: 'Are the two phases based on the same problem statement?',
@@ -246,8 +246,8 @@ export const FAQS: readonly FaqItem[] = [
     a: 'Approximately 25–30 teams.',
   },
   {
-    q: 'What is the Phase 2 participation fee?',
-    a: '₹2,500 per team (not per person).',
+    q: 'What is the registration and participation fee?',
+    a: 'Phase 1 (Online Ideathon) is completely free to register and includes a free ideathon participation certificate. Only teams shortlisted and entering Phase 2 (Offline Hackathon) pay ₹2,500 per team (not per person), unless waived through the verified μLearn Level 5+ team benefit.',
   },
   {
     q: 'Is there any special benefit for μLearn members?',
@@ -266,11 +266,73 @@ export const FAQS: readonly FaqItem[] = [
     a: 'Providence College of Engineering, Chengannur, Kerala.',
   },
   {
-    q: 'Will participants receive certificates?',
-    a: 'Yes. Certificates will be provided for all participants in both Phase 1 and Phase 2.',
+    q: 'Will all participants receive certificates?',
+    a: 'Yes. All participants who take part in Phase 1 and Phase 2 will receive free participation certificates.',
+  },
+  {
+    q: 'Can I use the Phase 1 certificate to apply for duty leave at my college?',
+    a: "Yes. The Phase 1 participation certificate can be submitted as supporting documentation when applying for duty leave at your respective college. However, duty leave approval is subject to your institution's policies.",
+  },
+  {
+    q: "Will I receive a certificate even if my team doesn't qualify for Phase 2?",
+    a: 'Yes. All participants who take part in Phase 1 will receive a participation certificate, regardless of whether their team qualifies for Phase 2.',
   },
   {
     q: 'How do I register?',
     a: 'Use the official registration link published by the organising committee.',
+  },
+];
+
+export interface GalleryPhotoSlot {
+  id: string;
+  label: string;
+  src?: string;
+  alt?: string;
+  tapeTone: 'yellow' | 'pink' | 'sky' | 'orange' | 'periwinkle';
+  tilt: string;
+}
+
+export interface EditionGalleryAlbum {
+  id: 'genesis-1' | 'genesis-2';
+  title: string;
+  badge: string;
+  summary: string;
+  tone: 'yellow' | 'pink';
+  photos: readonly GalleryPhotoSlot[];
+}
+
+/**
+ * Drop real photos into `public/gallery/genesis-1/` or `public/gallery/genesis-2/`
+ * and set `src` (e.g. '/gallery/genesis-1/photo-1.jpg') and `alt` on any slot below.
+ * Slots without a `src` automatically render a retro Polaroid placeholder frame.
+ */
+export const EDITION_GALLERY: readonly EditionGalleryAlbum[] = [
+  {
+    id: 'genesis-1',
+    title: 'GENESIS 1.0',
+    badge: 'Edition 01',
+    summary: '11 participating teams',
+    tone: 'yellow',
+    photos: [
+      { id: 'g1-1', label: 'Frame 01', tapeTone: 'pink', tilt: '-1.8deg' },
+      { id: 'g1-2', label: 'Frame 02', tapeTone: 'sky', tilt: '1.2deg' },
+      { id: 'g1-3', label: 'Frame 03', tapeTone: 'orange', tilt: '-1deg' },
+      { id: 'g1-4', label: 'Frame 04', tapeTone: 'periwinkle', tilt: '1.6deg' },
+    ],
+  },
+  {
+    id: 'genesis-2',
+    title: 'GENESIS 2.0',
+    badge: 'Edition 02',
+    summary: '37 abstracts · 20 finalist teams',
+    tone: 'pink',
+    photos: [
+      { id: 'g2-1', label: 'Frame 01', tapeTone: 'yellow', tilt: '-1.4deg' },
+      { id: 'g2-2', label: 'Frame 02', tapeTone: 'sky', tilt: '1.6deg' },
+      { id: 'g2-3', label: 'Frame 03', tapeTone: 'periwinkle', tilt: '-0.9deg' },
+      { id: 'g2-4', label: 'Frame 04', tapeTone: 'orange', tilt: '1.3deg' },
+      { id: 'g2-5', label: 'Frame 05', tapeTone: 'yellow', tilt: '-1.5deg' },
+      { id: 'g2-6', label: 'Frame 06', tapeTone: 'sky', tilt: '1deg' },
+    ],
   },
 ];

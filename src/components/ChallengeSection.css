@@ -198,6 +198,21 @@
   margin-top: -0.4rem;
 }
 
+.phase-fee-pill {
+  align-self: flex-start;
+  border: 2.5px solid var(--g-ink);
+  box-shadow: 2.5px 2.5px 0 var(--g-ink);
+  border-radius: var(--radius-pill);
+  padding: 0.28rem 0.78rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--g-ink);
+}
+
+.phase-fee-pill.is-free { background: var(--g-sky); }
+.phase-fee-pill.is-paid { background: var(--g-pink); }
+
 .phase-punch {
   font-family: var(--font-display);
   font-style: italic;

@@ -160,22 +160,72 @@
   margin-top: 0.2rem;
 }
 
+.hero-prize-highlight {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.6rem;
+  background: var(--g-yellow);
+  color: var(--g-ink);
+  border: 3px solid var(--g-ink);
+  box-shadow: 4px 4px 0 var(--g-ink);
+  border-radius: var(--radius-pill);
+  padding: 0.34rem 1.05rem;
+  transition: transform 160ms var(--ease-pop), box-shadow 160ms var(--ease-groovy);
+}
+
+.hero-prize-highlight:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 5px 6px 0 var(--g-ink);
+}
+
+.hero-prize-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--g-cream);
+  border: 2px solid var(--g-ink);
+  color: var(--g-orange-red);
+}
+
+.hero-prize-val {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.02rem + 0.8vw, 1.68rem);
+  font-weight: 900;
+  color: var(--g-orange-red);
+  -webkit-text-stroke: 1.4px var(--g-ink);
+  paint-order: stroke fill;
+  text-shadow: 2px 2px 0 var(--g-ink);
+  line-height: 1;
+}
+
+.hero-prize-lbl {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--g-ink);
+}
+
 .hero-diff-badge {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   column-gap: 0.4rem;
-  row-gap: 0.2rem;
+  row-gap: 0.15rem;
   background: var(--g-pink);
   color: var(--g-ink);
   border: 2.5px solid var(--g-ink);
   box-shadow: var(--shadow-sm);
-  border-radius: 24px;
-  padding: 0.5rem 1.15rem;
-  font-size: clamp(0.84rem, 0.8rem + 0.2vw, 0.94rem);
+  border-radius: var(--radius-pill);
+  padding: 0.34rem 1rem;
+  font-size: clamp(0.78rem, 0.74rem + 0.16vw, 0.88rem);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
   text-align: center;
 }
 

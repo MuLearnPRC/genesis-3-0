@@ -65,9 +65,9 @@ export const FaqSection: React.FC = () => {
               idSuffix="cta"
               tone="pink"
               size={122}
-              centerLabel="21"
+              centerLabel="20"
               centerSublabel="JAN"
-              text="APPLY NOW • MAX 4 • PHASE 1 IDEATHON • "
+              text="APPLY NOW • MAX 4 • 20 JAN • ONLINE •"
             />
           </div>
           <div className="groovy-sticker-pos hide-mobile final-cta-flower gsap-parallax-sticker">

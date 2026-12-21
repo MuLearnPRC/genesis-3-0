@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, CreditCard, Gift, Layers, Ticket, Trophy, Users } from 'lucide-react';
+import { Award, CheckCircle2, CreditCard, FileCheck2, Gift, Layers, Ticket, Trophy, Users } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { MULEARN_CONDITIONS, PRIZE_CATEGORIES } from '../data/content';
 import { GroovyBackground } from './retro/GroovyBackground';
@@ -38,7 +38,7 @@ export const PrizesSection: React.FC = () => (
               tone="sky"
               size={122}
               centerLabel="WIN"
-              text="GENESIS 3.0 • ₹1,00,000 PLANNED POOL • "
+              text="GENESIS 3.0 • ₹1,00,000 PRIZE POOL •"
             />
           </div>
           <RetroPanel
@@ -104,11 +104,34 @@ export const PrizesSection: React.FC = () => (
               tone="pink"
               stubLabel="Fee"
               title="₹2,500 per Team"
-              subtitle="NOT PER PERSON"
-              detail="Standard Phase 2 participation fee, subject to the free μLearn Level 5+ team ticket waiver. Phase 1 fee to be confirmed."
+              subtitle="PHASE 2 ONLY · NOT PER PERSON"
+              detail="Phase 1 is FREE to register and includes a free ideathon certificate. Only teams entering Phase 2 pay ₹2,500 per team (waived for qualifying μLearn Level 5+ teams)."
               icon={<CreditCard size={20} strokeWidth={2.5} />}
               tilt={-0.8}
             />
+          </div>
+
+          <div className="participation-benefits-grid" aria-label="Participation Benefits">
+            <article className="benefit-highlight-card is-yellow">
+              <span className="benefit-highlight-icon" aria-hidden="true">
+                <Award size={20} strokeWidth={2.6} />
+              </span>
+              <div>
+                <h4>Certificates for Everyone</h4>
+                <p>Free participation certificates for all Phase 1 (ideathon) and Phase 2 participants.</p>
+              </div>
+            </article>
+            <article className="benefit-highlight-card is-sky">
+              <span className="benefit-highlight-icon" aria-hidden="true">
+                <FileCheck2 size={20} strokeWidth={2.6} />
+              </span>
+              <div>
+                <h4>Duty Leave Support</h4>
+                <p>
+                  Phase 1 certificates can be submitted as supporting documentation for duty leave applications at participants&apos; colleges. Approval is subject to your institution&apos;s policies.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
 

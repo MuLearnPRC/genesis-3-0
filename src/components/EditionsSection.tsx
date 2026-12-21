@@ -4,6 +4,7 @@ import { EVENT_OBJECTIVES } from '../data/content';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { RetroBadge } from './retro/RetroUI';
 import { GroovyFlower, SparkleStar4 } from './retro/GroovyMotifs';
+import { EditionGallery } from './EditionGallery';
 import './EditionsSection.css';
 
 const OBJECTIVE_ICONS = [Lightbulb, Rocket, Globe, Users, Layers, Flame, Handshake, Trophy] as const;
@@ -92,6 +93,9 @@ export const EditionsSection: React.FC = () => (
             </article>
           </div>
         </div>
+
+        {/* Previous Editions Photo Gallery (1.0 & 2.0) */}
+        <EditionGallery />
       </div>
     </GroovyBackground>
   </section>

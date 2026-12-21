@@ -130,7 +130,7 @@ export const SpinningStamp: React.FC<{
   idSuffix: string;
   className?: string;
 }> = ({
-  text = 'GENESIS 3.0 • 29–30 JAN 2027 • 24H HACK • ',
+  text = 'GENESIS 3.0 • 29–30 JAN 2027 • 24H • ',
   centerLabel = '3.0',
   centerSublabel,
   tone = 'yellow',
@@ -152,7 +152,7 @@ export const SpinningStamp: React.FC<{
         <defs>
           <path
             id={pathId}
-            d="M 70, 70 m -49, 0 a 49,49 0 1,1 98,0 a 49,49 0 1,1 -98,0"
+            d="M 70, 70 m -49.5, 0 a 49.5,49.5 0 1,1 99,0 a 49.5,49.5 0 1,1 -99,0"
           />
         </defs>
         <g className="groovy-stamp-ring-spin">
@@ -160,11 +160,11 @@ export const SpinningStamp: React.FC<{
             fill="#090909"
             fontFamily="JetBrains Mono, monospace"
             fontWeight="800"
-            fontSize="10.2"
-            letterSpacing="2.1"
+            fontSize="9"
+            letterSpacing="0"
           >
-            <textPath href={`#${pathId}`} startOffset="0%">
-              {text}
+            <textPath href={`#${pathId}`} startOffset="0%" textLength="311" lengthAdjust="spacing">
+              {`${text.trimEnd()}\u00A0`}
             </textPath>
           </text>
         </g>

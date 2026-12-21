@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Trophy } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { GenesisWordmark } from './retro/GenesisWordmark';
@@ -13,15 +13,10 @@ interface CountdownParts {
   hours: string;
   minutes: string;
   seconds: string;
-  started: boolean;
+  stage: 'phase1' | 'phase2' | 'live';
 }
 
-function getCountdown(): CountdownParts {
-  const target = new Date(EVENT_CONFIG.kickoffIso).getTime();
-  const diff = Math.max(0, target - Date.now());
-  if (diff <= 0) {
-    return { days: '00', hours: '00', minutes: '00', seconds: '00', started: true };
-  }
+function formatDiff(diff: number) {
   const totalSec = Math.floor(diff / 1000);
   const days = Math.floor(totalSec / 86400);
   const hours = Math.floor((totalSec % 86400) / 3600);
@@ -32,8 +27,21 @@ function getCountdown(): CountdownParts {
     hours: String(hours).padStart(2, '0'),
     minutes: String(minutes).padStart(2, '0'),
     seconds: String(seconds).padStart(2, '0'),
-    started: false,
   };
+}
+
+function getCountdown(): CountdownParts {
+  const now = Date.now();
+  const phase1Target = new Date(EVENT_CONFIG.phase1KickoffIso).getTime();
+  const phase2Target = new Date(EVENT_CONFIG.kickoffIso).getTime();
+
+  if (now < phase1Target) {
+    return { ...formatDiff(phase1Target - now), stage: 'phase1' };
+  }
+  if (now < phase2Target) {
+    return { ...formatDiff(phase2Target - now), stage: 'phase2' };
+  }
+  return { days: '00', hours: '00', minutes: '00', seconds: '00', stage: 'live' };
 }
 
 export const HeroSection: React.FC = () => {
@@ -64,7 +72,7 @@ export const HeroSection: React.FC = () => {
               tone="yellow"
               size={122}
               centerLabel="24H"
-              text="GENESIS 3.0 • 29–30 JAN 2027 • 24H HACK • "
+              text="GENESIS 3.0 • 29–30 JAN 2027 • 24H •"
             />
           </div>
           <div className="groovy-sticker-pos hide-mobile hero-sticker-spark-l gsap-parallax-sticker">
@@ -89,10 +97,23 @@ export const HeroSection: React.FC = () => {
             innerClassName="hero-announcement-inner"
           >
             <h2 className="poster-headline-blue hero-panel-headline">
-              {countdown.started ? 'Hackathon Live!' : 'Phase 2 Kickoff'}
+              {countdown.stage === 'phase1'
+                ? 'Phase 1 Kickoff'
+                : countdown.stage === 'phase2'
+                  ? 'Phase 2 Kickoff'
+                  : 'Hackathon Live!'}
             </h2>
 
-            <div className="hero-countdown" role="timer" aria-live="off" aria-label="Countdown to Phase 2 Hackathon">
+            <div
+              className="hero-countdown"
+              role="timer"
+              aria-live="off"
+              aria-label={
+                countdown.stage === 'phase1'
+                  ? 'Countdown to Phase 1 Online Ideathon'
+                  : 'Countdown to Phase 2 Offline Hackathon'
+              }
+            >
               <div className="hero-count-tile is-yellow">
                 <span className="hero-count-val mono-data">{countdown.days}</span>
                 <span className="hero-count-lbl">Days</span>
@@ -111,12 +132,18 @@ export const HeroSection: React.FC = () => {
               </div>
             </div>
 
+            <a href="#prizes" className="hero-prize-highlight" aria-label="₹1,00,000 Planned Prize and Reward Pool">
+              <span className="hero-prize-icon" aria-hidden="true">
+                <Trophy size={18} strokeWidth={2.7} />
+              </span>
+              <span className="hero-prize-val mono-data">{EVENT_CONFIG.prizePool}</span>
+              <span className="hero-prize-lbl mono-data">Planned Prize Pool</span>
+            </a>
+
             <p className="hero-diff-badge">
-              <span><strong>4–6 Hour Online Ideathon</strong> ({EVENT_CONFIG.phase1Date})</span>
+              <span><strong>Phase 1:</strong> {EVENT_CONFIG.phase1Date}, 10 AM (Online)</span>
               <span aria-hidden="true">·</span>
-              <span><strong>24-Hour Offline Hackathon</strong> ({EVENT_CONFIG.phase2Date})</span>
-              <span aria-hidden="true">·</span>
-              <span><strong>{EVENT_CONFIG.prizePool} Planned Prize Pool</strong></span>
+              <span><strong>Phase 2:</strong> {EVENT_CONFIG.phase2Date}, 2 PM (Offline)</span>
             </p>
 
             <div className="hero-cta-row">
@@ -151,7 +178,7 @@ export const HeroSection: React.FC = () => {
             '₹1,00,000 PLANNED PRIZE POOL',
             '4–6 HOUR ONLINE IDEATHON',
             '24-HOUR OFFLINE HACKATHON',
-            '21 JAN & 29–30 JAN 2027',
+            '20 JAN & 29–30 JAN 2027',
             'μLearn PRC',
           ]}
         />

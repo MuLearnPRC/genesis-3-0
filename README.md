@@ -9,21 +9,22 @@ Official event website for **GENESIS 3.0**, a two-phase national-level innovatio
 | **Event** | GENESIS 3.0 |
 | **Category** | National-Level Innovation Challenge & 24-Hour Hackathon |
 | **Organiser** | μLearn PRC, Providence College of Engineering |
-| **Phase 1** | Online Ideathon (21 January 2027, 4 to 6 hours; exact schedule TBA) |
+| **Phase 1** | Online Ideathon (20 January 2027, 10:00 AM, 4 to 6 hours) |
 | **Phase 2** | 24-Hour Offline Hackathon (29 January 2027, 2:00 PM to 30 January 2027, 2:00 PM) |
 | **Venue** | Providence College of Engineering, Chengannur, Kerala, India |
 | **Team Size** | Maximum 4 members per team |
 | **Expected Finalists** | Approximately 25 to 30 teams |
-| **Standard Phase 2 Fee** | `₹2,500` per team (not per person) |
+| **Phase 1 Registration Fee** | Free (includes a free ideathon participation certificate) |
+| **Phase 2 Fee (Shortlisted Only)** | `₹2,500` per team (not per person; paid only by teams entering Phase 2) |
 | **μLearn Benefit** | Two eligible μLearn Level 5+ members = one free Phase 2 team ticket (subject to verification; covers fee only) |
 | **Planned Prize & Reward Pool** | `₹1,00,000` (main competition prizes, mystery gifts, and in-event rewards; allocation TBA) |
-| **Certificates** | Provided for all participants in Phase 1 and Phase 2 |
+| **Certificates** | Participation certificates for all Phase 1 and Phase 2 participants (Phase 1 certificates can support duty leave applications; approval is subject to each college's policies) |
 
 ## Two-Phase Format
 
 Phase 1 and Phase 2 have completely separate, independent problem statements. No predefined competition tracks are published before the official briefings.
 
-1. **Phase 1: Online Ideathon (21 January 2027, 4 to 6 hours, Online)**
+1. **Phase 1: Online Ideathon (20 January 2027, 10:00 AM, 4 to 6 hours, Online)**
    - Tracks and problem statements are revealed at the start of the ideathon.
    - Teams analyse the announced challenge and submit their proposed solution.
    - Approximately 25 to 30 teams are shortlisted for Phase 2.
@@ -38,8 +39,8 @@ Phase 1 and Phase 2 have completely separate, independent problem statements. No
 
 | Period | Milestone |
 | --- | --- |
-| `Early January 2027` | Registrations open; participant onboarding before 21 January |
-| `21 January 2027` | Phase 1: Online Ideathon (4 to 6 hours) |
+| `Early January 2027` | Registrations open; participant onboarding before 20 January |
+| `20 January 2027` | Phase 1: Online Ideathon (10:00 AM start, 4 to 6 hours) |
 | `22 to 25 January 2027` | Finalist announcement (~25 to 30 teams), confirmation, and fee verification |
 | `29 January 2027` | Phase 2 begins at 2:00 PM; Preliminary Evaluation 01 at 10:00 PM |
 | `30 January 2027` | Preliminary Evaluation 02 at 9:00 AM; Final Evaluation (top 8 to 10 teams); Phase 2 concludes at 2:00 PM |

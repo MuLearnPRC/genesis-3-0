@@ -33,7 +33,7 @@ export const ChallengeSection: React.FC = () => (
           <div className="diff-spotlight-inner">
             <div className="diff-visual-flow">
               <div className="diff-pill is-yellow">
-                <span className="diff-pill-tag mono-data">Phase 01 · 21 Jan</span>
+                <span className="diff-pill-tag mono-data">Phase 01 · 20 Jan</span>
                 <strong>Online Ideathon · 4–6 Hours</strong>
               </div>
 
@@ -85,7 +85,10 @@ export const ChallengeSection: React.FC = () => (
               <h3 className="phase-title">The Online Ideathon</h3>
               <p className="phase-meta mono-data">
                 <Clock size={14} strokeWidth={2.6} aria-hidden="true" />
-                <span>21 JANUARY 2027 | ONLINE | 4–6 HOURS</span>
+                <span>20 JANUARY 2027, 10:00 AM | ONLINE | 4–6 HOURS</span>
+              </p>
+              <p className="phase-fee-pill is-free mono-data">
+                FREE REGISTRATION · FREE IDEATHON CERTIFICATE
               </p>
               <p className="phase-copy">
                 Enter the challenge, discover the tracks and develop your approach. Compete with teams across India for a place in the offline finale. Exact schedule will be announced.
@@ -133,6 +136,9 @@ export const ChallengeSection: React.FC = () => (
               </p>
               <p className="phase-venue-line">
                 OFFLINE | {EVENT_CONFIG.venueName}, {EVENT_CONFIG.venueCity}
+              </p>
+              <p className="phase-fee-pill is-paid mono-data">
+                ₹2,500 / TEAM (SHORTLISTED TEAMS ONLY)
               </p>
               <p className="phase-copy">
                 Make it to the finale, face an entirely new challenge and build your solution within 24 hours. The Phase 2 problem statement will not be a continuation of Phase 1.
