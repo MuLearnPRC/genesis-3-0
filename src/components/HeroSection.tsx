@@ -111,13 +111,12 @@ export const HeroSection: React.FC = () => {
               </div>
             </div>
 
-            <p className="hero-dates-line">
-              <strong>4–6 Hour Online Ideathon</strong> ({EVENT_CONFIG.phase1Date}) ·{' '}
-              <strong>24-Hour Offline Hackathon</strong> ({EVENT_CONFIG.phase2Date}) ·{' '}
-              <strong>{EVENT_CONFIG.prizePool} Planned Prize Pool</strong>
-            </p>
-            <p className="hero-diff-badge mono-data">
-              <strong>Phase 1 ≠ Phase 2</strong> · Independent challenges · {EVENT_CONFIG.expectedFinalists} advance
+            <p className="hero-diff-badge">
+              <span><strong>4–6 Hour Online Ideathon</strong> ({EVENT_CONFIG.phase1Date})</span>
+              <span aria-hidden="true">·</span>
+              <span><strong>24-Hour Offline Hackathon</strong> ({EVENT_CONFIG.phase2Date})</span>
+              <span aria-hidden="true">·</span>
+              <span><strong>{EVENT_CONFIG.prizePool} Planned Prize Pool</strong></span>
             </p>
 
             <div className="hero-cta-row">
