@@ -69,7 +69,7 @@ export const HeroSection: React.FC = () => {
           <div className="groovy-sticker-pos hide-mobile hero-sticker-stamp gsap-parallax-sticker">
             <SpinningStamp
               idSuffix="hero"
-              tone="yellow"
+              tone="pink"
               size={122}
               centerLabel="24H"
               text="GENESIS 3.0 • 29–30 JAN 2027 • 24H •"
