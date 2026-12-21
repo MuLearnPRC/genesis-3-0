@@ -28,6 +28,6 @@ export const EVENT_CONFIG = {
   email: 'prc.mulearn@providence.edu.in',
   coordinators: [
     { name: 'George Benoy', phone: '90745 63391', tel: 'tel:+919074563391' },
-    { name: 'Jesty Jose', phone: '85904 93677', tel: 'tel:+918590493677' },
+    { name: 'Febin Abey', phone: '77364 87295', tel: 'tel:+917736487295' },
   ],
 } as const;

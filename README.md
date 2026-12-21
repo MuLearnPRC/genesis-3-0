@@ -73,4 +73,4 @@ Event config and links live in [`src/config/event.ts`](src/config/event.ts), and
 - **Organiser**: μLearn PRC, Providence College of Engineering, Chengannur, Kerala
 - **Email**: `prc.mulearn@providence.edu.in`
 - **Instagram**: [@mulearn.prc](https://www.instagram.com/mulearn.prc)
-- **Coordinators**: George Benoy (`90745 63391`), Jesty Jose (`85904 93677`)
+- **Coordinators**: George Benoy (`90745 63391`), Febin Abey (`77364 87295`)

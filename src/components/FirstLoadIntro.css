@@ -200,10 +200,12 @@
   fill: var(--logo-stroke);
 }
 
-.intro-screen .edition-burst-text {
-  color: #fff9eb;
-  -webkit-text-stroke: 2px var(--badge-text);
-  text-shadow: 2px 2px 0 var(--badge-text);
+.intro-screen .edition-burst-mark-shadow {
+  fill: var(--badge-text);
+}
+
+.intro-screen .edition-burst-mark-face {
+  fill: #fff9eb;
 }
 
 .intro-screen .intro-descriptor {
