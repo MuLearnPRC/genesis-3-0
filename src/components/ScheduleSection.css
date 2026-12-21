@@ -136,11 +136,12 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 0.22rem 0.62rem;
-  border-radius: var(--radius-pill);
+  padding: 0.24rem 0.66rem;
+  border-radius: 12px;
   border: 2px solid var(--g-ink);
   background: var(--g-ink);
   color: var(--g-cream);
+  white-space: nowrap;
 }
 
 .timeline-ticket-title {

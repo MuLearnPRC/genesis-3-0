@@ -94,7 +94,7 @@
 
 .edition-card.is-cream { background: var(--g-cream); }
 .edition-card.is-pink { background: var(--g-pink); }
-.edition-card.is-orange { background: var(--g-yellow); }
+.edition-card.is-orange { background: var(--g-sky); }
 
 .edition-card h3 {
   font-family: var(--font-display);

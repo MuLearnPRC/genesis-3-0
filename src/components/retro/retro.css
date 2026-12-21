@@ -241,10 +241,11 @@
 /* Raised top-center tab ("Heads Up!") */
 .retro-panel-tab {
   position: absolute;
-  top: -34px;
+  bottom: calc(100% - 2px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 4;
+  max-width: calc(100% - 28px);
   background: var(--g-periwinkle);
   border: var(--border-w) solid var(--g-ink);
   border-bottom: none;
@@ -255,6 +256,9 @@
 
 .retro-panel-tab span {
   display: inline-block;
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.2;
   background: var(--g-cream);
   color: var(--g-ink);
   border: var(--border-w-sm) solid var(--g-ink);
@@ -406,12 +410,16 @@
     transform: translate(-3px, -3px);
   }
   .retro-panel-tab {
-    top: -30px;
+    top: auto;
+    bottom: calc(100% - 2px);
     padding: 4px 6px 0;
   }
   .retro-panel-tab span {
-    padding: 0.26rem 1.2rem 0.34rem;
-    font-size: 0.88rem;
+    padding: 0.26rem 0.9rem 0.34rem;
+    font-size: 0.8rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
   }
   .retro-panel-surface {
     border-radius: 26px;
@@ -444,19 +452,22 @@
 .retro-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
-  padding: 0.34rem 0.9rem;
-  border-radius: var(--radius-pill);
+  padding: 0.38rem 0.9rem;
+  border-radius: 14px;
   border: var(--border-w-sm) solid var(--g-ink);
   box-shadow: var(--shadow-sm);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  line-height: 1.1;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
   color: var(--g-ink);
-  white-space: nowrap;
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
 }
 
 .retro-badge.is-yellow { background: var(--g-yellow); }
@@ -686,12 +697,22 @@
   color: var(--g-ink);
   box-shadow: var(--shadow-md);
   cursor: pointer;
+  max-width: 100%;
+  text-align: center;
   white-space: nowrap;
   transition:
     transform var(--duration-press) var(--ease-pop),
     box-shadow var(--duration-press) var(--ease-groovy),
     background-color var(--duration-ui) var(--ease-groovy);
   text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  .retro-btn {
+    border-radius: 20px;
+    white-space: normal;
+    line-height: 1.25;
+  }
 }
 
 .retro-btn:hover {

@@ -166,6 +166,8 @@ footer[id] {
   text-shadow: 4px 4px 0 var(--g-ink);
   letter-spacing: -0.02em;
   line-height: 1.05;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .retro-section-title.is-orange {
@@ -195,9 +197,12 @@ footer[id] {
   background: var(--g-cream);
   border: 2.5px solid var(--g-ink);
   box-shadow: var(--shadow-sm);
-  border-radius: var(--radius-pill);
-  padding: 0.45rem 1.25rem;
+  border-radius: 20px;
+  padding: 0.7rem 1.35rem;
   color: var(--g-ink);
+  line-height: 1.48;
+  max-width: min(100%, 62ch);
+  overflow-wrap: break-word;
 }
 
 /* Decorative descriptor lettering matching "A NATIONAL LEVEL HACKATHON" */

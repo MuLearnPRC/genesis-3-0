@@ -210,7 +210,7 @@ export const ChallengeSection: React.FC = () => (
           'INDEPENDENT PHASE CHALLENGES',
           'REVEALED AT BRIEFING',
           'FREE FOR μLearn LVL 5+ TEAMS',
-          'TOP 8–10 FINALISTS',
+          '25–30 PHASE 2 TEAMS',
         ]}
       />
     </div>

@@ -14,15 +14,6 @@ export const EVENT_OBJECTIVES = [
   { title: 'Recognise Excellence', desc: 'Recognise outstanding ideas, technical execution and innovation.', tone: 'pink' as const },
 ] as const;
 
-export const MISSION_POINTS: readonly string[] = [
-  'Encourage practical problem-solving through technology and innovation.',
-  'Create opportunities for students to collaborate beyond institutional boundaries.',
-  'Promote adaptability and creative thinking through diverse challenges.',
-  'Connect emerging student talent with the wider innovation ecosystem.',
-  'Recognise and reward technical excellence and innovation.',
-  'Strengthen the student developer and innovation community.',
-];
-
 export const PHASE1_POINTS: readonly string[] = [
   'No predefined tracks will be published before the competition.',
   'Technology tracks will be announced during Phase 1.',
@@ -72,44 +63,11 @@ export const CHECKPOINTS = [
   {
     id: 'eval-final',
     badge: 'Final Evaluation',
-    title: 'Top 8–10 Teams',
+    title: 'Shortlisted Finalists',
     time: '30 JANUARY 2027 | After Shortlisting',
     description:
-      'Based on the teams’ progress and performance across these evaluations, only the top 8 to 10 teams will advance to the final evaluation before the panel of judges.',
+      'Based on progress and performance across the preliminary evaluations, top shortlisted teams advance to the final evaluation before the panel of judges.',
     tone: 'sky' as const,
-  },
-] as const;
-
-export const EVALUATION_CRITERIA = [
-  {
-    title: 'Problem Understanding',
-    desc: 'Understanding of the challenge and its requirements.',
-    tone: 'yellow' as const,
-  },
-  {
-    title: 'Innovation',
-    desc: 'Originality, creativity and meaningful differentiation.',
-    tone: 'pink' as const,
-  },
-  {
-    title: 'Technical Implementation',
-    desc: 'Quality of architecture, technical decisions and implementation.',
-    tone: 'sky' as const,
-  },
-  {
-    title: 'Feasibility',
-    desc: 'Possibility of implementing the solution in a real-world environment.',
-    tone: 'cream' as const,
-  },
-  {
-    title: 'Impact and Usability',
-    desc: 'Potential value and usefulness of the solution.',
-    tone: 'orange' as const,
-  },
-  {
-    title: 'Presentation and Demonstration',
-    desc: 'Clarity of communication, quality of demonstration and ability to explain technical decisions.',
-    tone: 'periwinkle' as const,
   },
 ] as const;
 
@@ -198,7 +156,7 @@ export const EVENT_TIMELINE = [
     status: 'Day 2',
     bullets: [
       '9:00 AM: Second preliminary evaluation.',
-      'After shortlisting: Final evaluation for the top 8–10 teams before the judges.',
+      'After shortlisting: Final evaluation for shortlisted teams before the judges.',
       '2:00 PM: Phase 2 concludes.',
     ],
   },
@@ -231,7 +189,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'How will teams reach the final evaluation?',
-    a: 'Two preliminary evaluations will take place at 10:00 PM on 29 January and 9:00 AM on 30 January. Based on these evaluations, the top 8–10 teams will be shortlisted for the final evaluation before the judges.',
+    a: 'Two preliminary evaluations will take place at 10:00 PM on 29 January and 9:00 AM on 30 January. Based on these evaluations, top-performing teams will be shortlisted for the final evaluation before the judges.',
   },
   {
     q: 'Who can participate?',

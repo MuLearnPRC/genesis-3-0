@@ -54,9 +54,6 @@ export const EditionsSection: React.FC = () => (
               <SparkleStar4 tone="cream" size={40} />
             </div>
             <h2 className="retro-section-title is-orange">A Legacy of Innovation. A Bigger Stage Ahead.</h2>
-            <p className="retro-section-lead on-bright">
-              GENESIS has grown from 11 participating teams in its first edition to 37 abstract submissions and 20 finalist teams in its second edition. Now, GENESIS 3.0 takes the next step towards a national innovation experience.
-            </p>
           </div>
 
           <div className="editions-grid">

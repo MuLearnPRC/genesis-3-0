@@ -1,6 +1,6 @@
 import React from 'react';
-import { Award, CheckSquare, Scale, Sparkles } from 'lucide-react';
-import { CHECKPOINTS, EVALUATION_CRITERIA } from '../data/content';
+import { Award, CheckSquare, Sparkles } from 'lucide-react';
+import { CHECKPOINTS } from '../data/content';
 import { RetroBadge } from './retro/RetroUI';
 import { SparkleStar4 } from './retro/GroovyMotifs';
 import './EvaluationSection.css';
@@ -17,7 +17,7 @@ export const EvaluationSection: React.FC = () => (
         </div>
         <h2 className="retro-section-title is-orange">Evaluations &amp; Shortlisting</h2>
         <p className="retro-section-lead">
-          Two preliminary evaluation checkpoints will be held during the 24-hour hackathon, leading to the final evaluation for the top 8 to 10 teams.
+          Two preliminary evaluation checkpoints will be held during the 24-hour hackathon, leading to the final evaluation for top shortlisted teams.
         </p>
       </div>
 
@@ -46,33 +46,11 @@ export const EvaluationSection: React.FC = () => (
           <Sparkles size={22} strokeWidth={2.6} />
         </div>
         <div>
-          <h3>Why shortlist only 8–10 teams?</h3>
+          <h3>Why hold staged shortlisting?</h3>
           <p>
             The staged process is intended to make the judging process more efficient and manageable, while allowing judges to focus their time on the strongest developing solutions.
           </p>
         </div>
-      </div>
-
-      <div className="eval-criteria-block">
-        <div className="eval-criteria-head">
-          <RetroBadge tone="yellow">
-            <Scale size={14} strokeWidth={2.6} aria-hidden="true" />
-            <span>Evaluation Framework</span>
-          </RetroBadge>
-          <h3>Official Evaluation Criteria</h3>
-        </div>
-        <div className="eval-criteria-grid">
-          {EVALUATION_CRITERIA.map((c, idx) => (
-            <article key={c.title} className={`criteria-card is-${c.tone}`}>
-              <span className="criteria-num mono-data">0{idx + 1}</span>
-              <h4>{c.title}</h4>
-              <p>{c.desc}</p>
-            </article>
-          ))}
-        </div>
-        <p className="eval-criteria-note">
-          Final scoring weightage and judging procedures will be announced before the relevant phase.
-        </p>
       </div>
     </div>
   </section>

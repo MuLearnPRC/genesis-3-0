@@ -33,7 +33,7 @@ Phase 1 and Phase 2 have completely separate, independent problem statements. No
    - Designed to discourage prebuilt products and test real problem-solving and implementation during the event.
    - Preliminary Evaluation 01: `29 January 2027, 10:00 PM`.
    - Preliminary Evaluation 02: `30 January 2027, 9:00 AM`.
-   - Final Evaluation: `30 January 2027` after shortlisting (top 8 to 10 teams).
+   - Final Evaluation: `30 January 2027` after shortlisting (shortlisted teams).
 
 ## Participant Timeline
 
@@ -43,7 +43,7 @@ Phase 1 and Phase 2 have completely separate, independent problem statements. No
 | `20 January 2027` | Phase 1: Online Ideathon (10:00 AM start, 4 to 6 hours) |
 | `22 to 25 January 2027` | Finalist announcement (~25 to 30 teams), confirmation, and fee verification |
 | `29 January 2027` | Phase 2 begins at 2:00 PM; Preliminary Evaluation 01 at 10:00 PM |
-| `30 January 2027` | Preliminary Evaluation 02 at 9:00 AM; Final Evaluation (top 8 to 10 teams); Phase 2 concludes at 2:00 PM |
+| `30 January 2027` | Preliminary Evaluation 02 at 9:00 AM; Final Evaluation (shortlisted teams); Phase 2 concludes at 2:00 PM |
 
 All operational details, schedules, partnerships, and participant policies remain subject to official confirmation by the organising committee.
 

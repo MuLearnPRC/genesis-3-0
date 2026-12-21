@@ -73,8 +73,9 @@
   background: var(--g-yellow);
   color: var(--g-ink);
   border: 2px solid var(--g-ink);
-  border-radius: var(--radius-pill);
-  padding: 0.25rem 0.8rem;
+  border-radius: 12px;
+  padding: 0.28rem 0.8rem;
+  max-width: 100%;
   font-size: 0.78rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -133,13 +134,15 @@
 .legal-cross-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.38rem 0.85rem;
-  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.88rem;
+  border-radius: 14px;
   border: 2px solid var(--g-ink);
   background: var(--g-cream-soft);
   color: var(--g-ink);
+  max-width: 100%;
   font-size: 0.84rem;
   font-weight: 700;
+  line-height: 1.25;
   transition: background-color var(--duration-ui) var(--ease-groovy), transform var(--duration-press) var(--ease-groovy);
 }
 
