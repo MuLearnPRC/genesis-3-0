@@ -1,4 +1,5 @@
 import React from 'react';
+import { HyveMark } from './HyveMark';
 import './retro.css';
 
 interface MuLearnMarkProps {
@@ -7,9 +8,7 @@ interface MuLearnMarkProps {
 }
 
 /**
- * Minimal μLearn PRC mark faithful to design.md Section 8:
- * clean rounded sans-serif "μLearn" with smaller right-aligned "PRC" beneath.
- * No enclosing badge or background plate.
+ * Co-organiser brand lockup: μLearn PRC × HYVE (black vector SVG).
  */
 export const MuLearnMark: React.FC<MuLearnMarkProps> = ({
   className = '',
@@ -18,9 +17,13 @@ export const MuLearnMark: React.FC<MuLearnMarkProps> = ({
   <span
     className={`mulearn-mark is-${tone} ${className}`.trim()}
     role="img"
-    aria-label="μLearn PRC"
+    aria-label="μLearn PRC × HYVE"
   >
-    <span className="mulearn-mark-main" aria-hidden="true">μLearn</span>
-    <span className="mulearn-mark-sub" aria-hidden="true">PRC</span>
+    <span className="mulearn-mark-brand" aria-hidden="true">
+      <span className="mulearn-mark-main">μLearn</span>
+      <span className="mulearn-mark-sub">PRC</span>
+    </span>
+    <span className="mulearn-mark-sep" aria-hidden="true">×</span>
+    <HyveMark className="mulearn-mark-hyve" />
   </span>
 );

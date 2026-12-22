@@ -174,15 +174,21 @@
 }
 
 /* --------------------------------------------------------------------------
-   5. MuLearnMark: minimal clean white/ink mark (no badge)
+   5. MuLearnMark: co-organiser lockup μLearn PRC × HYVE (black SVG vector)
    -------------------------------------------------------------------------- */
 .mulearn-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.32rem, 0.5vw, 0.5rem);
+  user-select: none;
+  font-family: var(--font-body);
+}
+
+.mulearn-mark-brand {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-end;
   line-height: 0.88;
-  user-select: none;
-  font-family: var(--font-body);
 }
 
 .mulearn-mark.is-white {
@@ -200,16 +206,38 @@
 
 .mulearn-mark-main {
   font-weight: 800;
-  font-size: clamp(1.15rem, 1.5vw, 1.55rem);
+  font-size: clamp(1.08rem, 1.4vw, 1.42rem);
   letter-spacing: -0.04em;
 }
 
 .mulearn-mark-sub {
   font-weight: 700;
-  font-size: clamp(0.75rem, 0.85vw, 0.84rem);
+  font-size: clamp(0.7rem, 0.8vw, 0.8rem);
   letter-spacing: 0.08em;
   margin-top: 2px;
   opacity: 0.96;
+}
+
+.mulearn-mark-sep {
+  font-weight: 800;
+  font-size: clamp(0.9rem, 1.15vw, 1.15rem);
+  line-height: 1;
+  opacity: 0.92;
+}
+
+.mulearn-mark-hyve {
+  display: block;
+  height: clamp(15px, 1.65vw, 21px);
+  width: auto;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.mulearn-mark.is-white .mulearn-mark-hyve {
+  stroke: #fff9eb;
+  stroke-width: 26;
+  stroke-linejoin: miter;
+  paint-order: stroke fill;
 }
 
 /* --------------------------------------------------------------------------

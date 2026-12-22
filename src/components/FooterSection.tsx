@@ -34,7 +34,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
             <GroovyFlower petalTone="yellow" centerTone="pink" size={78} spin />
           </div>
           <div className="groovy-sticker-interactive footer-vinyl-r">
-            <VinylDisc label="GENESIS" sublabel="μLearn PRC" labelTone="sky" size={88} />
+            <VinylDisc label="GENESIS" sublabel="μLearn × HYVE" labelTone="sky" size={88} />
           </div>
           <div className="groovy-sticker-pos hide-mobile footer-spark gsap-parallax-sticker">
             <SparkleStar4 tone="cream" size={40} />

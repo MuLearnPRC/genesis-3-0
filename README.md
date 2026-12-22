@@ -1,6 +1,6 @@
 # GENESIS 3.0: National-Level Innovation Challenge and 24-Hour Hackathon
 
-Official event website for **GENESIS 3.0**, a two-phase national-level innovation challenge organised by **μLearn PRC, Providence College of Engineering, Chengannur, Kerala**.
+Official event website for **GENESIS 3.0**, a two-phase national-level innovation challenge organised by **μLearn PRC × HYVE, Providence College of Engineering, Chengannur, Kerala**.
 
 ## Event Overview
 
@@ -8,7 +8,7 @@ Official event website for **GENESIS 3.0**, a two-phase national-level innovatio
 | --- | --- |
 | **Event** | GENESIS 3.0 |
 | **Category** | National-Level Innovation Challenge & 24-Hour Hackathon |
-| **Organiser** | μLearn PRC, Providence College of Engineering |
+| **Organiser** | μLearn PRC × HYVE, Providence College of Engineering |
 | **Phase 1** | Online Ideathon (20 January 2027, 10:00 AM, 4 to 6 hours) |
 | **Phase 2** | 24-Hour Offline Hackathon (29 January 2027, 2:00 PM to 30 January 2027, 2:00 PM) |
 | **Venue** | Providence College of Engineering, Chengannur, Kerala, India |
@@ -73,7 +73,7 @@ Event config and links live in [`src/config/event.ts`](src/config/event.ts), and
 
 ## Contact
 
-- **Organiser**: μLearn PRC, Providence College of Engineering, Chengannur, Kerala
+- **Organiser**: μLearn PRC × HYVE, Providence College of Engineering, Chengannur, Kerala
 - **Email**: `prc.mulearn@providence.edu.in`
 - **Instagram**: [@mulearn.prc](https://www.instagram.com/mulearn.prc)
 - **Coordinators**: George Benoy (`90745 63391`), Febin Abey (`77364 87295`)

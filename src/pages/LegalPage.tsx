@@ -58,7 +58,7 @@ const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       },
       {
         heading: 'Schedule & Policy Updates',
-        body: 'All schedules, logistics, partnerships, and policies remain subject to confirmation and adjustment by μLearn PRC, Providence College of Engineering. Material updates will be communicated to registered teams via official channels.',
+        body: 'All schedules, logistics, partnerships, and policies remain subject to confirmation and adjustment by μLearn PRC × HYVE, Providence College of Engineering. Material updates will be communicated to registered teams via official channels.',
       },
       {
         heading: 'μLearn Level 5+ Benefit',

@@ -179,7 +179,7 @@ export const HeroSection: React.FC = () => {
             '4–6 HOUR ONLINE IDEATHON',
             '24-HOUR OFFLINE HACKATHON',
             '20 JAN & 29–30 JAN 2027',
-            'μLearn PRC',
+            'μLearn PRC × HYVE',
           ]}
         />
       </div>
