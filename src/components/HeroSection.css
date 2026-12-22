@@ -290,8 +290,13 @@
     padding: 0.5rem 1.05rem;
     border-radius: 20px;
   }
-  .hero-org-sep {
+  .hero-org-sep,
+  .hero-diff-sep {
     display: none;
+  }
+  .hero-diff-badge {
+    flex-direction: column;
+    row-gap: 0.2rem;
   }
 }
 

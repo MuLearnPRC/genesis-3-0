@@ -142,7 +142,7 @@ export const HeroSection: React.FC = () => {
 
             <p className="hero-diff-badge">
               <span><strong>Phase 1:</strong> {EVENT_CONFIG.phase1Date}, 10 AM (Online)</span>
-              <span aria-hidden="true">·</span>
+              <span className="hero-diff-sep" aria-hidden="true">·</span>
               <span><strong>Phase 2:</strong> {EVENT_CONFIG.phase2Date}, 2 PM (Offline)</span>
             </p>
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Camera, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { EDITION_GALLERY, type EditionGalleryAlbum, type GalleryPhotoSlot } from '../data/content';
 import { RetroBadge } from './retro/RetroUI';
@@ -55,7 +56,7 @@ export const EditionGallery: React.FC = () => {
         <RetroBadge tone="yellow">Photo Archive</RetroBadge>
         <h3 className="retro-section-title is-cream gallery-title">Moments from Past Editions</h3>
         <p className="retro-section-lead on-bright">
-          Snapshots from GENESIS 1.0 and GENESIS 2.0 at Providence College of Engineering. Photos coming soon.
+          Snapshots from GENESIS 1.0 and GENESIS 2.0 at Providence College of Engineering.
         </p>
       </div>
 
@@ -102,7 +103,11 @@ export const EditionGallery: React.FC = () => {
                   const cardContent = (
                     <>
                       <span className={`polaroid-tape is-${slot.tapeTone}`} aria-hidden="true" />
-                      <div className={`polaroid-frame ${hasPhoto ? 'has-photo' : 'is-empty'}`}>
+                      <div
+                        className={`polaroid-frame ${hasPhoto ? 'has-photo' : 'is-empty'} ${
+                          slot.fit === 'contain' ? 'is-contain' : ''
+                        }`}
+                      >
                         {hasPhoto ? (
                           <img
                             src={slot.src}
@@ -153,65 +158,68 @@ export const EditionGallery: React.FC = () => {
         ))}
       </div>
 
-      {lightbox && activePhoto && (
-        <div
-          className="gallery-lightbox-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${lightbox.albumTitle} photo viewer`}
-          onClick={() => setLightbox(null)}
-        >
-          <div className="gallery-lightbox-card" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="gallery-lightbox-close"
-              onClick={() => setLightbox(null)}
-              aria-label="Close photo viewer"
-            >
-              <X size={20} strokeWidth={3} />
-            </button>
-            <div className="gallery-lightbox-media">
-              <img
-                src={activePhoto.src}
-                alt={activePhoto.alt ?? `${lightbox.albumTitle} ${activePhoto.label}`}
-              />
+      {lightbox &&
+        activePhoto &&
+        createPortal(
+          <div
+            className="gallery-lightbox-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${lightbox.albumTitle} photo viewer`}
+            onClick={() => setLightbox(null)}
+          >
+            <div className="gallery-lightbox-card" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                className="gallery-lightbox-close"
+                onClick={() => setLightbox(null)}
+                aria-label="Close photo viewer"
+              >
+                <X size={20} strokeWidth={3} />
+              </button>
+              <div className="gallery-lightbox-media">
+                <img
+                  src={activePhoto.src}
+                  alt={activePhoto.alt ?? `${lightbox.albumTitle} ${activePhoto.label}`}
+                />
+              </div>
+              <div className="gallery-lightbox-bar">
+                <span className="mono-data">
+                  {lightbox.albumTitle} · {activePhoto.label} ({lightbox.index + 1}/{lightbox.photos.length})
+                </span>
+                {lightbox.photos.length > 1 && (
+                  <div className="gallery-lightbox-nav">
+                    <button
+                      type="button"
+                      aria-label="Previous photo"
+                      onClick={() =>
+                        setLightbox((prev) =>
+                          prev
+                            ? { ...prev, index: (prev.index - 1 + prev.photos.length) % prev.photos.length }
+                            : null
+                        )
+                      }
+                    >
+                      <ChevronLeft size={18} strokeWidth={2.8} />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next photo"
+                      onClick={() =>
+                        setLightbox((prev) =>
+                          prev ? { ...prev, index: (prev.index + 1) % prev.photos.length } : null
+                        )
+                      }
+                    >
+                      <ChevronRight size={18} strokeWidth={2.8} />
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
-            <div className="gallery-lightbox-bar">
-              <span className="mono-data">
-                {lightbox.albumTitle} · {activePhoto.label} ({lightbox.index + 1}/{lightbox.photos.length})
-              </span>
-              {lightbox.photos.length > 1 && (
-                <div className="gallery-lightbox-nav">
-                  <button
-                    type="button"
-                    aria-label="Previous photo"
-                    onClick={() =>
-                      setLightbox((prev) =>
-                        prev
-                          ? { ...prev, index: (prev.index - 1 + prev.photos.length) % prev.photos.length }
-                          : null
-                      )
-                    }
-                  >
-                    <ChevronLeft size={18} strokeWidth={2.8} />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next photo"
-                    onClick={() =>
-                      setLightbox((prev) =>
-                        prev ? { ...prev, index: (prev.index + 1) % prev.photos.length } : null
-                      )
-                    }
-                  >
-                    <ChevronRight size={18} strokeWidth={2.8} />
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 };
