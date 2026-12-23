@@ -85,7 +85,7 @@ const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
         body: 'In the event of unforeseen circumstances requiring rescheduling or cancellation by the organisers, registered teams will be notified through official communication channels with guidance on next steps.',
       },
       {
-        heading: 'Need Help with Registration?',
+        heading: 'Registration Support',
         body: 'Reach out to prc.mulearn@providence.edu.in or contact coordinators George Benoy (+91 90745 63391) and Febin Abey (+91 77364 87295) for verification or ticket-related queries.',
       },
     ],

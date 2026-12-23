@@ -15,7 +15,7 @@ export const HyveMark: React.FC<HyveMarkProps> = ({ className = '' }) => (
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
-    <g fill="#000000">
+    <g fill="currentColor">
       <path d="M220,86L83,86L78,1L0,64L0,241L81,184L82,142L167,141L220,91Z" />
       <path d="M231,9L231,215L314,216L315,10Z" />
       <path d="M338,8L345,19L485,146L485,269L566,210L566,129L424,8Z" />

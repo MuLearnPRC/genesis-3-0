@@ -121,13 +121,6 @@
   color: var(--g-orange-red);
 }
 
-.prizes-disclaimer {
-  font-size: 0.84rem;
-  font-style: italic;
-  font-weight: 600;
-  color: var(--g-ink-soft);
-}
-
 /* Participation Block */
 .participation-block {
   display: flex;

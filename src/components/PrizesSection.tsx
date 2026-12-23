@@ -26,7 +26,7 @@ export const PrizesSection: React.FC = () => {
         <div className="retro-section-head">
           <h2 className="retro-section-title is-cream">{EVENT_CONFIG.prizePool} in Rewards</h2>
           <p className="retro-section-lead on-bright">
-            The rewards go beyond the winners&apos; podium. From main competition prizes to mystery gifts and surprise in-event rewards, {EVENT_CONFIG.fullName} brings multiple opportunities to earn recognition.
+            More than just podium trophies — compete for main awards, mystery gifts, and surprise in-event rewards throughout the 24-hour sprint.
           </p>
         </div>
 
@@ -71,17 +71,14 @@ export const PrizesSection: React.FC = () => {
               <CheckCircle2 size={17} strokeWidth={2.6} aria-hidden="true" />
               <span>Certificates will be provided for all participants in Phase 1 and Phase 2.</span>
             </p>
-            <p className="prizes-disclaimer">
-              The {EVENT_CONFIG.prizePool} figure represents the planned overall prize and reward pool, including main competition awards, mystery gifts and in-event prizes. The individual allocation across these categories will be announced separately.
-            </p>
           </RetroPanel>
         </div>
 
         {/* 05. PARTICIPATION DETAILS */}
         <div className="participation-block">
-          <h3 className="retro-subhead is-cream">Who Can Participate?</h3>
+          <h3 className="retro-subhead is-cream">Open to Student Teams Across India</h3>
           <p className="participation-lead">
-            Eligible student teams from colleges and universities across India. Final eligibility requirements will be communicated through the official registration guidelines.
+            Colleges and universities nationwide are welcome to form teams and compete. Final eligibility details are published in the official registration guidelines.
           </p>
           <div className="participation-tickets-grid">
             <TicketCard

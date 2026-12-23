@@ -37,7 +37,7 @@ export const CHECKPOINTS = [
     title: 'Preliminary Evaluation 01',
     time: '29 JANUARY 2027 | 10:00 PM',
     description:
-      'First preliminary evaluation checkpoint during the 24-hour offline hackathon to review progress and development.',
+      'First checkpoint during the 24-hour sprint to review early architecture, progress, and direction.',
     tone: 'yellow' as const,
   },
   {
@@ -46,7 +46,7 @@ export const CHECKPOINTS = [
     title: 'Preliminary Evaluation 02',
     time: '30 JANUARY 2027 | 9:00 AM',
     description:
-      'Second preliminary evaluation checkpoint assessing progress and overall implementation before final shortlisting.',
+      'Second checkpoint assessing working implementation and progress ahead of final shortlisting.',
     tone: 'pink' as const,
   },
   {
@@ -55,7 +55,7 @@ export const CHECKPOINTS = [
     title: 'Shortlisted Finalists',
     time: '30 JANUARY 2027 | After Shortlisting',
     description:
-      'Based on progress and performance across the preliminary evaluations, top shortlisted teams advance to the final evaluation before the panel of judges.',
+      'Top-performing teams from both checkpoints advance to the final demo and pitch before the judging panel.',
     tone: 'sky' as const,
   },
 ] as const;
@@ -68,7 +68,7 @@ export const PRIZE_CATEGORIES = [
   },
   {
     title: 'Mystery Gifts',
-    desc: 'Special surprise rewards for selected participants and teams. These mystery gifts add an element of excitement and recognition beyond the regular competition awards.',
+    desc: 'Surprise rewards recognising standout moments and teams beyond the main podium.',
     tone: 'pink' as const,
   },
   {

@@ -239,10 +239,11 @@
 }
 
 .mulearn-mark.is-white .mulearn-mark-hyve {
-  stroke: #fff9eb;
-  stroke-width: 26;
-  stroke-linejoin: miter;
+  stroke: var(--g-ink);
+  stroke-width: 30;
+  stroke-linejoin: round;
   paint-order: stroke fill;
+  filter: drop-shadow(1.5px 1.5px 0 var(--g-ink));
 }
 
 /* --------------------------------------------------------------------------

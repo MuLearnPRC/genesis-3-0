@@ -388,17 +388,6 @@
 .domain-chip.is-pink { background: var(--g-pink); }
 .domain-chip.is-cream { background: var(--g-cream-soft); }
 
-.domains-disclaimer {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  font-size: 0.84rem;
-  font-style: italic;
-  font-weight: 700;
-  color: var(--g-orange-red);
-}
-
 .challenge-marquee-bridge {
   position: relative;
   z-index: 8;

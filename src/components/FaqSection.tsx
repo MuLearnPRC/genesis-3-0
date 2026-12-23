@@ -40,7 +40,7 @@ export const FaqSection: React.FC = () => {
               Two Challenges. Two Phases. One Stage to Innovate.
             </h2>
             <p className="final-cta-copy">
-              GENESIS 3.0 is designed to challenge more than technical knowledge. It is about adaptability, creativity, collaboration and the ability to approach unfamiliar problems with confidence. With two independent challenges, a national-level participant pool, a 24-hour offline hackathon and an exciting reward ecosystem, GENESIS 3.0 aims to deliver an innovation experience that goes beyond conventional hackathons.
+              Test how fast you think, adapt, and build under pressure. Take on two independent challenges alongside student teams from across India, race through a 24-hour on-campus sprint, and compete for ₹1,00,000 in rewards.
             </p>
             <p className="final-cta-question">
               Start for Free. Qualify for the Challenge.

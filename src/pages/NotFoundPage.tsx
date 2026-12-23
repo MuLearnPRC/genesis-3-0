@@ -98,7 +98,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ pathname, onNavigate
               </div>
 
               <p className="notfound-help mono-data">
-                Need help? Email{' '}
+                Support:{' '}
                 <a href={`mailto:${EVENT_CONFIG.email}`}>{EVENT_CONFIG.email}</a>
               </p>
             </RetroPanel>

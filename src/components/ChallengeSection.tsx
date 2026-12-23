@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertCircle, CheckCircle2, Clock, Globe, Info, MapPin, ShieldAlert } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Clock, Globe, MapPin, ShieldAlert } from 'lucide-react';
 import { EVENT_CONFIG, isEarlyBirdActive } from '../config/event';
 import { ILLUSTRATIVE_DOMAINS, PHASE1_POINTS, PHASE2_POINTS } from '../data/content';
 import { GroovyBackground } from './retro/GroovyBackground';
@@ -65,7 +65,7 @@ export const ChallengeSection: React.FC = () => {
             </div>
 
             <div className="diff-spotlight-copy">
-              <h3>Different Challenges. Intended to Discourage Prebuilt Products.</h3>
+              <h3>Two Fresh Problems. Zero Prebuilt Projects.</h3>
               <p>
                 The problem statement and technology tracks of Phase 1 do <strong>not</strong> determine the problem statement or tracks of Phase 2. On <strong>29 January 2027 at 2:00 PM</strong>, a completely different and independent problem statement is announced, giving shortlisted teams ({EVENT_CONFIG.expectedFinalists}) a fresh challenge to solve during the offline hackathon.
               </p>
@@ -115,7 +115,7 @@ export const ChallengeSection: React.FC = () => {
               <div className="phase-callout is-pink">
                 <AlertCircle size={18} strokeWidth={2.6} aria-hidden="true" />
                 <p>
-                  <strong>Remember:</strong> Phase 1 problem statement and tracks do not determine Phase 2. Phase 2 will have a completely different and independent challenge.
+                  <strong>Heads up:</strong> Phase 1 tracks and problem statements carry no weight in Phase 2 — finalists receive a completely new challenge on-site.
                 </p>
               </div>
             </DashedFrame>
@@ -157,10 +157,10 @@ export const ChallengeSection: React.FC = () => {
               <div className="phase-why-diff">
                 <h4>
                   <ShieldAlert size={16} strokeWidth={2.8} aria-hidden="true" />
-                  <span>Why are the challenges separate?</span>
+                  <span>No Prebuilt Products</span>
                 </h4>
                 <p>
-                  This separation is intentional and is designed to discourage prebuilt products. Teams must build their solutions in response to the Phase 2 challenge during the offline hackathon, demonstrating their ability to understand a new problem, adapt, collaborate and develop a working solution within the allotted time.
+                  Every finalist team starts from scratch on Day 1. Phase 2 introduces a brand-new problem statement, so your solution is evaluated on how fast you think, collaborate, and ship in 24 hours.
                 </p>
               </div>
 
@@ -199,12 +199,6 @@ export const ChallengeSection: React.FC = () => {
                 </span>
               ))}
             </div>
-            <p className="domains-disclaimer">
-              <Info size={16} strokeWidth={2.6} aria-hidden="true" />
-              <span>
-                These are illustrative technology domains only and do not represent confirmed competition tracks.
-              </span>
-            </p>
           </DashedFrame>
         </div>
       </div>

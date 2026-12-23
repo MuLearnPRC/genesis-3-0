@@ -46,9 +46,9 @@ export const EvaluationSection: React.FC = () => (
           <Sparkles size={22} strokeWidth={2.6} />
         </div>
         <div>
-          <h3>Why hold staged shortlisting?</h3>
+          <h3>Built for Fair, Focused Judging</h3>
           <p>
-            The staged process is intended to make the judging process more efficient and manageable, while allowing judges to focus their time on the strongest developing solutions.
+            Two checkpoints keep feedback moving throughout the sprint and let the panel give the strongest builds deeper time during final demos.
           </p>
         </div>
       </div>
