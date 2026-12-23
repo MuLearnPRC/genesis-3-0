@@ -89,7 +89,101 @@ export function useGroovyMotion(ready: boolean) {
           );
         }
 
-        // 5. Staggered evaluation & participation card entrances
+        // 5. Prize pool ₹1,00,000 roll-up + stepped podium rise (3rd -> 2nd -> 1st)
+        const prizeAmountEl = document.querySelector<HTMLElement>('.prizes-amount');
+        if (prizeAmountEl) {
+          const counter = { val: 0 };
+          gsap.to(counter, {
+            val: 100000,
+            duration: 0.65,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: prizeAmountEl,
+              start: 'top 86%',
+              once: true,
+            },
+            onUpdate: () => {
+              prizeAmountEl.textContent = `₹${Math.round(counter.val).toLocaleString('en-IN')}`;
+            },
+            onComplete: () => {
+              prizeAmountEl.textContent = '₹1,00,000';
+            },
+          });
+        }
+
+        const podiumOrder = [
+          document.querySelector<HTMLElement>('.prize-podium-step.is-rank-3'),
+          document.querySelector<HTMLElement>('.prize-podium-step.is-rank-1'),
+          document.querySelector<HTMLElement>('.prize-podium-step.is-rank-2'),
+        ].filter((el): el is HTMLElement => Boolean(el));
+        if (podiumOrder.length > 0) {
+          gsap.from(podiumOrder, {
+            y: 26,
+            scale: 0.94,
+            opacity: 0,
+            duration: 0.45,
+            stagger: 0.11,
+            ease: 'power3.out',
+            clearProps: 'opacity,transform',
+            scrollTrigger: {
+              trigger: '.prize-podium',
+              start: 'top 86%',
+              once: true,
+            },
+          });
+        }
+
+        const prizeExtras = document.querySelector<HTMLElement>('.prize-extras-strip');
+        if (prizeExtras) {
+          gsap.from(prizeExtras, {
+            y: 16,
+            opacity: 0,
+            duration: 0.38,
+            ease: 'power3.out',
+            clearProps: 'opacity,transform',
+            scrollTrigger: {
+              trigger: prizeExtras,
+              start: 'top 88%',
+              once: true,
+            },
+          });
+        }
+
+        // 5b. Phase 1 ≠ Phase 2 spotlight & domain chips stagger
+        const diffLeft = document.querySelector<HTMLElement>('.diff-visual-flow .diff-pill.is-yellow');
+        const diffBurst = document.querySelector<HTMLElement>('.diff-visual-flow .diff-not-equal');
+        const diffRight = document.querySelector<HTMLElement>('.diff-visual-flow .diff-pill.is-sky');
+        if (diffLeft && diffBurst && diffRight) {
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: '.diff-visual-flow',
+              start: 'top 84%',
+              once: true,
+            },
+          });
+          tl.from(diffLeft, { x: -18, opacity: 0, duration: 0.42, ease: 'power3.out', clearProps: 'opacity,transform' })
+            .from(diffBurst, { scale: 0.9, rotation: -8, opacity: 0, duration: 0.34, ease: 'back.out(1.5)', clearProps: 'opacity,transform' }, '-=0.28')
+            .from(diffRight, { x: 18, opacity: 0, duration: 0.42, ease: 'power3.out', clearProps: 'opacity,transform' }, '-=0.28');
+        }
+
+        const domainChips = gsap.utils.toArray<HTMLElement>('.domains-pill-grid .domain-chip');
+        if (domainChips.length > 0) {
+          gsap.from(domainChips, {
+            y: 12,
+            opacity: 0,
+            duration: 0.34,
+            stagger: 0.035,
+            ease: 'power3.out',
+            clearProps: 'opacity,transform',
+            scrollTrigger: {
+              trigger: '.domains-pill-grid',
+              start: 'top 86%',
+              once: true,
+            },
+          });
+        }
+
+        // 5c. Staggered evaluation & participation card entrances
         const evalCards = gsap.utils.toArray<HTMLElement>('.eval-cards-grid .eval-card');
         if (evalCards.length > 0) {
           gsap.from(evalCards, {
@@ -163,10 +257,10 @@ export function useGroovyMotion(ready: boolean) {
           }
           if (node) {
             gsap.from(node, {
-              scale: 0.6,
+              scale: 0.88,
               opacity: 0,
-              duration: 0.4,
-              ease: 'back.out(1.8)',
+              duration: 0.38,
+              ease: 'back.out(1.4)',
               clearProps: 'opacity,transform',
               scrollTrigger: {
                 trigger: row,

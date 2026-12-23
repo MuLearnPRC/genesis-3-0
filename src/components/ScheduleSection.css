@@ -115,9 +115,11 @@
   transform: rotate(0.8deg);
 }
 
-.timeline-ticket:hover {
-  transform: rotate(0deg) translate(-2px, -3px);
-  box-shadow: var(--shadow-lg);
+@media (hover: hover) and (pointer: fine) {
+  .timeline-ticket:hover {
+    transform: rotate(0deg) translate(-2px, -3px);
+    box-shadow: var(--shadow-lg);
+  }
 }
 
 .timeline-ticket.is-yellow { background: var(--g-yellow); }

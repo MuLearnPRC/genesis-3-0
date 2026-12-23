@@ -54,8 +54,10 @@
   transition: transform 200ms var(--ease-pop);
 }
 
-.hero-sticker-eb-stamp:hover {
-  transform: scale(1.07) rotate(-4deg);
+@media (hover: hover) and (pointer: fine) {
+  .hero-sticker-eb-stamp:hover {
+    transform: scale(1.07) rotate(-4deg);
+  }
 }
 
 .hero-sticker-stamp {
@@ -207,6 +209,23 @@
   margin-top: 0.2rem;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero-count-tick {
+    animation: heroCountTick 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes heroCountTick {
+    from {
+      opacity: 0.65;
+      transform: translateY(-5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
 .hero-info-stack {
   display: flex;
   flex-direction: column;
@@ -239,9 +258,11 @@
   transition: transform 160ms var(--ease-pop), box-shadow 160ms var(--ease-groovy);
 }
 
-.hero-early-bird-pill:hover {
-  transform: translate(-1px, -2px);
-  box-shadow: 5px 6px 0 var(--g-ink);
+@media (hover: hover) and (pointer: fine) {
+  .hero-early-bird-pill:hover {
+    transform: translate(-1px, -2px);
+    box-shadow: 5px 6px 0 var(--g-ink);
+  }
 }
 
 .hero-eb-tag,
@@ -312,9 +333,11 @@
   transition: transform 160ms var(--ease-pop), box-shadow 160ms var(--ease-groovy);
 }
 
-.hero-prize-highlight:hover {
-  transform: translate(-1px, -2px);
-  box-shadow: 5px 6px 0 var(--g-ink);
+@media (hover: hover) and (pointer: fine) {
+  .hero-prize-highlight:hover {
+    transform: translate(-1px, -2px);
+    box-shadow: 5px 6px 0 var(--g-ink);
+  }
 }
 
 .hero-prize-icon {
@@ -363,9 +386,11 @@
   transition: transform 160ms var(--ease-pop), box-shadow 160ms var(--ease-groovy);
 }
 
-.hero-diff-badge:hover {
-  transform: translate(-1px, -2px);
-  box-shadow: 5px 6px 0 var(--g-ink);
+@media (hover: hover) and (pointer: fine) {
+  .hero-diff-badge:hover {
+    transform: translate(-1px, -2px);
+    box-shadow: 5px 6px 0 var(--g-ink);
+  }
 }
 
 .hero-cta-row {

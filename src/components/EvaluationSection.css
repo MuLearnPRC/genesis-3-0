@@ -35,9 +35,11 @@
   transition: transform 180ms var(--ease-pop), box-shadow 180ms var(--ease-groovy);
 }
 
-.eval-card:hover {
-  transform: translate(-2px, -4px);
-  box-shadow: var(--shadow-lg);
+@media (hover: hover) and (pointer: fine) {
+  .eval-card:hover {
+    transform: translate(-2px, -4px);
+    box-shadow: var(--shadow-lg);
+  }
 }
 
 .eval-card.is-yellow { background: var(--g-yellow); }

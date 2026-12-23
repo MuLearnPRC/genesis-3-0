@@ -546,9 +546,11 @@
   mask-composite: intersect;
 }
 
-.retro-ticket:hover {
-  transform: rotate(0deg) translate(-2px, -3px);
-  box-shadow: var(--shadow-lg);
+@media (hover: hover) and (pointer: fine) {
+  .retro-ticket:hover {
+    transform: rotate(0deg) translate(-2px, -3px);
+    box-shadow: var(--shadow-lg);
+  }
 }
 
 .retro-ticket-stub {
@@ -749,9 +751,11 @@
   }
 }
 
-.retro-btn:hover {
-  transform: translate(-2px, -3px);
-  box-shadow: 7px 8px 0 var(--g-ink);
+@media (hover: hover) and (pointer: fine) {
+  .retro-btn:hover {
+    transform: translate(-2px, -3px);
+    box-shadow: 7px 8px 0 var(--g-ink);
+  }
 }
 
 .retro-btn:active {

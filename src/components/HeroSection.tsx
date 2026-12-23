@@ -179,22 +179,31 @@ export const HeroSection: React.FC = () => {
             >
               {!isSprintView && (
                 <div className="hero-count-tile is-yellow">
-                  <span className="hero-count-val mono-data">{countdown.days}</span>
+                  <span key={`d-${countdown.days}`} className="hero-count-val mono-data hero-count-tick">
+                    {countdown.days}
+                  </span>
                   <span className="hero-count-lbl">Days</span>
                 </div>
               )}
               <div className="hero-count-tile is-pink">
-                <span className="hero-count-val mono-data">
+                <span
+                  key={`h-${isSprintView ? countdown.totalHours : countdown.hours}`}
+                  className="hero-count-val mono-data hero-count-tick"
+                >
                   {isSprintView ? countdown.totalHours : countdown.hours}
                 </span>
                 <span className="hero-count-lbl">Hrs</span>
               </div>
               <div className="hero-count-tile is-sky">
-                <span className="hero-count-val mono-data">{countdown.minutes}</span>
+                <span key={`m-${countdown.minutes}`} className="hero-count-val mono-data hero-count-tick">
+                  {countdown.minutes}
+                </span>
                 <span className="hero-count-lbl">Min</span>
               </div>
               <div className="hero-count-tile is-periwinkle">
-                <span className="hero-count-val mono-data">{countdown.seconds}</span>
+                <span key={`s-${countdown.seconds}`} className="hero-count-val mono-data hero-count-tick">
+                  {countdown.seconds}
+                </span>
                 <span className="hero-count-lbl">Sec</span>
               </div>
             </div>

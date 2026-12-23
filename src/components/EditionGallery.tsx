@@ -83,7 +83,7 @@ export const EditionGallery: React.FC = () => {
         ))}
       </div>
 
-      <div className="gallery-albums-stack">
+      <div key={filter} className="gallery-albums-stack">
         {visibleAlbums.map((album) => (
           <div key={album.id} className={`gallery-album-panel is-${album.tone}`}>
             <DashedFrame className="gallery-album-inner">
@@ -185,6 +185,8 @@ export const EditionGallery: React.FC = () => {
               </button>
               <div className="gallery-lightbox-media">
                 <img
+                  key={activePhoto.id}
+                  className="gallery-lightbox-img"
                   src={activePhoto.src}
                   alt={activePhoto.alt ?? `${lightbox.albumTitle} ${activePhoto.label}`}
                 />
