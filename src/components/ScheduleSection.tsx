@@ -66,7 +66,7 @@ export const ScheduleSection: React.FC = () => (
             <RetroBadge tone="yellow">Venue &amp; Participant Experience</RetroBadge>
             <h3>{EVENT_CONFIG.venueFull}</h3>
             <p className="venue-desc">
-              Planned campus facilities:
+              Campus facilities:
             </p>
           </div>
         </div>

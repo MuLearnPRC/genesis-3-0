@@ -78,7 +78,7 @@ export const ChallengeSection: React.FC = () => {
           <article className="phase-poster-card is-yellow">
             <DashedFrame className="phase-poster-inner">
               <div className="phase-head-row">
-                <RetroBadge tone="dark">Phase 01: Ideate</RetroBadge>
+                <RetroBadge tone="dark">Phase 01 · Ideate</RetroBadge>
                 <span className="phase-mode-chip mono-data">
                   <Globe size={14} strokeWidth={2.6} aria-hidden="true" />
                   <span>Online · 6 Hours</span>
@@ -88,13 +88,13 @@ export const ChallengeSection: React.FC = () => {
               <h3 className="phase-title">The Online Ideathon</h3>
               <p className="phase-meta mono-data">
                 <Clock size={14} strokeWidth={2.6} aria-hidden="true" />
-                <span>20 JANUARY 2027, 10:00 AM – 4:00 PM | ONLINE | 6 HOURS</span>
+                <span>20 JAN 2027 · 10:00 AM – 4:00 PM IST · ONLINE</span>
               </p>
               <p className="phase-fee-pill is-free mono-data">
                 FREE REGISTRATION · FREE IDEATHON CERTIFICATE
               </p>
               <p className="phase-copy">
-                Enter the challenge, discover the tracks and develop your approach. Compete with teams across India for a place in the offline finale. Exact schedule will be announced.
+                Compete with teams across India to qualify for the offline finale. Tracks and problem statements drop at 10:00 AM IST.
               </p>
               <p className="phase-copy">
                 Expected finalists: <strong>{EVENT_CONFIG.expectedFinalists}</strong> shortlisted based on Phase 1 performance to advance to the offline hackathon.
@@ -125,7 +125,7 @@ export const ChallengeSection: React.FC = () => {
           <article className="phase-poster-card is-sky">
             <DashedFrame className="phase-poster-inner">
               <div className="phase-head-row">
-                <RetroBadge tone="dark">Phase 02: Build</RetroBadge>
+                <RetroBadge tone="dark">Phase 02 · Build</RetroBadge>
                 <span className="phase-mode-chip mono-data">
                   <MapPin size={14} strokeWidth={2.6} aria-hidden="true" />
                   <span>Offline · 24 Hours</span>
@@ -138,7 +138,7 @@ export const ChallengeSection: React.FC = () => {
                 <span>29 JAN, 2:00 PM to 30 JAN, 2:00 PM</span>
               </p>
               <p className="phase-venue-line">
-                OFFLINE | {EVENT_CONFIG.venueName}, {EVENT_CONFIG.venueCity}
+                OFFLINE · {EVENT_CONFIG.venueName}, {EVENT_CONFIG.venueCity}
               </p>
               <p className="phase-fee-pill is-paid mono-data">
                 {earlyBird ? (
@@ -154,16 +154,6 @@ export const ChallengeSection: React.FC = () => {
                 Make it to the finale, face an entirely new challenge and build your solution within 24 hours. The Phase 2 problem statement will not be a continuation of Phase 1.
               </p>
 
-              <div className="phase-why-diff">
-                <h4>
-                  <ShieldAlert size={16} strokeWidth={2.8} aria-hidden="true" />
-                  <span>No Prebuilt Products</span>
-                </h4>
-                <p>
-                  Every finalist team starts from scratch on Day 1. Phase 2 introduces a brand-new problem statement, so your solution is evaluated on how fast you think, collaborate, and ship in 24 hours.
-                </p>
-              </div>
-
               <div className="phase-list-box">
                 <h4>Independent Challenge Structure</h4>
                 <ul>
@@ -175,6 +165,16 @@ export const ChallengeSection: React.FC = () => {
                   ))}
                 </ul>
               </div>
+
+              <div className="phase-why-diff">
+                <h4>
+                  <ShieldAlert size={16} strokeWidth={2.8} aria-hidden="true" />
+                  <span>No Prebuilt Products</span>
+                </h4>
+                <p>
+                  Every finalist team starts from scratch on Day 1. Phase 2 introduces a brand-new problem statement, so your solution is evaluated on how fast you think, collaborate, and ship in 24 hours.
+                </p>
+              </div>
             </DashedFrame>
           </article>
         </div>
@@ -184,9 +184,9 @@ export const ChallengeSection: React.FC = () => {
           <DashedFrame className="domains-note-inner">
             <div className="domains-head">
               <RetroBadge tone="yellow">No Predefined Tracks</RetroBadge>
-              <h3>Illustrative Technology Areas (Not Confirmed Tracks)</h3>
+              <h3>Possible Technology Areas</h3>
               <p>
-                Although no specific tracks are predefined before the official challenge briefing, challenges may involve areas such as:
+                Challenges may draw from areas like:
               </p>
             </div>
             <div className="domains-pill-grid">

@@ -17,7 +17,7 @@ export const EditionsSection: React.FC = () => (
       waveSeed={1}
     >
       <div className="container editions-container groovy-reveal">
-        {/* 09. PREVIOUS EDITIONS: THE GENESIS JOURNEY */}
+        {/* Previous Editions */}
         <div className="editions-history-block">
           <div className="retro-section-head editions-head">
             <div className="groovy-sticker-pos hide-mobile editions-flower gsap-parallax-sticker">

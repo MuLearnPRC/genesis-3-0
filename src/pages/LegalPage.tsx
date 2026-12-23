@@ -74,7 +74,7 @@ const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     sections: [
       {
         heading: 'Phase 1 & Phase 2 Fees',
-        body: 'Phase 1 (Online Ideathon) registration is completely free and includes a free participation certificate for all participants. Only shortlisted teams entering Phase 2 (Offline Hackathon) pay the team fee. Early Bird registration (23 to 31 December 2026) is ₹2,000 per team, and the standard fee after 31 December 2026 is ₹2,500 per team, not per person, unless waived through the verified μLearn Level 5+ team benefit.',
+        body: 'Phase 1 (Online Ideathon) is free and includes a participation certificate. Only shortlisted teams entering Phase 2 (Offline Hackathon) pay the team fee. Early Bird registration (23 to 31 December 2026) is ₹2,000 per team, and the standard fee after 31 December 2026 is ₹2,500 per team, not per person, unless waived through the verified μLearn Level 5+ team benefit.',
       },
       {
         heading: 'Cancellations & Refunds',

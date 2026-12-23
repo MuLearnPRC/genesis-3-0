@@ -275,6 +275,7 @@
 }
 
 .phase-why-diff {
+  margin-top: auto;
   background: var(--g-yellow);
   border: 2.5px solid var(--g-ink);
   border-radius: var(--radius-md);

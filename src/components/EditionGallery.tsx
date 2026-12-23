@@ -94,7 +94,12 @@ export const EditionGallery: React.FC = () => {
                   <span className="gallery-album-stat mono-data">{album.summary}</span>
                 </div>
                 <span className="gallery-count-chip mono-data">
-                  {album.photos.filter((p) => Boolean(p.src)).length}/{album.photos.length} Photos
+                  {(() => {
+                    const filled = album.photos.filter((p) => Boolean(p.src)).length;
+                    return filled === album.photos.length
+                      ? `${filled} Photos`
+                      : `${filled}/${album.photos.length} Photos`;
+                  })()}
                 </span>
               </div>
 

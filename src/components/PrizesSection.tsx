@@ -106,8 +106,8 @@ export const PrizesSection: React.FC = () => {
               subtitle={earlyBird ? 'WAS ₹2,500 · TILL 31 DEC 2026' : 'PHASE 2 ONLY · NOT PER PERSON'}
               detail={
                 earlyBird
-                  ? 'Early Bird discount (23–31 Dec 2026) saves ₹500 per team (not per person). Standard fee after 31 Dec is ₹2,500 per team. Phase 1 is FREE with a participation certificate. Waived for qualifying μLearn Level 5+ teams.'
-                  : 'Phase 1 is FREE to register and includes a free ideathon certificate. Only teams entering Phase 2 pay ₹2,500 per team (waived for qualifying μLearn Level 5+ teams).'
+                  ? 'Early Bird discount (23–31 Dec 2026) saves ₹500 per team (not per person). Standard fee after 31 Dec is ₹2,500 per team. Phase 1 is free and includes a participation certificate. Waived for qualifying μLearn Level 5+ teams.'
+                  : 'Phase 1 is free and includes a participation certificate. Only teams entering Phase 2 pay ₹2,500 per team (waived for qualifying μLearn Level 5+ teams).'
               }
               icon={<CreditCard size={20} strokeWidth={2.5} />}
               tilt={-0.8}

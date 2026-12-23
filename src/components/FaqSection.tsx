@@ -47,7 +47,7 @@ export const FaqSection: React.FC = () => {
             <div className="final-cta-fees" aria-label="Phase 1 and Phase 2 participation fees">
               <div className="final-cta-fee-card is-sky">
                 <span className="final-cta-fee-tag mono-data">Phase 1 · Online Ideathon</span>
-                <strong>₹0: FREE</strong>
+                <strong>FREE (₹0)</strong>
                 <p>Free registration and participation certificate. Can be attached to college duty leave applications; approval depends on your college.</p>
               </div>
               <div className="final-cta-fee-card is-pink">
@@ -91,7 +91,7 @@ export const FaqSection: React.FC = () => {
           <div className="retro-section-head">
             <h2 className="retro-section-title is-orange">Frequently Asked Questions</h2>
             <p className="retro-section-lead">
-              Key details on the two independent phases, planned ₹1,00,000 reward pool, and the free μLearn team ticket benefit.
+              Key details on the two phases, ₹1,00,000 reward pool, and the μLearn Level 5+ waiver.
             </p>
           </div>
 

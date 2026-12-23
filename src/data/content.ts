@@ -35,7 +35,7 @@ export const CHECKPOINTS = [
     id: 'eval-1',
     badge: 'Checkpoint 01',
     title: 'Preliminary Evaluation 01',
-    time: '29 JANUARY 2027 | 10:00 PM',
+    time: '29 JANUARY 2027 · 10:00 PM IST',
     description:
       'First checkpoint during the 24-hour sprint to review early architecture, progress, and direction.',
     tone: 'yellow' as const,
@@ -44,7 +44,7 @@ export const CHECKPOINTS = [
     id: 'eval-2',
     badge: 'Checkpoint 02',
     title: 'Preliminary Evaluation 02',
-    time: '30 JANUARY 2027 | 9:00 AM',
+    time: '30 JANUARY 2027 · 9:00 AM IST',
     description:
       'Second checkpoint assessing working implementation and progress ahead of final shortlisting.',
     tone: 'pink' as const,
@@ -53,7 +53,7 @@ export const CHECKPOINTS = [
     id: 'eval-final',
     badge: 'Final Evaluation',
     title: 'Shortlisted Finalists',
-    time: '30 JANUARY 2027 | After Shortlisting',
+    time: '30 JANUARY 2027 · After Shortlisting',
     description:
       'Top-performing teams from both checkpoints advance to the final demo and pitch before the judging panel.',
     tone: 'sky' as const,
@@ -63,7 +63,7 @@ export const CHECKPOINTS = [
 export const PRIZE_CATEGORIES = [
   {
     title: 'Main Competition Prizes',
-    desc: 'Rewards for outstanding teams in the main hackathon competition. Final award categories and prize distribution will be announced by the organising committee.',
+    desc: 'Awards for top teams in the main hackathon. Categories and splits are announced by the organisers.',
     tone: 'yellow' as const,
   },
   {
@@ -140,13 +140,13 @@ export const EVENT_TIMELINE = [
     status: 'Registration',
     bullets: [
       'Standard Phase 2 fee of ₹2,500 per team applies after 31 December 2026.',
-      'Before 20 January: Participant onboarding.',
+      'Participant onboarding before 20 January.',
     ],
   },
   {
     step: '03',
     date: '20 JANUARY 2027',
-    title: 'Phase 1: Online Ideathon',
+    title: 'Phase 1 · Online Ideathon',
     tone: 'sky' as const,
     status: '6 Hours',
     bullets: ['10:00 AM – 4:00 PM IST (6 hours).', 'Tracks and problem statements revealed at the start.'],
@@ -158,19 +158,19 @@ export const EVENT_TIMELINE = [
     tone: 'pink' as const,
     status: 'Selection',
     bullets: [
-      '22–23 Jan: Evaluation and finalist announcement (approximately 25–30 teams).',
-      '23–25 Jan: Finalist confirmation and fee verification.',
+      '22–23 Jan · Evaluation and finalist list (25–30 teams).',
+      '23–25 Jan · Finalist confirmation and fee verification.',
     ],
   },
   {
     step: '05',
     date: '29 JANUARY 2027',
-    title: 'Phase 2: Offline Hackathon Begins',
+    title: 'Phase 2 · Offline Hackathon Begins',
     tone: 'yellow' as const,
     status: 'Day 1',
     bullets: [
-      '2:00 PM: Phase 2 offline hackathon begins. A new, independent problem statement is announced.',
-      '10:00 PM: First preliminary evaluation.',
+      '2:00 PM IST · New problem statement announced and build begins.',
+      '10:00 PM IST · First checkpoint evaluation.',
     ],
   },
   {
@@ -180,9 +180,9 @@ export const EVENT_TIMELINE = [
     tone: 'sky' as const,
     status: 'Day 2',
     bullets: [
-      '9:00 AM: Second preliminary evaluation.',
-      'After shortlisting: Final evaluation for shortlisted teams before the judges.',
-      '2:00 PM: Phase 2 concludes.',
+      '9:00 AM IST · Second checkpoint evaluation.',
+      'After shortlisting · Final demos before the judges.',
+      '2:00 PM IST · Phase 2 ends.',
     ],
   },
 ] as const;
@@ -202,7 +202,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'Will tracks be announced before the event?',
-    a: 'No. There will be no pre-announced tracks. Phase 1 tracks and problem statements will be revealed only when Phase 1 begins.',
+    a: 'No. Tracks and problem statements are revealed only when Phase 1 starts.',
   },
   {
     q: 'How long is Phase 1?',
@@ -214,11 +214,11 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'How will teams reach the final evaluation?',
-    a: 'Two preliminary evaluations will take place at 10:00 PM on 29 January and 9:00 AM on 30 January. Based on these evaluations, top-performing teams will be shortlisted for the final evaluation before the judges.',
+    a: 'Checkpoints run at 10:00 PM on 29 January and 9:00 AM on 30 January. Top teams advance to final demos before the judges.',
   },
   {
     q: 'Who can participate?',
-    a: 'Eligible student teams from colleges and universities across India. Final eligibility requirements will be communicated through the official registration guidelines.',
+    a: 'College and university student teams across India. Full eligibility rules are in the registration guidelines.',
   },
   {
     q: 'What is the maximum team size?',
@@ -230,11 +230,11 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'What is the registration and participation fee?',
-    a: 'Phase 1 (Online Ideathon) is completely free to register and includes a free ideathon participation certificate. Only teams shortlisted for Phase 2 (Offline Hackathon) pay the team fee. Early Bird registration (23 to 31 December 2026) is ₹2,000 per team, and the standard fee after 31 December is ₹2,500 per team, not per person, unless waived through the verified μLearn Level 5+ team benefit.',
+    a: 'Phase 1 (Online Ideathon) is free and includes a participation certificate. Only teams shortlisted for Phase 2 (Offline Hackathon) pay the team fee. Early Bird registration (23 to 31 December 2026) is ₹2,000 per team, and the standard fee after 31 December is ₹2,500 per team, not per person, unless waived through the verified μLearn Level 5+ team benefit.',
   },
   {
     q: 'Is there an Early Bird discount?',
-    a: 'Yes! Early Bird registration runs from 23 December to 31 December 2026. Teams registering during this window get the Phase 2 team fee discounted from ₹2,500 to ₹2,000 per team (saving ₹500 per team, not per person). Phase 1 remains completely free.',
+    a: 'Yes! Early Bird registration runs from 23 December to 31 December 2026. Teams registering during this window get the Phase 2 team fee discounted from ₹2,500 to ₹2,000 per team (saving ₹500 per team, not per person). Phase 1 is free.',
   },
   {
     q: 'Is there any special benefit for μLearn members?',
@@ -242,7 +242,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'What is the prize pool?',
-    a: 'The planned overall prize and reward pool is ₹1,00,000, including main competition prizes, mystery gifts and in-event rewards. Individual allocation will be announced separately.',
+    a: 'The total prize and reward pool is ₹1,00,000 across main awards, mystery gifts, and in-event rewards. Category splits are announced separately.',
   },
   {
     q: 'Will mentors be available?',
@@ -254,15 +254,11 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'Will all participants receive certificates?',
-    a: 'Yes. All participants who take part in Phase 1 and Phase 2 will receive free participation certificates.',
+    a: 'Yes. Every Phase 1 participant receives a participation certificate, even if your team does not qualify for Phase 2. Phase 2 finalists receive certificates too.',
   },
   {
     q: 'Can I use the Phase 1 certificate to apply for duty leave at my college?',
     a: 'Yes. You can attach the Phase 1 certificate to a college duty leave application. Final approval depends on your college.',
-  },
-  {
-    q: "Will I receive a certificate even if my team doesn't qualify for Phase 2?",
-    a: 'Yes. All participants who take part in Phase 1 will receive a participation certificate, regardless of whether their team qualifies for Phase 2.',
   },
   {
     q: 'Will food, refreshments and swags be provided in Phase 2?',

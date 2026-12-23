@@ -17,7 +17,7 @@ export const EvaluationSection: React.FC = () => (
         </div>
         <h2 className="retro-section-title is-orange">Evaluations &amp; Shortlisting</h2>
         <p className="retro-section-lead">
-          Two preliminary evaluation checkpoints will be held during the 24-hour hackathon, leading to the final evaluation for top shortlisted teams.
+          Two checkpoints during the 24-hour sprint narrow teams down for final demos.
         </p>
       </div>
 
