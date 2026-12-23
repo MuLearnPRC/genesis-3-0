@@ -60,23 +60,34 @@ export const CHECKPOINTS = [
   },
 ] as const;
 
-export const PRIZE_CATEGORIES = [
+export const MAIN_PRIZES = [
   {
-    title: 'Main Competition Prizes',
-    desc: 'Awards for top teams in the main hackathon. Categories and splits are announced by the organisers.',
+    rank: '1st',
+    title: 'First Prize',
+    amount: '₹50,000',
     tone: 'yellow' as const,
+    podiumOrder: 2,
   },
   {
-    title: 'Mystery Gifts',
-    desc: 'Surprise rewards recognising standout moments and teams beyond the main podium.',
-    tone: 'pink' as const,
-  },
-  {
-    title: 'In-Event Prizes',
-    desc: 'Extra rewards from mini-challenges, surprise competitions, and special activities during the sprint.',
+    rank: '2nd',
+    title: 'Second Prize',
+    amount: '₹25,000',
     tone: 'sky' as const,
+    podiumOrder: 1,
+  },
+  {
+    rank: '3rd',
+    title: 'Third Prize',
+    amount: '₹12,500',
+    tone: 'pink' as const,
+    podiumOrder: 3,
   },
 ] as const;
+
+export const EXTRA_REWARD_POOL = {
+  title: 'Mystery Gifts & In-Event Prizes',
+  desc: 'Surprise rewards from mini-challenges, standout moments, and activities during the 24-hour sprint.',
+} as const;
 
 export const MULEARN_CONDITIONS: readonly string[] = [
   'At least two members of the registered team must be eligible μLearn members.',
@@ -128,8 +139,8 @@ export const EVENT_TIMELINE = [
     status: 'Early Bird',
     bullets: [
       'Early Bird registration opens 23 December and closes 31 December 2026.',
-      'Discounted Phase 2 fee of ₹2,000 per team, down from ₹2,500. Save ₹500.',
-      'Phase 1 Online Ideathon remains free with a participation certificate.',
+      'No payment upfront. Teams shortlisted for Phase 2 pay ₹2,000 per team instead of ₹2,500.',
+      'Phase 1 Online Ideathon stays free with a participation certificate.',
     ],
   },
   {
@@ -230,11 +241,11 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'What is the registration and participation fee?',
-    a: 'Phase 1 (Online Ideathon) is free and includes a participation certificate. Only teams shortlisted for Phase 2 (Offline Hackathon) pay the team fee. Early Bird registration (23 to 31 December 2026) is ₹2,000 per team, and the standard fee after 31 December is ₹2,500 per team, not per person, unless waived through the verified μLearn Level 5+ team benefit.',
+    a: 'Registration is free with no payment upfront. Only teams that qualify for Phase 2 (Offline Hackathon) pay the fee. Early Bird teams (registered 23 to 31 December 2026) pay ₹2,000 per team, and teams registered after 31 December pay ₹2,500 per team, not per person, unless waived through the μLearn Level 5+ benefit.',
   },
   {
     q: 'Is there an Early Bird discount?',
-    a: 'Yes! Early Bird registration runs from 23 December to 31 December 2026. Teams registering during this window get the Phase 2 team fee discounted from ₹2,500 to ₹2,000 per team (saving ₹500 per team, not per person). Phase 1 is free.',
+    a: 'Yes. Early Bird registration opens today, 23 December, and runs through 31 December 2026 with no payment upfront. If your team qualifies for Phase 2, you pay ₹2,000 per team instead of ₹2,500.',
   },
   {
     q: 'Is there any special benefit for μLearn members?',
@@ -242,7 +253,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'What is the prize pool?',
-    a: 'The total prize and reward pool is ₹1,00,000 across main awards, mystery gifts, and in-event rewards. Category splits are announced separately.',
+    a: 'The ₹1,00,000 pool awards ₹50,000 for 1st place, ₹25,000 for 2nd place, and ₹12,500 for 3rd place, plus mystery gifts and in-event prizes.',
   },
   {
     q: 'Will mentors be available?',

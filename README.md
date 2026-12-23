@@ -15,10 +15,10 @@ Official event website for **GENESIS 3.0**, a two-phase national-level innovatio
 | **Team Size** | Maximum 4 members per team |
 | **Expected Finalists** | Approximately 25 to 30 teams |
 | **Phase 1 Registration Fee** | Free (includes a free ideathon participation certificate) |
-| **Early Bird Offer (23–31 Dec 2026)** | `₹2,000` per team (discounted from `₹2,500` — save `₹500` per team) |
-| **Phase 2 Fee (Shortlisted Only)** | `₹2,500` per team standard after 31 Dec 2026 (not per person; paid only by teams entering Phase 2) |
+| **Early Bird Offer (23–31 Dec 2026)** | `₹2,000` per team (down from `₹2,500`; no payment upfront, pay only if shortlisted for Phase 2) |
+| **Phase 2 Fee (Shortlisted Only)** | `₹2,500` per team after 31 Dec 2026 (not per person; pay only after passing into Phase 2) |
 | **μLearn Benefit** | Two eligible μLearn Level 5+ members = one free Phase 2 team ticket (subject to verification; covers fee only) |
-| **Prize & Reward Pool** | `₹1,00,000` (main competition prizes, mystery gifts, and in-event rewards; breakdown TBA) |
+| **Prize & Reward Pool** | `₹1,00,000` total (`₹50,000` 1st, `₹25,000` 2nd, `₹12,500` 3rd, plus mystery gifts & in-event prizes) |
 | **Certificates** | Participation certificates for all Phase 1 and Phase 2 participants (Phase 1 certificates can support duty leave applications; approval is subject to each college's policies) |
 | **Phase 2 Perks** | Food arrangements, refreshments throughout the event, and GENESIS 3.0 swags, goodies and event merchandise |
 

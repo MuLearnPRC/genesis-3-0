@@ -65,8 +65,8 @@ export const FaqSection: React.FC = () => {
                 )}
                 <p>
                   {earlyBird
-                    ? 'Discounted Early Bird rate until 31 December 2026 (standard ₹2,500 after). Shortlisted teams only, not per person, max 4 members. Free team ticket for eligible μLearn Level 5+ teams.'
-                    : 'Shortlisted teams only (not per person, max 4 members). Free team ticket for eligible μLearn Level 5+ teams.'}
+                    ? 'No payment upfront. Register during Early Bird (23–31 Dec 2026) and pay ₹2,000 per team only if shortlisted for Phase 2 (₹2,500 after 31 Dec). Waived for eligible μLearn Level 5+ teams.'
+                    : 'No payment upfront. Pay ₹2,500 per team only if shortlisted for Phase 2 (not per person, max 4 members). Waived for eligible μLearn Level 5+ teams.'}
                 </p>
               </div>
             </div>

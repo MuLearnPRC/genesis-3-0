@@ -31,11 +31,11 @@ No competition tracks are predefined before the official challenge briefings.
 ## Capabilities and Constraints
 
 - React 19 + TypeScript + Vite static SPA deployed on Vercel (`vercel.json`), with routes `/` (single-page landing), `/code-of-conduct`, `/terms`, `/refund-policy`, and `*` (404).
-- Dynamic Early Bird pricing window: **23–31 December 2026** (`₹2,000` per team, discounted from `₹2,500` standard — saves `₹500`, not per person). Auto-reverts to standard pricing after 31 December 2026 IST.
+- Dynamic Early Bird pricing window: **23–31 December 2026** (`₹2,000` per team, discounted from `₹2,500` standard; saves `₹500`, not per person). **No payment upfront.** Teams register free starting 23 December 2026 and pay only after passing into Phase 2. Auto-reverts to standard pricing after 31 December 2026 IST.
+- Prize pool (`₹1,00,000`): **1st `₹50,000`**, **2nd `₹25,000`**, **3rd `₹12,500`**, plus mystery gifts and in-event prizes.
 - Multi-phase countdown timer: Phase 1 kickoff → Phase 2 kickoff → 24-hour live build timer (`29 Jan 2:00 PM → 30 Jan 2:00 PM IST`) → Concluded.
 - **Confirmed open/TBD product facts (do not fabricate):**
-  - Exact mechanic for locking in the Early Bird `₹2,000` Phase 2 rate when Phase 1 is free and finalists are announced 22–23 January 2027 (confirm with organisers whether free Phase 1 registration before 31 Dec locks the discount or whether payment timing differs).
-  - Exact breakdown/allocation across main competition prizes, mystery gifts, and in-event rewards within the `₹1,00,000` pool.
+  - Exact breakdown of the non-podium portion (mystery gifts, in-event rewards, and event items — do not assign a fixed rupee figure to mystery prizes).
   - Final Phase 2 overnight/campus logistics, mentorship lineup, and final policy text replacing current `"Preliminary Policy"` labels.
 
 ## Brand Commitments

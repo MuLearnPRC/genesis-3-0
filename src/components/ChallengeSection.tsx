@@ -91,7 +91,7 @@ export const ChallengeSection: React.FC = () => {
                 <span>20 JAN 2027 · 10:00 AM – 4:00 PM IST · ONLINE</span>
               </p>
               <p className="phase-fee-pill is-free mono-data">
-                FREE REGISTRATION · FREE IDEATHON CERTIFICATE
+                NO PAYMENT UPFRONT · FREE PARTICIPATION CERTIFICATE
               </p>
               <p className="phase-copy">
                 Compete with teams across India to qualify for the offline finale. Tracks and problem statements drop at 10:00 AM IST.

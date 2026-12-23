@@ -1,7 +1,7 @@
 import React from 'react';
-import { Award, CheckCircle2, CreditCard, FileCheck2, Gift, Layers, Ticket, Trophy, Users } from 'lucide-react';
+import { Award, CheckCircle2, CreditCard, FileCheck2, Gift, Layers, Medal, Trophy, Users } from 'lucide-react';
 import { EVENT_CONFIG, isEarlyBirdActive } from '../config/event';
-import { MULEARN_CONDITIONS, PRIZE_CATEGORIES } from '../data/content';
+import { EXTRA_REWARD_POOL, MAIN_PRIZES, MULEARN_CONDITIONS } from '../data/content';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { RetroPanel, DashedFrame } from './retro/RetroPanel';
 import { RetroBadge, TicketCard } from './retro/RetroUI';
@@ -50,22 +50,35 @@ export const PrizesSection: React.FC = () => {
             innerClassName="prizes-panel-inner"
           >
             <p className="prizes-amount mono-data">{EVENT_CONFIG.prizePool}</p>
-            <div className="prize-categories-grid">
-              {PRIZE_CATEGORIES.map((item, idx) => (
-                <article key={item.title} className={`prize-cat-card is-${item.tone}`}>
-                  <span className="prize-cat-icon" aria-hidden="true">
-                    {idx === 0 ? (
-                      <Trophy size={18} strokeWidth={2.6} />
-                    ) : idx === 1 ? (
-                      <Gift size={18} strokeWidth={2.6} />
+
+            <div className="prize-podium" aria-label="Main prize distribution">
+              {MAIN_PRIZES.map((prize) => (
+                <article
+                  key={prize.rank}
+                  className={`prize-podium-step is-${prize.tone} is-rank-${prize.podiumOrder}`}
+                >
+                  <span className="prize-podium-icon" aria-hidden="true">
+                    {prize.podiumOrder === 2 ? (
+                      <Trophy size={22} strokeWidth={2.5} />
                     ) : (
-                      <Ticket size={18} strokeWidth={2.6} />
+                      <Medal size={20} strokeWidth={2.5} />
                     )}
                   </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
+                  <span className="prize-podium-rank mono-data">{prize.rank}</span>
+                  <h3 className="prize-podium-amount mono-data">{prize.amount}</h3>
+                  <span className="prize-podium-label">{prize.title}</span>
                 </article>
               ))}
+            </div>
+
+            <div className="prize-extras-strip">
+              <span className="prize-extras-icon" aria-hidden="true">
+                <Gift size={20} strokeWidth={2.5} />
+              </span>
+              <div className="prize-extras-copy">
+                <h3>Plus {EXTRA_REWARD_POOL.title}</h3>
+                <p>{EXTRA_REWARD_POOL.desc}</p>
+              </div>
             </div>
             <p className="prizes-cert-badge">
               <CheckCircle2 size={17} strokeWidth={2.6} aria-hidden="true" />
@@ -106,8 +119,8 @@ export const PrizesSection: React.FC = () => {
               subtitle={earlyBird ? 'WAS ₹2,500 · TILL 31 DEC 2026' : 'PHASE 2 ONLY · NOT PER PERSON'}
               detail={
                 earlyBird
-                  ? 'Early Bird discount (23–31 Dec 2026) saves ₹500 per team (not per person). Standard fee after 31 Dec is ₹2,500 per team. Phase 1 is free and includes a participation certificate. Waived for qualifying μLearn Level 5+ teams.'
-                  : 'Phase 1 is free and includes a participation certificate. Only teams entering Phase 2 pay ₹2,500 per team (waived for qualifying μLearn Level 5+ teams).'
+                  ? 'No payment upfront. Register during Early Bird (23–31 Dec 2026) and pay ₹2,000 per team only if you reach Phase 2 (₹2,500 after 31 Dec). Waived for μLearn Level 5+ teams.'
+                  : 'No payment upfront. Pay ₹2,500 per team only if you reach Phase 2 (waived for μLearn Level 5+ teams). Phase 1 includes a participation certificate.'
               }
               icon={<CreditCard size={20} strokeWidth={2.5} />}
               tilt={-0.8}
