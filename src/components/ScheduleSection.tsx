@@ -53,7 +53,7 @@ export const ScheduleSection: React.FC = () => (
       </div>
 
       <p className="schedule-note">
-        The detailed schedule, including reporting instructions and final presentation timings, will be communicated to confirmed finalists. All timings remain subject to official confirmation by the organising committee.
+        Confirmed finalists get reporting instructions and final presentation timings before Phase 2. Timings may change if needed.
       </p>
 
       {/* 08. VENUE & PARTICIPANT EXPERIENCE (§11) */}
@@ -66,7 +66,7 @@ export const ScheduleSection: React.FC = () => (
             <RetroBadge tone="yellow">Venue &amp; Participant Experience</RetroBadge>
             <h3>{EVENT_CONFIG.venueFull}</h3>
             <p className="venue-desc">
-              Venue facilities (subject to institutional approval):
+              Planned campus facilities:
             </p>
           </div>
         </div>
@@ -84,7 +84,7 @@ export const ScheduleSection: React.FC = () => (
             <RetroBadge tone="yellow">Phase 2 Perks</RetroBadge>
             <h4>More Than 24 Hours of Coding</h4>
             <p>
-              We&apos;ve got more than just challenges planned for you. Participants attending the Phase 2 offline hackathon will be provided with:
+              Phase 2 finalists receive:
             </p>
           </div>
           <div className="venue-perks-grid">
@@ -105,12 +105,12 @@ export const ScheduleSection: React.FC = () => (
             ))}
           </div>
           <p className="venue-perks-tagline">
-            Come for the challenge, stay for the experience, and take home more than just memories.
+            Build something real and take home GENESIS 3.0 swag.
           </p>
         </DashedFrame>
 
         <p className="venue-disclaimer">
-          Final campus arrangements, including overnight access and rest facilities, will be communicated to confirmed finalists and will be subject to institutional approval.
+          Overnight access and rest arrangements are confirmed with finalists once approved by the college.
         </p>
       </div>
     </div>

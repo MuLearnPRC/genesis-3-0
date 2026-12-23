@@ -4,19 +4,19 @@ export interface FaqItem {
 }
 
 export const PHASE1_POINTS: readonly string[] = [
-  'No predefined tracks will be published before the competition.',
-  'Technology tracks will be announced during Phase 1.',
-  'The relevant problem statement will be introduced during the official challenge briefing.',
-  'The challenge will define the expected scope and deliverables.',
-  'All participating teams will follow the official challenge instructions.',
+  'No predefined tracks are published before the event.',
+  'Technology tracks are announced when Phase 1 starts.',
+  'The problem statement is shared during the briefing.',
+  'Each briefing lists the expected scope and deliverables.',
+  'All teams follow the official briefing instructions.',
 ];
 
 export const PHASE2_POINTS: readonly string[] = [
-  'Phase 2 will have its own problem statement.',
-  'The Phase 2 challenge will not be a continuation of Phase 1.',
-  'Tracks or challenge categories will be announced during the Phase 2 briefing.',
-  'Teams will receive the necessary challenge details before development begins.',
-  'Judging criteria and submission requirements will be communicated officially.',
+  'Phase 2 has its own problem statement.',
+  'It is not a continuation of Phase 1.',
+  'Tracks and challenge categories are announced during the Phase 2 briefing.',
+  'Teams get full challenge details before coding begins.',
+  'Judging criteria and submission rules are shared before development.',
 ];
 
 export const ILLUSTRATIVE_DOMAINS: readonly string[] = [
@@ -73,29 +73,29 @@ export const PRIZE_CATEGORIES = [
   },
   {
     title: 'In-Event Prizes',
-    desc: 'Additional prizes and rewards introduced through selected activities and challenges during the event, including mini-challenges, surprise competitions, interactive activities, participation-based rewards and special recognitions.',
+    desc: 'Extra rewards from mini-challenges, surprise competitions, and special activities during the sprint.',
     tone: 'sky' as const,
   },
 ] as const;
 
 export const MULEARN_CONDITIONS: readonly string[] = [
   'At least two members of the registered team must be eligible μLearn members.',
-  'Each qualifying member must have attained Level 5 or above.',
+  'Each qualifying member must be at Level 5 or above.',
   'Eligibility must be verified by the organising committee.',
   'The benefit applies to one team ticket, not individual tickets.',
   'The team must still complete the official finalist confirmation process.',
-  'The remaining team members can be from any eligible institution, subject to the event’s general eligibility rules.',
+  'Remaining team members can be from any eligible college, following the event\'s general eligibility rules.',
 ];
 
 export const PLANNED_FACILITIES: readonly string[] = [
-  'Dedicated development spaces and working arrangements.',
-  'Seating, tables, power outlets and charging facilities.',
-  'Internet connectivity and technical assistance.',
-  'Projector and presentation facilities.',
-  'Drinking water, meals and refreshments.',
+  'Dedicated team workspaces.',
+  'Seating, tables, and power outlets.',
+  'Internet access and tech support.',
+  'Projector and presentation setup.',
+  'Drinking water, meals, and refreshments.',
   'Designated rest areas.',
-  'Registration and participant help desk.',
-  'Operational and volunteer support.',
+  'Registration and help desk.',
+  'On-site volunteer support.',
 ];
 
 export const PHASE2_PERKS = [
@@ -108,7 +108,7 @@ export const PHASE2_PERKS = [
   {
     id: 'refreshments',
     title: 'Refreshments',
-    desc: 'Refreshments to keep participants energised throughout the event.',
+    desc: 'Snacks and drinks throughout the 24 hours.',
     tone: 'pink' as const,
   },
   {
@@ -128,7 +128,7 @@ export const EVENT_TIMELINE = [
     status: 'Early Bird',
     bullets: [
       'Early Bird registration opens 23 December and closes 31 December 2026.',
-      'Discounted Phase 2 fee: ₹2,000 per team (regularly ₹2,500 — save ₹500).',
+      'Discounted Phase 2 fee of ₹2,000 per team, down from ₹2,500. Save ₹500.',
       'Phase 1 Online Ideathon remains free with a participation certificate.',
     ],
   },
@@ -190,7 +190,7 @@ export const EVENT_TIMELINE = [
 export const FAQS: readonly FaqItem[] = [
   {
     q: 'What is GENESIS 3.0?',
-    a: 'A national-level innovation challenge featuring an online ideathon and an offline 24-hour hackathon.',
+    a: 'A national-level innovation challenge with an online ideathon and a 24-hour offline hackathon.',
   },
   {
     q: 'When is GENESIS 3.0 happening?',
@@ -198,7 +198,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'Are the two phases based on the same problem statement?',
-    a: 'No. Phase 2 will have a completely different and independent problem statement. This is intended to discourage reliance on prebuilt products.',
+    a: 'No. Phase 2 has a new, unrelated problem statement so every finalist builds fresh on-site instead of bringing a prebuilt project.',
   },
   {
     q: 'Will tracks be announced before the event?',
@@ -230,7 +230,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'What is the registration and participation fee?',
-    a: 'Phase 1 (Online Ideathon) is completely free to register and includes a free ideathon participation certificate. Only teams shortlisted and entering Phase 2 (Offline Hackathon) pay the team fee — discounted to ₹2,000 per team during Early Bird registration (23–31 December 2026), and ₹2,500 per team (not per person) after 31 December 2026, unless waived through the verified μLearn Level 5+ team benefit.',
+    a: 'Phase 1 (Online Ideathon) is completely free to register and includes a free ideathon participation certificate. Only teams shortlisted for Phase 2 (Offline Hackathon) pay the team fee. Early Bird registration (23 to 31 December 2026) is ₹2,000 per team, and the standard fee after 31 December is ₹2,500 per team, not per person, unless waived through the verified μLearn Level 5+ team benefit.',
   },
   {
     q: 'Is there an Early Bird discount?',
@@ -246,7 +246,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'Will mentors be available?',
-    a: 'Mentorship opportunities are planned for Phase 2, subject to availability.',
+    a: 'Mentors will be available during Phase 2 where schedules allow.',
   },
   {
     q: 'Where is the offline hackathon conducted?',
@@ -258,7 +258,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'Can I use the Phase 1 certificate to apply for duty leave at my college?',
-    a: "Yes. The Phase 1 participation certificate can be submitted as supporting documentation when applying for duty leave at your respective college. However, duty leave approval is subject to your institution's policies.",
+    a: 'Yes. You can attach the Phase 1 certificate to a college duty leave application. Final approval depends on your college.',
   },
   {
     q: "Will I receive a certificate even if my team doesn't qualify for Phase 2?",
@@ -266,7 +266,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'Will food, refreshments and swags be provided in Phase 2?',
-    a: 'Yes. Participants attending the Phase 2 offline hackathon will be provided with food arrangements during the event, refreshments to keep participants energised, and GENESIS 3.0 swags, goodies and event merchandise.',
+    a: 'Yes. Phase 2 finalists get meals, snacks and drinks throughout the 24 hours, and GENESIS 3.0 goodies and event merchandise.',
   },
   {
     q: 'How do I register?',

@@ -115,7 +115,7 @@ export const ChallengeSection: React.FC = () => {
               <div className="phase-callout is-pink">
                 <AlertCircle size={18} strokeWidth={2.6} aria-hidden="true" />
                 <p>
-                  <strong>Heads up:</strong> Phase 1 tracks and problem statements carry no weight in Phase 2 — finalists receive a completely new challenge on-site.
+                  <strong>Heads up:</strong> Phase 1 tracks and problem statements carry no weight in Phase 2. Finalists receive a completely new challenge on-site.
                 </p>
               </div>
             </DashedFrame>

@@ -58,11 +58,11 @@ const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       },
       {
         heading: 'Schedule & Policy Updates',
-        body: 'All schedules, logistics, partnerships, and policies remain subject to confirmation and adjustment by μLearn PRC × HYVE, Providence College of Engineering. Material updates will be communicated to registered teams via official channels.',
+        body: 'Schedules, logistics, partnerships, and policies may be updated by μLearn PRC × HYVE, Providence College of Engineering. Registered teams are notified through official channels when anything changes.',
       },
       {
         heading: 'μLearn Level 5+ Benefit',
-        body: 'Teams meeting the verified eligibility requirement of two μLearn Level 5 or above members may qualify for one free Phase 2 team ticket, subject to verification. This benefit waives the Phase 2 team fee (₹2,000 Early Bird / ₹2,500 standard) only and does not cover travel, accommodation, or personal expenses.',
+        body: 'Teams with at least two verified μLearn Level 5 or above members qualify for one free Phase 2 team ticket. This benefit waives the Phase 2 team fee (₹2,000 Early Bird / ₹2,500 standard) only and does not cover travel, accommodation, or personal expenses.',
       },
     ],
   },
@@ -74,7 +74,7 @@ const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     sections: [
       {
         heading: 'Phase 1 & Phase 2 Fees',
-        body: 'Phase 1 (Online Ideathon) registration is completely free and includes a free participation certificate for all participants. Only shortlisted teams entering Phase 2 (Offline Hackathon) pay the team fee — discounted to ₹2,000 per team during Early Bird registration (23–31 December 2026) and ₹2,500 per team (not per person) after 31 December 2026 — unless waived through the verified μLearn Level 5+ team benefit.',
+        body: 'Phase 1 (Online Ideathon) registration is completely free and includes a free participation certificate for all participants. Only shortlisted teams entering Phase 2 (Offline Hackathon) pay the team fee. Early Bird registration (23 to 31 December 2026) is ₹2,000 per team, and the standard fee after 31 December 2026 is ₹2,500 per team, not per person, unless waived through the verified μLearn Level 5+ team benefit.',
       },
       {
         heading: 'Cancellations & Refunds',

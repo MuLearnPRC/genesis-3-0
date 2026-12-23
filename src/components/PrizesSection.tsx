@@ -26,7 +26,7 @@ export const PrizesSection: React.FC = () => {
         <div className="retro-section-head">
           <h2 className="retro-section-title is-cream">{EVENT_CONFIG.prizePool} in Rewards</h2>
           <p className="retro-section-lead on-bright">
-            More than just podium trophies — compete for main awards, mystery gifts, and surprise in-event rewards throughout the 24-hour sprint.
+            Compete for main awards, mystery gifts, and surprise in-event rewards across the 24-hour sprint.
           </p>
         </div>
 
@@ -131,7 +131,7 @@ export const PrizesSection: React.FC = () => {
               <div>
                 <h4>Duty Leave Support</h4>
                 <p>
-                  Phase 1 certificates can be submitted as supporting documentation for duty leave applications at participants&apos; colleges. Approval is subject to your institution&apos;s policies.
+                  Attach your Phase 1 certificate to college duty leave applications. Final approval depends on your college.
                 </p>
               </div>
             </article>
@@ -150,7 +150,7 @@ export const PrizesSection: React.FC = () => {
                 Two Eligible μLearn Level 5+ Members = <strong>One Free Phase 2 Team Ticket.</strong>
               </p>
               <p className="mulearn-desc">
-                A team that includes at least two eligible μLearn members who have attained Level 5 or above qualifies for a free team participation ticket for the offline hackathon, subject to verification.
+                A team with at least two μLearn members at Level 5 or above gets a free team ticket for the offline hackathon after verification.
               </p>
             </div>
             <ul className="mulearn-list">
@@ -162,7 +162,7 @@ export const PrizesSection: React.FC = () => {
               ))}
             </ul>
             <p className="mulearn-footnote">
-              The free ticket waives the Phase 2 team participation fee (₹2,000 Early Bird / ₹2,500 standard). It does not automatically cover travel, accommodation or any other expenses unless separately specified by the organisers. Verification procedures and supporting proof requirements will be communicated during finalist confirmation.
+              The free ticket waives the Phase 2 team participation fee (₹2,000 Early Bird / ₹2,500 standard). It does not automatically cover travel, accommodation or any other expenses unless separately specified by the organisers. We share verification steps during finalist confirmation.
             </p>
           </DashedFrame>
         </div>

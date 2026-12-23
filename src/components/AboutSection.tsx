@@ -31,7 +31,7 @@ export const AboutSection: React.FC = () => (
               </RetroBadge>
             </div>
             <h2 className="retro-section-title is-orange about-heading">
-              More Than Just a Hackathon.
+              Two Phases. Fresh Problems.
             </h2>
             <p className="about-lead">
               <strong>{EVENT_CONFIG.fullName}</strong> is a national-level innovation challenge
@@ -40,10 +40,10 @@ export const AboutSection: React.FC = () => (
               possibilities and demonstrate their ability to innovate under pressure.
             </p>
             <p className="about-body">
-              Building upon the experience and achievements of its previous editions,{' '}
-              <strong>{EVENT_CONFIG.fullName}</strong> brings together student innovators from
-              institutions across India, beginning with a 6-hour online ideathon and
-              culminating in a 24-hour offline hackathon where shortlisted teams receive a
+              Following the first two editions,{' '}
+              <strong>{EVENT_CONFIG.fullName}</strong> brings student teams from colleges
+              across India together for a 6-hour online ideathon and a 24-hour offline
+              hackathon where shortlisted teams receive a
               separate problem statement and challenge.
             </p>
 

@@ -48,7 +48,7 @@ export const FaqSection: React.FC = () => {
               <div className="final-cta-fee-card is-sky">
                 <span className="final-cta-fee-tag mono-data">Phase 1 · Online Ideathon</span>
                 <strong>₹0: FREE</strong>
-                <p>Free registration + free participation certificate (supports duty leave applications; approval is subject to your institution&apos;s policies).</p>
+                <p>Free registration and participation certificate. Can be attached to college duty leave applications; approval depends on your college.</p>
               </div>
               <div className="final-cta-fee-card is-pink">
                 <span className="final-cta-fee-tag mono-data">

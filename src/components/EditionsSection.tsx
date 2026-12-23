@@ -49,7 +49,7 @@ export const EditionsSection: React.FC = () => (
                 <li>2 teams from outside Kerala.</li>
               </ul>
               <p className="edition-desc">
-                Institutional and ecosystem support included <strong>IEEE SB PRC</strong> and the <strong>College Senate</strong>, with refreshment partnerships from <strong>Kulti Ice Cream</strong> and <strong>Mysterious Penna</strong>. The edition culminated in a 24-hour on-campus hackathon.
+                Institutional and ecosystem support included <strong>IEEE SB PRC</strong> and the <strong>College Senate</strong>, with refreshment partners <strong>Kulti Ice Cream</strong> and <strong>Mysterious Penna</strong>. It ended with a 24-hour on-campus hackathon.
               </p>
             </article>
 
@@ -58,7 +58,7 @@ export const EditionsSection: React.FC = () => (
               <h3>GENESIS 3.0</h3>
               <p className="edition-stat mono-data">National-Level Experience</p>
               <p className="edition-desc">
-                Building upon the experience of its previous editions, GENESIS 3.0 aims to expand participation to a national audience, introduce independent challenges across two phases, increase industry and ecosystem engagement, and strengthen the overall participant experience through a planned <strong>₹1,00,000</strong> prize and reward pool.
+                GENESIS 3.0 opens the competition nationwide with two independent challenges, industry and campus partners, and a <strong>₹1,00,000</strong> prize and reward pool.
               </p>
             </article>
           </div>
