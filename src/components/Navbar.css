@@ -205,13 +205,18 @@
   }
 }
 
-.retro-mobile-drawer-inner {
-  border: 2.5px dashed var(--g-ink);
+.retro-dashed-frame.retro-mobile-drawer-inner {
+  border: none;
   border-radius: 18px;
+  --dashed-rx: 16.5px;
   padding: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+}
+
+.retro-mobile-drawer-inner .retro-dashed-rect {
+  stroke-width: 2.5px;
 }
 
 .retro-mobile-links {

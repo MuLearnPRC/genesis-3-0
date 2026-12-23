@@ -2,6 +2,7 @@ import React from 'react';
 import { CalendarDays, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { GroovyBackground } from './retro/GroovyBackground';
+import { DashedFrame } from './retro/RetroPanel';
 import { GenesisWordmark } from './retro/GenesisWordmark';
 import { MuLearnMark } from './retro/MuLearnMark';
 import { BackToTopSticker, GroovyFlower, SparkleStar4, VinylDisc } from './retro/GroovyMotifs';
@@ -49,7 +50,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
         </div>
 
         <div className="footer-info-panel">
-          <div className="footer-info-inner">
+          <DashedFrame className="footer-info-inner">
             <div className="footer-grid">
               <div className="footer-col">
                 <h3>{EVENT_CONFIG.fullName}</h3>
@@ -85,8 +86,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
                   <li><a href="#schedule">Timeline</a></li>
                   <li><a href="#evaluation">Evaluation</a></li>
                   <li><a href="#editions">Previous Editions</a></li>
-                  <li><a href="#faq">FAQs</a></li>
                   <li><a href="#register">Register</a></li>
+                  <li><a href="#faq">FAQs</a></li>
                 </ul>
               </div>
 
@@ -157,7 +158,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
               </div>
               <BackToTopSticker />
             </div>
-          </div>
+          </DashedFrame>
         </div>
       </div>
     </GroovyBackground>

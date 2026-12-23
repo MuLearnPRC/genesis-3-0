@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Camera, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { EDITION_GALLERY, type EditionGalleryAlbum, type GalleryPhotoSlot } from '../data/content';
 import { RetroBadge } from './retro/RetroUI';
+import { DashedFrame } from './retro/RetroPanel';
 import './EditionGallery.css';
 
 type GalleryFilter = 'all' | EditionGalleryAlbum['id'];
@@ -85,7 +86,7 @@ export const EditionGallery: React.FC = () => {
       <div className="gallery-albums-stack">
         {visibleAlbums.map((album) => (
           <div key={album.id} className={`gallery-album-panel is-${album.tone}`}>
-            <div className="gallery-album-inner">
+            <DashedFrame className="gallery-album-inner">
               <div className="gallery-album-header">
                 <div className="gallery-album-meta">
                   <RetroBadge tone="dark">{album.badge}</RetroBadge>
@@ -153,7 +154,7 @@ export const EditionGallery: React.FC = () => {
                   );
                 })}
               </div>
-            </div>
+            </DashedFrame>
           </div>
         ))}
       </div>

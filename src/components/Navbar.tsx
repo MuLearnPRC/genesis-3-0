@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, RotateCcw, X } from 'lucide-react';
 import { GenesisWordmark } from './retro/GenesisWordmark';
+import { DashedFrame } from './retro/RetroPanel';
 import { EditionBurst } from './retro/EditionBurst';
 import { MuLearnMark } from './retro/MuLearnMark';
 import './Navbar.css';
@@ -172,7 +173,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
             aria-modal="true"
             aria-label="Mobile menu"
           >
-            <div className="retro-mobile-drawer-inner">
+            <DashedFrame className="retro-mobile-drawer-inner">
               <ul className="retro-mobile-links">
                 {NAV_LINKS.map((link) => {
                   const active = activeHash === link.href;
@@ -207,7 +208,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
                   <span>Replay Intro Poster</span>
                 </button>
               </div>
-            </div>
+            </DashedFrame>
           </div>
         </>
       )}

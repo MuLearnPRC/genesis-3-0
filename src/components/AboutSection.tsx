@@ -2,6 +2,7 @@ import React from 'react';
 import { Compass } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
 import { RetroBadge } from './retro/RetroUI';
+import { DashedFrame } from './retro/RetroPanel';
 import { GroovyFlower, RetroRainbowArc, SparkleStar4, VinylDisc } from './retro/GroovyMotifs';
 import './AboutSection.css';
 
@@ -22,7 +23,7 @@ export const AboutSection: React.FC = () => (
           <GroovyFlower petalTone="sky" centerTone="yellow" size={72} />
         </div>
         <div className="about-story-card">
-          <div className="about-story-inner">
+          <DashedFrame className="about-story-inner">
             <div className="about-badge-row">
               <RetroBadge tone="yellow" rotate={-2}>Edition {EVENT_CONFIG.edition}</RetroBadge>
               <RetroBadge tone="pink" rotate={2}>
@@ -73,7 +74,7 @@ export const AboutSection: React.FC = () => (
                 <span className="about-fact-lbl">Prize Pool</span>
               </div>
             </div>
-          </div>
+          </DashedFrame>
         </div>
       </div>
     </div>

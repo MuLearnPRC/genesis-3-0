@@ -32,8 +32,8 @@
   margin-bottom: clamp(2rem, 3.8vw, 2.85rem);
 }
 
-.diff-spotlight-inner {
-  border: 3px dashed var(--g-ink);
+.retro-dashed-frame.diff-spotlight-inner {
+  border: none;
   border-radius: 24px;
   padding: clamp(1.25rem, 2.6vw, 1.95rem) clamp(1.1rem, 2.6vw, 2rem);
   display: flex;
@@ -145,9 +145,9 @@
 .phase-poster-card.is-yellow { background: var(--g-yellow); }
 .phase-poster-card.is-sky { background: var(--g-sky); }
 
-.phase-poster-inner {
+.retro-dashed-frame.phase-poster-inner {
   flex: 1;
-  border: 3px dashed var(--g-ink);
+  border: none;
   border-radius: 24px;
   background: rgba(255, 240, 197, 0.72);
   padding: clamp(1.3rem, 2.6vw, 2rem);
@@ -331,8 +331,8 @@
   box-shadow: 7px 7px 0 var(--g-ink);
 }
 
-.domains-note-inner {
-  border: 3px dashed var(--g-ink);
+.retro-dashed-frame.domains-note-inner {
+  border: none;
   border-radius: 24px;
   padding: clamp(1.25rem, 2.5vw, 1.85rem);
   display: flex;

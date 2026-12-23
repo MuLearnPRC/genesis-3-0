@@ -3,6 +3,7 @@ import { AlertCircle, CheckCircle2, Clock, Globe, Info, MapPin, ShieldAlert } fr
 import { EVENT_CONFIG, isEarlyBirdActive } from '../config/event';
 import { ILLUSTRATIVE_DOMAINS, PHASE1_POINTS, PHASE2_POINTS } from '../data/content';
 import { GroovyBackground } from './retro/GroovyBackground';
+import { DashedFrame } from './retro/RetroPanel';
 import { RetroBadge } from './retro/RetroUI';
 import { GroovyMarquee } from './retro/GroovyMotifs';
 import './ChallengeSection.css';
@@ -32,7 +33,7 @@ export const ChallengeSection: React.FC = () => {
 
         {/* Centerpiece visual differentiator: Phase 1 ≠ Phase 2 */}
         <div className="diff-spotlight-banner" role="note" aria-label="Phase 1 and Phase 2 have completely different challenges">
-          <div className="diff-spotlight-inner">
+          <DashedFrame className="diff-spotlight-inner">
             <div className="diff-visual-flow">
               <div className="diff-pill is-yellow">
                 <span className="diff-pill-tag mono-data">Phase 01 · 20 Jan</span>
@@ -69,13 +70,13 @@ export const ChallengeSection: React.FC = () => {
                 The problem statement and technology tracks of Phase 1 do <strong>not</strong> determine the problem statement or tracks of Phase 2. On <strong>29 January 2027 at 2:00 PM</strong>, a completely different and independent problem statement is announced, giving shortlisted teams ({EVENT_CONFIG.expectedFinalists}) a fresh challenge to solve during the offline hackathon.
               </p>
             </div>
-          </div>
+          </DashedFrame>
         </div>
 
         <div className="challenge-phases-grid">
           {/* PHASE 01 */}
           <article className="phase-poster-card is-yellow">
-            <div className="phase-poster-inner">
+            <DashedFrame className="phase-poster-inner">
               <div className="phase-head-row">
                 <RetroBadge tone="dark">Phase 01: Ideate</RetroBadge>
                 <span className="phase-mode-chip mono-data">
@@ -117,12 +118,12 @@ export const ChallengeSection: React.FC = () => {
                   <strong>Remember:</strong> Phase 1 problem statement and tracks do not determine Phase 2. Phase 2 will have a completely different and independent challenge.
                 </p>
               </div>
-            </div>
+            </DashedFrame>
           </article>
 
           {/* PHASE 02 */}
           <article className="phase-poster-card is-sky">
-            <div className="phase-poster-inner">
+            <DashedFrame className="phase-poster-inner">
               <div className="phase-head-row">
                 <RetroBadge tone="dark">Phase 02: Build</RetroBadge>
                 <span className="phase-mode-chip mono-data">
@@ -174,13 +175,13 @@ export const ChallengeSection: React.FC = () => {
                   ))}
                 </ul>
               </div>
-            </div>
+            </DashedFrame>
           </article>
         </div>
 
         {/* Illustrative Technology Areas (§6.2): clearly NOT confirmed tracks */}
         <div className="domains-note-panel">
-          <div className="domains-note-inner">
+          <DashedFrame className="domains-note-inner">
             <div className="domains-head">
               <RetroBadge tone="yellow">No Predefined Tracks</RetroBadge>
               <h3>Illustrative Technology Areas (Not Confirmed Tracks)</h3>
@@ -204,7 +205,7 @@ export const ChallengeSection: React.FC = () => {
                 These are illustrative technology domains only and do not represent confirmed competition tracks.
               </span>
             </p>
-          </div>
+          </DashedFrame>
         </div>
       </div>
     </GroovyBackground>

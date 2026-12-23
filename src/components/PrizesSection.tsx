@@ -3,7 +3,7 @@ import { Award, CheckCircle2, CreditCard, FileCheck2, Gift, Layers, Ticket, Trop
 import { EVENT_CONFIG, isEarlyBirdActive } from '../config/event';
 import { MULEARN_CONDITIONS, PRIZE_CATEGORIES } from '../data/content';
 import { GroovyBackground } from './retro/GroovyBackground';
-import { RetroPanel } from './retro/RetroPanel';
+import { RetroPanel, DashedFrame } from './retro/RetroPanel';
 import { RetroBadge, TicketCard } from './retro/RetroUI';
 import { GroovyFlower, SpinningStamp } from './retro/GroovyMotifs';
 import './PrizesSection.css';
@@ -143,7 +143,7 @@ export const PrizesSection: React.FC = () => {
 
         {/* 06. SPECIAL μLEARN BENEFIT */}
         <div className="mulearn-benefit-card">
-          <div className="mulearn-benefit-inner">
+          <DashedFrame className="mulearn-benefit-inner">
             <div className="mulearn-benefit-head">
               <RetroBadge tone="yellow">
                 <span className="preserve-case">μLearn Team Benefit</span>
@@ -167,7 +167,7 @@ export const PrizesSection: React.FC = () => {
             <p className="mulearn-footnote">
               The free ticket waives the Phase 2 team participation fee (₹2,000 Early Bird / ₹2,500 standard). It does not automatically cover travel, accommodation or any other expenses unless separately specified by the organisers. Verification procedures and supporting proof requirements will be communicated during finalist confirmation.
             </p>
-          </div>
+          </DashedFrame>
         </div>
       </div>
     </GroovyBackground>

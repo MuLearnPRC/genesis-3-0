@@ -12,53 +12,9 @@ export const FaqSection: React.FC = () => {
   const earlyBird = isEarlyBirdActive();
 
   return (
-    <section id="faq" className="section-band section-band-cream faq-section">
+    <section className="section-band section-band-cream faq-section">
       <div className="container groovy-reveal">
-        <div className="retro-section-head">
-          <h2 className="retro-section-title is-orange">Frequently Asked Questions</h2>
-          <p className="retro-section-lead">
-            Key details on the two independent phases, planned ₹1,00,000 reward pool, and the free μLearn team ticket benefit.
-          </p>
-        </div>
-
-        <div className="faq-grid">
-          {FAQS.map((item, idx) => {
-            const isOpen = openIdx === idx;
-            return (
-              <div key={item.q} className={`faq-item ${isOpen ? 'is-open' : ''}`}>
-                <button
-                  type="button"
-                  className="faq-trigger"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${idx}`}
-                  id={`faq-btn-${idx}`}
-                  onClick={() => setOpenIdx(isOpen ? null : idx)}
-                >
-                  <span className="faq-num mono-data">{String(idx + 1).padStart(2, '0')}</span>
-                  <span className="faq-q">{item.q}</span>
-                  <ChevronDown
-                    size={20}
-                    strokeWidth={2.8}
-                    className="faq-chevron"
-                    aria-hidden="true"
-                  />
-                </button>
-                <div
-                  id={`faq-panel-${idx}`}
-                  role="region"
-                  aria-labelledby={`faq-btn-${idx}`}
-                  className="faq-panel"
-                >
-                  <div className="faq-panel-inner">
-                    <p>{item.a}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* 12. FINAL CALL TO ACTION */}
+        {/* 11. REGISTRATION / CALL TO ACTION */}
         <div id="register" className="final-cta-wrap">
           <CheckeredTape tone="yellow" className="final-cta-tape" />
           <div className="groovy-sticker-pos hide-mobile final-cta-stamp gsap-parallax-sticker">
@@ -75,7 +31,7 @@ export const FaqSection: React.FC = () => {
             <GroovyFlower petalTone="yellow" centerTone="sky" size={70} />
           </div>
           <RetroPanel
-            tabText="Final Call"
+            tabText="Register Now"
             showOrnaments
             className="final-cta-panel"
             innerClassName="final-cta-inner"
@@ -129,6 +85,53 @@ export const FaqSection: React.FC = () => {
               <strong>{EVENT_CONFIG.fullName}</strong> · Organised by {EVENT_CONFIG.organizersFull}, {EVENT_CONFIG.venueCity}.
             </p>
           </RetroPanel>
+        </div>
+
+        {/* 12. FAQs ACCORDION */}
+        <div id="faq" className="faq-block">
+          <div className="retro-section-head">
+            <h2 className="retro-section-title is-orange">Frequently Asked Questions</h2>
+            <p className="retro-section-lead">
+              Key details on the two independent phases, planned ₹1,00,000 reward pool, and the free μLearn team ticket benefit.
+            </p>
+          </div>
+
+          <div className="faq-grid">
+            {FAQS.map((item, idx) => {
+              const isOpen = openIdx === idx;
+              return (
+                <div key={item.q} className={`faq-item ${isOpen ? 'is-open' : ''}`}>
+                  <button
+                    type="button"
+                    className="faq-trigger"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${idx}`}
+                    id={`faq-btn-${idx}`}
+                    onClick={() => setOpenIdx(isOpen ? null : idx)}
+                  >
+                    <span className="faq-num mono-data">{String(idx + 1).padStart(2, '0')}</span>
+                    <span className="faq-q">{item.q}</span>
+                    <ChevronDown
+                      size={20}
+                      strokeWidth={2.8}
+                      className="faq-chevron"
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <div
+                    id={`faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`faq-btn-${idx}`}
+                    className="faq-panel"
+                  >
+                    <div className="faq-panel-inner">
+                      <p>{item.a}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

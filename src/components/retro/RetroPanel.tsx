@@ -35,14 +35,14 @@ export const CornerOrnament: React.FC<{ className?: string }> = ({ className = '
   </svg>
 );
 
-interface DashedFrameProps {
+interface DashedFrameProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
   children: React.ReactNode;
 }
 
 /** Thick rounded near-black dashed inner frame with clockwise marching dashes */
-export const DashedFrame: React.FC<DashedFrameProps> = ({ className = '', children }) => (
-  <div className={`retro-dashed-frame ${className}`.trim()}>
+export const DashedFrame: React.FC<DashedFrameProps> = ({ className = '', children, ...rest }) => (
+  <div className={`retro-dashed-frame ${className}`.trim()} {...rest}>
     <svg className="retro-dashed-svg" aria-hidden="true">
       <rect
         className="retro-dashed-rect"

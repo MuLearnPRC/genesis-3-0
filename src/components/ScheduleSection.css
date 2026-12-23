@@ -265,10 +265,11 @@
 }
 
 /* Phase 2 Perks: More Than 24 Hours of Coding */
-.venue-perks-block {
+.retro-dashed-frame.venue-perks-block {
   background: var(--g-cream);
-  border: 3px dashed var(--g-ink);
+  border: none;
   border-radius: var(--radius-lg);
+  --dashed-rx: 26.5px;
   padding: clamp(1rem, 2.4vw, 1.35rem);
   display: flex;
   flex-direction: column;

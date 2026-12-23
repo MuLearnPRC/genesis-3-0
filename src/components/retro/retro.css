@@ -367,8 +367,8 @@
   y: 1.5px;
   width: calc(100% - 3px);
   height: calc(100% - 3px);
-  rx: calc(var(--radius-panel) - 11px);
-  ry: calc(var(--radius-panel) - 11px);
+  rx: var(--dashed-rx, calc(var(--radius-panel) - 11px));
+  ry: var(--dashed-rx, calc(var(--radius-panel) - 11px));
 }
 
 .retro-dashed-frame > :not(.retro-dashed-svg) {

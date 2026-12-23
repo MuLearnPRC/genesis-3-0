@@ -8,12 +8,15 @@
   background-size: 26px 26px;
 }
 
+.faq-block {
+  scroll-margin-top: var(--header-height);
+}
+
 .faq-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem 1.15rem;
   align-items: start;
-  margin-bottom: clamp(3.5rem, 6vw, 5rem);
 }
 
 .faq-item {
@@ -100,6 +103,7 @@
 .final-cta-wrap {
   position: relative;
   padding-top: 1.5rem;
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
   scroll-margin-top: var(--header-height);
 }
 

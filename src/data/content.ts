@@ -270,7 +270,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'How do I register?',
-    a: 'Register via the official MakeMyPass link in the Register section at the bottom of this page (makemypass.com/event/genesis3-0).',
+    a: 'Register via the official MakeMyPass link in the Register section right above the FAQs (makemypass.com/event/genesis3-0).',
   },
 ];
 

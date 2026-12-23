@@ -3,6 +3,7 @@ import { CalendarDays, CheckCircle2, Coffee, Gift, MapPin, UtensilsCrossed } fro
 import { EVENT_CONFIG } from '../config/event';
 import { EVENT_TIMELINE, PHASE2_PERKS, PLANNED_FACILITIES } from '../data/content';
 import { RetroBadge } from './retro/RetroUI';
+import { DashedFrame } from './retro/RetroPanel';
 import { RetroRainbowArc } from './retro/GroovyMotifs';
 import './ScheduleSection.css';
 
@@ -78,7 +79,7 @@ export const ScheduleSection: React.FC = () => (
           ))}
         </ul>
 
-        <div className="venue-perks-block" aria-label="Phase 2 Food, Refreshments and Swags">
+        <DashedFrame className="venue-perks-block" aria-label="Phase 2 Food, Refreshments and Swags">
           <div className="venue-perks-head">
             <RetroBadge tone="yellow">Phase 2 Perks</RetroBadge>
             <h4>More Than 24 Hours of Coding</h4>
@@ -106,7 +107,7 @@ export const ScheduleSection: React.FC = () => (
           <p className="venue-perks-tagline">
             Come for the challenge, stay for the experience, and take home more than just memories.
           </p>
-        </div>
+        </DashedFrame>
 
         <p className="venue-disclaimer">
           Final campus arrangements, including overnight access and rest facilities, will be communicated to confirmed finalists and will be subject to institutional approval.
