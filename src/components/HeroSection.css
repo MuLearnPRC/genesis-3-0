@@ -46,6 +46,18 @@
   bottom: 130px;
 }
 
+.hero-sticker-eb-stamp {
+  left: max(12px, 1.5vw);
+  top: 315px;
+  display: block;
+  border-radius: 50%;
+  transition: transform 200ms var(--ease-pop);
+}
+
+.hero-sticker-eb-stamp:hover {
+  transform: scale(1.07) rotate(-4deg);
+}
+
 .hero-sticker-stamp {
   right: max(12px, 1.5vw);
   bottom: 145px;
@@ -53,7 +65,7 @@
 
 .hero-sticker-spark-l {
   left: 6%;
-  top: 470px;
+  top: 500px;
 }
 
 .hero-sticker-spark-r {

@@ -111,6 +111,22 @@ export const HeroSection: React.FC = () => {
           <div className="groovy-sticker-pos hide-mobile hero-sticker-flower gsap-parallax-sticker">
             <GroovyFlower petalTone="pink" centerTone="yellow" size={88} spin />
           </div>
+          {earlyBird && (
+            <a
+              href="#register"
+              className="groovy-sticker-interactive hide-mobile hero-sticker-eb-stamp gsap-parallax-sticker"
+              aria-label={`Early Bird Offer: ${EVENT_CONFIG.earlyBirdFeeAmount} per team (was ${EVENT_CONFIG.standardFeeAmount}) till 31 December 2026`}
+            >
+              <SpinningStamp
+                idSuffix="hero-eb"
+                tone="yellow"
+                size={126}
+                centerLabel="₹2K"
+                centerSublabel="TEAM"
+                text="EARLY BIRD • TILL 31 DEC • ₹2,000 •"
+              />
+            </a>
+          )}
           <div className="groovy-sticker-pos hide-mobile hero-sticker-stamp gsap-parallax-sticker">
             <SpinningStamp
               idSuffix="hero"
@@ -184,12 +200,12 @@ export const HeroSection: React.FC = () => {
             )}
 
             <div className="hero-info-stack">
-              <a href="#prizes" className="hero-prize-highlight" aria-label="₹1,00,000 Planned Prize and Reward Pool">
+              <a href="#prizes" className="hero-prize-highlight" aria-label="₹1,00,000 Prize Pool">
                 <span className="hero-prize-icon" aria-hidden="true">
                   <Trophy size={17} strokeWidth={2.7} />
                 </span>
                 <span className="hero-prize-val">{EVENT_CONFIG.prizePool}</span>
-                <span className="hero-prize-lbl mono-data">Planned Prize Pool</span>
+                <span className="hero-prize-lbl mono-data">Prize Pool</span>
               </a>
 
               {earlyBird && (

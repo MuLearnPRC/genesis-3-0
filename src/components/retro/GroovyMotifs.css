@@ -261,7 +261,8 @@
 }
 
 @media (max-width: 900px) {
-  .groovy-sticker-pos.hide-mobile {
+  .groovy-sticker-pos.hide-mobile,
+  .groovy-sticker-interactive.hide-mobile {
     display: none;
   }
 }
