@@ -176,7 +176,7 @@ export const SpinningStamp: React.FC<{
               textAnchor="middle"
               fontFamily="Fraunces, Georgia, serif"
               fontWeight="900"
-              fontSize="27"
+              fontSize={centerLabel.length >= 5 ? 21 : 27}
               fill="#65BCEB"
               stroke="#090909"
               strokeWidth="3.2"

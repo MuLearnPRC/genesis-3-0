@@ -31,12 +31,6 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
     >
       <div className="container footer-container">
         <div className="footer-brand-hero">
-          <div className="groovy-sticker-pos hide-mobile footer-flower-l gsap-parallax-sticker">
-            <GroovyFlower petalTone="yellow" centerTone="pink" size={78} spin />
-          </div>
-          <div className="groovy-sticker-interactive footer-vinyl-r">
-            <VinylDisc label="GENESIS" sublabel="μLearn × HYVE" labelTone="sky" size={88} />
-          </div>
           <div className="groovy-sticker-pos hide-mobile footer-spark gsap-parallax-sticker">
             <SparkleStar4 tone="cream" size={40} />
           </div>
@@ -50,6 +44,12 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
         </div>
 
         <div className="footer-info-panel">
+          <div className="groovy-sticker-pos hide-mobile footer-flower-l gsap-parallax-sticker">
+            <GroovyFlower petalTone="yellow" centerTone="pink" size={78} spin />
+          </div>
+          <div className="groovy-sticker-interactive footer-vinyl-r">
+            <VinylDisc label="GENESIS" sublabel="μLearn × HYVE" labelTone="sky" size={88} />
+          </div>
           <DashedFrame className="footer-info-inner">
             <div className="footer-grid">
               <div className="footer-col">

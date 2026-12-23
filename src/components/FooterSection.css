@@ -23,13 +23,15 @@
 }
 
 .footer-flower-l {
-  left: -18px;
-  bottom: 6px;
+  left: -28px;
+  top: -34px;
+  z-index: 6;
 }
 
 .footer-vinyl-r {
-  right: -14px;
-  bottom: 10px;
+  right: -28px;
+  top: -36px;
+  z-index: 6;
 }
 
 .footer-spark {
@@ -62,6 +64,7 @@
 
 /* Cream Poster Info Panel */
 .footer-info-panel {
+  position: relative;
   background: var(--g-cream);
   border: var(--border-w) solid var(--g-ink);
   border-radius: var(--radius-panel);

@@ -111,22 +111,28 @@ export const HeroSection: React.FC = () => {
           <div className="groovy-sticker-pos hide-mobile hero-sticker-flower gsap-parallax-sticker">
             <GroovyFlower petalTone="pink" centerTone="yellow" size={88} spin />
           </div>
-          {earlyBird && (
-            <a
-              href="#register"
-              className="groovy-sticker-interactive hide-mobile hero-sticker-eb-stamp gsap-parallax-sticker"
-              aria-label={`Early Bird Offer: ${EVENT_CONFIG.earlyBirdFeeAmount} per team (was ${EVENT_CONFIG.standardFeeAmount}) till 31 December 2026`}
-            >
-              <SpinningStamp
-                idSuffix="hero-eb"
-                tone="yellow"
-                size={126}
-                centerLabel="₹2K"
-                centerSublabel="TEAM"
-                text="EARLY BIRD • TILL 31 DEC • ₹2,000 •"
-              />
-            </a>
-          )}
+          <a
+            href="#register"
+            className="groovy-sticker-interactive hide-mobile hero-sticker-eb-stamp gsap-parallax-sticker"
+            aria-label={
+              earlyBird
+                ? `Early Bird Offer: ${EVENT_CONFIG.earlyBirdFeeAmount} per team (was ${EVENT_CONFIG.standardFeeAmount}) till 31 December 2026`
+                : `Phase 2 Fee: ${EVENT_CONFIG.standardFeeAmount} per team (not per person, max 4 members)`
+            }
+          >
+            <SpinningStamp
+              idSuffix="hero-eb"
+              tone="yellow"
+              size={126}
+              centerLabel={earlyBird ? '₹2K' : '₹2.5K'}
+              centerSublabel="TEAM"
+              text={
+                earlyBird
+                  ? 'EARLY BIRD • TILL 31 DEC • ₹2,000 •'
+                  : 'PHASE 2 FEE • ₹2,500 PER TEAM • MAX 4 •'
+              }
+            />
+          </a>
           <div className="groovy-sticker-pos hide-mobile hero-sticker-stamp gsap-parallax-sticker">
             <SpinningStamp
               idSuffix="hero"
