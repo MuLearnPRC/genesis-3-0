@@ -784,8 +784,11 @@
   background: var(--g-orange-red);
   color: var(--g-ink);
 }
-.retro-btn.is-orange:hover {
-  background: var(--g-orange);
+
+@media (hover: hover) and (pointer: fine) {
+  .retro-btn.is-orange:hover {
+    background: var(--g-orange);
+  }
 }
 
 .retro-btn.is-sky {
@@ -813,6 +816,9 @@
   color: var(--g-cream);
   box-shadow: 5px 5px 0 var(--g-orange-red);
 }
-.retro-btn.is-dark:hover {
-  box-shadow: 7px 8px 0 var(--g-orange-red);
+
+@media (hover: hover) and (pointer: fine) {
+  .retro-btn.is-dark:hover {
+    box-shadow: 7px 8px 0 var(--g-orange-red);
+  }
 }

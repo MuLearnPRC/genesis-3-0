@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Menu, RotateCcw, X } from 'lucide-react';
 import { GenesisWordmark } from './retro/GenesisWordmark';
 import { DashedFrame } from './retro/RetroPanel';
@@ -24,6 +24,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeHash, setActiveHash] = useState<string>('#home');
+  const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
+  const restoreFocusRef = useRef(true);
+
+  const closeMenu = (restoreFocus: boolean) => {
+    restoreFocusRef.current = restoreFocus;
+    setMenuOpen(false);
+  };
 
   useEffect(() => {
     let rafId = 0;
@@ -81,17 +89,49 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
 
   useEffect(() => {
     if (!menuOpen) return;
+    restoreFocusRef.current = true;
+    const toggleBtn = toggleBtnRef.current;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
+    const firstDrawerLink = drawerRef.current?.querySelector<HTMLElement>('a, button');
+    firstDrawerLink?.focus({ preventScroll: true });
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        closeMenu(true);
+      } else if (e.key === 'Tab' && drawerRef.current) {
+        const focusables = [
+          ...(toggleBtnRef.current ? [toggleBtnRef.current] : []),
+          ...Array.from(drawerRef.current.querySelectorAll<HTMLElement>('a, button')),
+        ];
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     const onResize = () => {
-      if (window.innerWidth > 900) setMenuOpen(false);
+      if (window.innerWidth > 900) closeMenu(false);
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', onResize, { passive: true });
     return () => {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('resize', onResize);
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      if (restoreFocusRef.current) {
+        toggleBtn?.focus({ preventScroll: true });
+      }
     };
   }, [menuOpen]);
 
@@ -106,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
             aria-label="GENESIS 3.0 Home"
             onClick={() => {
               setActiveHash('#home');
-              setMenuOpen(false);
+              closeMenu(false);
             }}
           >
             <GenesisWordmark compact showBurst={false} showMeshInside={false} fill="#F0440D" />
@@ -146,12 +186,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
         <div className="retro-nav-actions">
           <MuLearnMark tone="ink" className="retro-nav-mulearn" />
           <button
+            ref={toggleBtnRef}
             type="button"
             className="retro-nav-toggle"
             aria-expanded={menuOpen}
             aria-controls="retro-mobile-drawer"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={() => setMenuOpen((o) => !o)}
+            onClick={() => (menuOpen ? closeMenu(true) : setMenuOpen(true))}
           >
             {menuOpen ? <X size={20} strokeWidth={3} /> : <Menu size={20} strokeWidth={3} />}
           </button>
@@ -164,9 +205,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
           <div
             className="retro-mobile-backdrop"
             aria-hidden="true"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => closeMenu(true)}
           />
           <div
+            ref={drawerRef}
             id="retro-mobile-drawer"
             className="retro-mobile-drawer"
             role="dialog"
@@ -186,7 +228,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
                         aria-current={active ? 'location' : undefined}
                         onClick={() => {
                           setActiveHash(link.href);
-                          setMenuOpen(false);
+                          closeMenu(false);
                         }}
                       >
                         {link.label}
@@ -200,7 +242,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
                   type="button"
                   className="retro-mobile-replay"
                   onClick={() => {
-                    setMenuOpen(false);
+                    closeMenu(false);
                     onReplayIntro();
                   }}
                 >

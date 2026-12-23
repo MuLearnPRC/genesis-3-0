@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { EVENT_CONFIG, isEarlyBirdActive } from './config/event';
 import { PaperTexture } from './components/retro/PaperTexture';
 import { ScrollProgressRibbon } from './components/retro/GroovyMotifs';
 import { useGroovyMotion } from './components/retro/useGroovyMotion';
@@ -51,8 +52,21 @@ export function App() {
   );
   const route = getRouteState(pathname);
   const [introPhase, setIntroPhase] = useState<IntroPhase>(getInitialIntroPhase);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const earlyBird = isEarlyBirdActive(nowMs);
 
   useGroovyMotion(route.kind === 'home' && introPhase === 'done');
+
+  useEffect(() => {
+    const start = new Date(EVENT_CONFIG.earlyBirdStartIso).getTime();
+    const end = new Date(EVENT_CONFIG.earlyBirdEndIso).getTime();
+    const nextBoundary = nowMs < start ? start : nowMs <= end ? end + 1000 : null;
+    if (nextBoundary === null) return;
+    // Clamp to 32-bit signed max (~24.8 days) so setTimeout never overflows
+    const delay = Math.min(Math.max(0, nextBoundary - nowMs), 2_147_483_647);
+    const id = window.setTimeout(() => setNowMs(Date.now()), delay);
+    return () => window.clearTimeout(id);
+  }, [nowMs]);
 
   useEffect(() => {
     const onPopState = () => setPathname(window.location.pathname);
@@ -208,12 +222,12 @@ export function App() {
         <main>
           <HeroSection />
           <AboutSection />
-          <ChallengeSection />
-          <PrizesSection />
+          <ChallengeSection earlyBird={earlyBird} />
+          <PrizesSection earlyBird={earlyBird} />
           <ScheduleSection />
           <EvaluationSection />
           <EditionsSection />
-          <FaqSection />
+          <FaqSection earlyBird={earlyBird} />
         </main>
 
         <FooterSection onNavigate={navigate} />

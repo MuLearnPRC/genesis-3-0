@@ -1,6 +1,6 @@
 import React from 'react';
 import { AlertCircle, CheckCircle2, Clock, Globe, MapPin, ShieldAlert } from 'lucide-react';
-import { EVENT_CONFIG, isEarlyBirdActive } from '../config/event';
+import { EVENT_CONFIG } from '../config/event';
 import { ILLUSTRATIVE_DOMAINS, PHASE1_POINTS, PHASE2_POINTS } from '../data/content';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { DashedFrame } from './retro/RetroPanel';
@@ -8,9 +8,11 @@ import { RetroBadge } from './retro/RetroUI';
 import { GroovyMarquee } from './retro/GroovyMotifs';
 import './ChallengeSection.css';
 
-export const ChallengeSection: React.FC = () => {
-  const earlyBird = isEarlyBirdActive();
-  return (
+interface ChallengeSectionProps {
+  earlyBird: boolean;
+}
+
+export const ChallengeSection: React.FC<ChallengeSectionProps> = ({ earlyBird }) => (
   <section id="challenge" className="challenge-band">
     <GroovyBackground
       variant="periwinkle"
@@ -219,5 +221,4 @@ export const ChallengeSection: React.FC = () => {
       />
     </div>
   </section>
-  );
-};
+);

@@ -80,11 +80,13 @@
 .faq-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 240ms var(--ease-groovy);
+  visibility: hidden;
+  transition: grid-template-rows 240ms var(--ease-groovy), visibility 240ms;
 }
 
 .faq-item.is-open .faq-panel {
   grid-template-rows: 1fr;
+  visibility: visible;
 }
 
 .faq-panel-inner {

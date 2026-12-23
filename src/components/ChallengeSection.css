@@ -219,14 +219,6 @@
 .phase-fee-pill.is-free { background: var(--g-sky); }
 .phase-fee-pill.is-paid { background: var(--g-pink); }
 
-.phase-punch {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: var(--g-ink);
-}
-
 .phase-copy {
   font-size: 0.94rem;
   line-height: 1.55;

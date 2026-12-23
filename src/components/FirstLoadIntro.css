@@ -308,11 +308,13 @@
   box-shadow: 0 3px 0 var(--cta-border);
 }
 
-.intro-screen .intro-enter-btn:hover {
-  background: var(--cta-bg);
-  filter: brightness(1.06);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 var(--cta-border);
+@media (hover: hover) and (pointer: fine) {
+  .intro-screen .intro-enter-btn:hover {
+    background: var(--cta-bg);
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--cta-border);
+  }
 }
 
 .intro-screen .intro-enter-btn:active {

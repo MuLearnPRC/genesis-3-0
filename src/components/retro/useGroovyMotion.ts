@@ -274,7 +274,12 @@ export function useGroovyMotion(ready: boolean) {
         const rafId = window.requestAnimationFrame(() => {
           ScrollTrigger.refresh();
         });
-        return () => window.cancelAnimationFrame(rafId);
+        return () => {
+          window.cancelAnimationFrame(rafId);
+          if (prizeAmountEl) {
+            prizeAmountEl.textContent = '₹1,00,000';
+          }
+        };
       }
     );
 

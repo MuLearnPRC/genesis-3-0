@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Camera, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { EDITION_GALLERY, type EditionGalleryAlbum, type GalleryPhotoSlot } from '../data/content';
@@ -17,12 +17,51 @@ interface ActiveLightbox {
 export const EditionGallery: React.FC = () => {
   const [filter, setFilter] = useState<GalleryFilter>('all');
   const [lightbox, setLightbox] = useState<ActiveLightbox | null>(null);
+  const lightboxOpen = lightbox !== null;
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const dialogCardRef = useRef<HTMLDivElement | null>(null);
 
   const visibleAlbums =
     filter === 'all' ? EDITION_GALLERY : EDITION_GALLERY.filter((a) => a.id === filter);
 
+  // Lock page scroll, focus close button, and restore focus only on open/close (not slide changes)
   useEffect(() => {
-    if (!lightbox) return;
+    if (!lightboxOpen) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus({ preventScroll: true });
+
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !dialogCardRef.current) return;
+      const focusables = Array.from(
+        dialogCardRef.current.querySelectorAll<HTMLElement>('button, [href], [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => !el.hasAttribute('disabled'));
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', onTab);
+
+    return () => {
+      window.removeEventListener('keydown', onTab);
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      triggerRef.current?.focus({ preventScroll: true });
+    };
+  }, [lightboxOpen]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setLightbox(null);
@@ -40,12 +79,13 @@ export const EditionGallery: React.FC = () => {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightbox]);
+  }, [lightboxOpen]);
 
-  const openPhoto = (album: EditionGalleryAlbum, photoId: string) => {
+  const openPhoto = (album: EditionGalleryAlbum, photoId: string, triggerEl: HTMLElement | null) => {
     const filledPhotos = album.photos.filter((p) => Boolean(p.src));
     const idx = filledPhotos.findIndex((p) => p.id === photoId);
     if (idx === -1) return;
+    triggerRef.current = triggerEl;
     setLightbox({ albumTitle: album.title, photos: filledPhotos, index: idx });
   };
 
@@ -143,7 +183,7 @@ export const EditionGallery: React.FC = () => {
                       type="button"
                       className="polaroid-card is-interactive"
                       style={{ ['--polaroid-tilt' as string]: slot.tilt }}
-                      onClick={() => openPhoto(album, slot.id)}
+                      onClick={(e) => openPhoto(album, slot.id, e.currentTarget)}
                       aria-label={`View ${album.title} ${slot.label}`}
                     >
                       {cardContent}
@@ -174,8 +214,9 @@ export const EditionGallery: React.FC = () => {
             aria-label={`${lightbox.albumTitle} photo viewer`}
             onClick={() => setLightbox(null)}
           >
-            <div className="gallery-lightbox-card" onClick={(e) => e.stopPropagation()}>
+            <div ref={dialogCardRef} className="gallery-lightbox-card" onClick={(e) => e.stopPropagation()}>
               <button
+                ref={closeBtnRef}
                 type="button"
                 className="gallery-lightbox-close"
                 onClick={() => setLightbox(null)}

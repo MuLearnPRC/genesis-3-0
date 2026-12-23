@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft, Compass, ExternalLink } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
+import { isPlainLeftClick } from '../utils/isPlainLeftClick';
 import { GroovyBackground } from '../components/retro/GroovyBackground';
 import { GenesisWordmark } from '../components/retro/GenesisWordmark';
 import { MuLearnMark } from '../components/retro/MuLearnMark';
@@ -17,6 +18,7 @@ interface NotFoundPageProps {
 export const NotFoundPage: React.FC<NotFoundPageProps> = ({ pathname, onNavigateHome }) => {
   useEffect(() => {
     document.title = '404: Page Not Found | GENESIS 3.0';
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
   return (
@@ -45,6 +47,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ pathname, onNavigate
               className="notfound-home-wordmark"
               aria-label="GENESIS 3.0 Home"
               onClick={(e) => {
+                if (!isPlainLeftClick(e)) return;
                 e.preventDefault();
                 onNavigateHome();
               }}
@@ -77,6 +80,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ pathname, onNavigate
                   tone="orange"
                   size="lg"
                   onClick={(e) => {
+                    if (!isPlainLeftClick(e)) return;
                     e.preventDefault();
                     onNavigateHome();
                   }}

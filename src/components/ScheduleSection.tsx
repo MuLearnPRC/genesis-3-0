@@ -79,7 +79,7 @@ export const ScheduleSection: React.FC = () => (
           ))}
         </ul>
 
-        <DashedFrame className="venue-perks-block" aria-label="Phase 2 Food, Refreshments and Swags">
+        <DashedFrame className="venue-perks-block" role="region" aria-label="Phase 2 Food, Refreshments and Swags">
           <div className="venue-perks-head">
             <RetroBadge tone="yellow">Phase 2 Perks</RetroBadge>
             <h4>More Than 24 Hours of Coding</h4>

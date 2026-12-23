@@ -75,8 +75,10 @@
   transition: transform 200ms var(--ease-pop);
 }
 
-.groovy-vinyl:hover {
-  transform: scale(1.08);
+@media (hover: hover) and (pointer: fine) {
+  .groovy-vinyl:hover {
+    transform: scale(1.08);
+  }
 }
 
 .groovy-vinyl:active {
@@ -209,10 +211,12 @@
   transition: transform 140ms var(--ease-pop), box-shadow 140ms var(--ease-groovy), background-color 180ms ease;
 }
 
-.groovy-top-btn:hover {
-  background: var(--g-yellow);
-  transform: translate(-2px, -3px);
-  box-shadow: 5px 6px 0 var(--g-ink);
+@media (hover: hover) and (pointer: fine) {
+  .groovy-top-btn:hover {
+    background: var(--g-yellow);
+    transform: translate(-2px, -3px);
+    box-shadow: 5px 6px 0 var(--g-ink);
+  }
 }
 
 .groovy-top-btn:active {

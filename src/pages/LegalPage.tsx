@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft, Mail, ShieldCheck } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
+import { isPlainLeftClick } from '../utils/isPlainLeftClick';
 import { GroovyBackground } from '../components/retro/GroovyBackground';
 import { GenesisWordmark } from '../components/retro/GenesisWordmark';
 import { MuLearnMark } from '../components/retro/MuLearnMark';
@@ -115,6 +116,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ slug, onNavigate }) => {
               className="legal-home-wordmark"
               aria-label="GENESIS 3.0 Home"
               onClick={(e) => {
+                if (!isPlainLeftClick(e)) return;
                 e.preventDefault();
                 onNavigate('/');
               }}
@@ -156,6 +158,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ slug, onNavigate }) => {
                   className={`legal-cross-pill ${item === slug ? 'is-active' : ''}`}
                   aria-current={item === slug ? 'page' : undefined}
                   onClick={(e) => {
+                    if (!isPlainLeftClick(e)) return;
                     e.preventDefault();
                     onNavigate(`/${item}`);
                   }}

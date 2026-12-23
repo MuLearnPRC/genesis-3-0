@@ -1,6 +1,7 @@
 import React from 'react';
 import { CalendarDays, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/event';
+import { isPlainLeftClick } from '../utils/isPlainLeftClick';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { DashedFrame } from './retro/RetroPanel';
 import { GenesisWordmark } from './retro/GenesisWordmark';
@@ -14,7 +15,7 @@ interface FooterSectionProps {
 
 export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
   const handleLegalClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
-    if (!onNavigate) return;
+    if (!onNavigate || !isPlainLeftClick(e)) return;
     e.preventDefault();
     onNavigate(path);
   };

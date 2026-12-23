@@ -1,6 +1,6 @@
 import React from 'react';
 import { Award, CheckCircle2, CreditCard, FileCheck2, Gift, Layers, Medal, Trophy, Users } from 'lucide-react';
-import { EVENT_CONFIG, isEarlyBirdActive } from '../config/event';
+import { EVENT_CONFIG } from '../config/event';
 import { EXTRA_REWARD_POOL, MAIN_PRIZES, MULEARN_CONDITIONS } from '../data/content';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { RetroPanel, DashedFrame } from './retro/RetroPanel';
@@ -8,9 +8,11 @@ import { RetroBadge, TicketCard } from './retro/RetroUI';
 import { GroovyFlower, SpinningStamp } from './retro/GroovyMotifs';
 import './PrizesSection.css';
 
-export const PrizesSection: React.FC = () => {
-  const earlyBird = isEarlyBirdActive();
-  return (
+interface PrizesSectionProps {
+  earlyBird: boolean;
+}
+
+export const PrizesSection: React.FC<PrizesSectionProps> = ({ earlyBird }) => (
   <section id="prizes" className="prizes-band">
     <GroovyBackground
       variant="warm"
@@ -51,7 +53,7 @@ export const PrizesSection: React.FC = () => {
           >
             <p className="prizes-amount mono-data">{EVENT_CONFIG.prizePool}</p>
 
-            <div className="prize-podium" aria-label="Main prize distribution">
+            <div className="prize-podium" role="region" aria-label="Main prize distribution">
               {MAIN_PRIZES.map((prize) => (
                 <article
                   key={prize.rank}
@@ -127,7 +129,7 @@ export const PrizesSection: React.FC = () => {
             />
           </div>
 
-          <div className="participation-benefits-grid" aria-label="Participation Benefits">
+          <div className="participation-benefits-grid" role="region" aria-label="Participation Benefits">
             <article className="benefit-highlight-card is-yellow">
               <span className="benefit-highlight-icon" aria-hidden="true">
                 <Award size={20} strokeWidth={2.6} />
@@ -182,5 +184,4 @@ export const PrizesSection: React.FC = () => {
       </div>
     </GroovyBackground>
   </section>
-  );
-};
+);

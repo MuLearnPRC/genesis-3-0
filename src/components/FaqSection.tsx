@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
 import { ChevronDown, ExternalLink } from 'lucide-react';
-import { EVENT_CONFIG, isEarlyBirdActive } from '../config/event';
+import { EVENT_CONFIG } from '../config/event';
 import { FAQS } from '../data/content';
 import { RetroPanel } from './retro/RetroPanel';
 import { RetroButton } from './retro/RetroUI';
 import { GroovyFlower, SpinningStamp } from './retro/GroovyMotifs';
 import './FaqSection.css';
 
-export const FaqSection: React.FC = () => {
+interface FaqSectionProps {
+  earlyBird: boolean;
+}
+
+export const FaqSection: React.FC<FaqSectionProps> = ({ earlyBird }) => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
-  const earlyBird = isEarlyBirdActive();
 
   return (
     <section className="section-band section-band-cream faq-section">
@@ -44,7 +47,7 @@ export const FaqSection: React.FC = () => {
             <p className="final-cta-question">
               Start for Free. Qualify for the Challenge.
             </p>
-            <div className="final-cta-fees" aria-label="Phase 1 and Phase 2 participation fees">
+            <div className="final-cta-fees" role="group" aria-label="Phase 1 and Phase 2 participation fees">
               <div className="final-cta-fee-card is-sky">
                 <span className="final-cta-fee-tag mono-data">Phase 1 · Online Ideathon</span>
                 <strong>FREE (₹0)</strong>
