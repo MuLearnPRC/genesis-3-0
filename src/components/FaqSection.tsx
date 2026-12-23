@@ -4,7 +4,7 @@ import { EVENT_CONFIG, isEarlyBirdActive } from '../config/event';
 import { FAQS } from '../data/content';
 import { RetroPanel } from './retro/RetroPanel';
 import { RetroButton } from './retro/RetroUI';
-import { CheckeredTape, GroovyFlower, SpinningStamp } from './retro/GroovyMotifs';
+import { GroovyFlower, SpinningStamp } from './retro/GroovyMotifs';
 import './FaqSection.css';
 
 export const FaqSection: React.FC = () => {
@@ -16,7 +16,6 @@ export const FaqSection: React.FC = () => {
       <div className="container groovy-reveal">
         {/* 11. REGISTRATION / CALL TO ACTION */}
         <div id="register" className="final-cta-wrap">
-          <CheckeredTape tone="yellow" className="final-cta-tape" />
           <div className="groovy-sticker-pos hide-mobile final-cta-stamp gsap-parallax-sticker">
             <SpinningStamp
               idSuffix="cta"
