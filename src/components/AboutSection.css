@@ -42,6 +42,13 @@
   bottom: -24px;
 }
 
+@media (max-width: 980px) {
+  .about-sparkle,
+  .about-flower {
+    display: none;
+  }
+}
+
 .about-story-card {
   position: relative;
   z-index: 2;

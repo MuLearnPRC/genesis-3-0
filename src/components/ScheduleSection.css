@@ -359,7 +359,7 @@
   .timeline-dashed-spine,
   .timeline-spine-fill {
     left: 24px;
-    transform: none;
+    transform: translateX(-50%);
   }
   .timeline-spine-fill {
     transform: translateX(-50%) scaleY(0);

@@ -194,7 +194,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'When is GENESIS 3.0 happening?',
-    a: 'Phase 1 takes place on 20 January 2027 (10:00 AM to 4:00 PM), and Phase 2 takes place on 29–30 January 2027 (starting at 2:00 PM).',
+    a: 'Phase 1 takes place on 20 January 2027 (10:00 AM – 4:00 PM IST), and Phase 2 takes place on 29–30 January 2027 (starting at 2:00 PM IST).',
   },
   {
     q: 'Are the two phases based on the same problem statement?',
@@ -206,11 +206,11 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'How long is Phase 1?',
-    a: '6 hours, from 10:00 AM to 4:00 PM on 20 January 2027.',
+    a: '6 hours, from 10:00 AM to 4:00 PM IST on 20 January 2027.',
   },
   {
     q: 'How long is Phase 2?',
-    a: '24 hours, from 2:00 PM on 29 January 2027 to 2:00 PM on 30 January 2027.',
+    a: '24 hours, from 2:00 PM IST on 29 January 2027 to 2:00 PM IST on 30 January 2027.',
   },
   {
     q: 'How will teams reach the final evaluation?',
@@ -270,7 +270,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'How do I register?',
-    a: 'Use the official registration link published by the organising committee.',
+    a: 'Register via the official MakeMyPass link in the Register section at the bottom of this page (makemypass.com/event/genesis3-0).',
   },
 ];
 

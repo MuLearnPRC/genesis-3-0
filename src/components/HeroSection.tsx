@@ -90,7 +90,7 @@ export const HeroSection: React.FC = () => {
   const marqueeItems = [
     ...(earlyBird ? [`EARLY BIRD: ${EVENT_CONFIG.earlyBirdFeeAmount}/TEAM · TILL 31 DEC`] : []),
     'TWO CHALLENGES · TWO PHASES',
-    '₹1,00,000 PLANNED PRIZE POOL',
+    '₹1,00,000 PRIZE POOL',
     '6-HOUR ONLINE IDEATHON (10 AM – 4 PM)',
     '24-HOUR OFFLINE HACKATHON',
     '20 JAN & 29–30 JAN 2027',
@@ -148,7 +148,7 @@ export const HeroSection: React.FC = () => {
               <span className="sr-only">GENESIS 3.0: A National Level 24hr Hackathon</span>
               <GenesisWordmark showBurst showMeshInside />
             </h1>
-            <p className="descriptor-type hero-descriptor">A NATIONAL LEVEL 24HR HACKATHON</p>
+            <p className="descriptor-type hero-descriptor">{EVENT_CONFIG.posterSubtitle}</p>
           </div>
 
           <RetroPanel
@@ -228,8 +228,8 @@ export const HeroSection: React.FC = () => {
               )}
 
               <div className="hero-diff-badge">
-                <span><strong>Phase 1:</strong> {EVENT_CONFIG.phase1Date}, 10 AM – 4 PM (Online)</span>
-                <span><strong>Phase 2:</strong> {EVENT_CONFIG.phase2Date}, 2 PM (Offline)</span>
+                <span><strong>Phase 1:</strong> 20 Jan 2027 (Online)</span>
+                <span><strong>Phase 2:</strong> 29–30 Jan 2027 (Offline)</span>
               </div>
             </div>
 

@@ -70,7 +70,7 @@ export const AboutSection: React.FC = () => (
               </div>
               <div className="about-fact-sticker is-pink">
                 <span className="about-fact-num mono-data">₹1L</span>
-                <span className="about-fact-lbl">Planned Pool</span>
+                <span className="about-fact-lbl">Prize Pool</span>
               </div>
             </div>
           </div>

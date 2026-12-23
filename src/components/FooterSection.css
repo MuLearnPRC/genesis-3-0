@@ -113,6 +113,10 @@
   color: var(--g-ink);
 }
 
+.footer-venue-chip.is-sky {
+  background: var(--g-sky);
+}
+
 .footer-link-list,
 .footer-contact-list {
   list-style: none;

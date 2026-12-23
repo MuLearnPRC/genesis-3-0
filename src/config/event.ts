@@ -4,7 +4,7 @@ export const EVENT_CONFIG = {
   fullName: 'GENESIS 3.0',
   tagline: 'Two Challenges. Two Phases. One Stage to Innovate.',
   heroHeadline: 'Two Challenges. Two Phases. One Stage to Innovate.',
-  posterSubtitle: 'A NATIONAL LEVEL HACKATHON',
+  posterSubtitle: 'A NATIONAL LEVEL 24HR HACKATHON',
   subtitle: 'National-Level Innovation Challenge & 24-Hour Hackathon',
   themeTitle: 'Retro Groovy',
   organizers: 'μLearn PRC × HYVE',

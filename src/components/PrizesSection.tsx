@@ -44,7 +44,7 @@ export const PrizesSection: React.FC = () => {
             />
           </div>
           <RetroPanel
-            tabText="Total Planned Prize & Reward Pool"
+            tabText="Total Prize & Reward Pool"
             showOrnaments
             className="prizes-panel"
             innerClassName="prizes-panel-inner"

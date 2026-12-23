@@ -6,7 +6,7 @@ Explicit product and design decisions requested by the owner. Future critiques a
 - **No `Register` CTA in the navbar**: Intentionally omitted; `μLearn PRC` sits on the right side of the navbar instead.
 - **Hero top bar removed**: Location pill (`Chengannur, Kerala`) and top-right `μLearn PRC` logo were intentionally removed from the hero; the logo lives in the navbar.
 - **No vertical `≠ NEW CHALLENGE` bridge pill**: Intentionally removed between Phase 01 and Phase 02 cards in `ChallengeSection`.
-- **Hero pink badge holds dates & prize pool**: Replaces the previous separate dates line and `Phase 1 ≠ Phase 2` badge.
+- **Hero info stack holds prize pool, Early Bird, and phase dates**: Unified 3-bar `.hero-info-stack` (yellow prize pill, sky Early Bird pill when active, pink stacked phase dates box) aligned to the countdown width (`520px`).
 - **No dates in `FirstLoadIntro`**: Intentionally omitted from the opening poster subtitle.
-- **Classic `3.0` starburst font**: Keep `<span className="edition-burst-text">` (`Fraunces` 900) inside `EditionBurst`; do not swap back to auto-traced vector paths.
-- **Organiser is `μLearn PRC` only**: `HYVE` is not listed as a co-organiser.
+- **Classic `3.0` starburst font**: Keep `Fraunces` 900 `<text>` inside the `EditionBurst` SVG; do not swap back to auto-traced vector paths.
+- **Co-organisers are `μLearn PRC × HYVE`**: Updated in commit `33d0ea5` with the vector HYVE logo mark in `MuLearnMark`.

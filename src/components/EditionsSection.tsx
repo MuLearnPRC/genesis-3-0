@@ -26,7 +26,7 @@ export const EditionsSection: React.FC = () => (
             <div className="groovy-sticker-pos hide-mobile editions-spark gsap-parallax-sticker">
               <SparkleStar4 tone="cream" size={40} />
             </div>
-            <h2 className="retro-section-title is-orange">A Legacy of Innovation. A Bigger Stage Ahead.</h2>
+            <h2 className="retro-section-title is-cream">A Legacy of Innovation. A Bigger Stage Ahead.</h2>
           </div>
 
           <div className="editions-grid">
@@ -53,7 +53,7 @@ export const EditionsSection: React.FC = () => (
               </p>
             </article>
 
-            <article className="edition-card is-orange">
+            <article className="edition-card is-sky">
               <RetroBadge tone="yellow">Edition 03 · Next Chapter</RetroBadge>
               <h3>GENESIS 3.0</h3>
               <p className="edition-stat mono-data">National-Level Experience</p>
