@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  OFFICIAL_BURST_PATH,
-  OFFICIAL_BURST_VIEWBOX,
-  OFFICIAL_EDITION_DOT,
-  OFFICIAL_EDITION_FACE_PATH,
-  OFFICIAL_EDITION_SHADOW_TRANSFORM,
-  OFFICIAL_EDITION_VIEWBOX,
-} from './wordmarkPaths';
+import { OFFICIAL_BURST_PATH, OFFICIAL_BURST_VIEWBOX } from './wordmarkPaths';
 import './retro.css';
 
 interface EditionBurstProps {
@@ -17,7 +10,8 @@ interface EditionBurstProps {
 
 /**
  * Official irregular comic-style Sky Blue (#65BCEB) starburst traced directly
- * from the GENESIS 3.0 brand PNG, carrying the separated vector "3 . 0" mark.
+ * from the GENESIS 3.0 brand PNG, carrying a crisp outlined vector-text "3.0"
+ * mark centered mathematically inside the burst with a matching down-right shadow.
  */
 export const EditionBurst: React.FC<EditionBurstProps> = ({
   edition = '3.0',
@@ -41,24 +35,28 @@ export const EditionBurst: React.FC<EditionBurstProps> = ({
         strokeLinejoin="round"
         d={OFFICIAL_BURST_PATH}
       />
-    </svg>
-    <svg
-      viewBox={OFFICIAL_EDITION_VIEWBOX}
-      className="edition-burst-mark"
-      preserveAspectRatio="xMidYMid meet"
-      aria-hidden="true"
-    >
-      <g
-        className="edition-burst-mark-shadow"
-        transform={OFFICIAL_EDITION_SHADOW_TRANSFORM}
-        fill="#090909"
-      >
-        <path fillRule="evenodd" d={OFFICIAL_EDITION_FACE_PATH} />
-        <circle cx={OFFICIAL_EDITION_DOT.cx} cy={OFFICIAL_EDITION_DOT.cy} r={OFFICIAL_EDITION_DOT.r} />
-      </g>
-      <g className="edition-burst-mark-face" fill="#FFF0C5">
-        <path fillRule="evenodd" d={OFFICIAL_EDITION_FACE_PATH} />
-        <circle cx={OFFICIAL_EDITION_DOT.cx} cy={OFFICIAL_EDITION_DOT.cy} r={OFFICIAL_EDITION_DOT.r} />
+      {/* Clean outlined display "3.0" centered in the starburst */}
+      <g className="edition-burst-mark" transform="translate(91.5, 92) rotate(5)">
+        <text
+          className="edition-burst-text is-shadow"
+          x="3.5"
+          y="3.5"
+          dy="0.33em"
+          textAnchor="middle"
+          paintOrder="stroke fill"
+        >
+          {edition}
+        </text>
+        <text
+          className="edition-burst-text is-face"
+          x="0"
+          y="0"
+          dy="0.33em"
+          textAnchor="middle"
+          paintOrder="stroke fill"
+        >
+          {edition}
+        </text>
       </g>
     </svg>
   </span>

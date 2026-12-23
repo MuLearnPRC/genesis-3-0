@@ -179,10 +179,34 @@
 }
 
 .final-cta-fee-card strong {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.45rem;
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 900;
   line-height: 1.15;
+}
+
+.final-cta-fee-old {
+  font-size: 0.96rem;
+  font-weight: 700;
+  opacity: 0.68;
+}
+
+.final-cta-fee-save {
+  display: inline-block;
+  background: var(--g-yellow);
+  color: var(--g-ink);
+  border: 2px solid var(--g-ink);
+  border-radius: 10px;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
 }
 
 .final-cta-fee-card p {

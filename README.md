@@ -15,7 +15,8 @@ Official event website for **GENESIS 3.0**, a two-phase national-level innovatio
 | **Team Size** | Maximum 4 members per team |
 | **Expected Finalists** | Approximately 25 to 30 teams |
 | **Phase 1 Registration Fee** | Free (includes a free ideathon participation certificate) |
-| **Phase 2 Fee (Shortlisted Only)** | `₹2,500` per team (not per person; paid only by teams entering Phase 2) |
+| **Early Bird Offer (23–31 Dec 2026)** | `₹2,000` per team (discounted from `₹2,500` — save `₹500` per team) |
+| **Phase 2 Fee (Shortlisted Only)** | `₹2,500` per team standard after 31 Dec 2026 (not per person; paid only by teams entering Phase 2) |
 | **μLearn Benefit** | Two eligible μLearn Level 5+ members = one free Phase 2 team ticket (subject to verification; covers fee only) |
 | **Planned Prize & Reward Pool** | `₹1,00,000` (main competition prizes, mystery gifts, and in-event rewards; allocation TBA) |
 | **Certificates** | Participation certificates for all Phase 1 and Phase 2 participants (Phase 1 certificates can support duty leave applications; approval is subject to each college's policies) |
@@ -40,7 +41,8 @@ Phase 1 and Phase 2 have completely separate, independent problem statements. No
 
 | Period | Milestone |
 | --- | --- |
-| `Early January 2027` | Registrations open; participant onboarding before 20 January |
+| `23–31 December 2026` | Early Bird registration (`₹2,000` per team, discounted from `₹2,500`) |
+| `January 2027` | Standard registration (`₹2,500` per team) and participant onboarding before 20 January |
 | `20 January 2027` | Phase 1: Online Ideathon (10:00 AM start, 4 to 6 hours) |
 | `22 to 25 January 2027` | Finalist announcement (~25 to 30 teams), confirmation, and fee verification |
 | `29 January 2027` | Phase 2 begins at 2:00 PM; Preliminary Evaluation 01 at 10:00 PM |

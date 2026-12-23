@@ -151,19 +151,24 @@
   overflow: visible;
 }
 
-.edition-burst-mark {
-  position: absolute;
-  inset: 0;
-  width: 52%;
-  height: auto;
-  margin: auto;
-  display: block;
-  overflow: visible;
-  transform: translate(0, 1%) rotate(6deg);
+.edition-burst-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-size: 44px;
+  letter-spacing: -0.04em;
+  stroke: #090909;
+  stroke-width: 7px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
 }
 
-.edition-burst.is-sm .edition-burst-mark {
-  width: 54%;
+.edition-burst-text.is-shadow {
+  fill: #090909;
+}
+
+.edition-burst-text.is-face {
+  fill: #FFF0C5;
 }
 
 @media (prefers-reduced-motion: no-preference) and (min-width: 769px) {

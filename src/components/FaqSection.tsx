@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, ExternalLink } from 'lucide-react';
-import { EVENT_CONFIG } from '../config/event';
+import { EVENT_CONFIG, isEarlyBirdActive } from '../config/event';
 import { FAQS } from '../data/content';
 import { RetroPanel } from './retro/RetroPanel';
 import { RetroButton } from './retro/RetroUI';
@@ -9,6 +9,7 @@ import './FaqSection.css';
 
 export const FaqSection: React.FC = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const earlyBird = isEarlyBirdActive();
 
   return (
     <section id="faq" className="section-band section-band-cream faq-section">
@@ -95,9 +96,23 @@ export const FaqSection: React.FC = () => {
                 <p>Free registration + free participation certificate (supports duty leave applications; approval is subject to your institution&apos;s policies).</p>
               </div>
               <div className="final-cta-fee-card is-pink">
-                <span className="final-cta-fee-tag mono-data">Phase 2 · Offline Hackathon</span>
-                <strong>₹2,500 / Team</strong>
-                <p>Shortlisted teams only (not per person, max 4 members). Free team ticket for eligible μLearn Level 5+ teams.</p>
+                <span className="final-cta-fee-tag mono-data">
+                  {earlyBird ? 'Phase 2 · Early Bird (23–31 Dec)' : 'Phase 2 · Offline Hackathon'}
+                </span>
+                {earlyBird ? (
+                  <strong>
+                    <del className="final-cta-fee-old">{EVENT_CONFIG.standardFeeAmount}</del>{' '}
+                    {EVENT_CONFIG.earlyBirdFeeAmount} / Team
+                    <span className="final-cta-fee-save mono-data">Save {EVENT_CONFIG.earlyBirdSavings}</span>
+                  </strong>
+                ) : (
+                  <strong>{EVENT_CONFIG.standardFeeAmount} / Team</strong>
+                )}
+                <p>
+                  {earlyBird
+                    ? 'Discounted Early Bird rate until 31 December 2026 (standard ₹2,500 after). Shortlisted teams only, not per person, max 4 members. Free team ticket for eligible μLearn Level 5+ teams.'
+                    : 'Shortlisted teams only (not per person, max 4 members). Free team ticket for eligible μLearn Level 5+ teams.'}
+                </p>
               </div>
             </div>
             <RetroButton

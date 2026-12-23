@@ -12,8 +12,17 @@ export const EVENT_CONFIG = {
   venueName: 'Providence College of Engineering',
   venueCity: 'Chengannur, Kerala',
   venueFull: 'Providence College of Engineering, Chengannur, Kerala, India',
+  earlyBirdStartIso: '2026-12-23T00:00:00+05:30',
+  earlyBirdEndIso: '2026-12-31T23:59:59+05:30',
+  earlyBirdRange: '23–31 December 2026',
+  earlyBirdShort: '23–31 DEC 2026',
+  earlyBirdFeeAmount: '₹2,000',
+  standardFeeAmount: '₹2,500',
+  earlyBirdSavings: '₹500',
+  earlyBirdFee: '₹2,000 per team (Early Bird, was ₹2,500)',
   phase1KickoffIso: '2027-01-20T10:00:00+05:30',
   kickoffIso: '2027-01-29T14:00:00+05:30',
+  phase2EndIso: '2027-01-30T14:00:00+05:30',
   phase1Date: '20 January 2027',
   phase1Short: '20 JAN 2027',
   phase1Window: '20 January 2027, 10:00 AM IST (4 to 6 hours)',
@@ -33,3 +42,9 @@ export const EVENT_CONFIG = {
     { name: 'Febin Abey', phone: '77364 87295', tel: 'tel:+917736487295' },
   ],
 } as const;
+
+export function isEarlyBirdActive(nowMs: number = Date.now()): boolean {
+  const start = new Date(EVENT_CONFIG.earlyBirdStartIso).getTime();
+  const end = new Date(EVENT_CONFIG.earlyBirdEndIso).getTime();
+  return nowMs >= start && nowMs <= end;
+}

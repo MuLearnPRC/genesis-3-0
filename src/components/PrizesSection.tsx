@@ -1,6 +1,6 @@
 import React from 'react';
 import { Award, CheckCircle2, CreditCard, FileCheck2, Gift, Layers, Ticket, Trophy, Users } from 'lucide-react';
-import { EVENT_CONFIG } from '../config/event';
+import { EVENT_CONFIG, isEarlyBirdActive } from '../config/event';
 import { MULEARN_CONDITIONS, PRIZE_CATEGORIES } from '../data/content';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { RetroPanel } from './retro/RetroPanel';
@@ -8,7 +8,9 @@ import { RetroBadge, TicketCard } from './retro/RetroUI';
 import { GroovyFlower, SpinningStamp } from './retro/GroovyMotifs';
 import './PrizesSection.css';
 
-export const PrizesSection: React.FC = () => (
+export const PrizesSection: React.FC = () => {
+  const earlyBird = isEarlyBirdActive();
+  return (
   <section id="prizes" className="prizes-band">
     <GroovyBackground
       variant="warm"
@@ -102,10 +104,14 @@ export const PrizesSection: React.FC = () => (
             />
             <TicketCard
               tone="pink"
-              stubLabel="Fee"
-              title="₹2,500 per Team"
-              subtitle="PHASE 2 ONLY · NOT PER PERSON"
-              detail="Phase 1 is FREE to register and includes a free ideathon certificate. Only teams entering Phase 2 pay ₹2,500 per team (waived for qualifying μLearn Level 5+ teams)."
+              stubLabel={earlyBird ? 'Early Bird' : 'Fee'}
+              title={earlyBird ? `${EVENT_CONFIG.earlyBirdFeeAmount} per Team` : `${EVENT_CONFIG.standardFeeAmount} per Team`}
+              subtitle={earlyBird ? 'WAS ₹2,500 · TILL 31 DEC 2026' : 'PHASE 2 ONLY · NOT PER PERSON'}
+              detail={
+                earlyBird
+                  ? 'Early Bird discount (23–31 Dec 2026) saves ₹500 per team (not per person). Standard fee after 31 Dec is ₹2,500 per team. Phase 1 is FREE with a participation certificate. Waived for qualifying μLearn Level 5+ teams.'
+                  : 'Phase 1 is FREE to register and includes a free ideathon certificate. Only teams entering Phase 2 pay ₹2,500 per team (waived for qualifying μLearn Level 5+ teams).'
+              }
               icon={<CreditCard size={20} strokeWidth={2.5} />}
               tilt={-0.8}
             />
@@ -159,11 +165,12 @@ export const PrizesSection: React.FC = () => (
               ))}
             </ul>
             <p className="mulearn-footnote">
-              The free ticket waives the ₹2,500 Phase 2 team participation fee. It does not automatically cover travel, accommodation or any other expenses unless separately specified by the organisers. Verification procedures and supporting proof requirements will be communicated during finalist confirmation.
+              The free ticket waives the Phase 2 team participation fee (₹2,000 Early Bird / ₹2,500 standard). It does not automatically cover travel, accommodation or any other expenses unless separately specified by the organisers. Verification procedures and supporting proof requirements will be communicated during finalist confirmation.
             </p>
           </div>
         </div>
       </div>
     </GroovyBackground>
   </section>
-);
+  );
+};

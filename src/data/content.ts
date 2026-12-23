@@ -122,14 +122,29 @@ export const PHASE2_PERKS = [
 export const EVENT_TIMELINE = [
   {
     step: '01',
-    date: 'EARLY JANUARY 2027',
-    title: 'Registrations & Onboarding',
+    date: '23–31 DECEMBER 2026',
+    title: 'Early Bird Registration',
     tone: 'yellow' as const,
-    status: 'Registration',
-    bullets: ['Registrations open.', 'Before 20 January: Participant onboarding.'],
+    status: 'Early Bird',
+    bullets: [
+      'Early Bird registration opens 23 December and closes 31 December 2026.',
+      'Discounted Phase 2 fee: ₹2,000 per team (regularly ₹2,500 — save ₹500).',
+      'Phase 1 Online Ideathon remains free with a participation certificate.',
+    ],
   },
   {
     step: '02',
+    date: 'JANUARY 2027',
+    title: 'Standard Registration & Onboarding',
+    tone: 'pink' as const,
+    status: 'Registration',
+    bullets: [
+      'Standard Phase 2 fee of ₹2,500 per team applies after 31 December 2026.',
+      'Before 20 January: Participant onboarding.',
+    ],
+  },
+  {
+    step: '03',
     date: '20 JANUARY 2027',
     title: 'Phase 1: Online Ideathon',
     tone: 'sky' as const,
@@ -137,7 +152,7 @@ export const EVENT_TIMELINE = [
     bullets: ['10:00 AM start (4–6 hours).', 'Tracks and problem statements revealed at the start.'],
   },
   {
-    step: '03',
+    step: '04',
     date: '22–25 JANUARY 2027',
     title: 'Finalist Announcement & Confirmation',
     tone: 'pink' as const,
@@ -148,7 +163,7 @@ export const EVENT_TIMELINE = [
     ],
   },
   {
-    step: '04',
+    step: '05',
     date: '29 JANUARY 2027',
     title: 'Phase 2: Offline Hackathon Begins',
     tone: 'yellow' as const,
@@ -159,7 +174,7 @@ export const EVENT_TIMELINE = [
     ],
   },
   {
-    step: '05',
+    step: '06',
     date: '30 JANUARY 2027',
     title: 'Evaluations & Finale',
     tone: 'sky' as const,
@@ -215,11 +230,15 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'What is the registration and participation fee?',
-    a: 'Phase 1 (Online Ideathon) is completely free to register and includes a free ideathon participation certificate. Only teams shortlisted and entering Phase 2 (Offline Hackathon) pay ₹2,500 per team (not per person), unless waived through the verified μLearn Level 5+ team benefit.',
+    a: 'Phase 1 (Online Ideathon) is completely free to register and includes a free ideathon participation certificate. Only teams shortlisted and entering Phase 2 (Offline Hackathon) pay the team fee — discounted to ₹2,000 per team during Early Bird registration (23–31 December 2026), and ₹2,500 per team (not per person) after 31 December 2026, unless waived through the verified μLearn Level 5+ team benefit.',
+  },
+  {
+    q: 'Is there an Early Bird discount?',
+    a: 'Yes! Early Bird registration runs from 23 December to 31 December 2026. Teams registering during this window get the Phase 2 team fee discounted from ₹2,500 to ₹2,000 per team (saving ₹500 per team, not per person). Phase 1 remains completely free.',
   },
   {
     q: 'Is there any special benefit for μLearn members?',
-    a: 'Yes. A team with at least two eligible μLearn members at Level 5 or above qualifies for a free Phase 2 team ticket, subject to verification. It waives the ₹2,500 fee only and does not automatically cover travel, accommodation or other expenses.',
+    a: 'Yes. A team with at least two eligible μLearn members at Level 5 or above qualifies for a free Phase 2 team ticket, subject to verification. It waives the Phase 2 team fee (₹2,000 Early Bird / ₹2,500 standard) only and does not automatically cover travel, accommodation or other expenses.',
   },
   {
     q: 'What is the prize pool?',

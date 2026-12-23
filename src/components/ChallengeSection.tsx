@@ -1,13 +1,15 @@
 import React from 'react';
 import { AlertCircle, CheckCircle2, Clock, Globe, Info, MapPin, ShieldAlert } from 'lucide-react';
-import { EVENT_CONFIG } from '../config/event';
+import { EVENT_CONFIG, isEarlyBirdActive } from '../config/event';
 import { ILLUSTRATIVE_DOMAINS, PHASE1_POINTS, PHASE2_POINTS } from '../data/content';
 import { GroovyBackground } from './retro/GroovyBackground';
 import { RetroBadge } from './retro/RetroUI';
 import { GroovyMarquee } from './retro/GroovyMotifs';
 import './ChallengeSection.css';
 
-export const ChallengeSection: React.FC = () => (
+export const ChallengeSection: React.FC = () => {
+  const earlyBird = isEarlyBirdActive();
+  return (
   <section id="challenge" className="challenge-band">
     <GroovyBackground
       variant="periwinkle"
@@ -138,7 +140,14 @@ export const ChallengeSection: React.FC = () => (
                 OFFLINE | {EVENT_CONFIG.venueName}, {EVENT_CONFIG.venueCity}
               </p>
               <p className="phase-fee-pill is-paid mono-data">
-                ₹2,500 / TEAM (SHORTLISTED TEAMS ONLY)
+                {earlyBird ? (
+                  <>
+                    EARLY BIRD: <del>{EVENT_CONFIG.standardFeeAmount}</del>{' '}
+                    <strong>{EVENT_CONFIG.earlyBirdFeeAmount}</strong> / TEAM · TILL 31 DEC 2026 (SHORTLISTED ONLY)
+                  </>
+                ) : (
+                  '₹2,500 / TEAM (SHORTLISTED TEAMS ONLY)'
+                )}
               </p>
               <p className="phase-copy">
                 Make it to the finale, face an entirely new challenge and build your solution within 24 hours. The Phase 2 problem statement will not be a continuation of Phase 1.
@@ -215,4 +224,5 @@ export const ChallengeSection: React.FC = () => (
       />
     </div>
   </section>
-);
+  );
+};

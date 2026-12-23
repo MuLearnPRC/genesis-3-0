@@ -62,7 +62,7 @@ const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       },
       {
         heading: 'μLearn Level 5+ Benefit',
-        body: 'Teams meeting the verified eligibility requirement of two μLearn Level 5 or above members may qualify for one free Phase 2 team ticket, subject to verification. This benefit waives the standard ₹2,500 Phase 2 team fee only and does not cover travel, accommodation, or personal expenses.',
+        body: 'Teams meeting the verified eligibility requirement of two μLearn Level 5 or above members may qualify for one free Phase 2 team ticket, subject to verification. This benefit waives the Phase 2 team fee (₹2,000 Early Bird / ₹2,500 standard) only and does not cover travel, accommodation, or personal expenses.',
       },
     ],
   },
@@ -74,7 +74,7 @@ const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     sections: [
       {
         heading: 'Phase 1 & Phase 2 Fees',
-        body: 'Phase 1 (Online Ideathon) registration is completely free and includes a free participation certificate for all participants. Only shortlisted teams entering Phase 2 (Offline Hackathon) pay the standard fee of ₹2,500 per team (not per person), unless waived through the verified μLearn Level 5+ team benefit.',
+        body: 'Phase 1 (Online Ideathon) registration is completely free and includes a free participation certificate for all participants. Only shortlisted teams entering Phase 2 (Offline Hackathon) pay the team fee — discounted to ₹2,000 per team during Early Bird registration (23–31 December 2026) and ₹2,500 per team (not per person) after 31 December 2026 — unless waived through the verified μLearn Level 5+ team benefit.',
       },
       {
         heading: 'Cancellations & Refunds',
