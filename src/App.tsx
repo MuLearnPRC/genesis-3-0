@@ -108,6 +108,7 @@ export function App() {
   }, [introPhase]);
 
   useEffect(() => {
+    if (route.kind !== 'home') return;
     const els = Array.from(document.querySelectorAll<HTMLElement>('.groovy-reveal'));
     if (els.length === 0) return;
 
@@ -131,9 +132,16 @@ export function App() {
       { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }
     );
 
-    els.forEach((el) => observer.observe(el));
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    for (const el of els) {
+      if (el.getBoundingClientRect().top <= vh) {
+        el.classList.add('is-in');
+      } else {
+        observer.observe(el);
+      }
+    }
     return () => observer.disconnect();
-  }, []);
+  }, [route.kind]);
 
   const handleStartTransform = useCallback(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });

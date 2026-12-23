@@ -51,7 +51,7 @@ No competition tracks are predefined before the official challenge briefings.
 - `public/gallery/genesis-1/` (8 photos from GENESIS 1.0 — 11 participating teams).
 - `public/gallery/genesis-2/` (8 photos from GENESIS 2.0 — 37 abstracts, 20 finalists, top 3 winners).
 - `public/hyve-logo.svg` (co-organiser vector logo).
-- `public/og-image.png` (**stale**: still displays `21 & 29–30 Jan 2027` and omits `× HYVE` — needs updated export).
+- `public/og-image.png` (`1200×630` vector-rendered poster showing `20 & 29–30 Jan 2027`, `Providence College of Engineering`, and `μLearn PRC × HYVE`).
 - Contact details: `prc.mulearn@providence.edu.in`, `@mulearn.prc`, student coordinators George Benoy (`90745 63391`) and Febin Abey (`77364 87295`).
 
 ## Product Principles

@@ -46,15 +46,15 @@ const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     title: 'Terms & Conditions',
     tab: 'Guidelines',
     summary:
-      'These preliminary terms outline how GENESIS 3.0 operates. Final detailed rules and guidelines are published by the organising committee before the relevant phase.',
+      'These terms outline how GENESIS 3.0 operates. Phase-specific rules and judging rubrics are shared before each briefing.',
     sections: [
       {
         heading: 'Event Structure & Teams',
-        body: 'GENESIS 3.0 consists of Phase 1 (6-hour online ideathon on 20 January 2027, 10:00 AM to 4:00 PM) and Phase 2 (24-hour offline hackathon on 29–30 January 2027, starting 2:00 PM). Teams may have up to 4 members. Approximately 25–30 shortlisted teams advance to Phase 2.',
+        body: 'GENESIS 3.0 consists of Phase 1 (6-hour online ideathon on 20 January 2027, 10:00 AM to 4:00 PM IST) and Phase 2 (24-hour offline hackathon on 29–30 January 2027, starting 2:00 PM IST). Teams may have up to 4 members. Approximately 25–30 shortlisted teams advance to Phase 2.',
       },
       {
         heading: 'Judging & Prizes',
-        body: 'Evaluation criteria, scoring weightage, and final decisions of the judging panel are communicated before the relevant phase and are final. The planned prize and reward pool of ₹1,00,000 covers main competition prizes, mystery gifts, and in-event rewards; final allocation is announced by the organising committee.',
+        body: 'Evaluation criteria, scoring weightage, and final decisions of the judging panel are communicated before the relevant phase and are final. The ₹1,00,000 prize and reward pool awards ₹50,000 for 1st place, ₹25,000 for 2nd place, and ₹12,500 for 3rd place, plus mystery gifts and in-event rewards.',
       },
       {
         heading: 'Schedule & Policy Updates',
@@ -133,7 +133,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ slug, onNavigate }) => {
             <div className="legal-header">
               <span className="legal-kicker mono-data">
                 <ShieldCheck size={14} strokeWidth={2.6} aria-hidden="true" />
-                <span>{EVENT_CONFIG.fullName} · Preliminary Policy</span>
+                <span>{EVENT_CONFIG.fullName} · Official Policy</span>
               </span>
               <h1 className="poster-headline-blue legal-title">{doc.title}</h1>
               <p className="legal-summary">{doc.summary}</p>

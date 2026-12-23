@@ -271,7 +271,10 @@ export function useGroovyMotion(ready: boolean) {
           }
         });
 
-        ScrollTrigger.refresh();
+        const rafId = window.requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+        });
+        return () => window.cancelAnimationFrame(rafId);
       }
     );
 
