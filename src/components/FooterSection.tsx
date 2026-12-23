@@ -66,7 +66,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
                 <div className="footer-venue-chip" style={{ background: 'var(--g-sky)' }}>
                   <CalendarDays size={16} strokeWidth={2.6} aria-hidden="true" />
                   <span>
-                    <strong>{EVENT_CONFIG.phase1Date}</strong>: 4–6 Hour Online Ideathon
+                    <strong>{EVENT_CONFIG.phase1Date}</strong>: 6-Hour Online Ideathon (10:00 AM – 4:00 PM)
                     <br />
                     <strong>{EVENT_CONFIG.phase2Date}</strong>: 24-Hour Offline Hackathon
                     <br />

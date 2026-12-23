@@ -148,8 +148,8 @@ export const EVENT_TIMELINE = [
     date: '20 JANUARY 2027',
     title: 'Phase 1: Online Ideathon',
     tone: 'sky' as const,
-    status: '4–6 Hours',
-    bullets: ['10:00 AM start (4–6 hours).', 'Tracks and problem statements revealed at the start.'],
+    status: '6 Hours',
+    bullets: ['10:00 AM – 4:00 PM IST (6 hours).', 'Tracks and problem statements revealed at the start.'],
   },
   {
     step: '04',
@@ -194,7 +194,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'When is GENESIS 3.0 happening?',
-    a: 'Phase 1 takes place on 20 January 2027 (starting at 10:00 AM), and Phase 2 takes place on 29–30 January 2027 (starting at 2:00 PM).',
+    a: 'Phase 1 takes place on 20 January 2027 (10:00 AM to 4:00 PM), and Phase 2 takes place on 29–30 January 2027 (starting at 2:00 PM).',
   },
   {
     q: 'Are the two phases based on the same problem statement?',
@@ -206,7 +206,7 @@ export const FAQS: readonly FaqItem[] = [
   },
   {
     q: 'How long is Phase 1?',
-    a: 'Approximately 4 to 6 hours; the exact schedule will be announced.',
+    a: '6 hours, from 10:00 AM to 4:00 PM on 20 January 2027.',
   },
   {
     q: 'How long is Phase 2?',

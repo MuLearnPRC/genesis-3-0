@@ -41,7 +41,7 @@ export const AboutSection: React.FC = () => (
             <p className="about-body">
               Building upon the experience and achievements of its previous editions,{' '}
               <strong>{EVENT_CONFIG.fullName}</strong> brings together student innovators from
-              institutions across India, beginning with a 4–6 hour online ideathon and
+              institutions across India, beginning with a 6-hour online ideathon and
               culminating in a 24-hour offline hackathon where shortlisted teams receive a
               separate problem statement and challenge.
             </p>

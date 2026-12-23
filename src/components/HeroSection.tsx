@@ -91,7 +91,7 @@ export const HeroSection: React.FC = () => {
     ...(earlyBird ? [`EARLY BIRD: ${EVENT_CONFIG.earlyBirdFeeAmount}/TEAM · TILL 31 DEC`] : []),
     'TWO CHALLENGES · TWO PHASES',
     '₹1,00,000 PLANNED PRIZE POOL',
-    '4–6 HOUR ONLINE IDEATHON',
+    '6-HOUR ONLINE IDEATHON (10 AM – 4 PM)',
     '24-HOUR OFFLINE HACKATHON',
     '20 JAN & 29–30 JAN 2027',
     'μLearn PRC × HYVE',
@@ -212,7 +212,7 @@ export const HeroSection: React.FC = () => {
               )}
 
               <div className="hero-diff-badge">
-                <span><strong>Phase 1:</strong> {EVENT_CONFIG.phase1Date}, 10 AM (Online)</span>
+                <span><strong>Phase 1:</strong> {EVENT_CONFIG.phase1Date}, 10 AM – 4 PM (Online)</span>
                 <span><strong>Phase 2:</strong> {EVENT_CONFIG.phase2Date}, 2 PM (Offline)</span>
               </div>
             </div>

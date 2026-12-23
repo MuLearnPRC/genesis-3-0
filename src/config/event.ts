@@ -25,7 +25,7 @@ export const EVENT_CONFIG = {
   phase2EndIso: '2027-01-30T14:00:00+05:30',
   phase1Date: '20 January 2027',
   phase1Short: '20 JAN 2027',
-  phase1Window: '20 January 2027, 10:00 AM IST (4 to 6 hours)',
+  phase1Window: '20 January 2027, 10:00 AM to 4:00 PM IST (6 hours)',
   phase2Date: '29–30 January 2027',
   phase2Short: '29–30 JAN 2027',
   phase2Window: '29 January 2027, 2:00 PM to 30 January 2027, 2:00 PM',

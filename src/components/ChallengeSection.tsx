@@ -36,7 +36,7 @@ export const ChallengeSection: React.FC = () => {
             <div className="diff-visual-flow">
               <div className="diff-pill is-yellow">
                 <span className="diff-pill-tag mono-data">Phase 01 · 20 Jan</span>
-                <strong>Online Ideathon · 4–6 Hours</strong>
+                <strong>Online Ideathon · 6 Hours</strong>
               </div>
 
               <div className="diff-not-equal" aria-hidden="true">
@@ -80,14 +80,14 @@ export const ChallengeSection: React.FC = () => {
                 <RetroBadge tone="dark">Phase 01: Ideate</RetroBadge>
                 <span className="phase-mode-chip mono-data">
                   <Globe size={14} strokeWidth={2.6} aria-hidden="true" />
-                  <span>Online · 4–6 Hours</span>
+                  <span>Online · 6 Hours</span>
                 </span>
               </div>
 
               <h3 className="phase-title">The Online Ideathon</h3>
               <p className="phase-meta mono-data">
                 <Clock size={14} strokeWidth={2.6} aria-hidden="true" />
-                <span>20 JANUARY 2027, 10:00 AM | ONLINE | 4–6 HOURS</span>
+                <span>20 JANUARY 2027, 10:00 AM – 4:00 PM | ONLINE | 6 HOURS</span>
               </p>
               <p className="phase-fee-pill is-free mono-data">
                 FREE REGISTRATION · FREE IDEATHON CERTIFICATE

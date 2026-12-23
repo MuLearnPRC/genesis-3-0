@@ -9,7 +9,7 @@ Official event website for **GENESIS 3.0**, a two-phase national-level innovatio
 | **Event** | GENESIS 3.0 |
 | **Category** | National-Level Innovation Challenge & 24-Hour Hackathon |
 | **Organiser** | μLearn PRC × HYVE, Providence College of Engineering |
-| **Phase 1** | Online Ideathon (20 January 2027, 10:00 AM, 4 to 6 hours) |
+| **Phase 1** | Online Ideathon (20 January 2027, 10:00 AM to 4:00 PM, 6 hours) |
 | **Phase 2** | 24-Hour Offline Hackathon (29 January 2027, 2:00 PM to 30 January 2027, 2:00 PM) |
 | **Venue** | Providence College of Engineering, Chengannur, Kerala, India |
 | **Team Size** | Maximum 4 members per team |
@@ -26,7 +26,7 @@ Official event website for **GENESIS 3.0**, a two-phase national-level innovatio
 
 Phase 1 and Phase 2 have completely separate, independent problem statements. No predefined competition tracks are published before the official briefings.
 
-1. **Phase 1: Online Ideathon (20 January 2027, 10:00 AM, 4 to 6 hours, Online)**
+1. **Phase 1: Online Ideathon (20 January 2027, 10:00 AM to 4:00 PM, 6 hours, Online)**
    - Tracks and problem statements are revealed at the start of the ideathon.
    - Teams analyse the announced challenge and submit their proposed solution.
    - Approximately 25 to 30 teams are shortlisted for Phase 2.
@@ -43,7 +43,7 @@ Phase 1 and Phase 2 have completely separate, independent problem statements. No
 | --- | --- |
 | `23–31 December 2026` | Early Bird registration (`₹2,000` per team, discounted from `₹2,500`) |
 | `January 2027` | Standard registration (`₹2,500` per team) and participant onboarding before 20 January |
-| `20 January 2027` | Phase 1: Online Ideathon (10:00 AM start, 4 to 6 hours) |
+| `20 January 2027` | Phase 1: Online Ideathon (10:00 AM to 4:00 PM, 6 hours) |
 | `22 to 25 January 2027` | Finalist announcement (~25 to 30 teams), confirmation, and fee verification |
 | `29 January 2027` | Phase 2 begins at 2:00 PM; Preliminary Evaluation 01 at 10:00 PM |
 | `30 January 2027` | Preliminary Evaluation 02 at 9:00 AM; Final Evaluation (shortlisted teams); Phase 2 concludes at 2:00 PM |

@@ -50,7 +50,7 @@ const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     sections: [
       {
         heading: 'Event Structure & Teams',
-        body: 'GENESIS 3.0 consists of Phase 1 (4–6 hour online ideathon on 20 January 2027, 10:00 AM) and Phase 2 (24-hour offline hackathon on 29–30 January 2027, starting 2:00 PM). Teams may have up to 4 members. Approximately 25–30 shortlisted teams advance to Phase 2.',
+        body: 'GENESIS 3.0 consists of Phase 1 (6-hour online ideathon on 20 January 2027, 10:00 AM to 4:00 PM) and Phase 2 (24-hour offline hackathon on 29–30 January 2027, starting 2:00 PM). Teams may have up to 4 members. Approximately 25–30 shortlisted teams advance to Phase 2.',
       },
       {
         heading: 'Judging & Prizes',
